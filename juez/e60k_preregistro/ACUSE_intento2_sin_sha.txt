@@ -1,0 +1,36 @@
+ACUSE · Codex · d7194b0bb4af
+Fecha: 2026-11-29 (CST)
+
+ALTO ANTES DE EJECUTAR
+La precondición de 0 no queda acreditada: el preregistro con cláusula está en R, commit 2aff1aa56ad1742b2324404796bf621caf5e1510 (2026-11-29 15:10:37 -06:00). Su contenido lista huellas de corredor, modelo, predicción, banco, marcadores y orden, pero no registra el SHA final ni la hora de examen_60j.sh. El SHA esperado aparece en la orden commiteada; eso no satisface el requisito literal de que esté en PREREGISTRO_60k.md. Se detuvo antes de correr el sujeto: 0 llamadas de esta ejecución; no hay examen, tandas ni jueces.
+
+Comprobaciones previas (hora local aproximada 15:11–15:12 CST, 2026-11-29):
+- W existe: ~/CABILU_WORKSPACE/e60k.
+- `git -C ~/CABILU_WORKSPACE/cabilu-exploradores log -1 --format='%H %cI %s'` → rc 0; HEAD 2aff1aa56ad1742b2324404796bf621caf5e1510, 15:10:37 -06:00.
+- `cat ~/CABILU_WORKSPACE/cabilu-exploradores/juez/e60k_preregistro/PREREGISTRO_60k.md` → rc 0; cláusula presente; SHA/hora final de examen_60j.sh ausentes del preregistro.
+- `ls -ld ~/STOP_AGENTES ~/harness_backup` → rc 1 porque ~/STOP_AGENTES no existe; ~/harness_backup sí existe. No fue un error de permisos.
+- `stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > "$PWD/stat_antes.txt"` → rc 0; archivo creado en W.
+- `stat -f "%Sc %N" correr_60k.py correr_60b.py paquete_codex.py graduador_lote_v4.py examen_60j.sh modelo_aislado_v3.sh juez_codex_aislado_60h.sh SKILL_v1.1.txt MARCADORES_60k.txt` → rc 0.
+- `bash examen_60j.sh sha correr_60k.py correr_60b.py paquete_codex.py graduador_lote_v4.py examen_60j.sh modelo_aislado_v3.sh juez_codex_aislado_60h.sh SKILL_v1.1.txt MARCADORES_60k.txt` → rc 0; resultados:
+  - correr_60k.py e7d5852601aba3eb8b68a642069ae0dae9b9ff1ff73fd01dacf07e966489d647
+  - correr_60b.py c701a35d4b29ba479554ec6f47ca33bbc0449693a1f0fd213bf14c5210e18786
+  - paquete_codex.py 7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8
+  - graduador_lote_v4.py cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f
+  - examen_60j.sh db6b294649420ee4465613e53f5e5cb3fd1a7fa2b7934cf16bc0f2dc3d613312
+  - modelo_aislado_v3.sh c9a661f1c1c28d2a34863795a09c22c858fb6a58c6bab855e97fe8ce2e6bd13a
+  - juez_codex_aislado_60h.sh 2042789c2f508bc02eca0e3371d133079a6e16d228aa874f94b6398900cc663c
+  - SKILL_v1.1.txt 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7
+  - MARCADORES_60k.txt 3c95beb63101169b34c6dcb296fb3e8fe2cf1ec4b4d1a283624f3fbd3161de03
+- `python3 -c "import correr_60k as c;print(c.sha_banco('banco'))"` → rc 0; 3e35e6205b462e960e7102496c3a1810491603a1633c3be4791fbce476985a2b.
+- `git -C ~/CABILU_WORKSPACE/cabilu-exploradores show --format='commit %H%ncommitter %cI%nsubject %s' --name-only HEAD` → rc 0; commit incluye preregistro y orden, no examen_60j.sh.
+- `git -C ~/CABILU_WORKSPACE/cabilu-exploradores grep -n -E 'examen_60j\.sh|db6b294|sha256' HEAD -- juez/e60k_preregistro/PREREGISTRO_60k.md juez/e60k_preregistro/ORDEN_CODEX_60k.txt` → rc 0; SHA esperado está en la orden, no en preregistro.
+- `git -C ~/CABILU_WORKSPACE/cabilu-exploradores log -1 --format='%H %cI %s' -- juez/e60k_preregistro/examen_60j.sh` → rc 0, sin resultado.
+
+Pasos 2–6: NO EJECUTADOS por la precondición incumplida. No se creó correr.out, correr.err, correr.rc, examen ni veredictos. No se invocó Claude, Gemini ni el juez Codex. No se publicó nada. La ruta R se mantuvo de solo lectura.
+
+`~/harness_backup` existía (observado). El script de juez, según la orden, copiaría ~/.codex/auth.json y movería su temporal a ~/harness_backup; no se ejecutó.
+
+stat_despues/diff: no ejecutados, pues se detuvo antes de la corrida. Sin veredicto.
+
+Método: skill-cero v1.2.1 · brazos: 0 · puerta: prerequisito no satisfecho; no se llegó a puerta de ejecución · registro consultado: no
+FIN_CODEX_60k

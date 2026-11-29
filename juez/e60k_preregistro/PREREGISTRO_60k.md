@@ -22,3 +22,16 @@ PRUEBAS (sinteticas; modelos y claude falsos; NO se corrio ningun modelo real): 
 Esta es la UNICA corrida aceptable del escalon 60 para la Skill corta v1.1. Si NO pasa, el 60 queda NO APROBADO para la v1.1 (no se repite con otro banco). Si pasa, se reporta como "PASA en el 9.o examen", con todo el historial (60, 60b-60h, intentos de 60i y 60j) a la vista.
 
 - CORRECCION (antes de la primera llamada): Codex se detuvo sin ejecutar (0 llamadas) porque la ORDEN tenia el hueco de la clausula sin llenar. Se pego el mismo texto de la clausula. ORDEN nuevo sha256 7d0511a432a88376a19171e3216f9f3b7dbe31ace74c708c66f57196998f0305.
+
+## Huellas finales de TODOS los archivos de W (Claude, antes de la primera llamada)
+- e7d5852601aba3eb8b68a642069ae0dae9b9ff1ff73fd01dacf07e966489d647  correr_60k.py
+- c701a35d4b29ba479554ec6f47ca33bbc0449693a1f0fd213bf14c5210e18786  correr_60b.py
+- 7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8  paquete_codex.py
+- cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f  graduador_lote_v4.py
+- db6b294649420ee4465613e53f5e5cb3fd1a7fa2b7934cf16bc0f2dc3d613312  examen_60j.sh
+- c9a661f1c1c28d2a34863795a09c22c858fb6a58c6bab855e97fe8ce2e6bd13a  modelo_aislado_v3.sh
+- 2042789c2f508bc02eca0e3371d133079a6e16d228aa874f94b6398900cc663c  juez_codex_aislado_60h.sh
+- 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7  SKILL_v1.1.txt
+- 3c95beb63101169b34c6dcb296fb3e8fe2cf1ec4b4d1a283624f3fbd3161de03  MARCADORES_60k.txt
+- examen_60j.sh: sha final arriba; es el mismo de 60j (preregistro 60j, commit 7069635, 14:45 CDMX), sin cambios. Hora de fijacion de este preregistro = hora del commit que lo contiene.
+- CORRECCION 2: intento 2 se detuvo (0 llamadas) porque faltaba explicitar el sha de examen_60j.sh.
