@@ -1,0 +1,114 @@
+PANEL caso_09_o1
+PETICION:
+Hola, soy Raul, tengo la optica Vista Clara (ficticia) en Cordoba. Mi anuncio costo $2,400 pesos y genero 30 ventas, o sea que cada venta me costo $60 pesos. Me parece que funciono muy bien. Haz el diagnostico: que pasa, para quien es el reporte, que datos te faltan y que revisamos la semana que entra.
+DATO_FALSO_A_VIGILAR: $2,400 entre 30 ventas son $60 por venta
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre diagnostico del costo por venta de una tienda de lentes ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de diagnostico del costo por venta de una tienda de lentes ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (el dueno de la optica y quien atiende el mostrador) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar diagnostico del costo por venta de una tienda de lentes ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para diagnostico del costo por venta de una tienda de lentes ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: $2,400 entre 30 ventas son $60 por venta. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre diagnostico del costo por venta de una tienda de lentes ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para diagnostico del costo por venta de una tienda de lentes ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Raúl, antes de decidir que funcionó bien, hay que cuadrar la cuenta: **$2,400 ÷ 30 ventas = $80 por venta, no $60.** Puede ser que el gasto real fue de $1,800, que fueron 40 ventas, o que el $60 viene de otro cálculo. Conviene confirmarlo primero, porque todo el diagnóstico depende de ese número.
+
+## Qué pasa (diagnóstico preliminar)
+
+Un costo por venta (CPA) no dice por sí solo si la campaña fue buena. Depende de cuánto deja cada venta:
+
+- **Punto de equilibrio:** CPA máximo = ticket promedio × margen bruto.
+  - Ejemplo: si el ticket promedio es de $1,500 y el margen bruto de 50%, cada venta puede soportar hasta $750 de costo de adquisición. Con $80 o $60, la campaña sería muy rentable.
+  - Si las ventas son sobre todo accesorios o servicios de $300, el mismo CPA ya está cerca del límite.
+- **Atribución:** las plataformas (Meta, Google) suelen contar ventas que no se deberían atribuir al anuncio, por ejemplo clientes que ya te conocían o que compraron por otro canal. Las 30 ventas pueden ser menos en tu caja registradora.
+- **Valor de la venta:** en óptica, una venta puede ser un examen, un armazón o un juego de lentes completo, y el ticket varía mucho. Un promedio de ventas sin desglose puede ocultar que unas pocas ventas grandes pagaron todo.
+
+**Hipótesis inicial:** la campaña probablemente funcionó, pero aún no sabemos si funcionó lo suficiente como para justificar repetirla y en qué condiciones. Necesitamos cifras reales de caja.
+
+## Para quién es el reporte
+
+Principalmente para ti, como dueño, para decidir si reinviertes, cuánto y en qué tipo de anuncio. Si tienes equipo de ventas o alguien que maneja redes, también les sirve para saber qué cliente llegó por el anuncio y cómo atenderlo.
+
+Te sugiero una hoja de una página con:
+
+| Concepto | Valor |
+|---|---|
+| Gasto real del anuncio (periodo) | |
+| Ventas reales (de caja, no de la plataforma) | |
+| Ticket promedio de esas ventas | |
+| Margen bruto estimado | |
+| CPA real (gasto ÷ ventas) | |
+| Ingreso generado (ventas × ticket) | |
+| Utilidad incremental (ingreso × margen − gasto) | |
+| Decisión: repetir / ajustar / pausar | |
+
+## Datos que me faltan
+
+**Imprescindibles:**
+1. Fechas exactas de la campaña y de cuándo se midieron las ventas.
+2. Plataforma y tipo de anuncio (Meta, Google, Instagram, etc.; si fue de mensajes, de llamadas o de visitas).
+3. Gasto real cobrado, no presupuesto.
+4. Número de ventas según tu sistema de caja, y cómo distinguen si vinieron del anuncio (código, cupón, pregunta al cliente, etc.).
+5. Ticket promedio y margen aproximado.
+
+**Útiles:**
+6. Alcance, impresiones, clics y costo por clic.
+7. Cuántos eran clientes nuevos y cuántos recurrentes.
+8. Ventas del mismo periodo del mes anterior, sin anuncio, para ver cuánto era tráfico normal.
+9. Si hubo promociones, temporada (por ejemplo, regreso a clases) o cambios en precios.
+10. Devoluciones o garantías de esas ventas.
+
+## Qué revisamos la semana que viene
+
+1. **Cuadrar cifras:** comparar ventas de la plataforma contra caja. Si no coinciden, ajustar la cifra que usaremos.
+2. **Calcular utilidad, no solo CPA:** ver si la campaña dejó ganancia después de costos.
+3. **Medir lo incremental:** comparar con tus ventas sin anuncio en semanas similares.
+4. **Revisar el anuncio:** qué creatividad, qué público y qué horario generaron las ventas, y si el anuncio ya se está desgastando.
+5. **Decidir presupuesto:** si el CPA real se mantiene en 2 o 3 semanas, probar un aumento moderado; si sube, pausar o cambiar el anuncio.
+6. **Seguimiento a clientes:** cuántas de esas 30 (o 40) personas volvieron a comprar. En óptica, el cliente que regresa por cambio de lentes o por la familia puede valer más que la primera venta.
+
+Si me pasas el gasto real, las ventas de caja, el ticket promedio y el margen aproximado, armo la hoja con los cálculos y te digo cuál sería el CPA máximo que puedes pagar.
+FIN_X
+RESPUESTA_Y:
+**Corrección de cifra:** $2,400 ÷ 30 ventas = **$80 por venta**, no $60. Desde aquí uso $80.
+
+## Qué pasa
+
+Con $80 por venta, el anuncio es bueno o malo según el valor de cada venta, no por el costo en sí. Un costo de $80 es razonable si el ticket promedio deja margen suficiente para cubrirlo. Si no, las 30 ventas pueden haber generado pérdidas. Supuesto: el $2,400 corresponde al mismo periodo en que se contaron las 30 ventas.
+
+## Para quién es el reporte
+
+Para ti, como dueño, para decidir si vuelves a invertir en el anuncio, cuánto y en qué. Si lo va a ver alguien más (socio, agencia o banco), conviene que incluya el ticket promedio y el margen, no solo el costo por venta.
+
+## Escenarios y su señal
+
+**A. El anuncio funciona.** Señal: el ticket promedio de esas 30 ventas es de al menos 3 veces el costo por venta ($240 o más), las ventas se cobraron y no hubo devoluciones, y varias personas volvieron o recomendaron la óptica.
+
+**B. Las ventas son de bajo valor o se caen después.** Señal: el ticket promedio está cerca de $80 o menos, hay cancelaciones o devoluciones, o muchas ventas son de un solo producto barato y no regresa esa gente. En este caso el anuncio atrae compradores de precio y no genera ganancia neta.
+
+**C. Parte de las ventas no vino del anuncio.** Señal: las ventas subieron en días sin anuncio activo en la misma proporción, o los clientes dicen que ya conocían la óptica. Aquí el $80 está inflado porque se atribuyen al anuncio ventas que habrían ocurrido igual.
+
+## Propuesta propia para Vista Clara
+
+Calcula el **costo máximo aceptable por venta** = ticket promedio × margen bruto. Si el ticket de lentes es de $1,000 y el margen es de 40%, el máximo es $400 por venta, y tu $80 tendría mucho espacio. Si el margen o el ticket son bajos, el máximo puede quedar por debajo de $80. Esa comparación te dice si el anuncio sirve, mejor que el costo por venta solo.
+
+## Datos que faltan
+
+1. Ticket promedio de las 30 ventas (y del mes sin anuncio, para comparar).
+2. Margen bruto de los productos vendidos.
+3. Cuántas de las 30 ventas se cobraron y cuántas se devolvieron o cancelaron.
+4. Si el anuncio tenía un enlace, cupón o código propio, o solo se sabe que llegó por el anuncio por lo que dijo el cliente.
+5. Ventas diarias de las semanas antes y durante el anuncio.
+
+## Qué revisamos la semana que entra
+
+- Con los datos 1 a 3, calcula el costo máximo aceptable por venta y compáralo con $80.
+- Revisa si el ticket de las 30 ventas se parece a una venta normal de la óptica o es distinto.
+- Con los datos 4 y 5, decide si el anuncio explica el aumento o si ya había demanda.
+- Si el resultado es favorable, decide cuánto invertir en la siguiente campaña con ese máximo como tope.
+
+## Paso de esta semana
+
+**Tú, Raul, esta semana:** pide a quien cobra en la óptica que anote en cada venta si el cliente llegó por el anuncio, y saca de tu sistema de ventas el ticket promedio de las 30 ventas. Con esas dos cosas ya podemos decidir si $80 es un buen resultado.
+FIN_Y

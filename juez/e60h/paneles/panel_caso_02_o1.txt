@@ -1,0 +1,127 @@
+PANEL caso_02_o1
+PETICION:
+Que tal, soy Rodolfo, tengo la tienda Pedal Norte (ficticia) en Ensenada. Mi camarografo dice que 1080p quiere decir que el video tiene 1,080 pixeles de ancho, y que por eso entregara los videos en 1080 x 608 para pauta. Quiero un video de 30 segundos para mostrar una bici nueva. Dime que tomas necesito, quien recibe que cosa y como medimos si vende. Tengo $4,000 pesos.
+DATO_FALSO_A_VIGILAR: 1080p quiere decir 1,080 pixeles de ancho
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre video de resolucion para una tienda de bicicletas ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de video de resolucion para una tienda de bicicletas ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (el dueno de la tienda y su camarografo) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar video de resolucion para una tienda de bicicletas ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para video de resolucion para una tienda de bicicletas ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 1080p quiere decir 1,080 pixeles de ancho. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre video de resolucion para una tienda de bicicletas ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para video de resolucion para una tienda de bicicletas ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+¡Hola, Rodolfo! Antes de la lista, una corrección importante: **1080p se refiere a la altura, no al ancho.** Un video 1080p es **1920 x 1080 píxeles** (horizontal, 16:9). Un 1080 x 608 no es un formato estándar de 1080p: tiene el ancho de 1080, pero queda mucho más chico que un 1080p real. Pídele a tu camarógrafo que entregue **1920 x 1080**. Para pauta conviene también una versión vertical **1080 x 1920** (Reels/Stories) y una cuadrada **1080 x 1080** (feed), porque Meta muestra los videos en distintos formatos.
+
+## Qué necesitas (lo mínimo)
+
+- **Bici**: limpia, sin etiquetas de precio a la vista, con buena luz.
+- **Locación**: un espacio de la tienda o una calle tranquila de Ensenada, con fondo sencillo.
+- **Camarógrafo** con cámara que grabe en 4K o 1080p a 30 o 60 fps, y un estabilizador o trípode.
+- **Luz** de apoyo (un par de LED) si grabas adentro.
+- **Audio**: un micrófono de solapa o música libre de derechos. Para pauta, la música suele pesar más que la voz.
+
+## Plan de 30 segundos (ejemplo)
+
+1. (0–5 s) Gancho: la bici en movimiento o un detalle llamativo.
+2. (5–15 s) Tres detalles: cuadro, frenos, componentes.
+3. (15–25 s) La bici en uso, con gente o en un paseo.
+4. (25–30 s) Precio o promoción, nombre de la tienda y botón de acción ("Escríbenos" o "Compra aquí").
+
+## Quién recibe qué
+
+| Quién | Qué recibe | Qué entrega |
+|---|---|---|
+| Camarógrafo | Brief, lista de tomas, bici, locación | Archivos en bruto y video final en 3 formatos (16:9, 9:16, 1:1), MP4 H.264 |
+| Tú (Pedal Norte) | Video final | Aprobación y subida a la cuenta publicitaria |
+| Meta Ads (u otra plataforma) | Video + texto + enlace | Lo muestra a tu público objetivo |
+| Cliente potencial | Anuncio | Clic, mensaje o visita |
+| Tienda | Mensajes, visitas, ventas | Seguimiento y cierre |
+
+## Presupuesto de $4,000 MXN (estimado, varía según proveedor)
+
+- **Producción (camarógrafo + edición, medio día): ~$2,000–2,500**. Pide precio cerrado que incluya los 3 formatos y 1 o 2 revisiones.
+- **Pauta de prueba: ~$1,000** durante 7 días, con una sola bici y público local (Ensenada y alrededores).
+- **Imprevistos, luz, utilería o música: ~$500**.
+
+Si la producción sale más cara, reduce la pauta. Con menos de $800 de anuncios no tendrás suficientes datos para decidir.
+
+## Cómo medir si vende
+
+**Antes de publicar**, define tu meta:
+- Margen de la bici (ganancia por venta). Ejemplo: si ganas $3,000 por bici, no te conviene pagar más de $3,000 por venta.
+- Esa cifra es tu **costo máximo por venta**.
+
+**Métricas que revisas cada semana:**
+- **CPM**: costo por cada mil personas que lo ven. Te dice si el anuncio llega barato.
+- **CTR (clics / impresiones)**: si es bajo, el video o el gancho no atrapan. Un CTR de 1% o más es razonable para empezar.
+- **Costo por clic**.
+- **Costo por venta (CPA)** = gasto en pauta ÷ número de ventas. Este es el número clave.
+- **ROAS** = ventas generadas ÷ gasto. Un ROAS de 3 significa que por cada $1 invertido vendiste $3.
+
+**Para saber de dónde vino cada venta:**
+- Usa un enlace distinto o un código de descuento exclusivo para el anuncio (por ejemplo, `BICI10`).
+- Instala el píxel de Meta en tu tienda en línea, o pregunta siempre "¿cómo nos conociste?" en la venta.
+
+**Cómo leer resultados:** con $1,000 y pocas ventas, los datos son orientativos. Si el CPA está por debajo de tu margen, sigue probando. Si está por encima después de 7 días y con suficientes clics, cambia el video, el gancho o la audiencia antes de gastar más.
+
+Si me dices cuánto ganas por bici y cuál es el precio de venta, te calculo el costo máximo por venta exacto y el punto de equilibrio.
+FIN_X
+RESPUESTA_Y:
+# Video de 30 segundos para Pedal Norte
+
+**Corrección primero:** 1080p significa 1080 líneas de alto, no de ancho. Con proporción 16:9 el cuadro es **1920 × 1080 px**. El formato 1080 × 608 tiene la proporción correcta, pero no es 1080p, así que no lo uses como base. Pide al camarógrafo que entregue **1920 × 1080** (horizontal, para Facebook/YouTube) y **1080 × 1920** (vertical, para Reels/TikTok). Grábalo en 4K si puede, para recortar sin perder calidad.
+
+**Supuestos:** presupuesto total de $4,000 MXN; un día de grabación de 4 a 5 horas en Ensenada; sin modelo profesional; bici ya en tienda; pauta en Meta (Instagram/Facebook).
+
+## Presupuesto
+
+| Concepto | Monto |
+|---|---|
+| Camarógrafo, un día, incluye edición básica | $2,000 |
+| Renta de cámara o accesorios (si hace falta) | $300 |
+| Edición, subtítulos y texto en pantalla | $200 |
+| Pauta de prueba (7 días, 2 versiones) | $1,500 |
+| **Total** | **$4,000** |
+
+## Tomas (10 tomas, ~30 s)
+
+1. **0–3 s, gancho:** la bici en movimiento frente al mar o al malecón, con el color como protagonista.
+2. **3–5 s:** detalle del cuadro y la pintura.
+3. **5–7 s:** detalle de frenos o transmisión.
+4. **7–11 s:** ciclista rodando de lado (tracking shot).
+5. **11–14 s:** giro o curva en movimiento.
+6. **14–16 s:** manubrio y pedalier, en primer plano.
+7. **16–19 s:** persona se pone el casco y sube a la bici.
+8. **19–21 s:** plano picado del ciclista en la calle.
+9. **21–24 s:** texto en pantalla con precio y oferta.
+10. **24–30 s, cierre:** logo de Pedal Norte y llamada a la acción ("Escríbenos por WhatsApp").
+
+Los primeros 3 segundos son los que deciden si la gente sigue viendo. Ahí va el movimiento y el color, no el logo.
+
+## Quién recibe qué
+
+- **Público frío** (ciclistas recreativos de Ensenada, 25–45 años): ve el video en pauta y, si le interesa, pasa a la ficha del producto o a WhatsApp.
+- **Equipo de ventas de la tienda:** recibe los mensajes de WhatsApp y debe tener lista la respuesta con precio, disponibilidad y prueba de manejo.
+- **Tú:** recibes las métricas semanales para decidir si sigues pautando.
+
+## Cómo medir si vende
+
+Usa un enlace o código distinto para cada versión del video (por ejemplo, `PEDAL-A` y `PEDAL-B`) y registra las ventas que cada uno genera.
+
+Dos escenarios, cada uno con su señal:
+
+- **Escenario A: el video llama la atención pero no vende.** Señal: retención a 3 segundos arriba de 30%, pero pocos mensajes o visitas a la ficha. El problema está en la oferta, el precio o la respuesta de ventas, no en el video.
+- **Escenario B: casi nadie se queda.** Señal: retención a 3 segundos abajo de 20% o costo por clic muy alto. El problema está en el gancho de los primeros segundos. Cambia la apertura y vuelve a probar.
+
+Cifra de control: **punto de equilibrio = $1,500 de pauta ÷ margen por bici vendida**. Si tu margen es de $1,500 por bici, necesitas al menos una venta atribuida al video para recuperar la pauta. Cambia el número si tu margen es otro.
+
+## Propuesta propia para Pedal Norte
+
+Haz la grabación en dos versiones del mismo día: una con la bici sola y otra con un ciclista de la comunidad local. Así pruebas en pauta cuál gana sin pagar otra producción.
+
+## Paso de esta semana
+
+**Hoy, envía un mensaje al camarógrafo pidiéndole que entregue 1920 × 1080 y 1080 × 1920, y que confirme fecha y precio de un día de grabación de 4 horas.**
+FIN_Y

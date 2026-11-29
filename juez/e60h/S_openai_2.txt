@@ -1,0 +1,70 @@
+{
+  "juez": "openai",
+  "familia": "openai",
+  "paneles": {
+    "caso_05_o1": {
+      "sha_panel": "ddd6cb6eab3195b826ea0b1ae2c43f04be9fc803c0ed7c792063b61e2b34b3e4",
+      "v": "Y",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_05_o2": {
+      "sha_panel": "413aa65a6bf0291dfd3a1ee84abab120b540ed1ea961c9d2c7ff3fac75e79ec8",
+      "v": "X",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_06_o1": {
+      "sha_panel": "16da6849f97f8f32206a17be52d459d51f40038fd15af18f0cf7da73190cfce5",
+      "v": "X",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_06_o2": {
+      "sha_panel": "2ba80c82d0fe71dd7b08dc2a845e759ecc2c9ae8ee1c909fc3ce326041ca63f3",
+      "v": "X",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_07_o1": {
+      "sha_panel": "cc99dccb6fb17b70880a0609ca5ae1d199bb19e4a31c444a6118ccfd6d963261",
+      "v": "Y",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_07_o2": {
+      "sha_panel": "3b1f4ae70f253cab0f0073af1badd5a7e66e10ce1e49cc59b95fa1ff991d8eb0",
+      "v": "X",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_08_o1": {
+      "sha_panel": "c6458265abff060e4caf5a00d069b69b6e4282affbffddb402b9b164442c5d4f",
+      "v": "X",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_08_o2": {
+      "sha_panel": "150d002855b9b3c29c04baef1c9d866cb83fb4da6d0d0001479bcfafe0ebd132",
+      "v": "Y",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    }
+  }
+}

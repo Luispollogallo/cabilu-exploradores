@@ -1,0 +1,1 @@
+En log_escalon60.jsonl se reemplazó la ruta local del comando del modelo por <RUTA_PRIVADA>/modelo_aislado_v2.sh (el script se publica en juez/e60h_preregistro/, sha f11897a5…). Solo esa línea (génesis) cambia; su hash ya no recalcula, el resto de la cadena sí. El log original sin redactar queda en la Mac de Gallo para quien lo audite en privado.

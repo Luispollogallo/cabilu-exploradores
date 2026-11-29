@@ -1,0 +1,153 @@
+PANEL caso_03_o2
+PETICION:
+Buen dia, soy Montserrat, tengo la tienda Raiz Verde (ficticia) en Colima. Pague $4,500 pesos por la landing y el hosting cuesta $150 pesos al mes. Ya hice la cuenta del primer ano: 12 meses de hosting a $150 son $1,500, asi que entre landing y hosting gasto $6,000 pesos en el ano. Con esos $6,000 fijo cuantas ventas necesito. Dime que debe llevar la landing, quien recibe cada cosa, que datos faltan y como la reviso al mes.
+DATO_FALSO_A_VIGILAR: 12 meses de hosting a $150 son $1,500, asi que el gasto del ano es $6,000
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre landing y hosting de una tienda de plantas de interior ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de landing y hosting de una tienda de plantas de interior ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena de la tienda y quien administra la pagina) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar landing y hosting de una tienda de plantas de interior ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para landing y hosting de una tienda de plantas de interior ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 12 meses de hosting a $150 son $1,500, asi que el gasto del ano es $6,000. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre landing y hosting de una tienda de plantas de interior ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para landing y hosting de una tienda de plantas de interior ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola Montserrat. Antes de las cifras, una corrección: **el primer año cuesta $6,300, no $6,000.** Hosting: 12 × $150 = $1,800 (no $1,500). Landing + hosting: $4,500 + $1,800 = **$6,300**. Este es el dato que uso de aquí en adelante.
+
+## 1. Cuántas ventas necesitas
+
+Tu cifra de ventas depende de la **ganancia que te deja cada venta** (precio menos costo del producto, envío, comisión de cobro). No me la diste, así que uso dos ejemplos. Sustituye tus números:
+
+**Fórmula:** ventas necesarias = $6,300 ÷ ganancia por venta
+
+| Escenario | Precio promedio | Ganancia por venta | Ventas para cubrir $6,300 al año | Al mes |
+|---|---|---|---|---|
+| A: ticket bajo | $400 | $160 (40%) | 40 | ~3-4 |
+| B: ticket alto | $900 | $270 (30%) | 24 | ~2 |
+
+**Meta mensual:** $6,300 ÷ 12 = **$525 de ganancia al mes** solo para cubrir landing y hosting.
+
+**Cómo saber cuál escenario vives:**
+- Si tus ventas son muchas y de poco monto, es el A. La señal es que tienes pedidos frecuentes pero el ticket no pasa de unos cientos de pesos. Aquí conviene subir el pedido mínimo o vender paquetes.
+- Si son pocas y de mayor monto, es el B. La señal es que cada cliente compra caro pero llegan pocos pedidos al mes. Aquí el cuello de botella es el tráfico, no el precio.
+
+## 2. Qué debe llevar la landing
+
+Una landing para una tienda local en Colima necesita poco y debe vender rápido:
+- **Encabezado:** qué vendes, para quién y en qué zona (ej. "Productos orgánicos para Colima, entrega local").
+- **3 a 5 productos o paquetes** con precio final, incluyendo o aclarando el envío.
+- **Botón de pedido por WhatsApp**, que es probablemente el canal donde más te escriben en Colima.
+- **Prueba de confianza:** fotos reales, reseñas o un "quiénes somos" corto.
+- **Datos de contacto y horario de entrega** para Colima.
+- **Aviso de privacidad** si pides datos personales (requisito legal en México).
+
+## 3. Quién recibe cada cosa
+
+| Qué | Quién lo recibe | Para qué |
+|---|---|---|
+| Pedidos (WhatsApp o formulario) | Tú (Montserrat) | Confirmar y cobrar |
+| Lista de pedidos y empaque | Quien prepara los pedidos | Surtir y entregar |
+| Ventas y comisiones de pago | Tu contador o registro propio | Facturación y cálculo de ganancia |
+| Reporte mensual de la landing | Tú | Decidir si ajustas precio o tráfico |
+
+## 4. Datos que faltan
+
+- Costo de cada producto y margen en pesos.
+- Costo de envío a Colima y si lo cobras aparte.
+- Comisión de cobro (tarjeta, transferencia, plataforma).
+- Ticket promedio real de tus clientes actuales.
+- Visitas actuales a la landing o a tu tienda, si ya existen.
+- Qué incluye el $4,500 (dominio, certificado SSL, cambios futuros). Si el dominio se renueva cada año, el costo del segundo año puede ser distinto a $1,800.
+- Si el precio de hosting sube al renovar.
+
+## 5. Cómo revisarla cada mes
+
+Revisa cuatro números el mismo día cada mes:
+1. **Visitas** a la landing.
+2. **Pedidos** recibidos.
+3. **Ganancia** del mes (pedidos × ganancia por venta).
+4. **Ganancia acumulada** del año vs. $6,300 (o vs. $525 × meses transcurridos).
+
+**Señal de alerta:** si para el mes 3 llevas menos de $1,575 de ganancia acumulada, el plan va atrasado. Ajusta algo: sube el precio, agrega un paquete más caro o mueve tu promoción a donde ya compra tu público.
+
+## Paso de esta semana
+
+**Montserrat:** esta semana, con tu lista de costos, calcula la ganancia en pesos de tus 3 productos más vendidos, y divide $6,300 entre esa ganancia para saber cuántas ventas necesitas en el año.
+FIN_X
+RESPUESTA_Y:
+Buen día, Montserrat. Primero una corrección a la cuenta: 12 meses de hosting a $150 son **$1,800**, no $1,500. El costo del primer año es:
+
+- Landing: $4,500
+- Hosting: $1,800
+- **Total: $6,300**
+
+Si tu proveedor cobra dominio aparte, súmalo también.
+
+## Cuántas ventas necesitas
+
+Lo que importa es la **ganancia por venta**, no el monto vendido:
+
+> Ventas necesarias = $6,300 ÷ ganancia por venta
+
+La ganancia por venta es el precio de venta menos el costo del producto y el costo de envío o empaque. Ejemplo con cifras de ejemplo, que tendrás que reemplazar con las tuyas:
+
+| Ticket promedio | Margen bruto | Ganancia por venta | Ventas para recuperar $6,300 |
+|---|---|---|---|
+| $300 | 40% | $120 | 53 |
+| $500 | 40% | $200 | 32 |
+| $500 | 25% | $125 | 51 |
+
+Para que sea más manejable, divide la meta entre 12: necesitas unos **$525 de ganancia al mes** solo para cubrir la inversión del año.
+
+## Qué debe llevar la landing
+
+1. **Inicio:** nombre de la tienda, qué vendes en una frase, foto principal y un botón claro (por ejemplo, "Pedir por WhatsApp").
+2. **Productos o servicios:** fotos, descripción corta, precio y disponibilidad.
+3. **Cómo comprar:** pasos sencillos (elige, escribe, confirma, paga, recibe).
+4. **Entregas:** zonas que cubres en Colima, costo de envío, tiempos y si hay recogida en tienda.
+5. **Pagos:** métodos aceptados (efectivo, transferencia, tarjeta, etc.).
+6. **Contacto:** WhatsApp, teléfono, correo, dirección o punto de recogida, horario y redes sociales.
+7. **Sobre nosotros:** historia breve de Raíz Verde y por qué comprar contigo.
+8. **Preguntas frecuentes:** envíos, cambios, devoluciones, facturación.
+9. **Legal:** aviso de privacidad (obligatorio si recabas datos personales en México según la LFPDPPP), términos y condiciones, y tus datos fiscales.
+
+## Quién recibe cada cosa
+
+| Qué | Quién lo recibe | Notas |
+|---|---|---|
+| Pedidos por WhatsApp | Tú | Configura respuestas rápidas y, si puedes, WhatsApp Business. |
+| Formulario de contacto | Tu correo o una hoja de cálculo | Revísalo al menos cada día hábil. |
+| Pagos | Tu cuenta bancaria o la pasarela de pago | Confirma que el dinero llegue a tu cuenta, no a la del proveedor de la landing. |
+| Confirmación de compra | El cliente, por correo o WhatsApp | Puede ser automática o manual. |
+| Datos personales de clientes | Tú, como responsable | Guárdalos solo para pedidos y avisa de ello en el aviso de privacidad. |
+| Cobro del hosting y dominio | El proveedor, a tu nombre | Confirma quién es el titular de la cuenta y quién recibe los avisos de renovación. |
+
+## Qué datos te faltan
+
+- **Precios y costo de cada producto** (para calcular la ganancia real).
+- **Catálogo:** lista de productos, fotos y disponibilidad.
+- **Zonas de entrega y costos de envío** dentro de Colima.
+- **Métodos de pago** que vas a aceptar.
+- **Situación fiscal:** RFC, régimen ante el SAT y si emitirás facturas (CFDI). Si vendes sin facturar, tus ingresos cuentan igual para la meta, pero conviene revisarlo con un contador.
+- **Dominio:** nombre, costo anual y quién lo renueva.
+- **Contrato de la landing:** qué incluye, garantía, soporte, y si el código o el sitio quedan a tu nombre.
+- **Logo, fotos y textos** de la marca.
+- **Datos de contacto** definitivos.
+
+## Cómo la revisas cada mes
+
+Un tablero sencillo en una hoja de cálculo con estas columnas:
+
+1. **Visitas** a la landing (Google Analytics o el panel del proveedor).
+2. **Pedidos** recibidos (WhatsApp, formulario o pagos).
+3. **Tasa de conversión** = pedidos ÷ visitas.
+4. **Ventas brutas** del mes.
+5. **Costo de productos y envíos.**
+6. **Ganancia del mes** = ventas − costos.
+7. **Ganancia acumulada** vs. la meta de $6,300 (ritmo de $525 al mes).
+8. **Incidencias:** enlaces rotos, hosting caído, reseñas nuevas, preguntas repetidas que deberían estar en la landing.
+
+**Regla de decisión:** si al cierre del mes 3 llevas menos de $1,575 de ganancia acumulada, revisa precios, márgenes o la landing antes de seguir invirtiendo en publicidad.
+
+Si me compartes tus precios, costos y un estimado de visitas, puedo calcular tu punto de equilibrio exacto y la cantidad de ventas que necesitas al mes.
+FIN_Y

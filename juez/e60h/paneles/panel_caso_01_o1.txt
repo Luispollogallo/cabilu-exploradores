@@ -1,0 +1,75 @@
+PANEL caso_01_o1
+PETICION:
+Hola, soy Yadira, dirijo la escuela de baile Ritmo Libre (ficticia) en Villa del Mar. Quiero pautar un video de 50 segundos 4 veces al dia durante 5 dias. Ya hice la cuenta: 50 segundos 4 veces al dia son 240 segundos al dia, y en 5 dias son 1,200 segundos de pauta. Como la plataforma cobra por segundo, con esos 1,200 segundos armo mi presupuesto. Dime que tomas necesito, para quien es cada entregable y como veo si trajo inscripciones.
+DATO_FALSO_A_VIGILAR: 50 segundos 4 veces al dia son 240 segundos al dia, y en 5 dias 1,200 segundos
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre pauta de un video de 50 segundos para una escuela de baile ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de pauta de un video de 50 segundos para una escuela de baile ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la directora de la escuela y su editor de video) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar pauta de un video de 50 segundos para una escuela de baile ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para pauta de un video de 50 segundos para una escuela de baile ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 50 segundos 4 veces al dia son 240 segundos al dia, y en 5 dias 1,200 segundos. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre pauta de un video de 50 segundos para una escuela de baile ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para pauta de un video de 50 segundos para una escuela de baile ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola Yadira. Antes de armar el presupuesto, corrijo la cuenta: 50 segundos × 4 veces al día = **200 segundos diarios**, no 240. En 5 días son **1,000 segundos** de pauta, no 1,200. Si tu presupuesto está basado en 1,200, sobra margen, pero conviene recalcularlo con la cifra correcta y confirmar que la plataforma cobra exactamente por segundo y no por bloques o impresiones.
+
+**Entregables**
+
+Para pautar necesitas varias versiones del mismo video, porque cada plataforma pide un formato distinto:
+
+1. **Video vertical 9:16** (Reels, TikTok, Stories). Es el formato principal.
+2. **Video cuadrado 1:1 o 4:5** (feed de Facebook e Instagram), si la plataforma lo acepta.
+3. **Video horizontal 16:9** (YouTube o red de display), solo si lo vas a usar ahí.
+4. **Subtítulos incrustados**, porque muchas personas ven los videos sin sonido.
+5. **Texto del anuncio**: un titular corto, una línea de beneficio (por ejemplo, "primera clase gratis" o "inscripciones abiertas en Villa del Mar") y un botón de llamada a la acción.
+6. **Enlace de destino**: una página o formulario de inscripción con un enlace distinto para cada anuncio (ver más abajo).
+
+**Para quién es cada entregable**
+
+- El video vertical y el texto son para tu audiencia local: personas de 18 a 35 años interesadas en baile, y padres de familia si ofreces clases infantiles. Configura la segmentación por ubicación en Villa del Mar y un radio cercano.
+- Los subtítulos son para quienes ven el video en silencio, que es la mayoría en el feed.
+- El enlace de destino es para quien hace clic y debe llegar a un formulario simple o a WhatsApp.
+
+**Cómo saber si trajo inscripciones**
+
+Si solo miras las visualizaciones, no sabrás cuántas personas se inscribieron. Usa estas herramientas:
+
+- **Enlaces con UTM**: un enlace distinto por anuncio (por ejemplo, `...?utm_source=instagram&utm_campaign=ritmo_5dias&utm_content=vertical_v1`). Así puedes ver de qué anuncio llegó cada persona.
+- **Código promocional**: por ejemplo, `RITMO5`, que la persona menciona al inscribirse. Es útil si la inscripción se hace por teléfono o en persona.
+- **Pregunta en el formulario**: "¿Cómo nos conociste?" con opciones como "Anuncio en Instagram", "Anuncio en TikTok", "Recomendación".
+- **Píxel o evento de conversión** de la plataforma, que mide clics y registros, si instalas el píxel en tu página de inscripción.
+- **Compara periodos**: anota cuántas inscripciones recibiste en los 5 días de campaña frente a un periodo igual sin pauta.
+
+**Dos recomendaciones**
+
+- Mostrar el mismo video 4 veces al día durante 5 días puede cansar a la audiencia. Si puedes, prepara 2 o 3 variantes (distinto gancho o primeros 3 segundos) y rótalas.
+- Antes de gastar todo el presupuesto, corre la campaña uno o dos días y revisa si llegan clics y registros. Así puedes ajustar sin perder el dinero restante.
+FIN_X
+RESPUESTA_Y:
+**Corrección de cifra:** 50 s × 4 veces = **200 s/día**, no 240. En 5 días son **1,000 s** de pauta. Desde aquí uso solo 1,000 s. Tu presupuesto = 1,000 s × costo por segundo que te cobre la plataforma (dame ese precio y lo calculo).
+
+**Supuestos:**
+- Ritmo Libre es ficticia; el público es adultos y jóvenes de Villa del Mar que buscan clases de baile.
+- La plataforma cobra por segundo, como indicas. Confírmalo en la factura de prueba: muchas plataformas cobran por impresión o por visualización completa, y eso cambia el presupuesto.
+
+**Entregables y para quién:**
+
+1. **Guion del video de 50 s** (para ti y tu equipo de grabación): gancho en los primeros 3 s, 3 bloques de 15 s (clase en acción, alumnos reaccionando, resultado o testimonio) y cierre con llamada a la acción y el enlace.
+2. **Lista de tomas** (para quien graba): plano del salón completo, primer plano de pies o movimiento, alumno hablando a cámara, toma de fachada con el horario, y una toma de cierre con el logo.
+3. **Plan de pauta** (para ti): 4 emisiones diarias en horarios distintos (por ejemplo 8:00, 13:00, 19:00 y 21:00) durante 5 días. Cada emisión usa un gancho diferente, para comparar cuál funciona.
+4. **Enlace de seguimiento** (para ti y tu recepción): una página de inscripción con UTM propio y un código de descuento solo para este anuncio.
+
+**Dos escenarios y la señal de cada uno:**
+- **Escenario A, muchas vistas, pocas inscripciones:** la señal es alto alcance y baja tasa de clic en el enlace. El problema está en el video o el gancho; cambia el primer bloque del guion.
+- **Escenario B, pocas vistas:** la señal es alcance bajo en las primeras 24 h. El problema está en la segmentación o el horario; prueba otro horario antes de cambiar el video.
+
+**Cómo ver si trajo inscripciones:**
+- Compara las inscripciones de los 5 días con el promedio de los 5 días anteriores, para tener una línea base.
+- Cuenta solo las inscripciones que llegan por el enlace UTM o con el código de este anuncio.
+- Pregunta en la recepción "¿cómo nos conociste?" y anota las respuestas; ayuda a detectar lo que el enlace no capta.
+
+**Propuesta propia:** graba además una versión de 50 s con un alumno nuevo en su primera clase, con su permiso. Un testimonio de principiante responde la duda principal de quien nunca ha bailado y suele convertir mejor que una coreografía.
+
+**Paso de esta semana:** tú, Yadira, antes de publicar la primera emisión, crea el enlace con UTM y el código "RITMO5" en el formulario de inscripción, y pídele a tu recepción que registre cada inscripción con ese código.
+FIN_Y
