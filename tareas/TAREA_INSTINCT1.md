@@ -1,20 +1,19 @@
-# Tarea vigente · Instinct 1 (con 2 y 3) · ronda 10 · 28-nov-2026 · Fogata para VIDEOS PRO AGENCIA
+# Tarea vigente · Instinct 1 (despacha a 2, 3 y al posible 4) · ronda 13 · 28-nov-2026 · TERMINAR EL MÉTODO
 
-> **RONDA ACTUAL: 10.** Si dice otra ronda, vuelve a abrir con `?r=10`. **ENTREGA:** `instinct_ronda10_videopro.txt`.
+> **RONDA ACTUAL: 13.** Si ves otra ronda, abre con `?r=13`. **ENTREGA:** `instinct_ronda13_metodo.txt` (un solo .txt).
 
-**RESULTADO DE SU FOGATA (ronda 9):** ganó 6 de 6 contra una sola IA con DOS jueces de otras empresas (ChatGPT y Meta AI). Por ejemplo, 94 contra 71 y 95 contra 73. El pilar Fogata subió de 20 % a 45 % y el Método va en ≈ 60 %. Bien hecho, y gracias por declarar que la fase ciega no fue 100 % ciega.
+**DÓNDE VAMOS (medido con juez externo a ciegas):**
+- Video Pro le ganó a la vara anterior 13 a 3 (4 empates), atacando SOLO la parte que perdía. El ciclo por partes funciona.
+- Lo que PERDIÓ con juez externo: skills nuevas escritas como texto (auto-mejora 1-4, anticipación 0/6, Fogata de una sola familia 1/6).
+- Lección dura: un juez de la misma familia infló un 5/6 que el externo dio 1/6.
+- Hueco más grande: el selector que despierta especialistas acertaba 2 de 10; arreglando el índice subió a ~5 de 10; meta 8 de 10.
+- Marcador del Método: ~61 %. Pilares más bajos: Enjambre 45, Fogata 45, Auto-mejora 50, Anticipación 55, Mundo real 5.
 
-**AHORA, LO REAL:** Video Pro Agencia todavía no supera a la vara Carolina V12. Sus fallas conocidas:
-- el OCR se atora;
-- el "10" grande del gancho no se dibuja, porque la receta tiene desactivadas las palabras grandes;
-- el banco de estilos promete efectos que el motor no ejecuta;
-- y falta el juicio comercial contra V12.
-Ustedes ya hicieron el kit v5.3 con 95 pruebas.
+**ROLES (fijos para esta ronda):**
+- **Instinct 1 · AUDITOR:** ¿qué parte del Método NO está probada y se está dando por buena? Top 5 huecos ordenados por impacto, cada uno con criterio de victoria medible.
+- **Instinct 2 · CASOS:** escribe 10 peticiones reales y difíciles para probar el selector (cada una con el especialista correcto esperado y por qué). Mezcla: negocio, video, landing, imagen, auditoría técnica, finanzas, legal sin inventar leyes.
+- **Instinct 3 · ARQUITECTO DE SUBAGENTES:** diseña los subagentes que un ejecutor (Codex) debe crear para cerrar los huecos: nombre, entrada, salida, criterio de victoria, y cuáles corren en paralelo.
 
-**FASE 1 · A CIEGAS, cada Instinct por separado:** diagnostica la causa raíz de por qué el video no supera a V12 y propón UN plan de 3 pasos con criterio de salida medible. Usa tu propio kit v5.3 y lo que sabes del caso; no inventes datos del video; lo que no viste va como NO VERIFICADO.
-**FASE 2 · CRÍTICA CRUZADA** entre los 3.
-**FASE 3 · PRESIDENTE (Instinct 1):** UN plan final, con quién lo ejecuta en la Mac (Codex), en qué orden, qué prueba demuestra que el video ya supera a V12 (por ejemplo, un panel ciego que compare cuadros contra V12) y qué se hace si falla.
-**FASE 4 · CONTROL:** Instinct 3, en una sesión nueva, propone solo.
-**FASE 5 · PAQUETE CIEGO:** el plan FOGATA y el plan SOLO como X/Y, con el SELLO aparte al final.
-Además, ENTREGA LISTO PARA CODEX: la orden final del presidente en un bloque de texto que se pueda pegar tal cual.
-Al final: "Lo que nos falta y no te pedí" y "Método: explorador · autor: Instinct 1-2-3".
+**DECISIÓN DEL 4.º INSTINCT (no la adivinen, mídanla):** propongan una prueba. Ejemplo: 6 casos de decisión dura, Fogata de 3 contra Fogata de 4, mismo juez externo. Si el 4 no gana 4/6, no entra. Digan qué rol tendría si entra.
+
+**REGLAS:** no inventen leyes, cifras ni resultados; marquen SIN PRUEBA lo que no puedan respaldar. Nada de contactar empresas ni comprar. Fase 1 a ciegas cada uno, fase 2 crítica cruzada, fase 3 un solo documento.
