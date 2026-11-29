@@ -2,7 +2,7 @@ ORDEN_CODEX_60i v2 (I1, R48; reemplaza la de R47: corredor correr_60c.py y paso 
 PROHIBIDO: tocar ~/.codex, ~/.claude, ~/.gemini (solo se LEE el auth de ~/.codex y lo hace el script en un temporal), editar el banco, la skill o los scripts, leer los casos del banco.
 
 0. PRECONDICIONES (si falta una, PARA)
-- Antes de nada guarda: stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > $HOME/stat_antes.txt
+- Antes de nada guarda: stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > $W/stat_antes.txt
 - Existe en el repo PREREGISTRO_60i con sha del banco y sha de examen_60i.sh LLENOS y subido ANTES de ahora.
 - Carpeta de trabajo: W=$HOME/CABILU_WORKSPACE/e60i (ya preparada por Claude con las entradas; es correcto que exista; NO la crees). Si NO existe, PARA.
 

@@ -1,0 +1,11 @@
+ACUSE · ORDEN_CODEX_60i v2
+
+Fecha/hora: 2026-11-29 (hora exacta no disponible en este registro).
+
+Paso 0 — precondición (primer comando, ejecutado literalmente):
+`stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > $HOME/stat_antes.txt`
+RC: 1
+Resultado: el shell devolvió `zsh:1: operation not permitted: ~/stat_antes.txt`.
+Causa observada: el sandbox no permitió crear el archivo de salida fuera de la carpeta autorizada.
+
+Ejecución detenida inmediatamente según la orden. No se ejecutaron los pasos 1–7, no se inspeccionaron entradas ni casos, no se generó ni alteró el examen. No hubo reintento.

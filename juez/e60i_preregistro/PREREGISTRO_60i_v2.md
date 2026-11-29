@@ -47,3 +47,5 @@ Es la hoja fija antes de correr: Codex responde, Gemini y Claude Haiku juzgan, n
 - examen_60i.sh FINAL sha256 b055aac6e3a413b94665fde9c44ce1f024ad0f975ac22c4cc626a4779e5a662b (sin rm -rf).
 - ORDEN_CODEX_60i_v2.txt sha256 f7eb4db22b1d8d26d78469b1585747de80c575ed974b87fb3499deab84b96feb (W=~/CABILU_WORKSPACE/e60i preparada; comando Gemini exacto).
 - Skill v1.1 sha256 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7. Banco cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0 (no quemado: intentos 1 y 2 sin paneles ni veredictos).
+
+- CORRECCION 2 (antes de correr): intento 3 se detuvo en la precondicion (sandbox bloqueo escribir $HOME/stat_antes.txt fuera de W). stat_antes/despues ahora van a $W. ORDEN v2 nuevo sha256 fbfb09f88337bf5e10fcacfe0ec5330a29ab8e50cc4500a92db2a7e01f8afd8a. Intento 3: 0 llamadas a modelos.
