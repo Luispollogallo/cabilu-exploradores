@@ -1,0 +1,10 @@
+{
+ "cand": "promotor-de-skills",
+ "mapeo": {
+  "caso1": "X=B,Y=A",
+  "caso2": "X=A,Y=B",
+  "caso3": "X=A,Y=B"
+ },
+ "sha_panel": "db6310e46706a73b7027b53659004b1bb2751a002301a95ecfac0641b2d444b8",
+ "nota": "sello completo retirado: sus respuestas codificadas traen rutas privadas (lo detecto el empacador v2.4). Se publica solo el mapeo X/Y."
+}

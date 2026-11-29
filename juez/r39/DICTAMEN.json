@@ -1,0 +1,37 @@
+{
+ "dictamen": {
+  "diagnostico-calidad-percibida": {
+   "dictamen": "RECHAZA",
+   "B_gana": 1,
+   "A_gana": 1,
+   "empates": 1,
+   "ALERTA_posible_filtracion_de_brazo_en_casos": [
+    "caso1",
+    "caso3"
+   ]
+  },
+  "orientador-fiscal-mx": {
+   "dictamen": "RECHAZA",
+   "B_gana": 1,
+   "A_gana": 1,
+   "empates": 1,
+   "ALERTA_posible_filtracion_de_brazo_en_casos": [
+    "caso1",
+    "caso3"
+   ]
+  },
+  "promotor-de-skills": {
+   "dictamen": "GRADUA",
+   "B_gana": 2,
+   "A_gana": 1,
+   "empates": 0,
+   "ALERTA_posible_filtracion_de_brazo_en_casos": [
+    "caso1"
+   ]
+  }
+ },
+ "sha_veredictos": "390a3345d50c56f167b21539615f5928d3b0b945172376f36b373f303645cdbf",
+ "cabeza_log_dictamen": "72b431dffe06261b651054173b9044559fb0c1bf99382b36e100c9fffdf831de",
+ "cola": "a1844954e5bf839a398c3677065a4a688230c15b81e7def445baa3381e8775d0",
+ "limbo": []
+}

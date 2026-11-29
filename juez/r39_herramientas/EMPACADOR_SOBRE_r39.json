@@ -1,0 +1,9 @@
+{
+ "paquete": "juez/r39",
+ "veredicto": "VERIFICA",
+ "fallos": [],
+ "zip": {
+  "ruta": "r39.zip",
+  "sha256": "e715826e7556a29a6e80cf1651ea02f4e2e16b7fca5fe7440cf544fda6663b11"
+ }
+}
