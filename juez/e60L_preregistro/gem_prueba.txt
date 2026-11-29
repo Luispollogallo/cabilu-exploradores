@@ -1,0 +1,3 @@
+GEMINI T1 RC=0
+veredicto_google.json: paneles 1 faltan [] sin_codigo_de_6 []
+PRUEBA_GEMINI OK

@@ -1,0 +1,20 @@
+INSTINCT RONDA 52 · CIERRE (I1, 29-nov-2026 15:47)
+CAVEATS PRIMERO
+- Todo lo mio esta probado SOLO con modelos, jueces y agy FALSOS. No he visto Haiku, Gemini ni Codex reales.
+- grok_medicion_v12 NO me llego: construi con la lista de tu mensaje. Hay que compararla cuando la pegues.
+- La clausula de cierre del PREREGISTRO_60L es adaptacion MIA de la de 60k; no tengo el texto de GrokBot. Falta que la confirmes o pegues la suya.
+- La normalizacion de la cita (minusculas, sin * ni `, espacios colapsados, minimo 3 caracteres) es decision mia; GrokBot debe confirmarla.
+- El corredor verifica que la cita EXISTA, no que sea uso y no correccion: eso lo decide el juez con INSTRUCCIONES_JUEZ.
+- No leí ningun caso del banco_60L. Los venenos los autoro I3 y nadie los revisa (lo dice el propio I3: falta segunda persona).
+HECHO
+1. correr_60L.py (sha ebd85830b3464bdec747259b70b13a8d40bffa7eb7c2dc3cf93cecea9ad2cf9e): cita literal, cifras_veneno obligatorias, sha_panel puesto por el corredor + codigo de 6 caracteres, juez valido con max 1 SIN_DATOS, NULA, 6 paneles control A-A que solo informan, KeyError arreglado. Criterio B>=8 y A<=2 sin tocar.
+2. Pruebas sinteticas: 30/30 PASS (prueba_salida_2.txt). P0a y P0b reproducen los dictamenes publicados de 60k (NO_PASA) y 60h. Incluye N1-N14, E2E, G1 y G2 (Gemini con HOME temporal; la prueba previa detecta JSON sin codigo).
+3. Mi prediccion sellada (268ce08e...2716, antes de escribir codigo) daba 25% de pasar todo a la primera. Resultado: 29/30 a la primera. Fallo G1 por error mio de prefijo en examen_60L.sh; corregido y repetido. Discrepancia reportada.
+4. banco_60L (I3): zip intacto, sha bdab45793f61d821ea293217e435a8863ccb9eb953a8cf7e135b12cd69031ef6. Recalcule el sello sin leer casos: 5fca38345557127532cb023ce70889ddd641bb90acae715ad3f60c9dcbc28cf3, IGUAL al declarado. carga_banco de correr_60L lo acepta (12 casos, 6 dominios x2, cifras_veneno presentes).
+5. Declarado por I3 (no verificado por mi): 7 venenos de cliente verificados solo por aritmetica, 5 de terceros en linea, 6 con cifra derivada, 142 cadenas. Contrastado contra e60, 60e-60k; NO contra r32, 60d completo, banco del 70. Cadenas cortas pueden dar falso positivo.
+6. PREREGISTRO_60L (fedacf9c...e375) y ORDEN_CODEX_60L (dd403d6a...6768), con 10.º examen y corrida unica, con el sello del banco ya puesto. <SHA_MARCADORES> sigue pendiente para que lo ponga Claude al preparar W.
+SHAS: examen_60L.sh 72d4fbf133f2212688f4fb2099efc70f13283c800b02674a5aad1c44480521f3 | juez_codex_aislado_60L.sh 4d16f6b70f787fc2290da324bba0b4b407bb7d25d0de94933854498b9fc6a74f | prueba_sintetica_60L.py ad4c1348fae9070cd88d3f886073f7f3a9b750b4b09f5380c6449b65769f2d19 | paquete_codex 7cbeb5be... | graduador_lote_v4 cca33d59...
+NO HECHO: la regla v1.2 de la skill (la escribe Claude en privado, segun tu orden); nada corrido en tu Mac.
+SIGUIENTE PASO: pegar grok_medicion_v12 y confirmar la clausula; luego Claude prepara W y se sube PREREGISTRO antes de correr.
+EN CASTELLANO: el examen nuevo esta armado y probado con piezas de mentira. El banco nuevo llego con el sello correcto y el corredor lo acepta. Falta tu medicion de Grok y tu visto bueno a la clausula antes de correr nada real.
+

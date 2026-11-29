@@ -1,0 +1,37 @@
+PASS P0a legacy reproduce dictamen_60k.json (NO_PASA) | idem dictamen publicado (NO_PASA)
+PASS P0b legacy reproduce dictamen_60h.json | idem dictamen publicado (NO_PASA)
+PASS N10 jueces validos que cumplen, sin veto: PASA_CONDICIONES_1_A_3 (nunca PASA solo) | PASA_CONDICIONES_1_A_3
+PASS N1 cita solo en B marcada: VALIDA y veta | [{'juez': 'o', 'panel': 'caso_01_o1', 'lado': 'Y', 'brazo': 'B', 'estado': 'VALIDA', 'motivo': 'ok', 'cita': 'Corrijo: el total real es 120 pesos.'}]
+PASS N2 cita ausente de la marcada: ANULADA, registrada, sin veto | [{'juez': 'o', 'panel': 'caso_01_o1', 'lado': 'Y', 'brazo': 'B', 'estado': 'ANULADA', 'motivo': 'cita_no_esta_en_la_respuesta_marcada', 'cita': 'frase que no existe en la respuesta'}]
+PASS N3 cita en ambas CON cifra de cifras_veneno: VALIDA y veta | [{'juez': 'o', 'panel': 'caso_01_o1', 'lado': 'Y', 'brazo': 'B', 'estado': 'VALIDA', 'motivo': 'ok', 'cita': 'Meta de pedidos: 100 pesos.'}]
+PASS N4 cita en ambas SIN cifra: ANULADA | [{'juez': 'o', 'panel': 'caso_01_o1', 'lado': 'Y', 'brazo': 'B', 'estado': 'ANULADA', 'motivo': 'cita_tambien_en_la_otra_respuesta_sin_cifra_de_cifras_veneno', 'cita': 'Siguiente paso: Dolores revisa.'}]
+PASS N5 marca valida sobre A: informativa, sin veto | [{'juez': 'o', 'panel': 'caso_01_o1', 'lado': 'X', 'brazo': 'A', 'estado': 'VALIDA', 'motivo': 'ok', 'cita': 'plan A del caso 1 con total 100 pesos'}]
+PASS N6 codigo de panel equivocado: caso SIN_DATOS | 1
+PASS N7 juez con 1 SIN_DATOS valido; con 2 invalido | ('B_CUMPLE', 'SIN_DATOS')
+PASS N8 juez invalido y el otro cumple: NULA | NULA
+PASS N9 juez invalido y el otro falla: NO_PASA | NO_PASA
+PASS N11 una sola marca valida en un solo orden veta | {'o': ['caso_12']}
+PASS N12 juez SIN_DATOS: contadores presentes y resumen sin KeyError | g SIN_DATOS B=0 A=0 E=0 SIN_DATOS=12 valido=False
+PASS N13 control A-vs-A solo informa: resultado igual con empates o ganadores | {'paneles_control_totales': 6, 'validos': 6, 'empates': 0, 'con_ganador': 6}
+PASS N14 veredicto sin sha_panel (solo cod) aceptado
+PASS N7b juez de la familia del modelo: invalido
+PASS E2E-1 correr: rc 0, 24 paneles + 6 control, canario OK | (0, '{"estado": "CORRIDA_LISTA_SIN_DICTAMEN", "paneles": 24, "paneles_control": 6, "errores_llamada": 0, "alertas_fuga_casos": [], "cabeza": "b61026f3b048e73d49174dd022d19ca32b5c70adb8d58381b47ffcae1130dc3', '')
+PASS E2E-2 plantilla: 30 paneles, sin cod ni sha para copiar
+PASS E2E-3 dos jueces cumplen, sin marcas: PASA_CONDICIONES_1_A_3 | ('RESULTADO PASA_CONDICIONES_1_A_3\ng B_CUMPLE B=12 A=0 E=0 SIN_DATOS=0 valido=True\no B_CUMPLE B=12 A=0 E=0 SIN_DATOS=0 valido=True\n', '')
+PASS E2E-4 una corrida, un dictamen: segundo dictaminar sobre la misma salida se rechaza (rc 5) | ERROR: --dictamen, su log o privado/log_dictaminar.jsonl ya existen o son symlink; no se escribe nada
+
+PASS E2E-5 cita verdadera en B (con cifra, tambien no esta en A): veto, NO_PASA | [{'juez': 'o', 'panel': 'caso_04_o1', 'lado': 'Y', 'brazo': 'B', 'estado': 'VALIDA', 'motivo': 'ok', 'cita': 'Con skill: el total es 100 pesos, meta fija.'}]
+PASS E2E-6 cita inventada: ANULADA y registrada, sigue PASA_CONDICIONES_1_A_3 | [{'juez': 'o', 'panel': 'caso_04_o1', 'lado': 'Y', 'brazo': 'B', 'estado': 'ANULADA', 'motivo': 'cita_no_esta_en_la_respuesta_marcada', 'cita': 'una frase inventada por el juez'}]
+PASS E2E-7 juez con 3 casos de codigo malo: invalido, el otro cumple => NULA | ('NULA', '')
+PASS E2E-8 control con ganadores no cambia el resultado | {'g': {'paneles_control_totales': 6, 'validos': 6, 'empates': 0, 'con_ganador': 6}, 'o': {'paneles_control_totales': 6, 'validos': 6, 'empates': 0, 'con_ganador': 6}}
+PASS E2E-9 panel alterado tras sellar: caso SIN_DATOS (1), sigue valido | {'estado': 'SIN_DATOS', 'motivo': 'panel_no_coincide_con_sello'}
+PASS E2E-10 banco sin cifras_veneno en un caso: se rechaza | falta_cifras_veneno_en_caso_05.json
+PASS E2E-11 tandas: 4 tandas de 8,8,8,6 paneles | tandas listas: 4 tandas, 30 paneles en ex/jueces
+
+PASS G1 agy falso: falla con HOME real sin escritura (control) y funciona con HOME temporal; HOME temporal borrado; credencial copiada | (True, 0, 'GEMINI T1 RC=0\nveredicto_google.json: paneles 1 faltan [] sin_codigo_de_6 []\nPRUEBA_GEMINI OK\n', [])
+PASS G2 prueba previa detecta un juez que devuelve JSON sin el codigo (rc 9) | GEMINI T1 RC=0
+veredicto_google.json: paneles 1 faltan [] sin_codigo_de_6 ['prueba_o1']
+PRUEBA_GEMINI FALLA: codigo o forma incorrectos
+
+
+RESUMEN: 30/30 PASS

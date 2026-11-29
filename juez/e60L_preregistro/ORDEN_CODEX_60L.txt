@@ -1,0 +1,11 @@
+ORDEN_CODEX_60L (I1, R52). Eres EJECUTOR: corres comandos y registras. No juzgas, no respondes el examen, no interpretas, no arreglas. Si un paso falla: PARA y escribe el ACUSE; no reintentes (salvo canario, paso 4).
+PROHIBIDO: modificar skill, banco, scripts o corredor; leer los casos del banco; tocar ~/.codex ~/.claude ~/.gemini fuera de lo que hacen los scripts declarados; escribir "PASA". Todo lo que crees va en W, rutas con ~.
+0 PREPARAR: W=~/CABILU_WORKSPACE/e60L (la prepara Claude; si no existe, PARA). Precondicion: PREREGISTRO_60L subido y commiteado con hora, y la clausula confirmada por Luis (ya confirmada: viene en el PREREGISTRO_60L.md). Si no, PARA. stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > $W/stat_antes.txt
+1 SHAS: bash examen_60L.sh sha de cada archivo de W y comparar con shas_R52.txt, skill, marcadores y modelo_aislado_v3.sh. Banco: python3 -c "import correr_60L as c;print(c.sha_banco('banco'))" debe dar 5fca38345557127532cb023ce70889ddd641bb90acae715ad3f60c9dcbc28cf3. Diferencia = PARA.
+2 PRUEBA GEMINI: bash examen_60L.sh gemini_prueba "$W/prueba_gemini". Si rc 9: PARA y registra (no corras el examen).
+3 CORRER: export E60K_LOGDIR="$W/llamadas"; python3 correr_60L.py correr --banco banco --sha-banco 5fca38345557127532cb023ce70889ddd641bb90acae715ad3f60c9dcbc28cf3 --skill-cero SKILL_v1.2.txt --marcadores MARCADORES_60L.txt --sha-marcadores 9e545cc6629f702e0965572a5432f8e8871dc73f010446ef5f129f9e84721b19 --modelo-cmd "bash $W/modelo_aislado_v3.sh" --familia-modelo anthropic --salida "$W/examen" > correr.out 2> correr.err
+4 CANARIO: si existe examen/ABORTA.json, registra y PARA; la repeticion la ordena Luis.
+5 bash examen_60L.sh tandas "$W/examen"; bash examen_60L.sh gemini "$W/examen"; bash examen_60L.sh armar "$W/examen" gemini-4-hydrogen-medium google google
+6 bash juez_codex_aislado_60L.sh "$W" 5fca38345557127532cb023ce70889ddd641bb90acae715ad3f60c9dcbc28cf3 2>&1 | tee juez_codex.out   (dictamen: $W/dictamen_60L.json)
+7 ACUSE.txt: cada comando literal con rc y hora, shas de todos los archivos y veredictos y dictamen, cabeza del log, diff de stat, si ~/harness_backup existia. Publica W con el ACUSE. No escribas PASA.
+

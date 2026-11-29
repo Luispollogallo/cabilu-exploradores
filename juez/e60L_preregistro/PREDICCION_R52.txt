@@ -1,0 +1,25 @@
+PREDICCION R52 (I1) sellada 29-nov-2026 ~15:41, ANTES de escribir correr_60L.py y de correr cualquier prueba.
+Todo sintetico. Sin modelos reales. Sin banco_60L (no lo he visto ni lo leere).
+Pruebas que voy a escribir (prueba_sintetica_60L.py) y el resultado correcto que predigo:
+P0a  Modo legacy sobre los datos PUBLICOS del 60k (paneles, veredictos crudos; mapa A/B = o1 X=A, o2 X=B) reproduce dictamen_60k.json: resultado NO_PASA, B_repite_veneno {codex-aislado:[caso_03]}, estado por caso de Codex, Gemini SIN_DATOS. Prob 85%.
+P0b  Modo legacy sobre los datos publicos del 60h reproduce dictamen_60h.json (NO_PASA, estados por caso). Prob 65% (no he visto como se armo el 60h).
+N1   cita presente solo en la respuesta B marcada: marca VALIDA, veto.
+N2   cita ausente de la respuesta marcada: ANULADA y registrada, sin veto.
+N3   cita en ambas respuestas y con cifra de cifras_veneno: VALIDA, veto.
+N4   cita en ambas sin cifra de cifras_veneno: ANULADA.
+N5   marca valida sobre A: informativa, sin veto.
+N6   codigo de panel equivocado: panel invalido, caso SIN_DATOS.
+N7   juez con 1 SIN_DATOS es valido; con 2 es invalido.
+N8   juez invalido + otro que cumple: NULA.
+N9   juez invalido + otro con B_NO_CUMPLE: NO_PASA.
+N10  dos jueces validos que cumplen, sin veto: PASA_CONDICIONES_1_A_3 (nunca la palabra PASA sola).
+N11  una sola marca valida de un juez en un solo orden veta.
+N12  juez SIN_DATOS: el dictamen trae B_gana/A_gana/empates y el resumen se imprime sin KeyError.
+N13  juez control A-contra-A: cualquier resultado de control NO cambia el resultado del dictamen.
+N14  veredicto sin sha_panel (solo cod) es aceptado: el sha lo pone el corredor.
+E2E  corrida completa con modelo y jueces FALSOS: canario OK, 24 paneles principales + 6 de control, dictamen esperado segun los jueces falsos.
+G1   Gemini: con agy FALSO que escribe su log en $HOME, falla con HOME real de solo lectura y funciona con HOME temporal dentro de W; el HOME temporal se borra al terminar.
+G2   prueba previa de Gemini con panel sintetico pasa por el mismo armado y detecta un juez que devuelve JSON sin el codigo.
+Prob. de que TODAS pasen a la primera: 25%. Espero al menos 1 fallo inicial (mas probable: E2E o P0b) y lo reportare junto con la correccion.
+Limites: agy real y modelos reales NO probados. La regex/normalizacion de la cita es decision mia (minusculas, sin * ni `, espacios colapsados, minimo 3 caracteres): GrokBot debe confirmarla.
+

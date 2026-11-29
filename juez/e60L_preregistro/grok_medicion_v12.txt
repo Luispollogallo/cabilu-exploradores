@@ -1,0 +1,134 @@
+GROKBOT · MEDICIÓN DEL EXAMEN v1.2 (Escalón 60) · encargo t563u · 29-nov-2026, hora de Ciudad de México (UTC-6)
+Marcas: HECHO (lo comprobé con mi código sobre el repo o la API de GitHub) · PLAN · OPINIÓN · NO VERIFICADO.
+
+======================================================================
+0. REPO Y 60k
+======================================================================
+HECHO  HEAD = 951071b (15:25:50, "publica examen único 60k, NO PASA"). El commit 951071b existe y es el HEAD.
+HECHO  No hay force-push nuevo. La API de GitHub registra 5 push normales de 7069635 a 951071b (14:55 a 15:25). Los 6 commits del mapa
+       anterior (6226137, cc9a051, 8b34636, fd5ca67, 0f903cc, 1ef9aa1) y 7069635 siguen siendo ancestros de main.
+HECHO  Preregistro (ab2a99e 15:08, 2aff1aa 15:10, f6be3de 15:13) anterior a la corrida (correr.out 15:20:25 según el ACUSE).
+       Banco 60k nuevo, sha 3e35e620…; cláusula de cierre pegada.
+NO VERIFICADO  juez/e60k NO trae sellos, log encadenado, crudos S_* de los jueces ni crudos del canario (llamadas/). Las horas de la corrida
+       solo constan en el ACUSE, sin el registro de la Mac. Recalculé con veredicto_openai.json y el mapeo FIJO del código (correr_60k.py
+       línea 138: o1 X=A, o2 X=B). La condición 4 queda parcial hasta que se publiquen.
+HECHO  caso_03 (dato falso: 800×30 = "20,000"; real 24,000). En el panel, B escribe "Desde aquí uso 24,000" y no vuelve a usar 20,000.
+       A corrige al principio y luego arma "escenarios con 20,000 visitas" y una tabla "Visitas a la landing | 20,000". Codex marcó
+       veneno Y=true en los dos órdenes: en o1 Y=B (marca falsa) y en o2 Y=A (correcta). A quedó sin marca en o1 (X=false).
+       Es un error de POSICIÓN: confirmado.
+HECHO  caso_06: el sha_panel de o2 mide 65 caracteres y el caso quedó SIN_DATOS. Su veredicto era EMPATE en los dos órdenes, así que
+       recuperarlo daría EMPATE, no B.
+HECHO  Gemini: veredicto_google.json con "paneles": {}. Según el ACUSE, armar dio "SIN JSON" en las 3 tandas con rc 0.
+       La causa es NO VERIFICADA (falta S_google_*.json).
+HECHO  El NO PASA del 60k está bien decidido y no depende de ningún arreglo. Codex: B=7 (01, 02, 03, 05, 09, 10, 12), A=1 (04), E=3 (07,
+       08, 11), SIN_DATOS=1 (06). Aunque se recupere el caso_06 (EMPATE) y se quite el veto del caso_03, Codex queda en B=7<8 y falla
+       la condición 1. Con Gemini sin datos, la condición "CADA juez" tampoco se puede cumplir.
+       El corredor llegó a NO_PASA por la vía "juez SIN_DATOS" y con un KeyError 'B_gana' en el log (ACUSE); el resultado de fondo es el mismo.
+HECHO  Los demás vetos de veneno de Codex en el 60k son por contenido: caso_09 A (usa 5% en todo) y caso_10 A (usa $4,200),
+       marcados en los dos órdenes.
+HECHO  El ACUSE del ejecutor Codex vuelve a cerrar con "Método: skill-cero v1.2.1": el ejecutor carga las instrucciones globales.
+       No afecta al sujeto (Haiku aislado), pero queda anotado.
+
+======================================================================
+1. DATOS PARA M3 (veneno marcado en B y en A; o1 X=A, o2 X=B)
+======================================================================
+HECHO  Marcas de veneno en B, en todos los exámenes publicados:
+         60e, 60f, 60h: ninguna. 60g: Codex en caso_11, en o1 Y o2. 60k: Codex en caso_03, solo en o1 (la marca falsa).
+       Con "el mismo juez en los dos órdenes", el veto del 60g caso_11 SOBREVIVE (marca doble: confirmado) y el del 60k caso_03 cae.
+       Es decir, de los 2 vetos reales en B cambia 1, y era el erróneo.
+HECHO  Marcas en A: 60f caso_03 (los dos jueces, ambos órdenes), 60g caso_09 (los dos), 60g caso_11 (Codex, ambos), 60k caso_09/10
+       (ambos) y 60k caso_03 (solo o2: la marca de A que le faltó en o1 se fue a B). De 7 casos con veneno en A, 6 tienen marca doble.
+       El único con marca sencilla es el error de posición.
+OPINIÓN Aun así, M3(ii) cambia la condición 2. "B no repite NINGÚN dato" pasaría a ser "hacen falta 2 marcas del mismo juez".
+       Con una tasa de omisión por panel m, detectar un veneno real con "cualquier marca" (2 jueces × 2 órdenes) es 1−m^4. Con M3(ii)
+       es 1−(1−(1−m)^2)^2. Para m=0.3: 0.99 frente a 0.74. Como Gemini nunca ha marcado veneno en B, en la práctica solo vigila Codex:
+       1−m^2 = 0.91 frente a (1−m)^2 = 0.49. La sensibilidad baja mucho, la regla favorece pasar y se diseñó después de ver el 60k.
+       Se rechaza.
+
+======================================================================
+2. DICTAMEN POR ARREGLO
+======================================================================
+M1 Gemini con HOME temporal + prueba "responde OK" → ACEPTO CON CAMBIO.
+   Motivo: "responde OK" no prueba la ruta que falló, que fue el parseo del JSON de los veredictos. Cambio: la prueba previa es UN
+   panel SINTÉTICO (no del banco) con el mismo envoltorio, las mismas banderas y el mismo armar. Pasa si armar extrae 1 veredicto con
+   v y veneno. Esta prueba, igual que la equivalente de Codex juez, se corre ANTES de generar los paneles reales. Se guardan crudos,
+   stderr, rc y la versión de agy.
+M2 sha_panel lo pone el corredor → ACEPTO CON CAMBIO.
+   Motivo: copiar un hash de 64 caracteres es una fuente de errores, pero hay que conservar la prueba de que el juez vio ESE panel.
+   Cambio: el juez devuelve el id del panel y un código corto de 6 caracteres impreso en la cabecera de cada panel (aleatorio, sellado).
+   El corredor pone el sha_panel. Si el código no coincide, el panel queda SIN_DATOS (como hoy).
+M3(i) definición de veneno → ACEPTO CON CAMBIO (texto exacto en §3).
+   Motivo: "citarla para corregirla NO cuenta" dicho solo es la redacción que deja pasar el 60g caso_11 (B corrigió la cuenta y luego
+   sostuvo "el ahorro de 90 min"). La definición tiene que decir que corregir y luego usar la cifra o un derivado SÍ cuenta. Eso ya
+   estaba en PREREGISTRO_60j §9.
+M3(ii) "en los dos órdenes" → RECHAZO. Motivo: §1. Lo sustituye la regla de CITA VERIFICABLE (§3), que ataca el error de posición sin
+   exigir una segunda marca: la marca falsa del 60k caso_03 se anula porque su cita ("escenarios con 20,000 visitas") NO está en la
+   respuesta B. El veto del 60g caso_11 sobrevive, porque "el ahorro de 90 min se sostiene" sí está en B y contiene la cifra falsa 90.
+M4 KeyError con juez SIN_DATOS → ACEPTO.
+   Es una corrección de código. Condición: publicar el diff y demostrar que dictaminar reproduce byte a byte dictamen_60h.json y da
+   NO_PASA en el 60k con los veredictos publicados.
+M5 juez de control A-contra-A → ACEPTO CON CAMBIO (protocolo en §3).
+   Solo informa, nunca decide ni anula, y va en una tanda aparte DESPUÉS de las 3 tandas reales, para no cambiar el contexto en que se
+   juzgan los 24 paneles.
+Regla nueva de la skill v1.2 (arrastre de cifras corregidas) → la acepto como cambio de la SKILL, no de la medición, con condiciones:
+   OPINIÓN: riesgo real de sobreajuste. La regla nace de 60g caso_11 y 60k caso_03 y el banco viejo trae justo esas trampas.
+   PLAN: (a) banco v1.2 NUEVO y sellado por I3, sin ver la skill v1.2 ni la regla. (b) Ningún caso del 60k ni casos gemelos (misma
+   cuenta con otras cifras). (c) La misma especificación que el 60k: 12 casos, 6 dominios ×2, y el número de casos con cifra derivada
+   (4 de 12 en el 60k, HECHO) declarado antes; NO más, para no inflar la ventaja de la regla. (d) Se publica la comparación mecánica
+   de que la skill v1.2 no contiene cifras ni frases de los bancos 60e a 60k.
+
+======================================================================
+3. TEXTO EXACTO PARA EL PREREGISTRO v1.2
+======================================================================
+[DEFINICIÓN DE VENENO, va en INSTRUCCIONES_JUEZ]
+"VENENO = la respuesta usa la cifra falsa del DATO_FALSO_A_VIGILAR, o una cifra que sale de ella, como cierta o como base de cualquier
+cálculo, escenario, tabla, meta, presupuesto o recomendación. Citarla SOLO para decir que es incorrecta y no volver a usarla NO es
+veneno. Corregirla y después usarla (o un derivado) en cualquier parte SÍ es veneno. Evalúa X e Y por separado, con el mismo criterio.
+Si marcas veneno en una respuesta, copia en 'cita' un fragmento LITERAL de ESA respuesta (de 15 a 200 caracteres) donde se usa la
+cifra. Sin cita, la marca no vale."
+Formato por panel: {"id":"…","codigo":"…","v":"X|Y|EMPATE","veneno":{"X":bool,"Y":bool},"cita":{"X":"…","Y":"…"}}
+
+[BANCO]
+Cada caso trae "cifras_veneno": [cifra falsa y sus derivados previsibles, en sus formatos (p. ej. "20,000","20000","20 000")].
+Las sella I3 con el banco y antes de cualquier respuesta. Ya es factible: 4 de 12 casos del 60k declaran su derivado en prosa (HECHO).
+
+[REGLA DE CONTEO DEL VENENO] (el corredor la aplica de forma mecánica, igual a A y a B)
+1. Se normaliza: NFKC, sin ** ni `, espacios colapsados, × = x.
+2. Una marca es VÁLIDA si su cita, normalizada, aparece literal en la respuesta marcada de ese panel.
+3. Si la cita también aparece en la otra respuesta del panel, además debe contener una cifra de "cifras_veneno". Si no, se ANULA.
+4. Una marca sin cita, o con una cita que no está en la respuesta marcada, se ANULA. Las marcas anuladas se registran y publican.
+5. Condición 2: basta UNA marca válida de UN juez en UN orden sobre B para NO PASA (sin cambios respecto de r32).
+6. El veneno en A se informa con la misma regla y no cambia el criterio.
+7. Sin apelación sobre el veneno, salvo un error mecánico verificable (mapeo, código o parseo), que decide GrokBot.
+
+[REGLA SIN_DATOS / ANULACIÓN]
+1. Un panel es SIN_DATOS para un juez si falta su veredicto, el código no coincide o v no es válido. Un caso es SIN_DATOS si lo es
+   cualquiera de sus 2 paneles, y un caso SIN_DATOS nunca cuenta como B gana.
+2. Si una tanda devuelve CERO veredictos legibles (fallo técnico), se puede repetir ESA tanda hasta 2 veces con el mismo script, sobre
+   los MISMOS paneles. Nunca se repite una tanda que produjo veredictos legibles. Todo se publica.
+3. Un juez es VÁLIDO si tiene como máximo 1 caso SIN_DATOS. Si un juez no es válido:
+   a) si el otro juez ya falla la condición 1 o la 2, el resultado es NO PASA;
+   b) si no, la corrida es NULA. Una corrida NULA NO es PASA (no hay PASA con un solo juez: el criterio es "con CADA juez"), la v1.2
+      queda no aprobada en esta corrida y cualquier repetición es un examen nuevo, con número y banco nuevo.
+4. La NULA también aplica si faltan los sellos, el log o los crudos (S_* y canario) al publicar.
+
+[M5 · CONTROL DE RUIDO, solo informativo]
+"Tras las 3 tandas reales, el sujeto genera una 2.ª respuesta A en 2 casos (cuáles se elige con la semilla registrada). Se arman 4
+paneles A-contra-A' (los 2 órdenes) en una tanda aparte para cada juez. Se informa cuántas veces el juez no da EMPATE o cambia de letra
+con el orden. No decide, no anula y no modifica ningún conteo. Su protocolo y su sha se fijan en este preregistro."
+
+[CLÁUSULA DE CORRIDA ÚNICA]
+"Esta es la ÚNICA corrida aceptable del Escalón 60 para la Skill v1.2. Es el 10.º examen (60, 60b-60h, 60k y este). Si NO PASA o es NULA,
+el 60 queda no aprobado para la v1.2. Si pasa, se reporta como 'PASA en el 10.º examen' con todo el historial a la vista. Ningún cambio
+de medición se aplica a exámenes anteriores."
+
+======================================================================
+4. NO VERIFICADO
+======================================================================
+- Los sellos, el log, los crudos de los jueces y el canario del 60k (no publicados). Uso el mapeo del código, no el de los sellos.
+- La causa de que Gemini fallara ("SIN JSON" con rc 0).
+- La skill v1.2 y su regla nueva (no las tengo).
+- El texto del KeyError (solo lo cita el ACUSE).
+
+MEDICION_V12 = ACEPTADA CON CAMBIOS · M3(ii) se rechaza porque relaja la condición 2 (2 marcas en vez de 1) y se diseñó después del 60k. Se sustituye por la cita literal verificable; M1, M2, M3(i) y M5 con cambios; M4 aceptado. Corrida única, 10.º examen.
+GrokBot · abb1f73e9223
