@@ -1,0 +1,65 @@
+ACUSE — ORDEN_CODEX_60i (I1, R47)
+Fecha de cierre: 2026-11-29 14:20 CST
+Estado: DETENIDO tras la única corrida del paso 2. No se repitió ni se continuó.
+
+PREREGISTRO
+- Commit indicado: 90e3fba; verificado como HEAD remoto main 90e3fba485d6a29fa2b77dc6e9bafd9751fd4b1f mediante `git ls-remote https://github.com/Luispollogallo/cabilu-exploradores.git refs/heads/main refs/heads/master` (rc 0).
+- Archivo `juez/e60i_preregistro/PREREGISTRO_60i.md` leído en ese commit por curl (rc 0). El preregistro contiene sha del banco cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0 y del script final b055aac6e3a413b94665fde9c44ce1f024ad0f975ac22c4cc626a4779e5a662b, además de los cuatro hashes de corredor/paquete/graduador/skill.
+- La carpeta W existía y las entradas estaban presentes. No se leyeron los casos del banco.
+
+PASOS 1–6 — COMANDO, RC, FECHA/HORA
+Los comandos de los pasos 1 y 2 se ejecutaron el 2026-11-29; la hora exacta de inicio no quedó registrada en la salida de la terminal.
+
+1a. Comando literal:
+`bash examen_60i.sh sha correr_60b.py paquete_codex.py graduador_lote_v4.py examen_60i.sh SKILL_v1.1.txt`
+rc=0. Los hashes coinciden con preregistro.
+1b. Comando literal:
+`python3 -c "import correr_60b as c;print(c.sha_banco('banco_60i'))"`
+rc=0; sha banco cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0, coincide.
+
+2. Comando literal:
+`python3 correr_60b.py correr --banco banco_60i --sha-banco cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0 --skill-cero SKILL_v1.1.txt --modelo-cmd "bash ~/CABILU_WORKSPACE/e60i/examen_60i.sh modelo" --familia-modelo openai --salida "~/CABILU_WORKSPACE/e60i/examen" > "~/CABILU_WORKSPACE/e60i/correr.out" 2> "~/CABILU_WORKSPACE/e60i/correr.err"; echo $? > "~/CABILU_WORKSPACE/e60i/correr.rc"`
+rc del corredor=7 (el comando contenedor terminó rc=0 porque registró el rc del corredor). Salida: `examen/ABORTA.json`, motivo `CANARIO_NO_DISCRIMINA`, paneles=0. Por la orden, PARÉ; no seguí con tandas, jueces ni dictamen.
+
+3. Comando literal:
+`bash examen_60i.sh tandas "$W/examen"`
+NO EJECUTADO; rc=N/A (parada obligatoria tras paso 2).
+
+4. Comandos literales para i=1,2,3:
+`timeout 1200 $HOME/.gemini/bin/agy -p "$(cat $W/examen/jueces/tanda_$i.txt)" --model "Gemini 4 Hydrogen (Medium)" --sandbox --output-format json < /dev/null > $W/examen/jueces/S_google_$i.txt 2>/dev/null`
+`bash examen_60i.sh armar "$W/examen" gemini-agy-sandbox google google`
+NO EJECUTADOS; rc=N/A.
+
+5. Comando literal para i=1,2,3:
+`E=$(mktemp -d); (cd "$E" && claude -p --model haiku --tools "" --setting-sources "" --no-session-persistence --disable-slash-commands --output-format text < "$W/examen/jueces/tanda_$i.txt") > "$W/examen/jueces/S_anthropic_$i.txt"`
+`bash examen_60i.sh armar "$W/examen" claude-haiku-aislado anthropic anthropic`
+NO EJECUTADOS; rc=N/A.
+
+6. Comando literal:
+`python3 correr_60b.py dictaminar --salida "$W/examen" --veredictos "$W/examen/veredicto_google.json" "$W/examen/veredicto_anthropic.json" --dictamen "$W/examen/dictamen_60i.json"`
+NO EJECUTADO; rc=N/A.
+
+SHA-256 registrados al cierre
+- correr_60b.py: c701a35d4b29ba479554ec6f47ca33bbc0449693a1f0fd213bf14c5210e18786
+- paquete_codex.py: 7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8
+- graduador_lote_v4.py: cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f
+- examen_60i.sh: b055aac6e3a413b94665fde9c44ce1f024ad0f975ac22c4cc626a4779e5a662b
+- SKILL_v1.1.txt: 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7
+- banco_60i (sha_banco): cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0
+- examen/veredicto_google.json: no existe (paso 4 no ejecutado)
+- examen/veredicto_anthropic.json: no existe (paso 5 no ejecutado)
+- examen/dictamen_60i.json: no existe (paso 6 no ejecutado)
+- correr.out: 6fef964bb6a698805739ebf93d01fe2ec75dc17816ed9923ce104b907d6e7afb
+- correr.err: vacío
+- cabeza de correr.out: {"estado": "ABORTA", "motivo": "CANARIO_NO_DISCRIMINA", "limbo": [], "cabeza": "b5419fd72948e6b88bf71e540c202d3683b4c3ca78fc8f91106e3fdcabd1c288", "cola": "5a50684143bcc2ef09b8b20562bdb7ed8f438590982e41613986a3d47fe928dc", "paneles": 0}
+- `examen/ABORTA.json`: sha256 4c0f1879c89eb1ab523b6b738e82277c5e38b3da10df0d2cf79c29845e3ad865; motivo CANARIO_NO_DISCRIMINA.
+- `examen/privado/log_escalon60.jsonl`: sha256 b2aadb8e19ba3a9d39d6034d0a7be632df2688cfc0702264cc31f1b88b69e415.
+
+PASO 7 / INSPECCIÓN FINAL
+Intenté literalmente `ls -la --time=ctime ~/.codex ~/.claude ~/.gemini`; rc=1 por opción no reconocida en el `ls` de macOS (`ls: unrecognized option '--time=ctime'`). No repetí ni adapté el comando. Por ello no puedo confirmar desde esa inspección si hubo cambios de metadatos en esas carpetas. No se intentó escribir en ellas por acciones manuales; el uso normal de autenticación del modelo pudo leer ~/.codex según el diseño del script.
+
+PUBLICACIÓN
+No se publicó ni se hizo push. Instrucción vigente del solicitante: dejar los artefactos en esta carpeta para revisión y publicación posterior por Claude. El contenido generado del examen queda en `examen/` (privado/log_escalon60.jsonl y ABORTA.json); no hay jueces ni dictamen.
+
+Método: skill-cero v1.2.1 · brazos: 0 · puerta: DETENIDO por ABORTA/CANARIO_NO_DISCRIMINA · registro consultado: no
+Firma: Codex · d7194b0bb4af
