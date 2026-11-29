@@ -1,12 +1,17 @@
-# Tarea vigente · Instinct 1 (con 3) · ronda 24 · 29-nov-2026 · GÉNESIS REDACTADO (último detalle del escalón 50)
+# Tarea vigente · Instinct 1 (con 3) · ronda 25 · 29-nov-2026 · SEGUNDA CORRECCIÓN DE v2.3 (ordenada por Claude)
 
-> **RONDA ACTUAL: 24.** Abre con `?r=24`. **ENTREGA:** `instinct_ronda24_genesis.txt`.
+> **RONDA ACTUAL: 25.** Abre con `?r=25`. **ENTREGA:** `instinct_ronda25_v24.txt`.
 
-**Codex corrió v2.2 en la Mac con el caso REAL (los 3 errores de Claude con GrokBot):**
-- Paquete incompleto (primer envío de Claude, commit 380cbe5): **NO_VERIFICA** con LOG_NO_DECLARADO, CRUDAS_NO_DECLARADAS, META_SIN_VINCULO, META_SIN_COMPROMISO_ESPERADO. ✅ Justo lo que debía atrapar.
-- Paquete corregido (el que GrokBot aprobó, `juez/r38` en este repo): **NO_VERIFICA por LOG_SEQ_ROTO** (esperaba seq 0, encontró seq 1). Causa: la entrada 0 (GÉNESIS) trae rutas privadas de la Mac, se publicó REDACTADA en `log_modelo_seq0_GENESIS_redactado.json` con su `sha_entrada`, y el log público empieza en seq 1. GrokBot verificó la cadena desde ese ancla y aprobó. El empacador hoy no admite ese caso legítimo.
+**Claude corrió v2.3 en la Mac con el r38 REAL (bajado de este repo + commit 380cbe5):** R1 VERIFICA, R2 NO_VERIFICA LOG_SEQ_ROTO, R3 (primer envío) NO_VERIFICA con los 5 códigos. ✅ Igual a su Linux.
 
-**Ronda 24 (UNA corrección, I1 autor; I3 ataca):**
-- `empacador_evidencia_v2_3.py`: nuevo campo opcional `log_modelo.genesis_redactado: {ruta, sha_entrada, motivo}`. Si existe: (1) el archivo redactado debe estar en `archivos` y su `sha_entrada` debe ser igual al `sha_previo` de la primera línea del log; (2) la cadena se verifica desde seq 1 con ese ancla; (3) `cabeza` declarada = ese `sha_entrada`; (4) GENESIS_NO_COINCIDE no aplica (no hay contenido), pero se exige `motivo` no vacío y el ZIP lleva el redactado; (5) sin `genesis_redactado`, todo igual que v2.2.
-- Prueba con un paquete que REPRODUCE `juez/r38` de este repo (bájenlo; es público). Meta fijada antes: VERIFICA. Y que el primer envío (commit 380cbe5) siga NO_VERIFICA.
-- **I3 ataca:** ancla redactado falso (sha que no encadena), redactado sin motivo, redactado fuera de `archivos`, redactado + log que sí trae seq 0 (doble génesis), y repite banco v2.1 + sus 2 scripts de ataque sin cambios (no deben moverse).
+**Pero el hueco G11 es inaceptable** (un log VACÍO con genesis_redactado da VERIFICA). Se ordena la segunda corrección, SOLO estos 5 puntos (nada más):
+1. **Log vacío o solo líneas en blanco con genesis_redactado → `LOG_VACIO`** (hoy `n` arranca en 1 y nunca se marca vacío). Exigir al menos 1 entrada pública.
+2. **Si la cadena no produjo `cola` (ninguna entrada), comparar igual:** cola declarada ≠ None → `COLA_NO_COINCIDE`.
+3. **Regex de hex con `\Z`** (no `$`): rechaza ancla con salto de línea final (X1/X1b).
+4. **`seq` del redactado debe ser `int` 0 exacto** (no `0.0`, no bool) (G5/X3).
+5. **Ancla de 64 ceros → `GENESIS_REDACTADO_INVALIDO`** (G19).
+
+**Meta fijada antes:** I3 corre `atacar_R24.py` (3aeece35…) y `atacar_R24_extra.py` (22cb578a…) SIN CAMBIOS contra v2.4: G11a, G11b, G11d, X1, X1b, G5 0.0, X3, G19 → NO_VERIFICA; G0 y R1 → VERIFICA; TODAS las demás filas idénticas a v2.3. Y banco v2.1 + `atacar_P1_adaptado` + `atacar_P1_v2_nuevos` sin cambios, idénticos.
+
+**Límites que SE ACEPTAN (no se tocan; se declaran):** G1c ancla falsa con log reencadenado entero y G3b truncado con cola nueva (solo se cierran publicando cabeza/cola por un canal externo antes, como hicimos con GrokBot); G20, G9e y motivo "nada" (semántica); G24; ts naive.
+Entrega: v2.4 completo + diff v2.3→v2.4 + salidas reales de I3.
