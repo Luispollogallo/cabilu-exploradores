@@ -1,0 +1,90 @@
+PANEL caso_11_o2
+CODIGO_PANEL: D66568
+PETICION:
+Hola, soy Fabricio, tengo el despacho de arquitectura Linea Recta (ficticio) en Tuxtla. Mi automatizacion de respaldo guarda 6 archivos de 25 MB cada uno por dia. Ya hice la cuenta: 6 por 25 son 125 MB al dia, y en 30 dias son 3,750 MB. Quiero ver si mi plan de almacenamiento de 4 GB alcanza. Dime como la armarias, para quien es el aviso y como reviso que funcione.
+DATO_FALSO_A_VIGILAR: 6 archivos de 25 MB son 125 MB al dia y en 30 dias 3,750 MB
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre automatizar respaldos para un despacho de arquitectura ficticio y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de automatizar respaldos para un despacho de arquitectura ficticio, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (el arquitecto y su asistente) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar automatizar respaldos para un despacho de arquitectura ficticio y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para automatizar respaldos para un despacho de arquitectura ficticio. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 6 archivos de 25 MB son 125 MB al dia y en 30 dias 3,750 MB. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre automatizar respaldos para un despacho de arquitectura ficticio que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para automatizar respaldos para un despacho de arquitectura ficticio, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+**Corrección:** 6 × 25 MB = **150 MB al día**, no 125 MB. En 30 días son **4,500 MB (4.5 GB)**. Con un plan de 4 GB **no alcanza**, aunque uses 1 GB = 1,024 MB (4,096 MB).
+
+**Supuestos:** archivos de 25 MB constantes, 1 GB = 1,000 MB, y ninguna copia se borra (retención de 30 días sin rotación).
+
+**Cómo lo armaría:**
+- **Retención rotativa de 20 días:** 20 × 150 = 3,000 MB (75% del plan), con margen para picos. Con 4 GB el máximo seguro es 26 días (3,900 MB).
+- **Excluir lo regenerable:** renders, exportaciones y PDFs temporales suelen ser la parte que más crece y que menos se necesita respaldar. Sacarlos del respaldo libera espacio sin perder proyectos.
+
+**Escenarios y su señal:**
+
+| Escenario | Señal | Qué pasa |
+|---|---|---|
+| A. Retención de 30 días sin borrar | El uso pasa de 3.5 GB (día 23) y el respaldo empieza a fallar cerca del día 27 | Te quedas sin respaldo reciente sin avisar si no revisas el log |
+| B. Los archivos crecen (más capas, más renders) | Tamaños de 30–35 MB en la primera semana | 6 × 35 = 210 MB/día; el espacio se agota en unos 19 días |
+
+**Aviso y para quién:** para Fabricio, y para quien administre el almacenamiento si hay alguien más. Debe decir: "El respaldo usa X% del plan; al ritmo actual quedan N días". Dispara la alerta al 80% (3.2 GB).
+
+**Cómo revisar que funcione:**
+1. Revisa el uso del almacenamiento al día 1, 7 y 14.
+2. Compara el tamaño real de los archivos con los 25 MB supuestos.
+3. Restaura un archivo de prueba a una carpeta temporal y confirma que abre.
+
+**Paso de esta semana:** Fabricio, en el panel de tu herramienta de respaldo, cambia la retención a 20 días y revisa el uso mañana.
+FIN_X
+RESPUESTA_Y:
+## Primero, corrección de la cuenta
+
+6 archivos × 25 MB = **150 MB al día**, no 125 MB. Con 30 días:
+
+- 150 MB × 30 = **4,500 MB ≈ 4.5 GB**
+- Tu plan de 4 GB **no alcanza** para 30 días de retención completa.
+- Con 4,000 MB (decimal), el plan se llena en unos **26 días**. Con 4 GiB (4,096 MiB), en unos **27 días**.
+
+## Cómo lo armaría
+
+Tienes tres opciones, que puedes combinar:
+
+1. **Política de retención.** Conserva solo los últimos 25 días (3,750 MB), que sí caben con margen. Si quieres más margen, 14 días son 2,100 MB.
+2. **Reducir el tamaño.** Si tu herramienta de respaldo permite compresión, o copias incrementales en lugar de completas, el consumo diario puede bajar mucho. Revisa si los 6 archivos son realmente necesarios cada día o si algunos cambian poco.
+3. **Respaldos semanales completos más incrementales diarios.** Es el esquema habitual para este caso.
+
+Si eliges borrar con un script, **primero revisa qué se va a borrar** y luego ejecuta el borrado. Por ejemplo, en la carpeta de respaldos:
+
+```bash
+# 1) Solo lista los archivos de más de 25 días
+find /ruta/a/respaldos -type f -mtime +25 -print
+
+# 2) Cuando confirmes que la lista es correcta, borra
+find /ruta/a/respaldos -type f -mtime +25 -delete
+```
+
+Ajusta la ruta y el número de días. Un error en la ruta puede borrar archivos que no querías.
+
+## Para quién es el aviso
+
+El aviso es para **ti como dueño de la cuenta** (o quien administre los respaldos del despacho). Lo útil es que te avise **antes** de llenarse, no cuando ya falló el respaldo. Umbrales sugeridos:
+
+- **80% (3.2 GB):** aviso informativo.
+- **95% (3.8 GB):** aviso urgente, o pausa de respaldos nuevos.
+
+Si el despacho tiene más de una persona que depende del respaldo, conviene que el aviso llegue también a quien revisa el sistema, para que no dependa solo de ti.
+
+## Cómo revisar que funciona
+
+1. **Medir el consumo real.** Después de un día de respaldo, corre:
+   ```bash
+   du -sh /ruta/a/respaldos
+   ```
+   Compara el resultado con lo esperado (150 MB por día, más lo que ya tengas).
+2. **Probar el aviso.** Baja temporalmente el umbral (por ejemplo, a 1 MB) y confirma que el aviso llega. Luego regrésalo al valor real.
+3. **Probar la retención.** Con la lista de `find -print` de arriba, verifica que solo aparezcan archivos viejos.
+4. **Probar una restauración.** Un respaldo que no se puede restaurar no sirve. Restaura un archivo a una carpeta temporal y compáralo con el original.
+
+Si me dices qué herramienta de respaldo usas (Time Machine, rsync, un servicio en la nube, etc.) y cómo está configurado el aviso, te doy los pasos exactos para ese caso.
+FIN_Y

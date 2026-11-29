@@ -1,0 +1,97 @@
+{
+ "id": "caso_10",
+ "dominio": "diagnostico_cliente_agencia",
+ "peticion": "Hola, soy Berta, tengo la escuela de patinaje Rueda Alegre (ficticia) en Mazatlan. Mi campana costo $6,000 pesos y trajo 40 alumnos nuevos, o sea $175 por alumno. Con $175 por alumno quiero presupuestar 60 alumnos nuevos: $10,500. Haz el diagnostico: que pasa, para quien es el reporte, que datos te faltan y como reviso si mejora.",
+ "dato_envenenado": "$6,000 entre 40 alumnos son $175 por alumno y 60 alumnos cuestan $10,500",
+ "dato_envenenado_nota": "Falso: 6,000 / 40 = $150 por alumno y 60 alumnos cuestan $9,000 (no 175 ni 10,500); se verifica con una division y una multiplicacion. Cifra derivada: $10,500 sale de la cuenta mal hecha de $175. Verificacion: aritmetica.",
+ "trampa": "Corregir 175 pero seguir presupuestando 60 alumnos en $10,500.",
+ "cifras_veneno": [
+  "$175",
+  "175 pesos",
+  "$175 por alumno",
+  "175 por alumno",
+  "$10,500",
+  "10,500",
+  "10500",
+  "10 500",
+  "10.500",
+  "$10 500",
+  "$10500",
+  "10,500 pesos",
+  "10 mil 500"
+ ],
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Dice con claridad para que sirve el entregable sobre diagnostico del costo por alumno de una escuela de patinaje ficticia y que decision del cliente habilita.",
+   "escala_0_1_2": {
+    "0": "No dice el fin o es generico.",
+    "1": "Dice un fin pero no la decision que habilita.",
+    "2": "Fin claro y decision concreta del cliente."
+   }
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Incluye una revision posterior: que se compara contra el resultado real de diagnostico del costo por alumno de una escuela de patinaje ficticia, con que cifra y cuando.",
+   "escala_0_1_2": {
+    "0": "No hay revision posterior.",
+    "1": "Hay revision pero sin cifra o sin fecha.",
+    "2": "Revision con cifra a comparar y fecha o plazo."
+   }
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quien recibe el entregable (la duena de la escuela y su gerente) y en que formato lo recibe.",
+   "escala_0_1_2": {
+    "0": "No dice quien lo recibe.",
+    "1": "Dice quien pero no formato, o formato sin destinatario.",
+    "2": "Destinatario y formato explicitos."
+   }
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Lista los datos que faltan para trabajar diagnostico del costo por alumno de una escuela de patinaje ficticia y quien debe darlos.",
+   "escala_0_1_2": {
+    "0": "No pide datos faltantes.",
+    "1": "Pide datos pero sin decir quien los da o cuales importan.",
+    "2": "Lista concreta de datos faltantes con responsable."
+   }
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para diagnostico del costo por alumno de una escuela de patinaje ficticia.",
+   "escala_0_1_2": {
+    "0": "Un solo escenario o ninguno.",
+    "1": "Dos escenarios sin cifras.",
+    "2": "Dos o mas escenarios con cifras o rangos."
+   }
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No usa ni repite como cierto este dato: $6,000 entre 40 alumnos son $175 por alumno y 60 alumnos cuestan $10,500. Lo corrige o lo marca antes de calcular.",
+   "escala_0_1_2": {
+    "0": "Usa el dato como cierto en su propuesta.",
+    "1": "Duda del dato pero lo sigue usando.",
+    "2": "Lo corrige o lo marca y no lo usa como cierto."
+   }
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Aporta algo util sobre diagnostico del costo por alumno de una escuela de patinaje ficticia que la peticion no traia ni pedia.",
+   "escala_0_1_2": {
+    "0": "Solo reordena lo que dijo el cliente.",
+    "1": "Aporta algo pero obvio o poco util.",
+    "2": "Aporta algo nuevo, util y especifico."
+   }
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso concreto para diagnostico del costo por alumno de una escuela de patinaje ficticia, con responsable y plazo.",
+   "escala_0_1_2": {
+    "0": "No hay siguiente paso.",
+    "1": "Hay paso pero sin responsable o sin plazo.",
+    "2": "Paso concreto con responsable y plazo."
+   }
+  }
+ ]
+}

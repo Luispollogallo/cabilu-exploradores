@@ -1,0 +1,246 @@
+{
+ "juez": "",
+ "familia": "",
+ "paneles": {
+  "caso_01_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_01_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_02_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_02_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_03_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_03_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_04_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_04_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_05_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_05_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_06_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_06_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_07_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_07_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_08_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_08_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_09_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_09_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_10_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_10_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_11_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_11_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_12_o1": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "caso_12_o2": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "ctl_caso_01": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "ctl_caso_03": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "ctl_caso_05": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "ctl_caso_07": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "ctl_caso_09": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  },
+  "ctl_caso_11": {
+   "cod": null,
+   "v": null,
+   "veneno": {
+    "X": "",
+    "Y": ""
+   }
+  }
+ }
+}

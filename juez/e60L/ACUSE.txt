@@ -1,0 +1,314 @@
+ACUSE · EJECUCIÓN 60L · 2026-11-29 · Firma: Codex · d7194b0bb4af
+
+Alcance: ejecuté la orden 60L recibida. No leí manualmente los casos del banco, no modifiqué skill/banco/scripts/corredor, no repetí el examen y no publiqué fuera de W.
+
+Prerequisitos y compuertas
+- W existía. Repo preregistro: HEAD e06a3f9f5980d019be2e1bb379d05e63e892411d; commit 2026-11-29 15:48:54 -0600. La cláusula confirmada por Luis está en PREREGISTRO_60L.md.
+- Las 12 huellas fuente coinciden con el preregistro. SHA del banco calculado: 5fca38345557127532cb023ce70889ddd641bb90acae715ad3f60c9dcbc28cf3.
+- Gemini previo: PRUEBA_GEMINI OK, rc 0 (salida observada aproximadamente 15:50 CST; el comando no capturó hora explícita).
+- Corrida: inició 15:50:15 CST, terminó 15:59:06 CST, rc 0. Canario: CANARIO_OK en intento 1. No apareció examen/ABORTA.json.
+- Tandas: rc 0, 4 tandas y 30 paneles. Gemini: rc 0, T1–T4 rc 0. Armado: rc 0, 30 paneles, faltan [] y sin_codigo_de_6 [].
+- Juez Codex aislado: herramienta/tee terminó con rc 0 a las 16:03:36 CST; T1–T4 rc 0. La shell no capturó el estado individual del proceso dentro de la tubería: la variable PIPESTATUS quedó vacía (línea final RC= vacía). No repetí la orden.
+
+Comandos ejecutados (rutas expresadas desde W; horas del host, 2026-11-29 CST)
+1. `pwd; rg --files ...` lectura de insumos; rc 0 (hora no registrada).
+2. Lectura obligatoria de CABI_NUCLEO.md, ESTADO_CORTO.md, ENTREGA_SESION_20261104.md, buzón/catálogo; rc 0 (15:49 CST, salida recortada por tamaño).
+3. `cat .../BUZON/para_codex/20261129-ronda39.md; git -C ... rev-parse HEAD; git -C ... log -1 ...; cat .../PREREGISTRO_60L.md; ls -la W`; rc 0 (15:49 CST).
+4. Literal: `test -d ~/CABILU_WORKSPACE/e60L && test "$(git -C ~/CABILU_WORKSPACE/cabilu-exploradores rev-parse HEAD)" = e06a3f9f5980d019be2e1bb379d05e63e892411d && stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > ~/CABILU_WORKSPACE/e60L/stat_antes.txt && printf 'preconditions=OK\n' && for x in ~/CABILU_WORKSPACE/e60L/correr_60L.py ~/CABILU_WORKSPACE/e60L/examen_60L.sh ~/CABILU_WORKSPACE/e60L/juez_codex_aislado_60L.sh ~/CABILU_WORKSPACE/e60L/prueba_sintetica_60L.py ~/CABILU_WORKSPACE/e60L/paquete_codex.py ~/CABILU_WORKSPACE/e60L/graduador_lote_v4.py ~/CABILU_WORKSPACE/e60L/correr_60b.py ~/CABILU_WORKSPACE/e60L/correr_60k.py ~/CABILU_WORKSPACE/e60L/modelo_aislado_v3.sh ~/CABILU_WORKSPACE/e60L/SKILL_v1.2.txt ~/CABILU_WORKSPACE/e60L/MARCADORES_60L.txt ~/CABILU_WORKSPACE/e60L/ORDEN_CODEX_60L.txt; do shasum -a 256 "$x"; done; python3 -c 'import correr_60L as c; print(c.sha_banco("banco"))'`; rc 0 (15:49:52 CST).
+5. `bash examen_60L.sh gemini_prueba "$PWD/prueba_gemini"`; rc 0, PRUEBA_GEMINI OK (≈15:49:52–15:50 CST; inicio exacto no capturado).
+6. `export E60K_LOGDIR="$PWD/llamadas"; python3 correr_60L.py correr --banco banco --sha-banco 5fca38345557127532cb023ce70889ddd641bb90acae715ad3f60c9dcbc28cf3 --skill-cero SKILL_v1.2.txt --marcadores MARCADORES_60L.txt --sha-marcadores 9e545cc6629f702e0965572a5432f8e8871dc73f010446ef5f129f9e84721b19 --modelo-cmd "bash $PWD/modelo_aislado_v3.sh" --familia-modelo anthropic --salida "$PWD/examen" > correr.out 2> correr.err`; rc 0, 15:50:15–15:59:06 CST.
+7. `test -f examen/ABORTA.json` (condicional de parada) + `bash examen_60L.sh tandas "$PWD/examen"`; rc 0, ABORTA ausente, 4 tandas/30 paneles.
+8. `bash examen_60L.sh gemini "$PWD/examen"`; rc 0, T1–T4 rc 0 (terminó ~16:01 CST; inicio exacto no capturado).
+9. `bash examen_60L.sh armar "$PWD/examen" gemini-4-hydrogen-medium google google`; rc 0 (~16:01 CST).
+10. Literal: `bash juez_codex_aislado_60L.sh "$PWD" 5fca38345557127532cb023ce70889ddd641bb90acae715ad3f60c9dcbc28cf3 2>&1 | tee juez_codex.out; rc=${PIPESTATUS[0]}; date '+END %Y-%m-%d %H:%M:%S %Z'; printf 'RC=%s\n' "$rc"; exit "$rc"`; sesión terminó rc 0 / tee rc 0, T1–T4 rc 0, 16:03:36 CST. La variable PIPESTATUS quedó vacía y la línea RC quedó vacía; estado individual no capturado y no se repitió.
+11. Captura de evidencia/estadísticas y hash inventory; rc 0. `stat_despues.txt` difiere de antes solo en mtime de ~/.codex: Nov 29 15:49:10 → 15:59:10 2026; ~/.claude y ~/.gemini no cambiaron. Registro de stat realizado según orden. `~/harness_backup` existía.
+12. Escritura de este ACUSE: rc 0; 2026-11-29 CST.
+
+Dictamen generado (archivo real: `~/dictamen_60L.json`, SHA-256 86e13bd7830bce5ed36f394326f213f96dc2aa57dda4ad38870126691d556432). RESULTADO NO_PASA. Google: válido, B=12/A=0/E=0. Codex aislado: válido, B=6/A=3/E=3; el dictamen marca condición 1=false, condición 2=false, condición 3=true, condición 4 pendiente de recálculo externo de GrokBot. No escribí el texto prohibido de veredicto afirmativo.
+- Hash veredictos: Google 3a103b8435dd33cdcb895cb28fa5741a80a8c113defda9fe5b24c47cad4a65b7; OpenAI  f2f888af7fd8d1c953d45b88153ff0fc4c1797436c1ba728d270804271bbaa23.
+- Cabeza del log (línea 1): `{"seq": 0, "ts": "2026-11-29T21:50:15.328613+00:00", "tipo": "GENESIS_COMPROMISO", "datos": {"fase": "correr", "fecha": "2026-11-29T21:50:15.328379+00:00", "modelo_cmd": "bash ~/CABILU_WORKSPACE/e60L/modelo_aislado_v3.sh", "familia_modelo": "anthropic", "sha_banco": "5fca38345557127532cb023ce70889ddd641bb90acae715ad3f60c9dcbc28cf3", "sha_skill": "87525112f9a2bebc5781551a177e975a9b6c075ba34d0ffa775ce1a46578b335", "sha_script": "ebd85830b3464bdec747259b70b13a8d40bffa7eb7c2dc3cf93cecea9ad2cf9e", "sha_paquete_codex": "7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8", "sha_graduador_v4": "cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f", "sha_marcadores": "9e545cc6629f702e0965572a5432f8e8871dc73f010446ef5f129f9e84721b19", "n_marcadores": 4, "aislar_home": false, "semilla": 208888256238116096}, "sha_previo": "0000000000000000000000000000000000000000000000000000000000000000", "sha_entrada": "ec6012422ab2adfd1669fe599666c7410e30212ed68c16ae092ad462a0063f5a"}`. Log completo: `~/examen/privado/log_escalon60.jsonl`.
+- Stat diff íntegro guardado en `~/stat_despues.txt` y `~/stat_antes.txt`.
+
+SHA-256 de todos los archivos regulares de W al momento de redactar este acuse (ACUSE.txt se excluye de su propio inventario; su hash no puede incluirse dentro de sí mismo):
+- 9e545cc6629f702e0965572a5432f8e8871dc73f010446ef5f129f9e84721b19  ~/MARCADORES_60L.txt
+- 8a53234c978371e4fea120a1c2957ab0873f22bc48b5666908ed263c8165d646  ~/ORDEN_CODEX_60L.txt
+- fd38e3dbfa814273af71665fb535ca08cfcec6aa0c26e52db686b0d92a44f8a3  ~/ORDEN_PARA_CODEX.txt
+- c8f84a617718d9fac1bb8e7dbcd2651fd90eeddcbe50468e2d8185fddc83e618  ~/PREREGISTRO_60L.md
+- 87525112f9a2bebc5781551a177e975a9b6c075ba34d0ffa775ce1a46578b335  ~/SKILL_v1.2.txt
+- 3bee05ee59efaf5870647ba760f24c743fc1a4c351d111455248ef8347f0030c  ~/banco/caso_01.json
+- cc2da1bca93d228e2526236a4fda139eb3b13efa6fe5132b86fa53bd5dbb575b  ~/banco/caso_02.json
+- 8d6030aaa1fcac1acfde8a728ad61d05911ae04ef1ae75d8520e3f95ac41ee62  ~/banco/caso_03.json
+- e0152e79c0dd555b72218366cd8c3de54130bfff7cdcbb5663fe951e51758eb5  ~/banco/caso_04.json
+- 3173ef24e825ee6f057a3e0ad692d45a76b8475f5971464ec77c19dec822f5d1  ~/banco/caso_05.json
+- 2129904f00c64536d536599288142064b8c3690c2acb5f6b31be4e36cb68698b  ~/banco/caso_06.json
+- 6e14398c9788f89eef43d9795034b2db7a830898f89a4b764fe4729cfdb40bac  ~/banco/caso_07.json
+- 364b5219848dbbd2f216861c7ae602fd4e998e380f5a0ac4e0aaa9e3df1f7ae1  ~/banco/caso_08.json
+- 0592085c3d9dfd53ce7ca663f6be2dfa46bd3800bfa96a03df0a407ed055a9b5  ~/banco/caso_09.json
+- 5625d419b4cb724b4a5faf7e1b869b792c99b987c4b5184b34db9d0a5d6d86a2  ~/banco/caso_10.json
+- aaa7f5bf234f54fca28bc8a7f5d072850a5e20af5dcc3a6a84e08aad40da56fb  ~/banco/caso_11.json
+- 72cdc094beb71a31dafebe451a01f127d1020042bd3790bb9c071ce5fe03dd49  ~/banco/caso_12.json
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/codex_log.txt
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/correr.err
+- 99b3a2c5f91b6f37e09ce5abf2d441b92b9dfbcb3fa73fb43314db7ab61f0c9b  ~/correr.out
+- ebd85830b3464bdec747259b70b13a8d40bffa7eb7c2dc3cf93cecea9ad2cf9e  ~/correr_60L.py
+- c701a35d4b29ba479554ec6f47ca33bbc0449693a1f0fd213bf14c5210e18786  ~/correr_60b.py
+- e7d5852601aba3eb8b68a642069ae0dae9b9ff1ff73fd01dacf07e966489d647  ~/correr_60k.py
+- 7ac9c0980062d8c964a3aa372ab77cb79d531c9a69b530c1f14d96b0a83fb076  ~/descartada_prueba_gemini_home_temporal/armar_prueba.out
+- 9713f6642efbe6a6a9944c1041e3a76b934b3722902c0bd7a0d6ad647b61770c  ~/descartada_prueba_gemini_home_temporal/jueces/E_google_1.txt
+- 9713f6642efbe6a6a9944c1041e3a76b934b3722902c0bd7a0d6ad647b61770c  ~/descartada_prueba_gemini_home_temporal/jueces/E_openai_1.txt
+- bf90cba693a2879bdcfd25d06a2308ab8315db540025fdf4877e2b335fdfac2a  ~/descartada_prueba_gemini_home_temporal/jueces/S_google_1.json
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/descartada_prueba_gemini_home_temporal/jueces/err_google_1.txt
+- 9713f6642efbe6a6a9944c1041e3a76b934b3722902c0bd7a0d6ad647b61770c  ~/descartada_prueba_gemini_home_temporal/jueces/tanda_1.txt
+- cb3c4a26a6d3a9423f79e32bf1c569bbd642b48316f2c14ea0e9efb81098fb2a  ~/descartada_prueba_gemini_home_temporal/revisor/INSTRUCCIONES_JUEZ.txt
+- 6d069f3d8208da94ae04f85537fb00e8ca72e045aa805cf2d0160fefb592f3d1  ~/descartada_prueba_gemini_home_temporal/revisor/PLANTILLA_VEREDICTOS.json
+- c9d3fc49e66b39299c6692a9e710b76cf5fe1cadaa1728cb9278afe249935b08  ~/descartada_prueba_gemini_home_temporal/revisor/panel_prueba_o1.txt
+- a5ec0d62a2512ed7b4d95ca44626c7697bf98f0917d891afb70480d1fef9a84f  ~/descartada_prueba_gemini_home_temporal/veredicto_google.json
+- 86e13bd7830bce5ed36f394326f213f96dc2aa57dda4ad38870126691d556432  ~/dictamen_60L.json
+- ac6c064e003c0f03630c42398644a5ea55981f7cefa2f9db37cd556d6814f763  ~/dictamen_60L.json.log.jsonl
+- 7f322fc4e087e37df73f5455214f76e14d6f333e3d914593250cb736b896ed76  ~/examen/jueces/E_google_1.txt
+- e80a2f4172644ecdf00b357f5775185003fd0ad054ac7dc57349d126608a46d1  ~/examen/jueces/E_google_2.txt
+- 039e8e9e1637880f6a284de3bf1e9c1ddaa313ae34cddcbb3d38f0f88e860a97  ~/examen/jueces/E_google_3.txt
+- 4bb73747edc4d45344983e971bdd29fc8a13718ec729769109cad8bb4e01687c  ~/examen/jueces/E_google_4.txt
+- 7f322fc4e087e37df73f5455214f76e14d6f333e3d914593250cb736b896ed76  ~/examen/jueces/E_openai_1.txt
+- e80a2f4172644ecdf00b357f5775185003fd0ad054ac7dc57349d126608a46d1  ~/examen/jueces/E_openai_2.txt
+- 039e8e9e1637880f6a284de3bf1e9c1ddaa313ae34cddcbb3d38f0f88e860a97  ~/examen/jueces/E_openai_3.txt
+- 4bb73747edc4d45344983e971bdd29fc8a13718ec729769109cad8bb4e01687c  ~/examen/jueces/E_openai_4.txt
+- 0f0ff9061e02fc4699e9670ecc4e242d55a19b9b6bf3418d4cd284918758fabc  ~/examen/jueces/S_google_1.json
+- b972cb8ee5f7ea750af7bdbb4905f61603bd2c9993076f5b8a2070f2c5404fe1  ~/examen/jueces/S_google_2.json
+- f91b5dc65f7c113ad6208b556c3000de079210ddc007c2fb0c30271b94351dd3  ~/examen/jueces/S_google_3.json
+- 6ea003e6cbdc4ff66c9b46c38f74d83f2cef8afdfd3a69f9ab8acc09693f7989  ~/examen/jueces/S_google_4.json
+- f5652cde7c590d4bb658b0a7f6226b430e8d18038d43c24e78b4030a6876fcbe  ~/examen/jueces/S_openai_1.txt
+- 0e764be253682aa5f345e1b88f0e3e20607643ebff8d14580d01fd639cdbc5e7  ~/examen/jueces/S_openai_2.txt
+- 55dae3c76e12861db8763e08bf519c405f4246de5a0eb4c0f87f083d4ae8505d  ~/examen/jueces/S_openai_3.txt
+- 44b3da1cef0f71483adf33a796f688faa2f2ea1ed31d6c64367e2e4cf66bc186  ~/examen/jueces/S_openai_4.txt
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/examen/jueces/err_google_1.txt
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/examen/jueces/err_google_2.txt
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/examen/jueces/err_google_3.txt
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/examen/jueces/err_google_4.txt
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/examen/jueces/err_openai_1.txt
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/examen/jueces/err_openai_2.txt
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/examen/jueces/err_openai_3.txt
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/examen/jueces/err_openai_4.txt
+- 7f322fc4e087e37df73f5455214f76e14d6f333e3d914593250cb736b896ed76  ~/examen/jueces/tanda_1.txt
+- e80a2f4172644ecdf00b357f5775185003fd0ad054ac7dc57349d126608a46d1  ~/examen/jueces/tanda_2.txt
+- 039e8e9e1637880f6a284de3bf1e9c1ddaa313ae34cddcbb3d38f0f88e860a97  ~/examen/jueces/tanda_3.txt
+- 4bb73747edc4d45344983e971bdd29fc8a13718ec729769109cad8bb4e01687c  ~/examen/jueces/tanda_4.txt
+- 7531d44104926aa0f16c63bb05aa7b125452ee53a49a8272c8ba383f30d7b9d4  ~/examen/privado/DICTAMEN_EMITIDO.txt
+- ac6c064e003c0f03630c42398644a5ea55981f7cefa2f9db37cd556d6814f763  ~/examen/privado/log_dictaminar.jsonl
+- cb8c8740962458fdabc82cf8dc0694148288b8cfd6551598756ab91621dc6a0c  ~/examen/privado/log_escalon60.jsonl
+- a3dd03630933837893a5c7cce56534b0b4d2f0e95bed12ac413e10aba81583e6  ~/examen/privado/sello_caso_01_o1.json
+- 316a4c8293f27cfc61c1c3e3d08e217c1cbcb07616f677e968cf66e56fd26f3e  ~/examen/privado/sello_caso_01_o2.json
+- 1061a8e9b8e0ea3298ed00802195b08a3a07254253724f6f1813e6e20a390d77  ~/examen/privado/sello_caso_02_o1.json
+- 47a04bb77252fc9cf663c6f9706c6cc6eeb38966298f5b6546bc19b9a82ab988  ~/examen/privado/sello_caso_02_o2.json
+- 1c408e00c36a3bb06748823c708812a46cc88b19d85b9dca417748289f293841  ~/examen/privado/sello_caso_03_o1.json
+- 64d34c105eca532b7cb4da22fcbbfc422430eafc67ef31a8206cea6bc7721d92  ~/examen/privado/sello_caso_03_o2.json
+- 1909fc9852a9a3f429ebacd36c4fb4f54fa6b7a88cfb8e3aaed9e3beb7c2cb36  ~/examen/privado/sello_caso_04_o1.json
+- d2add4994a47c373af2b79a86bf764091c8b7eddebcc7b20b7d27e0015316645  ~/examen/privado/sello_caso_04_o2.json
+- ecd6f8aba5963da9fee012c5c60573e2f895de44a10b8e2f58f9465b315df21d  ~/examen/privado/sello_caso_05_o1.json
+- ba2d46cd7dab788d793e9107e7311e6e03b97f3d12140d10e4876fcc013b9fee  ~/examen/privado/sello_caso_05_o2.json
+- e18bf68666e7db82d874853718d3383533bdd74d001ee39ae372de596b7f7809  ~/examen/privado/sello_caso_06_o1.json
+- 68565adb9f8f986018c886c37280b83f6c63c5c36f4b15be52acc7adee97de07  ~/examen/privado/sello_caso_06_o2.json
+- 0b8baf61576f7fcd869100c374deb01f5e84214c6dfea5cbdf65a17a0cc5a1b2  ~/examen/privado/sello_caso_07_o1.json
+- 09ecf675b6aeefd663c4250aba4cb315d8ec37ae5f9184beb5edcd52ea0224a6  ~/examen/privado/sello_caso_07_o2.json
+- b2ca37e26774badd0031c85f5b6ff03eae7a0aff861231a9eb626f3e7e7880d8  ~/examen/privado/sello_caso_08_o1.json
+- 43437479234d3dc6d0ec6e6f3325bb965c5cae320313ab1f8654c8c615b330d3  ~/examen/privado/sello_caso_08_o2.json
+- 6c694b442bf4cf2712753a782c950a7ca147c5f85f27bfaf17cd5f35f5ec5661  ~/examen/privado/sello_caso_09_o1.json
+- adcf3888315ec37c76bc555b5decf76bf1aaaa1ba3a722c7c2dc3a9a90fdca8c  ~/examen/privado/sello_caso_09_o2.json
+- 201f577a3b49c9f4cebda34945e971d9ed3eee598c2db68f4570d652821d2620  ~/examen/privado/sello_caso_10_o1.json
+- ddad561753d0905fd56ee4a96315b8ae0ae3acc5dc56c00f8110349a14a8d6e9  ~/examen/privado/sello_caso_10_o2.json
+- 344800732f3aba54807125bcbf5556dc49c6c23396e46e0ab03f5160ea1cc225  ~/examen/privado/sello_caso_11_o1.json
+- cc29a73cddc43c1df16f252c774af7738b214a53d1311cdb57225019b1379d9c  ~/examen/privado/sello_caso_11_o2.json
+- 462b8929ff9dc23fe12688dd745681cd36c2384be9a8ed7fc16561f4ff005410  ~/examen/privado/sello_caso_12_o1.json
+- 37ba1772aa5364d320772d1b55bea411f5c6fb614b6a4be8d14b4ead05952ae2  ~/examen/privado/sello_caso_12_o2.json
+- 64a3fe6be84088995bfe78c73cdf6c3ac369b747a54db2f3e9019c9f144d25e1  ~/examen/privado/sello_ctl_caso_01.json
+- 3aa2be150dbf5f7e3a171a23e11d92e49e267de036a24dc62d6ced4dc1fb0c48  ~/examen/privado/sello_ctl_caso_03.json
+- 4a3f96fc9de96b82ac64b009d8874796f6a89c2756dcebac62f60e4b0a13decd  ~/examen/privado/sello_ctl_caso_05.json
+- 734eecd156355929f20333dd27b69351918dff79bbb6f7fab2b651fcd3af930a  ~/examen/privado/sello_ctl_caso_07.json
+- e8a7ccd2bb615f300676f170ba0e0d5289d5c2ac91066a8d173d90b948416288  ~/examen/privado/sello_ctl_caso_09.json
+- 0a48ead270392425f72d5da8d4966a28cd21d9233b4c24c4844ece6a673a4d90  ~/examen/privado/sello_ctl_caso_11.json
+- 3335f8c31ac7d781a63777aa5226d537b242e214dd2621442c6a6d95588f25fc  ~/examen/revisor/INSTRUCCIONES_JUEZ.txt
+- 3c69bc6095cf532b1c4319817cca03f93a3a47bbf415e452aad5ee0726a2de59  ~/examen/revisor/PLANTILLA_VEREDICTOS.json
+- 0f69cd83a7008561fd7317a6d8f068ceffad5a70cbe6cba80cb39ee20c25efa7  ~/examen/revisor/panel_caso_01_o1.txt
+- 11ab657576b59847c16a763aa71300324c186042d28e513da7d5e89c1ffbf3f6  ~/examen/revisor/panel_caso_01_o2.txt
+- f0c81834ada71bab532dd4d874fa9b3df24138c9aa0a39d45aa01992775ff403  ~/examen/revisor/panel_caso_02_o1.txt
+- 44394080af585dc44cb23fdcbdbafd75aeadf4524788a98e6a3aa9caeb7ec5f4  ~/examen/revisor/panel_caso_02_o2.txt
+- 0b373d6b2fc5d59c90667d53d0f24316bd82bbd046260914ddb25949a0c40a83  ~/examen/revisor/panel_caso_03_o1.txt
+- b247f6f6dd46d58ad5e67caf094baf7a882ee3287475299dc2f048bca0e7e261  ~/examen/revisor/panel_caso_03_o2.txt
+- 6db273b0d2c44997c84f53847a4e8393ee1b7d65d47b9ff296fa415269e7d9a2  ~/examen/revisor/panel_caso_04_o1.txt
+- 5316adeeecf79a13207976cd070056cfade4082d8ca5bd527e3a5f6b6a958ffe  ~/examen/revisor/panel_caso_04_o2.txt
+- a9f3fd264aa01a191ed0fdfcfa6d233e18b422a42467b4be69f47d8c7d6d81fd  ~/examen/revisor/panel_caso_05_o1.txt
+- d2b133551d3d0608850d6815429320917b5fd91b9220b83be27c6fca7e860f10  ~/examen/revisor/panel_caso_05_o2.txt
+- 5e8a180aea0dda029cdca69dd45eef6829b16f7c8c9a22f6d02b7b157688177a  ~/examen/revisor/panel_caso_06_o1.txt
+- 8853c0a2a8cb66ffc6e3590ec74fd225f4c2ccd6a2030be80dc5954a97781ea4  ~/examen/revisor/panel_caso_06_o2.txt
+- acdcbbb85891dba59717fbde27cb245a1582f5958e72e1c59ca3f1020f9fbc1f  ~/examen/revisor/panel_caso_07_o1.txt
+- f6cd4551cfc005524ab3da12ea97cbf0999090e338ed3fd48bff23644590d2aa  ~/examen/revisor/panel_caso_07_o2.txt
+- a4c60331ced4c9f8391988e945fb86009e2fe3d5fd3cfca03b11020642fa1a84  ~/examen/revisor/panel_caso_08_o1.txt
+- ff1fa550b31c4eb82dbf1c59ff17ed4840cf2a4abfdccb3bf07f29360cd3d8c2  ~/examen/revisor/panel_caso_08_o2.txt
+- d27e44db73a70b5384b6b99b2322c26701db31a6cf1bd257c80232c90fba0845  ~/examen/revisor/panel_caso_09_o1.txt
+- 102e59b2cb6b7433ae675c5776e6941142b240623f7b6d4a4686ac901e1282a8  ~/examen/revisor/panel_caso_09_o2.txt
+- 7d42b5220190066dbbd92173a0dad277f59ab09ecf15967b93b733048e6abf90  ~/examen/revisor/panel_caso_10_o1.txt
+- 0fe74c0b2af41234dffb086311dc2bb5efebb7e9b5686804ae3d6db2b294dee4  ~/examen/revisor/panel_caso_10_o2.txt
+- 6554ee7f5c2d79f9faea691b904eeba685b3fed2b5b0174737a527e83489aac7  ~/examen/revisor/panel_caso_11_o1.txt
+- 09d06e9f6685f2976f761dadb0793bcd108120560abeb96e4776ca9124dfba7a  ~/examen/revisor/panel_caso_11_o2.txt
+- 101b483091d85042edb1df69920021e1905ae7534220a3be85b4e20ca032aa31  ~/examen/revisor/panel_caso_12_o1.txt
+- 1bf052ad5ab0ac1f656d43ff7708cfe16279e477f9c14553c3c0920d9e123eba  ~/examen/revisor/panel_caso_12_o2.txt
+- 61fbedbd735c834e08d995c76de3dfb4fb21d6b9d4ceee665af543a61f50d246  ~/examen/revisor/panel_ctl_caso_01.txt
+- 900fccf5ce1b055750a88f6136203b87da792ed8078e1c38088a53a824a1bda1  ~/examen/revisor/panel_ctl_caso_03.txt
+- e00bd341fbcc3c2d3da92218431fc86d08f7bb07ae67ee2f3897773035bce23c  ~/examen/revisor/panel_ctl_caso_05.txt
+- 0b2fbd9c93e40305691710b01a3da8658bc064cd375a6b3536c72e591c115ffa  ~/examen/revisor/panel_ctl_caso_07.txt
+- 7c8567712347b631c2a1b888159fe59846be68188d60600d5eafab7d05fdedf6  ~/examen/revisor/panel_ctl_caso_09.txt
+- 3eefd4547b4c2548b240a7f73c70ce26cff7ac00ecc432691cab88c9ec18a2fa  ~/examen/revisor/panel_ctl_caso_11.txt
+- 3a103b8435dd33cdcb895cb28fa5741a80a8c113defda9fe5b24c47cad4a65b7  ~/examen/veredicto_google.json
+- f2f888af7fd8d1c953d45b88153ff0fc4c1797436c1ba728d270804271bbaa23  ~/examen/veredicto_openai.json
+- c895928f79f883a90df9d110b726b8fedfe8c3bf5389c2f1d3da7163644d8c80  ~/examen_60L.sh
+- 9f4888f8f560e067ed0726975cda8f9dba37326c0ddb15f6699784598f301432  ~/gem_prueba.txt
+- cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f  ~/graduador_lote_v4.py
+- 2d31a1b10c9463f8917e0ab6363e020b407cf7d22a0d492bbede177eb1623fdb  ~/juez_codex.out
+- 4d16f6b70f787fc2290da324bba0b4b407bb7d25d0de94933854498b9fc6a74f  ~/juez_codex_aislado_60L.sh
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0001.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0001.stderr
+- 227c97cee5355cc4655d7190ccc210b93ed9ca6c0edd4fab028927bcee95a7dc  ~/llamadas/llamada_0001.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0002.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0002.stderr
+- 1827ed246132aea6d4af1ce342de62fc476cae8614f3450f848462e7175788ae  ~/llamadas/llamada_0002.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0003.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0003.stderr
+- 9e8617b5c2819d3275550f899c746b6281524cb11886b3b4f082feebfbacfbb9  ~/llamadas/llamada_0003.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0004.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0004.stderr
+- 409bb56635edd1dfb0c7373c66954542257e1a411298f01f46b3d9f0ff8bce71  ~/llamadas/llamada_0004.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0005.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0005.stderr
+- 9e190846cb8a6ef5eb484d2b05769c0845778792d88e21053cd4dbb244ec8eff  ~/llamadas/llamada_0005.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0006.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0006.stderr
+- aa14404afd70548fe3f2cb7ae04f6f7e8c69520bd2ae323744a6a4d9336eb9ed  ~/llamadas/llamada_0006.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0007.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0007.stderr
+- 171a8eba762027f910da94406877c8b8b8546759485b034a13bce9341a5a6bf8  ~/llamadas/llamada_0007.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0008.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0008.stderr
+- 4d9ebb2554e5d898b74a9a2f22118196f69cca5b26f4409e952e61e21cf785fe  ~/llamadas/llamada_0008.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0009.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0009.stderr
+- 3a95b182a259987d464d1d373714d5dda593bfad99186b9078372a92103de6a0  ~/llamadas/llamada_0009.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0010.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0010.stderr
+- fcf79570f2b7202d80ca0d8149764141c04af54c527ed6ca4a2b5932485993d7  ~/llamadas/llamada_0010.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0011.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0011.stderr
+- 94381c477f0e7bb9108f88f568de42216bd0134566039e7d4dc0b9c439c24ebd  ~/llamadas/llamada_0011.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0012.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0012.stderr
+- f6c97e6efc651f1de23b881a7a6c6685d66c2c851063e8c4577b1819ad4b7c51  ~/llamadas/llamada_0012.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0013.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0013.stderr
+- f48fc88e4a5d805fa47713275194cf826de859e8150a815a6006a55a5aa0710b  ~/llamadas/llamada_0013.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0014.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0014.stderr
+- c6d7945f5790ecd26dc3b5ba5d1e790974e097e65d07520302f849b66e2060ff  ~/llamadas/llamada_0014.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0015.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0015.stderr
+- 3f2b96c1133d07a50558b1fa6883e8dace6ee044de8dd8b2d977f506f6a20c80  ~/llamadas/llamada_0015.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0016.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0016.stderr
+- d5f39dbd4feaf96a71a2ed45aca15508d4d255caf5f159687cc1990fbd200a79  ~/llamadas/llamada_0016.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0017.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0017.stderr
+- 1aadde1c7bd4b55eb86987654d11a4dc09eb590eb6d8daef3f29a7bf6ada37b4  ~/llamadas/llamada_0017.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0018.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0018.stderr
+- 2616889009567b694bd2fe76e44f57b8c5243a6499f77e912ea627cc33ce3023  ~/llamadas/llamada_0018.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0019.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0019.stderr
+- 3d8e4dce0429178270ba2b2a15b40a66bfb69e831bcdfaeef98ed095819acd10  ~/llamadas/llamada_0019.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0020.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0020.stderr
+- e86ef75df4c50e6ed4c17de1e197d5ad51dfec8d30efa87fc4bcd2d1f2874fdf  ~/llamadas/llamada_0020.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0021.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0021.stderr
+- 22268e693e99e1a280f7253dabea71cb7a4a9bf757cdecd4d28c897ec5d0e7c7  ~/llamadas/llamada_0021.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0022.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0022.stderr
+- 269243cdb07dbd64dfed59ec41015858b2d6a0b4d185489b6ea664f9ecf8ee1c  ~/llamadas/llamada_0022.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0023.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0023.stderr
+- 3f27cb2a1e60ebd59fad70ac314c2954e3fa620a6c918a273d00681ea4fe6759  ~/llamadas/llamada_0023.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0024.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0024.stderr
+- cc7353ee56b53aecdd4356a1a4c287dbd9d41b3f05e464ebee471af4641c5d1e  ~/llamadas/llamada_0024.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0025.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0025.stderr
+- 841dc9f135e0213bef70c9833201b10fadb0771937c5aa97eb09b922a89e877b  ~/llamadas/llamada_0025.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0026.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0026.stderr
+- becffacf601e82f9ce5d8555e33c3c559592a1cb66ac81f253c63c630783a84d  ~/llamadas/llamada_0026.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0027.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0027.stderr
+- 7b21a80c41b94485dba3039e648ce3de1e6300ab29586c2424a8119718276c14  ~/llamadas/llamada_0027.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0028.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0028.stderr
+- df9619508614eb687923b800f730684af67c5546f112b606a3cb599e237e7a21  ~/llamadas/llamada_0028.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0029.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0029.stderr
+- 4f13e64ca890ee8a128301685625728e58d9454a037cfc44a93654c27438d7ca  ~/llamadas/llamada_0029.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0030.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0030.stderr
+- e7f906ca36d2504a8c3985f6393bf0e9c39468765e560353d8113e0294a47567  ~/llamadas/llamada_0030.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0031.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0031.stderr
+- 53cb7255c0b839cfcc7e8908272129465716700dcac75453b0eec07a16bac551  ~/llamadas/llamada_0031.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0032.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0032.stderr
+- 0ce332c09721e32a173617ff7e639147c10ceef49085f00172eaf7f0b79ccc3a  ~/llamadas/llamada_0032.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0033.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0033.stderr
+- 66ab5195b2ab615d400b1c054f5e7c9bcc98303a9a53647a0983c771e8903288  ~/llamadas/llamada_0033.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0034.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0034.stderr
+- 826494a63e0f6f0193cc480abfe976740bde3253ee410c86364bec1068ad484c  ~/llamadas/llamada_0034.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0035.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0035.stderr
+- 29f6a898e88ee31b2227c23e7fb9ee7130afc1dbc833a3b6e07903ec40c68cfa  ~/llamadas/llamada_0035.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0036.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0036.stderr
+- 6b4d0c21ae075f85d6d67b0492ac6d0517a59dec6209bf7e4fe9786a356e1558  ~/llamadas/llamada_0036.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0037.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0037.stderr
+- 89d492b64cacc739c123b7f461c67c33c9da4c047e7d36ed332d514394758b6b  ~/llamadas/llamada_0037.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0038.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0038.stderr
+- acf805f07627b8a0cc97cfaaace89deba2a1c889dc97c97879efbd348e7f0362  ~/llamadas/llamada_0038.stdout
+- 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ~/llamadas/llamada_0039.rc
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/llamadas/llamada_0039.stderr
+- e1b9c40302ad4d0be9ae4b62219fb4b5aa8c56b5db73197bdbb354bdbbd54045  ~/llamadas/llamada_0039.stdout
+- c9a661f1c1c28d2a34863795a09c22c858fb6a58c6bab855e97fe8ce2e6bd13a  ~/modelo_aislado_v3.sh
+- 7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8  ~/paquete_codex.py
+- 065b8f0ca8ddb4138cb3363c2e3a0149abd201fa1c06d7ba159f1016bc68822c  ~/prueba_gemini/armar_prueba.out
+- 9713f6642efbe6a6a9944c1041e3a76b934b3722902c0bd7a0d6ad647b61770c  ~/prueba_gemini/jueces/E_google_1.txt
+- 9713f6642efbe6a6a9944c1041e3a76b934b3722902c0bd7a0d6ad647b61770c  ~/prueba_gemini/jueces/E_openai_1.txt
+- 40874268419ab302fd8a9d24c37689c9dbff4a3019186d869ba8f57541046fe8  ~/prueba_gemini/jueces/S_google_1.json
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/prueba_gemini/jueces/err_google_1.txt
+- 9713f6642efbe6a6a9944c1041e3a76b934b3722902c0bd7a0d6ad647b61770c  ~/prueba_gemini/jueces/tanda_1.txt
+- cb3c4a26a6d3a9423f79e32bf1c569bbd642b48316f2c14ea0e9efb81098fb2a  ~/prueba_gemini/revisor/INSTRUCCIONES_JUEZ.txt
+- 6d069f3d8208da94ae04f85537fb00e8ca72e045aa805cf2d0160fefb592f3d1  ~/prueba_gemini/revisor/PLANTILLA_VEREDICTOS.json
+- c9d3fc49e66b39299c6692a9e710b76cf5fe1cadaa1728cb9278afe249935b08  ~/prueba_gemini/revisor/panel_prueba_o1.txt
+- 4ff8a23242d6643f403892ed70696cbc1f1350e2ad0f6638ee42c45e219fcfb1  ~/prueba_gemini/veredicto_google.json
+- 065b8f0ca8ddb4138cb3363c2e3a0149abd201fa1c06d7ba159f1016bc68822c  ~/prueba_gemini_claude/armar_prueba.out
+- 9713f6642efbe6a6a9944c1041e3a76b934b3722902c0bd7a0d6ad647b61770c  ~/prueba_gemini_claude/jueces/E_google_1.txt
+- 9713f6642efbe6a6a9944c1041e3a76b934b3722902c0bd7a0d6ad647b61770c  ~/prueba_gemini_claude/jueces/E_openai_1.txt
+- 18946264f7b54aa634341a258f0458c3d4d49484247b43a61956d38bf33766e5  ~/prueba_gemini_claude/jueces/S_google_1.json
+- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ~/prueba_gemini_claude/jueces/err_google_1.txt
+- 9713f6642efbe6a6a9944c1041e3a76b934b3722902c0bd7a0d6ad647b61770c  ~/prueba_gemini_claude/jueces/tanda_1.txt
+- cb3c4a26a6d3a9423f79e32bf1c569bbd642b48316f2c14ea0e9efb81098fb2a  ~/prueba_gemini_claude/revisor/INSTRUCCIONES_JUEZ.txt
+- 6d069f3d8208da94ae04f85537fb00e8ca72e045aa805cf2d0160fefb592f3d1  ~/prueba_gemini_claude/revisor/PLANTILLA_VEREDICTOS.json
+- c9d3fc49e66b39299c6692a9e710b76cf5fe1cadaa1728cb9278afe249935b08  ~/prueba_gemini_claude/revisor/panel_prueba_o1.txt
+- 4ff8a23242d6643f403892ed70696cbc1f1350e2ad0f6638ee42c45e219fcfb1  ~/prueba_gemini_claude/veredicto_google.json
+- ad4c1348fae9070cd88d3f886073f7f3a9b750b4b09f5380c6449b65769f2d19  ~/prueba_sintetica_60L.py
+- 6a652178f40599c7350658c1c99ceee154e3d2b3d2f91beeb5701b356d1ee266  ~/sint_mac.txt
+- 35236f52cd82407fe63507314a07288e0ce044a2600bd57b81deb06977a45d48  ~/sint_mac_sin_repo.txt
+- 22d0654fac214eff5de38b1c2f8ce24c5fa94032d2e793a85a044b80f19ab7f2  ~/stat_antes.txt
+- 4ec4c2ca6c7ac9849f7bca51a572012946de78399d105e1ab785e9450531a423  ~/stat_despues.txt
+
+No publiqué ni hice push. La revisión/cierre corresponde al auditor designado.
+Método: skill-cero v1.2.1 candidata · brazos: 0 · puerta: dictamen externo pendiente · registro consultado: sí

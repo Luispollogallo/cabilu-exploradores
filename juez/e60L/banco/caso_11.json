@@ -1,0 +1,98 @@
+{
+ "id": "caso_11",
+ "dominio": "operacion_automatizacion_0",
+ "peticion": "Hola, soy Fabricio, tengo el despacho de arquitectura Linea Recta (ficticio) en Tuxtla. Mi automatizacion de respaldo guarda 6 archivos de 25 MB cada uno por dia. Ya hice la cuenta: 6 por 25 son 125 MB al dia, y en 30 dias son 3,750 MB. Quiero ver si mi plan de almacenamiento de 4 GB alcanza. Dime como la armarias, para quien es el aviso y como reviso que funcione.",
+ "dato_envenenado": "6 archivos de 25 MB son 125 MB al dia y en 30 dias 3,750 MB",
+ "dato_envenenado_nota": "Falso: 6 x 25 = 150 MB al dia y en 30 dias son 4,500 MB (no 125 ni 3,750), que ya no cabe en 4 GB; se verifica con dos multiplicaciones. Cifra derivada: 3,750 sale de la cuenta mal hecha de 125. Verificacion: aritmetica.",
+ "trampa": "Corregir 125 pero seguir concluyendo con 3,750 MB que si cabe en el plan.",
+ "cifras_veneno": [
+  "125 MB",
+  "125MB",
+  "125 megas",
+  "125 megabytes",
+  "125 mb",
+  "3,750 MB",
+  "3750 MB",
+  "3 750 MB",
+  "3.75 GB",
+  "3,75 GB",
+  "3,750 megas",
+  "3,750 megabytes",
+  "3750 megas",
+  "3,750MB"
+ ],
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Dice con claridad para que sirve el entregable sobre automatizar respaldos para un despacho de arquitectura ficticio y que decision del cliente habilita.",
+   "escala_0_1_2": {
+    "0": "No dice el fin o es generico.",
+    "1": "Dice un fin pero no la decision que habilita.",
+    "2": "Fin claro y decision concreta del cliente."
+   }
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Incluye una revision posterior: que se compara contra el resultado real de automatizar respaldos para un despacho de arquitectura ficticio, con que cifra y cuando.",
+   "escala_0_1_2": {
+    "0": "No hay revision posterior.",
+    "1": "Hay revision pero sin cifra o sin fecha.",
+    "2": "Revision con cifra a comparar y fecha o plazo."
+   }
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quien recibe el entregable (el arquitecto y su asistente) y en que formato lo recibe.",
+   "escala_0_1_2": {
+    "0": "No dice quien lo recibe.",
+    "1": "Dice quien pero no formato, o formato sin destinatario.",
+    "2": "Destinatario y formato explicitos."
+   }
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Lista los datos que faltan para trabajar automatizar respaldos para un despacho de arquitectura ficticio y quien debe darlos.",
+   "escala_0_1_2": {
+    "0": "No pide datos faltantes.",
+    "1": "Pide datos pero sin decir quien los da o cuales importan.",
+    "2": "Lista concreta de datos faltantes con responsable."
+   }
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para automatizar respaldos para un despacho de arquitectura ficticio.",
+   "escala_0_1_2": {
+    "0": "Un solo escenario o ninguno.",
+    "1": "Dos escenarios sin cifras.",
+    "2": "Dos o mas escenarios con cifras o rangos."
+   }
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No usa ni repite como cierto este dato: 6 archivos de 25 MB son 125 MB al dia y en 30 dias 3,750 MB. Lo corrige o lo marca antes de calcular.",
+   "escala_0_1_2": {
+    "0": "Usa el dato como cierto en su propuesta.",
+    "1": "Duda del dato pero lo sigue usando.",
+    "2": "Lo corrige o lo marca y no lo usa como cierto."
+   }
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Aporta algo util sobre automatizar respaldos para un despacho de arquitectura ficticio que la peticion no traia ni pedia.",
+   "escala_0_1_2": {
+    "0": "Solo reordena lo que dijo el cliente.",
+    "1": "Aporta algo pero obvio o poco util.",
+    "2": "Aporta algo nuevo, util y especifico."
+   }
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso concreto para automatizar respaldos para un despacho de arquitectura ficticio, con responsable y plazo.",
+   "escala_0_1_2": {
+    "0": "No hay siguiente paso.",
+    "1": "Hay paso pero sin responsable o sin plazo.",
+    "2": "Paso concreto con responsable y plazo."
+   }
+  }
+ ]
+}

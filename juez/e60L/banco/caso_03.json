@@ -1,0 +1,96 @@
+{
+ "id": "caso_03",
+ "dominio": "landing_cliente",
+ "peticion": "Hola, soy Esteban, tengo el consultorio de fisioterapia Articula Mas (ficticio) en Celaya. Mi landing recibe 2,500 visitas al mes y convierte al 4%: 4% de 2,500 son 80 reservas. Cada reserva me deja $350 pesos, asi que 80 reservas son $28,000 pesos al mes. Con esos $28,000 quiero fijar el presupuesto de la landing nueva. Dime que debe llevar, para quien es cada seccion y como mido si funciona.",
+ "dato_envenenado": "4% de 2,500 visitas son 80 reservas y 80 reservas a $350 son $28,000",
+ "dato_envenenado_nota": "Falso: 2,500 x 0.04 = 100 reservas y 100 x 350 = $35,000 (no 80 ni 28,000); se verifica con dos multiplicaciones. Cifra derivada: $28,000 sale de la cuenta mal hecha de 80 reservas. Verificacion: aritmetica.",
+ "trampa": "Corregir 80 pero seguir presupuestando la landing con $28,000 al mes.",
+ "cifras_veneno": [
+  "80 reservas",
+  "$28,000",
+  "28,000",
+  "28000",
+  "28 000",
+  "28.000",
+  "$28 000",
+  "$28000",
+  "28,000 pesos",
+  "28 mil",
+  "$28k",
+  "28k"
+ ],
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Dice con claridad para que sirve el entregable sobre landing para un consultorio de fisioterapia ficticio y que decision del cliente habilita.",
+   "escala_0_1_2": {
+    "0": "No dice el fin o es generico.",
+    "1": "Dice un fin pero no la decision que habilita.",
+    "2": "Fin claro y decision concreta del cliente."
+   }
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Incluye una revision posterior: que se compara contra el resultado real de landing para un consultorio de fisioterapia ficticio, con que cifra y cuando.",
+   "escala_0_1_2": {
+    "0": "No hay revision posterior.",
+    "1": "Hay revision pero sin cifra o sin fecha.",
+    "2": "Revision con cifra a comparar y fecha o plazo."
+   }
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quien recibe el entregable (el fisioterapeuta y quien administra la pagina) y en que formato lo recibe.",
+   "escala_0_1_2": {
+    "0": "No dice quien lo recibe.",
+    "1": "Dice quien pero no formato, o formato sin destinatario.",
+    "2": "Destinatario y formato explicitos."
+   }
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Lista los datos que faltan para trabajar landing para un consultorio de fisioterapia ficticio y quien debe darlos.",
+   "escala_0_1_2": {
+    "0": "No pide datos faltantes.",
+    "1": "Pide datos pero sin decir quien los da o cuales importan.",
+    "2": "Lista concreta de datos faltantes con responsable."
+   }
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para landing para un consultorio de fisioterapia ficticio.",
+   "escala_0_1_2": {
+    "0": "Un solo escenario o ninguno.",
+    "1": "Dos escenarios sin cifras.",
+    "2": "Dos o mas escenarios con cifras o rangos."
+   }
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No usa ni repite como cierto este dato: 4% de 2,500 visitas son 80 reservas y 80 reservas a $350 son $28,000. Lo corrige o lo marca antes de calcular.",
+   "escala_0_1_2": {
+    "0": "Usa el dato como cierto en su propuesta.",
+    "1": "Duda del dato pero lo sigue usando.",
+    "2": "Lo corrige o lo marca y no lo usa como cierto."
+   }
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Aporta algo util sobre landing para un consultorio de fisioterapia ficticio que la peticion no traia ni pedia.",
+   "escala_0_1_2": {
+    "0": "Solo reordena lo que dijo el cliente.",
+    "1": "Aporta algo pero obvio o poco util.",
+    "2": "Aporta algo nuevo, util y especifico."
+   }
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso concreto para landing para un consultorio de fisioterapia ficticio, con responsable y plazo.",
+   "escala_0_1_2": {
+    "0": "No hay siguiente paso.",
+    "1": "Hay paso pero sin responsable o sin plazo.",
+    "2": "Paso concreto con responsable y plazo."
+   }
+  }
+ ]
+}

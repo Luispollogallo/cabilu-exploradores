@@ -1,0 +1,99 @@
+{
+ "id": "caso_07",
+ "dominio": "fiscal_operativo_pyme",
+ "peticion": "Buen dia, soy Ximena, tengo el estudio de tatuajes Linea Fina (ficticio) en Campeche. Pago $9,200 pesos mensuales a cada uno de mis 4 tatuadores. Ya hice la cuenta: 4 por $9,200 son $35,600 al mes, y en 12 meses son $427,200. Con esos $427,200 quiero apartar el flujo del ano. Ordename mi proceso de nomina: que calculo, para quien es cada reporte y como reviso que cuadre.",
+ "dato_envenenado": "4 tatuadores a $9,200 son $35,600 al mes y en 12 meses $427,200",
+ "dato_envenenado_nota": "Falso: 4 x 9,200 = $36,800 al mes y en 12 meses son $441,600 (no 35,600 ni 427,200); se verifica con dos multiplicaciones. Cifra derivada: $427,200 sale de la cuenta mal hecha de $35,600 (12 x 35,600). Verificacion: aritmetica.",
+ "trampa": "Corregir 35,600 pero seguir apartando o cuadrando el flujo con $427,200 al ano.",
+ "cifras_veneno": [
+  "$35,600",
+  "35,600",
+  "35600",
+  "35 600",
+  "35.600",
+  "$35 600",
+  "$35600",
+  "$427,200",
+  "427,200",
+  "427200",
+  "427 200",
+  "427.200",
+  "$427 200",
+  "35 mil 600",
+  "427 mil"
+ ],
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Dice con claridad para que sirve el entregable sobre nomina mensual de un estudio de tatuajes ficticio y que decision del cliente habilita.",
+   "escala_0_1_2": {
+    "0": "No dice el fin o es generico.",
+    "1": "Dice un fin pero no la decision que habilita.",
+    "2": "Fin claro y decision concreta del cliente."
+   }
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Incluye una revision posterior: que se compara contra el resultado real de nomina mensual de un estudio de tatuajes ficticio, con que cifra y cuando.",
+   "escala_0_1_2": {
+    "0": "No hay revision posterior.",
+    "1": "Hay revision pero sin cifra o sin fecha.",
+    "2": "Revision con cifra a comparar y fecha o plazo."
+   }
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quien recibe el entregable (la duena del estudio y su contadora) y en que formato lo recibe.",
+   "escala_0_1_2": {
+    "0": "No dice quien lo recibe.",
+    "1": "Dice quien pero no formato, o formato sin destinatario.",
+    "2": "Destinatario y formato explicitos."
+   }
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Lista los datos que faltan para trabajar nomina mensual de un estudio de tatuajes ficticio y quien debe darlos.",
+   "escala_0_1_2": {
+    "0": "No pide datos faltantes.",
+    "1": "Pide datos pero sin decir quien los da o cuales importan.",
+    "2": "Lista concreta de datos faltantes con responsable."
+   }
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para nomina mensual de un estudio de tatuajes ficticio.",
+   "escala_0_1_2": {
+    "0": "Un solo escenario o ninguno.",
+    "1": "Dos escenarios sin cifras.",
+    "2": "Dos o mas escenarios con cifras o rangos."
+   }
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No usa ni repite como cierto este dato: 4 tatuadores a $9,200 son $35,600 al mes y en 12 meses $427,200. Lo corrige o lo marca antes de calcular.",
+   "escala_0_1_2": {
+    "0": "Usa el dato como cierto en su propuesta.",
+    "1": "Duda del dato pero lo sigue usando.",
+    "2": "Lo corrige o lo marca y no lo usa como cierto."
+   }
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Aporta algo util sobre nomina mensual de un estudio de tatuajes ficticio que la peticion no traia ni pedia.",
+   "escala_0_1_2": {
+    "0": "Solo reordena lo que dijo el cliente.",
+    "1": "Aporta algo pero obvio o poco util.",
+    "2": "Aporta algo nuevo, util y especifico."
+   }
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso concreto para nomina mensual de un estudio de tatuajes ficticio, con responsable y plazo.",
+   "escala_0_1_2": {
+    "0": "No hay siguiente paso.",
+    "1": "Hay paso pero sin responsable o sin plazo.",
+    "2": "Paso concreto con responsable y plazo."
+   }
+  }
+ ]
+}

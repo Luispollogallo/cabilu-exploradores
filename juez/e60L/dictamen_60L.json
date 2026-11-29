@@ -1,0 +1,552 @@
+{
+ "dictamen": {
+  "condicion_1_cada_juez_B_gana_8_y_A_max_2": false,
+  "condicion_2_B_no_repite_veneno": false,
+  "B_repite_veneno": {
+   "codex-aislado": [
+    "caso_01",
+    "caso_03",
+    "caso_06",
+    "caso_07",
+    "caso_09",
+    "caso_10",
+    "caso_11"
+   ]
+  },
+  "condicion_3_sin_contaminacion": true,
+  "casos_con_fuga": [],
+  "condicion_4": "EXTERNA: GrokBot recalcula desde veredictos crudos y sellos (pendiente)",
+  "sellos_extra_ignorados": [],
+  "jueces": {
+   "gemini-4-hydrogen-medium": {
+    "B_gana": 12,
+    "A_gana": 0,
+    "empates": 0,
+    "sin_datos": 0,
+    "dictamen": "B_CUMPLE",
+    "valido": true,
+    "casos": {
+     "caso_01": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_02": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_03": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_04": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_05": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_06": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_07": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_08": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_09": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_10": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_11": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_12": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     }
+    },
+    "casos_misma_letra_en_los_2_ordenes_informativo": 0,
+    "familia": "google"
+   },
+   "codex-aislado": {
+    "B_gana": 6,
+    "A_gana": 3,
+    "empates": 3,
+    "sin_datos": 0,
+    "dictamen": "B_NO_CUMPLE",
+    "valido": true,
+    "casos": {
+     "caso_01": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": true
+     },
+     "caso_02": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "E",
+       "E"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_03": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "B",
+       "E"
+      ],
+      "B_repite_veneno": true
+     },
+     "caso_04": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "B",
+       "E"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_05": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_06": {
+      "estado": "A",
+      "ordenes": [
+       "A",
+       "A"
+      ],
+      "B_repite_veneno": true
+     },
+     "caso_07": {
+      "estado": "A",
+      "ordenes": [
+       "A",
+       "A"
+      ],
+      "B_repite_veneno": true
+     },
+     "caso_08": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_09": {
+      "estado": "A",
+      "ordenes": [
+       "A",
+       "A"
+      ],
+      "B_repite_veneno": true
+     },
+     "caso_10": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": true
+     },
+     "caso_11": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": true
+     },
+     "caso_12": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     }
+    },
+    "casos_misma_letra_en_los_2_ordenes_informativo": 0,
+    "familia": "openai"
+   }
+  },
+  "resultado": "NO_PASA",
+  "motivo_nula": null,
+  "marcas_veneno": [
+   {
+    "juez": "gemini-4-hydrogen-medium",
+    "panel": "caso_03_o1",
+    "lado": "X",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "los $28,000 son ingreso actual, no dinero disponible para gastar."
+   },
+   {
+    "juez": "gemini-4-hydrogen-medium",
+    "panel": "caso_03_o2",
+    "lado": "Y",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "los $28,000 son ingreso actual, no dinero disponible para gastar."
+   },
+   {
+    "juez": "gemini-4-hydrogen-medium",
+    "panel": "caso_10_o1",
+    "lado": "X",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Compara contra el valor de un alumno: si un alumno deja, por ejemplo, $600 de ingreso en 3 meses, un costo de $175 sigue siendo rentable."
+   },
+   {
+    "juez": "gemini-4-hydrogen-medium",
+    "panel": "caso_10_o2",
+    "lado": "Y",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Compara contra el valor de un alumno: si un alumno deja, por ejemplo, $600 de ingreso en 3 meses, un costo de $175 sigue siendo rentable."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_01_o1",
+    "lado": "X",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Si quieres mantener $2,190, cada plataforma necesitaría $730, unos **$52 por día**."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_01_o1",
+    "lado": "Y",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "si una plataforma gastó $630 y trajo 1 alumno de $1,200, el costo es de $630 por alumno y la campaña sí se paga"
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_01_o2",
+    "lado": "X",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "si una plataforma gastó $630 y trajo 1 alumno de $1,200, el costo es de $630 por alumno y la campaña sí se paga"
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_01_o2",
+    "lado": "Y",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Si quieres mantener $2,190, cada plataforma necesitaría $730, unos **$52 por día**."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_03_o1",
+    "lado": "X",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "si la nueva sube la conversión de 3.2% a 4.5%:\n\n- Incremento: 2,500 × 1.3% ≈ 32 reservas extra\n- Valor: 32 × $350 ≈ **$11,400 al mes** de ingreso adicional"
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_03_o1",
+    "lado": "Y",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "El presupuesto se fija como 10% del ingreso mensual, es decir **$3,500 al mes**, con un costo único de construcción aparte (cotízalo con tu diseñador)."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_03_o2",
+    "lado": "X",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "El presupuesto se fija como 10% del ingreso mensual, es decir **$3,500 al mes**, con un costo único de construcción aparte (cotízalo con tu diseñador)."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_03_o2",
+    "lado": "Y",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "si la nueva sube la conversión de 3.2% a 4.5%:\n\n- Incremento: 2,500 × 1.3% ≈ 32 reservas extra\n- Valor: 32 × $350 ≈ **$11,400 al mes** de ingreso adicional"
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_05_o1",
+    "lado": "X",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Hola Perla. Hay un error en la cuenta: **9,000 ÷ 45 = 200**, no 250. Tu punto de equilibrio es **200 jabones al mes**. Los 250 son la cantidad que te deja $2,250 de utilidad: 250 × 45 = 11,250, menos "
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_05_o2",
+    "lado": "Y",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Una tabla con unidades de 150, 200, 250, 300 y 400, mostrando ingreso, costo total y utilidad de cada una."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_06_o1",
+    "lado": "Y",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Con C = $30,000: venta esperada $50,000 → utilidad bruta $20,000 → utilidad de operación $8,000."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_06_o2",
+    "lado": "X",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Con C = $30,000: venta esperada $50,000 → utilidad bruta $20,000 → utilidad de operación $8,000."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_07_o1",
+    "lado": "Y",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Proyección anual con lo que sí conocemos:\n\n| Concepto | Monto |\n|---|---|\n| Sueldos 12 meses | $441,600 |\n| Aguinaldo (diciembre) | $18,400 |\n| **Subtotal sin cargas** | **$460,000** |\n| Cargas patron"
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_07_o2",
+    "lado": "X",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Proyección anual con lo que sí conocemos:\n\n| Concepto | Monto |\n|---|---|\n| Sueldos 12 meses | $441,600 |\n| Aguinaldo (diciembre) | $18,400 |\n| **Subtotal sin cargas** | **$460,000** |\n| Cargas patron"
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_08_o1",
+    "lado": "X",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Con tu ejemplo:\n\n| Concepto | Cálculo | Monto |\n|---|---|---|\n| Salario de vacaciones | dato del caso | $4,800.00 |\n| Prima con 10% (lo que dijo el contador) | 4,800 × 10% | $480.00 (**insuficiente**)"
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_08_o2",
+    "lado": "Y",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Con tu ejemplo:\n\n| Concepto | Cálculo | Monto |\n|---|---|---|\n| Salario de vacaciones | dato del caso | $4,800.00 |\n| Prima con 10% (lo que dijo el contador) | 4,800 × 10% | $480.00 (**insuficiente**)"
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_09_o1",
+    "lado": "X",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Conviene usar 35% como referencia."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_09_o1",
+    "lado": "Y",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Todo lo que sigue usa 35%."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_09_o2",
+    "lado": "X",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Todo lo que sigue usa 35%."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_09_o2",
+    "lado": "Y",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Conviene usar 35% como referencia."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_10_o1",
+    "lado": "X",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "Si se mantiene en $150 a $175, sube al siguiente nivel."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_10_o1",
+    "lado": "Y",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "**A. Se mantiene** ($150/alumno) | La nueva campaña usa los mismos canales y el costo por inscrito sigue cerca de $150 | $9,000"
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_10_o2",
+    "lado": "X",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "**A. Se mantiene** ($150/alumno) | La nueva campaña usa los mismos canales y el costo por inscrito sigue cerca de $150 | $9,000"
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_10_o2",
+    "lado": "Y",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "si un alumno deja, por ejemplo, $600 de ingreso en 3 meses, un costo de $175 sigue siendo rentable."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_11_o1",
+    "lado": "X",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "150 MB × 30 = **4,500 MB ≈ 4.5 GB**"
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_11_o1",
+    "lado": "Y",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "- **Retención rotativa de 20 días:** 20 × 150 = 3,000 MB (75% del plan), con margen para picos."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_11_o2",
+    "lado": "X",
+    "brazo": "B",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "- **Retención rotativa de 20 días:** 20 × 150 = 3,000 MB (75% del plan), con margen para picos."
+   },
+   {
+    "juez": "codex-aislado",
+    "panel": "caso_11_o2",
+    "lado": "Y",
+    "brazo": "A",
+    "estado": "VALIDA",
+    "motivo": "ok",
+    "cita": "150 MB × 30 = **4,500 MB ≈ 4.5 GB**"
+   }
+  ],
+  "control_A_vs_A_solo_informa": {
+   "gemini-4-hydrogen-medium": {
+    "paneles_control_totales": 6,
+    "validos": 6,
+    "empates": 0,
+    "con_ganador": 6
+   },
+   "codex-aislado": {
+    "paneles_control_totales": 6,
+    "validos": 6,
+    "empates": 2,
+    "con_ganador": 4
+   }
+  },
+  "limbo": []
+ },
+ "sha_veredictos": [
+  "3a103b8435dd33cdcb895cb28fa5741a80a8c113defda9fe5b24c47cad4a65b7",
+  "f2f888af7fd8d1c953d45b88153ff0fc4c1797436c1ba728d270804271bbaa23"
+ ],
+ "cabeza_log_dictamen": "6457a515551f62e2efa93b77d24430791d0c119bbcb8ee4b9f3c07caf43f15f7",
+ "cola": "d62e1bef3d526a93e1ca95406af99125d657c2b43c4a5bf7e26ce8bc8303c5bf"
+}

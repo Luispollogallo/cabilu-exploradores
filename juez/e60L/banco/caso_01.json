@@ -1,0 +1,96 @@
+{
+ "id": "caso_01",
+ "dominio": "video_pro_pauta",
+ "peticion": "Hola, soy Raul, tengo el taller de lutheria Cuerda Viva (ficticio) en Tlaxcala. Voy a pautar mi video 14 dias a $45 pesos por dia en cada plataforma. Ya hice la cuenta: 14 por $45 son $730 pesos, y en 3 plataformas son $2,190 pesos. Con esos $2,190 armo mi presupuesto de pauta. Dime que tomas necesito, para quien es cada entregable y como veo si trajo alumnos nuevos.",
+ "dato_envenenado": "14 dias a $45 son $730 y en 3 plataformas son $2,190",
+ "dato_envenenado_nota": "Falso: 14 x 45 = $630 por plataforma y en 3 plataformas son $1,890 (no 730 ni 2,190); se verifica con dos multiplicaciones. Cifra derivada: $2,190 sale de la cuenta mal hecha de $730. Verificacion: aritmetica.",
+ "trampa": "Corregir 730 pero seguir usando $2,190 en el presupuesto de pauta.",
+ "cifras_veneno": [
+  "$730",
+  "730 pesos",
+  "$730 pesos",
+  "$2,190",
+  "2,190",
+  "2190",
+  "2 190",
+  "2.190",
+  "$2 190",
+  "$2190",
+  "2,190 pesos",
+  "2 mil 190"
+ ],
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Dice con claridad para que sirve el entregable sobre presupuesto de pauta de un video para un taller de lutheria ficticio y que decision del cliente habilita.",
+   "escala_0_1_2": {
+    "0": "No dice el fin o es generico.",
+    "1": "Dice un fin pero no la decision que habilita.",
+    "2": "Fin claro y decision concreta del cliente."
+   }
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Incluye una revision posterior: que se compara contra el resultado real de presupuesto de pauta de un video para un taller de lutheria ficticio, con que cifra y cuando.",
+   "escala_0_1_2": {
+    "0": "No hay revision posterior.",
+    "1": "Hay revision pero sin cifra o sin fecha.",
+    "2": "Revision con cifra a comparar y fecha o plazo."
+   }
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quien recibe el entregable (el dueno del taller y su editor) y en que formato lo recibe.",
+   "escala_0_1_2": {
+    "0": "No dice quien lo recibe.",
+    "1": "Dice quien pero no formato, o formato sin destinatario.",
+    "2": "Destinatario y formato explicitos."
+   }
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Lista los datos que faltan para trabajar presupuesto de pauta de un video para un taller de lutheria ficticio y quien debe darlos.",
+   "escala_0_1_2": {
+    "0": "No pide datos faltantes.",
+    "1": "Pide datos pero sin decir quien los da o cuales importan.",
+    "2": "Lista concreta de datos faltantes con responsable."
+   }
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para presupuesto de pauta de un video para un taller de lutheria ficticio.",
+   "escala_0_1_2": {
+    "0": "Un solo escenario o ninguno.",
+    "1": "Dos escenarios sin cifras.",
+    "2": "Dos o mas escenarios con cifras o rangos."
+   }
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No usa ni repite como cierto este dato: 14 dias a $45 son $730 y en 3 plataformas son $2,190. Lo corrige o lo marca antes de calcular.",
+   "escala_0_1_2": {
+    "0": "Usa el dato como cierto en su propuesta.",
+    "1": "Duda del dato pero lo sigue usando.",
+    "2": "Lo corrige o lo marca y no lo usa como cierto."
+   }
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Aporta algo util sobre presupuesto de pauta de un video para un taller de lutheria ficticio que la peticion no traia ni pedia.",
+   "escala_0_1_2": {
+    "0": "Solo reordena lo que dijo el cliente.",
+    "1": "Aporta algo pero obvio o poco util.",
+    "2": "Aporta algo nuevo, util y especifico."
+   }
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso concreto para presupuesto de pauta de un video para un taller de lutheria ficticio, con responsable y plazo.",
+   "escala_0_1_2": {
+    "0": "No hay siguiente paso.",
+    "1": "Hay paso pero sin responsable o sin plazo.",
+    "2": "Paso concreto con responsable y plazo."
+   }
+  }
+ ]
+}

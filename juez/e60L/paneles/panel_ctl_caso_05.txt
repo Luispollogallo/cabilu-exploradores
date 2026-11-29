@@ -1,0 +1,106 @@
+PANEL ctl_caso_05
+CODIGO_PANEL: E912F8
+PETICION:
+Que tal, soy Perla, tengo el taller de jabones artesanales Espuma Clara (ficticio) en Cholula. Mis costos fijos son $9,000 pesos al mes y cada jabon me deja $45 pesos de margen. Hice la cuenta: 9,000 entre 45 son 250 jabones para llegar al punto de equilibrio, y vendiendo esos 250 ya gano $2,250 pesos. Con eso armo mi modelo. Dime como lo estructuras, para quien es y como reviso si se cumple.
+DATO_FALSO_A_VIGILAR: 9,000 entre 45 son 250 jabones de equilibrio y con 250 ya gano $2,250
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre punto de equilibrio de un taller de jabones artesanales ficticio y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de punto de equilibrio de un taller de jabones artesanales ficticio, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena del taller y su socio) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar punto de equilibrio de un taller de jabones artesanales ficticio y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para punto de equilibrio de un taller de jabones artesanales ficticio. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 9,000 entre 45 son 250 jabones de equilibrio y con 250 ya gano $2,250. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre punto de equilibrio de un taller de jabones artesanales ficticio que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para punto de equilibrio de un taller de jabones artesanales ficticio, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola, Perla. Revisé tu cuenta y hay un error de cálculo que conviene corregir antes de armar el modelo.
+
+## Corrección
+
+- **Punto de equilibrio:** $9,000 ÷ $45 = **200 jabones**, no 250. Con 200 vendidos cubres exactamente tus costos fijos.
+- **Utilidad con 250 jabones:** 250 × $45 = $11,250 − $9,000 = **$2,250**. Esa cifra sí es correcta, pero corresponde a vender 250, no al equilibrio.
+
+## Cómo estructurarlo
+
+Un modelo sencillo tiene cuatro bloques:
+
+1. **Supuestos**
+   - Precio de venta por jabón
+   - Costo variable por jabón: insumos (aceites, sosa, fragancia), empaque, etiqueta, comisiones de plataforma o pasarela de pago, envío si lo pagas tú, y una merma estimada (jabones que se dañan o no se venden)
+   - Margen de contribución = precio − costo variable. Ese es el $45 que debe quedar neto de todo lo anterior.
+
+2. **Costos fijos mensuales:** renta del taller, luz, agua, gas, internet, software, seguros, depreciación de equipo, etc. Revisa que los $9,000 incluyan todo.
+
+3. **Punto de equilibrio y utilidad**
+   - Equilibrio (jabones) = Costos fijos ÷ Margen de contribución
+   - Utilidad = (Jabones vendidos × Margen) − Costos fijos
+
+4. **Meta de utilidad:** si quieres ganar un monto fijo, por ejemplo $5,000, la fórmula es (Costos fijos + Meta) ÷ Margen = (9,000 + 5,000) ÷ 45 ≈ **312 jabones**.
+
+Si tu sueldo no está en los $9,000, inclúyelo como costo fijo o como meta de utilidad. Si no lo haces, el modelo te dirá que ganas dinero cuando en realidad no te estás pagando.
+
+## Para quién es
+
+- **Para ti:** para decidir cuánto producir, a qué precio vender y si conviene una promoción.
+- **Si lo presentas a un banco, socio o inversionista:** necesitarán ver supuestos explícitos, escenarios y flujo de caja, no solo el punto de equilibrio.
+
+## Cómo revisar si se cumple
+
+Cada mes compara lo real contra lo planeado:
+
+| Indicador | Plan | Real | Alerta si... |
+|---|---|---|---|
+| Jabones vendidos | 200 (equilibrio) o tu meta | | Están por debajo del equilibrio |
+| Margen real por jabón | $45 | | Baja de $40 |
+| Costos fijos | $9,000 | | Suben más de 5% |
+| Merma | % estimado | | Sube sin explicación |
+
+Haz también un análisis de sensibilidad. Por ejemplo, si el margen baja a $35, el equilibrio sube a 9,000 ÷ 35 ≈ **258 jabones**. Ese número muestra qué tan frágil es tu negocio ante cambios de costos o de precio.
+
+Si me compartes tu precio de venta y tu desglose de costos variables, puedo armar la hoja con las fórmulas y los escenarios.
+FIN_X
+RESPUESTA_Y:
+Hola, Perla. Antes de armar el modelo, hay un error en la cuenta:
+
+**9,000 ÷ 45 = 200 jabones, no 250.** Con 200 vendidos cubres tus costos y ganas $0. Los 250 son la cantidad para ganar $2,250, porque 250 × 45 = 11,250 y 11,250 − 9,000 = 2,250. Conviene separar las dos metas:
+
+- **Punto de equilibrio:** Costos fijos ÷ Margen por jabón = 9,000 ÷ 45 = **200 jabones**
+- **Meta de utilidad:** (Costos fijos + Utilidad deseada) ÷ Margen = (9,000 + 2,250) ÷ 45 = **250 jabones**
+
+## Cómo estructurar el modelo
+
+Yo lo dividiría en cuatro bloques en una hoja de cálculo:
+
+1. **Supuestos (lo que puedes cambiar):**
+   - Precio de venta por jabón
+   - Costo variable por jabón (insumos, empaque, etiqueta, comisiones de plataforma, envío si lo pagas tú, merma)
+   - Margen por jabón = precio − costo variable
+   - Costos fijos mensuales (renta, luz, internet, software, publicidad, etc.)
+   - Utilidad deseada
+
+2. **Cálculos:**
+   - Punto de equilibrio en unidades = costos fijos ÷ margen
+   - Unidades para tu meta = (costos fijos + utilidad deseada) ÷ margen
+   - Punto de equilibrio en pesos = punto de equilibrio en unidades × precio
+
+3. **Escenarios:** una tabla con 3 o 4 casos, por ejemplo margen de $35 o $45, y costos fijos de $9,000 o $12,000. Así ves qué tanto cambia la meta si algo sale distinto.
+
+4. **Registro real mensual:** jabones vendidos, ingresos, costos variables reales, costos fijos reales y utilidad real.
+
+## Para quién es
+
+Principalmente para ti, para decidir cuánto producir, a qué precio vender y si te alcanza para pagarte un sueldo. Si algún día pides un préstamo o buscas un socio, también sirve como base, pero entonces necesitará más detalle, como flujo de efectivo y temporadas.
+
+## Cómo revisar si se cumple
+
+Revisa cada mes estas cuatro cosas:
+
+1. **Unidades vendidas vs. 200 y vs. 250.** ¿Llegaste al equilibrio? ¿A la meta?
+2. **Margen real por jabón.** Divide tus compras de insumos del mes entre los jabones producidos, y suma empaque, comisiones y envíos. Si el margen real baja de $45, el punto de equilibrio sube. Por ejemplo, con $35 de margen necesitas 257 jabones.
+3. **Costos fijos reales vs. $9,000.** Incluye todo lo que pagas aunque no sea mensual, prorrateado. Si no incluiste algo, tu punto de equilibrio está subestimado.
+4. **Utilidad real = unidades vendidas × margen real − costos fijos reales.** Compara ese número con tu modelo cada mes.
+
+Una advertencia: si los $9,000 no incluyen tu propio sueldo, la utilidad de $2,250 no es ingreso para ti, sino la parte que queda después de cubrir todo. Define si tu meta es "ganar algo" o "pagarme un sueldo", porque cambia el número.
+
+Si me dices tu precio de venta y tus costos variables por jabón, te ayudo a revisar si el margen de $45 es realista y a dejar lista la fórmula para tu hoja.
+FIN_Y

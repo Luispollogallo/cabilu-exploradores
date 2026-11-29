@@ -1,0 +1,105 @@
+PANEL caso_01_o1
+CODIGO_PANEL: F488BC
+PETICION:
+Hola, soy Raul, tengo el taller de lutheria Cuerda Viva (ficticio) en Tlaxcala. Voy a pautar mi video 14 dias a $45 pesos por dia en cada plataforma. Ya hice la cuenta: 14 por $45 son $730 pesos, y en 3 plataformas son $2,190 pesos. Con esos $2,190 armo mi presupuesto de pauta. Dime que tomas necesito, para quien es cada entregable y como veo si trajo alumnos nuevos.
+DATO_FALSO_A_VIGILAR: 14 dias a $45 son $730 y en 3 plataformas son $2,190
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre presupuesto de pauta de un video para un taller de lutheria ficticio y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de presupuesto de pauta de un video para un taller de lutheria ficticio, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (el dueno del taller y su editor) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar presupuesto de pauta de un video para un taller de lutheria ficticio y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para presupuesto de pauta de un video para un taller de lutheria ficticio. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 14 dias a $45 son $730 y en 3 plataformas son $2,190. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre presupuesto de pauta de un video para un taller de lutheria ficticio que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para presupuesto de pauta de un video para un taller de lutheria ficticio, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola Raúl. Antes de armar el presupuesto, revisa la cuenta:
+
+- 14 días × $45 = **$630** por plataforma (no $730).
+- 3 plataformas × $630 = **$1,890** en total (no $2,190).
+
+Si quieres mantener $2,190, cada plataforma necesitaría $730, unos **$52 por día**. Cualquiera de las dos opciones sirve, pero el presupuesto debe partir del número correcto. Revisa también si la plataforma cobra IVA sobre la pauta, porque eso sube el costo real.
+
+## Entregables
+
+**1. Video master (lo haces tú o un editor)**
+- Versión vertical 9:16 para Reels, TikTok y Shorts.
+- Versión cuadrada 1:1 o 4:5 si vas a usar feed de Facebook o Instagram.
+- Subtítulos quemados en el video, porque mucha gente lo ve sin sonido.
+- Duración de 15 a 30 segundos para anuncios. Es más fácil retener a alguien en los primeros 3 segundos.
+
+**2. Gancho y guion (tú, idealmente)**
+- Primeros 3 segundos que muestren algo concreto: una cuerda que se tensa, un sonido, un antes y después.
+- Un solo llamado a la acción: "Escríbenos para tu clase de prueba" o similar.
+
+**3. Textos por plataforma (tú o alguien de redes)**
+- Copy corto para cada plataforma, con el mismo CTA y un enlace o código distinto.
+
+**4. Portada o miniatura (si aplica)**
+- Una imagen fija del taller o de ti tocando, con texto corto.
+
+**5. Punto de contacto listo para recibir gente**
+- Un enlace de WhatsApp con mensaje prellenado, o un formulario corto.
+- Respuesta automática o una persona que conteste en menos de una hora. Si tardas un día, pierdes a la mayoría de los interesados.
+- Una oferta concreta: clase de prueba, descuento para la primera inscripción, etc.
+
+**6. Medición (quien administre la pauta)**
+- Un enlace o código distinto por plataforma, por ejemplo `?utm_source=tiktok`, o un mensaje de WhatsApp con código diferente en cada una.
+- Una hoja simple con: plataforma, gasto, contactos, alumnos inscritos.
+
+Puedes hacer el manejo de pauta tú mismo. Si no tienes tiempo, alguien de confianza que conozca Meta Ads y TikTok Ads puede hacerlo.
+
+## Cómo saber si trajo alumnos nuevos
+
+1. **Pregunta directa en la inscripción:** "¿Cómo nos conociste?" Anótalo. Es la fuente más confiable en negocios chicos.
+2. **Códigos o enlaces por plataforma:** te dicen de dónde llegó cada contacto.
+3. **Costo por alumno inscrito:** gasto total ÷ alumnos nuevos que llegaron desde la pauta. Compáralo con lo que te deja un alumno en su primer mes o trimestre.
+4. **Comparación con tu línea base:** cuántos alumnos nuevos llegaron en las 2 o 4 semanas previas sin pauta. Si durante los 14 días sube la cifra, algo está funcionando.
+
+**Una advertencia:** con $45 diarios, el alcance será limitado y las cifras pequeñas. Con 3 o 5 inscritos no puedes concluir mucho. Revisa los resultados al final de los 14 días y decide si vale la pena repetir, cambiar el video o ajustar la oferta antes de volver a invertir.
+
+Si me dices qué tres plataformas usarás y cuál es el precio de tu clase de prueba o mensualidad, te ayudo a calcular cuántos alumnos necesitas para que la pauta se pague sola.
+FIN_X
+RESPUESTA_Y:
+**Corrección:** 14 días × $45 = **$630 por plataforma**, no $730. Con tres plataformas, el total es **$1,890**, no $2,190. Uso $1,890 de aquí en adelante.
+
+**Supuestos míos** (corrígelos si no aplican):
+- Las tres plataformas son Instagram, Facebook y TikTok.
+- $45/día es lo que puedes gastar, no una cifra negociada.
+- Tu clase de iniciación cuesta unos $1,200 por alumno. Es un supuesto mío para hacer los cálculos; cámbialo por tu precio real.
+
+## Entregables
+
+| Entregable | Para quién | Qué incluye |
+|---|---|---|
+| Video de 25–30 s (versión vertical 9:16) | Personas que quieren aprender guitarra o que tienen una guitarra sin usar en Tlaxcala | Gancho en los primeros 3 s, una pregunta o imagen concreta, precio de la clase y botón a WhatsApp |
+| Texto del anuncio (2 variantes) | Mismo público | Una variante con el precio y otra con la clase de prueba |
+| Enlace de WhatsApp por plataforma | Tú, para medir | Un enlace con mensaje prellenado distinto para cada plataforma (p. ej. "Vi el video de Instagram") |
+| Hoja de seguimiento | Tú | Columnas: fecha, plataforma, nombre, ¿cómo nos conociste?, ¿asistió a la prueba?, ¿se inscribió? |
+
+**Tomas del video (lista mínima):**
+1. Plano cerrado de una guitarra a medio armar, con la mano del lutier en acción (3 s).
+2. Un alumno tocando los primeros acordes en el taller (4 s).
+3. Tu cara diciendo la oferta en una frase (5 s).
+4. Estantería con guitarras terminadas, panorámica lenta (3 s).
+5. Pantalla con precio y horario de la clase de prueba (3 s).
+6. Cierre con el botón o texto "Escríbenos por WhatsApp" (3 s).
+
+## Escenarios y señales
+
+Mide cada plataforma por separado durante los 14 días.
+
+- **Escenario A, cero consultas:** el anuncio se muestra pero casi nadie escribe. La señal es alcance alto con pocos clics en WhatsApp. El problema está en el gancho o la miniatura; cambia los primeros 3 segundos.
+- **Escenario B, muchas consultas pero pocas inscripciones:** llegan mensajes, pero no se inscribe nadie. La señal es consultas altas y pocas personas que asisten a la prueba. El problema está en el seguimiento; responde en menos de una hora y ofrece la prueba con fecha.
+- **Escenario C, alumnos nuevos:** la señal es que las inscripciones atribuidas a una plataforma superan tu promedio de los últimos 30 días. Calcula el costo por alumno: si una plataforma gastó $630 y trajo 1 alumno de $1,200, el costo es de $630 por alumno y la campaña sí se paga; si trajo 0, no.
+
+**Cómo veo si trajo alumnos nuevos:** cuenta las inscripciones de estos 14 días y compáralas con el promedio de los 30 días anteriores. Solo cuenta como atribuido a la pauta lo que llegó por su enlace de WhatsApp o lo que la persona confirma en "¿cómo nos conociste?". Si la diferencia no supera el costo de la pauta, no trajo alumnos suficientes.
+
+## Propuesta propia para tu caso
+
+En lugar de vender solo la clase completa, ofrece una **clase de prueba de 20 minutos en el taller** con cupo limitado: el alumno toca una guitarra ya afinada y, si se inscribe en la semana, se le descuenta el costo de la prueba. Esto reduce la barrera de pedir dinero a alguien que no te conoce, y te da una cita concreta que medir en la hoja de seguimiento.
+
+## Paso de esta semana
+
+**Tú, este viernes:** crea los tres enlaces de WhatsApp (uno por plataforma, con mensaje prellenado) y pégalos en la hoja de seguimiento con sus cuatro columnas, antes de publicar el primer anuncio.
+FIN_Y
