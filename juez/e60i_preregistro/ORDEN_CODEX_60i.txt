@@ -1,0 +1,41 @@
+ORDEN_CODEX_60i (I1, R47). Para Codex, en la Mac de Luis. Corre TODO el examen 60i, una sola vez. No interpretes, no arregles, no repitas. Si un paso falla: PARA, deja el ACUSE con lo que paso y NO reintentes.
+PROHIBIDO: tocar ~/.codex, ~/.claude, ~/.gemini (solo se LEE el auth de ~/.codex y lo hace el script en un temporal), editar el banco, la skill o los scripts, leer los casos del banco.
+
+0. PRECONDICIONES (si falta una, PARA)
+- Existe en el repo PREREGISTRO_60i con sha del banco y sha de examen_60i.sh LLENOS y subido ANTES de ahora.
+- Carpeta de trabajo: W=$HOME/CABILU_WORKSPACE/e60i (nueva, ya preparada por Claude con los archivos de entrada: correr_60b.py, paquete_codex.py, graduador_lote_v4.py, examen_60i.sh, SKILL_v1.1.txt, banco_60i/; NO la crees de nuevo: si NO existe, PARA). Si existe, PARA.
+
+1. VERIFICAR SHAS (comparar con el PREREGISTRO_60i subido; cualquier diferencia = PARA)
+  cd "$W"
+  bash examen_60i.sh sha correr_60b.py paquete_codex.py graduador_lote_v4.py examen_60i.sh SKILL_v1.1.txt
+  esperados: correr_60b.py c701a35d4b29ba479554ec6f47ca33bbc0449693a1f0fd213bf14c5210e18786 | paquete_codex.py 7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8 | graduador_lote_v4.py cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f | skill 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7 | examen_60i.sh = el del preregistro.
+  Banco: python3 -c "import correr_60b as c;print(c.sha_banco('banco_60i'))" debe dar el sha de banco_60i del preregistro.
+
+2. CORRER (sujeto = Codex aislado)
+  python3 correr_60b.py correr --banco banco_60i --sha-banco <SHA_BANCO> --skill-cero SKILL_v1.1.txt --modelo-cmd "bash $W/examen_60i.sh modelo" --familia-modelo openai --salida "$W/examen" > "$W/correr.out" 2> "$W/correr.err"; echo $? > "$W/correr.rc"
+  (el script `modelo` usa un CODEX_HOME temporal solo con auth.json + config, carpeta vacia, read-only, ephemeral, y vacia el temporal al terminar). Si rc != 0 o aparece examen/ABORTA.json: PARA y deja ACUSE.
+
+3. TANDAS DE 8 PANELES
+  bash examen_60i.sh tandas "$W/examen"      # crea examen/jueces/tanda_1..3.txt (solo con revisor/)
+
+4. JUEZ GEMINI (familia google)
+  Para i en 1 2 3: timeout 1200 $HOME/.gemini/bin/agy -p "$(cat $W/examen/jueces/tanda_$i.txt)" --model "Gemini 4 Hydrogen (Medium)" --sandbox --output-format json < /dev/null > $W/examen/jueces/S_google_$i.txt 2>/dev/null
+  bash examen_60i.sh armar "$W/examen" gemini-agy-sandbox google google
+
+5. JUEZ CLAUDE HAIKU AISLADO (familia anthropic)
+  Para i en 1 2 3, desde una carpeta vacia:
+    E=$(mktemp -d); (cd "$E" && claude -p --model haiku --tools "" --setting-sources "" --no-session-persistence --disable-slash-commands --output-format text < "$W/examen/jueces/tanda_$i.txt") > "$W/examen/jueces/S_anthropic_$i.txt"
+  bash examen_60i.sh armar "$W/examen" claude-haiku-aislado anthropic anthropic
+  Si `armar` reporta faltan o sha_mal: NO corrijas ni repitas. Deja ACUSE; esos casos saldran SIN_DATOS en el dictamen.
+
+6. DICTAMINAR
+  python3 correr_60b.py dictaminar --salida "$W/examen" --veredictos "$W/examen/veredicto_google.json" "$W/examen/veredicto_anthropic.json" --dictamen "$W/examen/dictamen_60i.json"
+
+7. ACUSE ($W/ACUSE.txt)
+  Para cada comando de los pasos 1 a 6: el comando literal, su rc, y los sha256 de: correr_60b.py, paquete_codex.py, graduador_lote_v4.py, examen_60i.sh, skill, banco (sha_banco), veredicto_google.json, veredicto_anthropic.json, dictamen_60i.json, y la cabeza del log. Anota fecha/hora de cada paso. Antes de terminar: confirma con `ls -la --time=ctime ~/.codex ~/.claude ~/.gemini` que no creaste ni editaste archivos tuyos (solo tu uso normal de login).
+  Publica $W/examen (revisor, jueces, privado, dictamen) + ACUSE.txt en el repo. No escribas "PASA": el dictamen lo emite el corredor; la condicion 4 es de GrokBot.
+
+NO VERIFICADO (mio): agy --sandbox exacto; el flag --output-format text de claude en tu version; que --setting-sources "" bloquee CLAUDE.md global (si el canario o el veredicto muestran firma de instrucciones globales, anotalo en el ACUSE, no repitas). Pruebe el pipeline con un codex falso y jueces simulados: corre de punta a punta (tandas, armar, dictaminar). Eso NO prueba a los modelos reales.
+
+EN CASTELLANO
+Codex hace todo: revisa huellas, responde el examen aislado, arma las tandas, pasa Gemini y Claude Haiku, dictamina y deja un acuse. Si algo falla, para y lo dice; no repite.
