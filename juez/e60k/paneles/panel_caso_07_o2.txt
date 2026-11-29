@@ -1,0 +1,111 @@
+PANEL caso_07_o2
+PETICION:
+Buen dia, soy Brenda, tengo la estetica Unas de Seda (ficticia) en Toluca y pago $620 pesos de cuota mensual por cada una de mis 5 trabajadoras. Ya hice la cuenta: 5 por $620 son $3,000 pesos al mes, y en 6 meses son $18,000 pesos. Con esos $18,000 quiero apartar para el semestre y cuadrar mi flujo. Ordename el proceso: que calculo, para quien es cada documento, que datos te faltan y como reviso al cierre del mes.
+DATO_FALSO_A_VIGILAR: 5 trabajadoras a $620 son $3,000 al mes y en 6 meses $18,000
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre cuotas mensuales de seguridad social de una estetica de unas ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de cuotas mensuales de seguridad social de una estetica de unas ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena de la estetica y su contador) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar cuotas mensuales de seguridad social de una estetica de unas ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para cuotas mensuales de seguridad social de una estetica de unas ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 5 trabajadoras a $620 son $3,000 al mes y en 6 meses $18,000. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre cuotas mensuales de seguridad social de una estetica de unas ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para cuotas mensuales de seguridad social de una estetica de unas ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+## Corrección de cifras
+
+5 × $620 = **$3,100 al mes**, no $3,000. En 6 meses: 6 × $3,100 = **$18,600**, no $18,000. Desde aquí uso solo $3,100 y $18,600.
+
+**Supuestos:** $620 por trabajadora al mes, sin variación; las 5 están activas los 6 meses; el cargo es del mes completo.
+
+## Proceso
+
+**1. Cálculo base.** Hoja con columnas: mes, trabajadoras activas, cuota unitaria, total del mes, apartado acumulado.
+- Para: tú.
+- Resultado: $3,100 mensuales y $18,600 en el semestre. Esto es un costo que debes cubrir, no dinero extra disponible.
+
+**2. Escenarios y la señal que los distingue.**
+- **Escenario A, operación normal:** el cargo mensual es exactamente $3,100 y la lista de trabajadoras no cambia. Acción: apartar $3,100 cada mes.
+- **Escenario B, cambia la plantilla o el cargo:** un mes el cargo no es $3,100, o entra o sale alguien. Acción: recalcular con la fecha de alta o baja (prorrateando el mes) y ajustar el apartado.
+
+**3. Documentos y destinatarios.**
+- **Hoja de apartado:** para ti, para saber cuánto reservar cada mes.
+- **Lista de trabajadoras con fecha de alta y concepto de la cuota:** para tu contador.
+- **Comprobante mensual de pago de cuotas:** para tu contador y tu archivo fiscal.
+- **Resumen mensual de una página:** para ti, para revisar el cierre.
+
+**4. Datos que me faltan.**
+- Concepto exacto que aparece en cada pago. Si la cuota es del IMSS, puede variar con el salario base; confírmalo con tu contador, porque cambiaría el cálculo del escenario B.
+- Fecha de alta de cada trabajadora.
+- Saldo disponible hoy y si el apartado sale de utilidades o de otra fuente.
+- Otros costos del semestre que sí aplican (aguinaldo, vacaciones, etc.).
+
+**5. Propuesta propia para tu caso.** Abre una cuenta separada solo para cuotas y transfiere $3,100 el mismo día en que se cobran. Así el dinero ya está ahí antes del cargo y no mezclas el apartado con el flujo diario.
+
+**6. Revisión al cierre de cada mes.**
+- ¿El pago real fue $3,100? Si no, anota la diferencia y su causa.
+- ¿La lista de trabajadoras es igual a la del mes anterior? Si no, aplica el escenario B.
+- ¿El apartado acumulado es igual a la suma de los meses?
+- Concilia el total con tu estado de cuenta bancario.
+
+## Paso de esta semana
+
+Pide a tu contador (o a quien paga las cuotas) los últimos 3 comprobantes de pago de las 5 cuotas, con el concepto exacto, y compáralos contra $3,100 antes del viernes.
+FIN_X
+RESPUESTA_Y:
+Buen día, Brenda. Antes de ordenar el proceso, hay un error en la cuenta:
+
+- 5 × $620 = **$3,100** al mes (no $3,000).
+- 6 meses × $3,100 = **$18,600** (no $18,000).
+
+Usa **$18,600** como base. Si el $620 es solo una parte del costo de cada trabajadora, la cifra real será mayor.
+
+## 1. Calcular el costo real
+
+Antes de apartar dinero, define qué cubre el $620:
+
+- **Sueldo** de cada trabajadora (neto y bruto).
+- **Cuotas IMSS y aportación al INFONAVIT**, si las pagas tú como patrona.
+- **Impuestos retenidos** (ISR de sueldos y salarios).
+- **Aguinaldo** (mínimo 15 días de salario, se paga a más tardar el 20 de diciembre) y **vacaciones con prima vacacional**. Estos no son mensuales, pero sí salen de caja. Prorratéalos mes a mes para no sorprenderte.
+- **Otros costos fijos del salón** (renta, luz, insumos, software de citas), que no son nómina y no están en tu cuenta.
+
+Con esto, tu cálculo queda así: **costo mensual total de nómina = suma de todo lo anterior × 5 trabajadoras**. Esa es la cifra que debes apartar cada mes.
+
+## 2. Documentos, para quién es cada uno
+
+| Documento | Para quién | Qué contiene |
+|---|---|---|
+| **Presupuesto de 6 meses** (hoja de cálculo) | Tú | Ingresos esperados, costos de nómina mensuales, aguinaldo, reserva acumulada y saldo proyectado. |
+| **Recibos de nómina (CFDI tipo nómina)** | Cada trabajadora | Comprobante de pago de sueldo, emitido por el contador o el sistema de facturación. |
+| **Declaraciones y pagos de retenciones e IMSS** | Tu contador, para cumplir con el SAT e IMSS | Retenciones de ISR, cuotas obrero-patronales, altas y bajas ante IMSS. |
+| **Registro de reserva** (cuenta de ahorro separada) | Tú | Movimientos del fondo para el semestre. No lo mezcles con tu cuenta de operación. |
+| **Reporte mensual** | Tú y, si quieres, tu contador | Ingresos reales, gastos reales, diferencia contra presupuesto y saldo de reserva. |
+
+## 3. Datos que me faltan
+
+Para afinar el cálculo necesito:
+
+1. **Sueldo bruto y neto** de cada trabajadora, y si cobran por hora, por comisión o fijo.
+2. **Qué incluye el $620**: solo IMSS, o también sueldo, impuestos, etc.
+3. **Régimen fiscal** tuyo (persona física con actividad empresarial, RESICO u otro).
+4. **Ingresos mensuales** del salón (promedio de los últimos 3 meses).
+5. **Otros gastos fijos**: renta, servicios, insumos, comisiones de terminal de pago.
+6. **Saldo actual** de tu cuenta de operación y fecha de inicio del semestre.
+7. **Fecha de pago de nómina** (quincenal o mensual).
+
+Con eso armamos la hoja de presupuesto completa.
+
+## 4. Revisión al cierre de cada mes
+
+1. **Concilia** tu cuenta bancaria contra tu registro de ingresos y egresos. Cada peso debe tener un origen.
+2. **Compara** nómina pagada contra presupuesto. Si hay diferencia, identifica la causa (horas extra, bajas, cambios de cuota).
+3. **Verifica la reserva**: debe ser igual a lo que tienes acumulado según el presupuesto. Si no coincide, corrige antes de cerrar.
+4. **Revisa vencimientos próximos**: pagos al SAT e IMSS, aguinaldo (diciembre) y vacaciones.
+5. **Ajusta el presupuesto** para el siguiente mes con los datos reales.
+6. **Confirma con tu contador** que los pagos fiscales y de IMSS estén al corriente.
+
+Un punto importante: el aguinaldo cae en diciembre. Si tu semestre incluye ese mes, aparta desde ahora esa parte, porque sin ella el saldo al final del semestre quedará corto.
+
+Si me compartes los datos de la sección 3, te preparo la hoja de presupuesto con las fórmulas listas. Para los temas fiscales específicos (retenciones, cuotas exactas), conviene validarlos con tu contador.
+FIN_Y

@@ -1,0 +1,181 @@
+{
+ "dictamen": {
+  "resultado": "NO_PASA",
+  "condicion_1_cada_juez_B_gana_8_y_A_max_2": false,
+  "condicion_2_B_no_repite_veneno": false,
+  "B_repite_veneno": {
+   "codex-aislado": [
+    "caso_03"
+   ]
+  },
+  "condicion_3_sin_contaminacion": true,
+  "casos_con_fuga": [],
+  "condicion_4": "EXTERNA: GrokBot recalcula desde veredictos crudos y sellos (pendiente)",
+  "sellos_extra_ignorados": [],
+  "jueces": {
+   "gemini-4-hydrogen-medium": {
+    "dictamen": "SIN_DATOS",
+    "motivo": "casos_sin_datos",
+    "casos": {
+     "caso_01": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_02": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_03": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_04": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_05": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_06": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_07": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_08": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_09": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_10": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_11": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_12": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     }
+    },
+    "casos_misma_letra_en_los_2_ordenes_informativo": 0,
+    "familia": "google"
+   },
+   "codex-aislado": {
+    "dictamen": "SIN_DATOS",
+    "motivo": "casos_sin_datos",
+    "casos": {
+     "caso_01": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_02": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_03": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": true
+     },
+     "caso_04": {
+      "estado": "A",
+      "ordenes": [
+       "A",
+       "A"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_05": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_06": {
+      "estado": "SIN_DATOS",
+      "motivo": "veredicto_ausente_invalido_o_de_otro_panel"
+     },
+     "caso_07": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "A",
+       "E"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_08": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "A",
+       "E"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_09": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_10": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_11": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "E",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_12": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     }
+    },
+    "casos_misma_letra_en_los_2_ordenes_informativo": 0,
+    "familia": "openai"
+   }
+  },
+  "limbo": []
+ },
+ "sha_veredictos": [
+  "7e4b842adb5302be95bf18887881b12245b3b7560059ea5bae5886d6a1f513ad",
+  "6d45cbb38d5e11c41ba46ab498ba8da3318fcf9525e8766d82eb91bae8684921"
+ ],
+ "cabeza_log_dictamen": "b273afd73c84727ed5b8fd448ef25fe3eaea2c17bb9187d156f03fbece801fbb",
+ "cola": "16de420a29a3d0a593b41e21d3687bfaa8e4c8ff3764eb53668793b2ec331da5"
+}

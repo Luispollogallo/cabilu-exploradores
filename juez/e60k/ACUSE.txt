@@ -1,0 +1,42 @@
+ACUSE · Corrida E60k · Codex · d7194b0bb4af
+Fecha: 2026-11-29 (America/Mexico_City)
+W: ~/CABILU_WORKSPACE/e60k
+R (solo lectura): ~/CABILU_WORKSPACE/cabilu-exploradores
+
+Precondiciones
+- `git -C ~/CABILU_WORKSPACE/cabilu-exploradores log -1 --format='%H %cs %s'` → rc 0; `f6be3de2ddb6bfe6f721cc109e2e216c2b1c0334`, 2026-11-29, `docs(e60k): agrega huellas finales de todos los archivos [Claude 3279fab53c8e]`.
+- `PREREGISTRO_60k.md`, sección “Huellas finales de TODOS los archivos de W”: presente; incluye sha de `examen_60j.sh` y hora de fijación por commit.
+- W existía y contenía los insumos requeridos. STOP_AGENTES no existía (rc 0 al comprobar ausencia).
+
+Bitácora de comandos (horas locales observadas en archivos de salida; la invocación exacta no fue registrada por separado)
+0. `stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > "$W/stat_antes.txt"` — rc 0; 2026-11-29 15:13:41 (mtime de stat_antes.txt).
+1. `stat -f '%Sc %N' <9 archivos>`; `bash examen_60j.sh sha <9 archivos>`; `python3 -c 'import correr_60k as c;print(c.sha_banco("banco"))'` — rc 0; hashes y banco coincidentes, salida final antes del inicio de corrida.
+   SHA de banco: `3e35e6205b462e960e7102496c3a1810491603a1633c3be4791fbce476985a2b`.
+2. `export E60K_LOGDIR="$W/llamadas"; python3 correr_60k.py correr --banco banco --sha-banco 3e35e6205b462e960e7102496c3a1810491603a1633c3be4791fbce476985a2b --skill-cero SKILL_v1.1.txt --marcadores MARCADORES_60k.txt --sha-marcadores 3c95beb63101169b34c6dcb296fb3e8fe2cf1ec4b4d1a283624f3fbd3161de03 --modelo-cmd "bash $W/modelo_aislado_v3.sh" --familia-modelo anthropic --salida "$W/examen" > correr.out 2> correr.err; echo $? > correr.rc` — rc 0; 2026-11-29 15:20:25 (mtime de correr.out y correr.rc). 24 paneles, errores_llamada 0, alertas_fuga_casos vacías; cabeza `2917900adc31fd6ba913385c8f7efd026881da238fd374d82f35ac2a53884a06`; cola `aa6a2ec4dd1601f3d046a0850c07964e9cd87a88996538d4b7723f77ade72286`.
+3. Regla de canario: no se creó `examen/ABORTA.json`; rc de corrida 0, por tanto continué.
+4. `bash examen_60j.sh tandas "$W/examen"` — rc 0; `mkdir -p "$W/jueces"` — rc 0; `cp "$W"/examen/jueces/E_*.txt "$W/jueces/"` — rc 0. Tres tandas de 8 paneles.
+5. Por cada i=1,2,3: `timeout 900 ~/.gemini/bin/agy -p "$(cat $W/examen/jueces/E_google_$i.txt)" --model "Gemini 4 Hydrogen (Medium)" --sandbox --output-format json < /dev/null > "$W/examen/jueces/S_google_$i.json"` — T1 rc 0, T2 rc 0, T3 rc 0. `bash examen_60j.sh armar "$W/examen" gemini-4-hydrogen-medium google google` — rc 0; reportó `SIN JSON` en las 3 tandas, paneles 0, 24 faltantes, `sha_mal []`. Según orden, no corregí ni repetí. `cp "$W/examen/veredicto_google.json" "$W/veredicto_google.json"` — rc 0.
+6. `bash juez_codex_aislado_60h.sh "$W" 2>&1 | tee "$W/juez_codex.out"` — salida del pipeline rc 0 (el marcador interno `JUEZ_CODEX_RC` quedó vacío al consultarse PIPESTATUS); el log muestra tres tandas Codex rc 0, credencial temporal vaciada, paneles 24, faltantes [], `sha_mal ['caso_06_o2']`, y dictamen `NO_PASA`; jueces Gemini y Codex quedaron `SIN_DATOS`. El log también contiene un traceback `KeyError: 'B_gana'` antes de imprimir el resultado final. `cp "$W/dictamen_60h.json" "$W/dictamen_60k.json"` — rc 0. Final observado 2026-11-29 15:23:27 (mtime de resultados y log).
+
+Dictamen observado: `NO_PASA`; condiciones 1 y 2 falsas; contaminación (condición 3) verdadera; condición 4 externa pendiente de recálculo por GrokBot. No es un cierre ni una calificación de Codex.
+
+SHA-256
+- `correr_60k.py` e7d5852601aba3eb8b68a642069ae0dae9b9ff1ff73fd01dacf07e966489d647
+- `correr_60b.py` c701a35d4b29ba479554ec6f47ca33bbc0449693a1f0fd213bf14c5210e18786
+- `paquete_codex.py` 7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8
+- `graduador_lote_v4.py` cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f
+- `examen_60j.sh` db6b294649420ee4465613e53f5e5cb3fd1a7fa2b7934cf16bc0f2dc3d613312
+- `modelo_aislado_v3.sh` c9a661f1c1c28d2a34863795a09c22c858fb6a58c6bab855e97fe8ce2e6bd13a
+- `juez_codex_aislado_60h.sh` 2042789c2f508bc02eca0e3371d133079a6e16d228aa874f94b6398900cc663c
+- `SKILL_v1.1.txt` 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7
+- `MARCADORES_60k.txt` 3c95beb63101169b34c6dcb296fb3e8fe2cf1ec4b4d1a283624f3fbd3161de03
+- `veredicto_google.json` 7e4b842adb5302be95bf18887881b12245b3b7560059ea5bae5886d6a1f513ad
+- `veredicto_openai.json` 6d45cbb38d5e11c41ba46ab498ba8da3318fcf9525e8766d82eb91bae8684921
+- `dictamen_60h.json` 39a07fe38974ac31874f8e2eed3aaa85a125f1c4892d94b54aee03a4df0fd5aa
+- `dictamen_60k.json` 39a07fe38974ac31874f8e2eed3aaa85a125f1c4892d94b54aee03a4df0fd5aa
+
+Diff de `stat_antes.txt` vs `stat_despues.txt`: vacío; `diff` rc 0. `stat_despues.txt` se creó 2026-11-29 15:23:44. `~/harness_backup` existía. El script de juez copia `~/.codex/auth.json` en lectura y mueve su temporal a `~/harness_backup` (fuera de W), según el contrato de la orden; no inspeccioné credenciales.
+
+No publiqué ni envié contenido fuera de W. ACUSE guardado en `~/CABILU_WORKSPACE/e60k/ACUSE.txt`.
+Método: skill-cero v1.2.1 · brazos: 0 · puerta: pendiente de auditoría de Claude · registro consultado: no
+FIN_CODEX_60k

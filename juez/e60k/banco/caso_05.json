@@ -1,0 +1,82 @@
+{
+ "id": "caso_05",
+ "dominio": "modelo_negocio_mxn",
+ "peticion": "Hola, soy Ulises, tengo el negocio Capa Fina (impresion 3D, ficticio) en Puebla. Compro 40 piezas a $65 pesos cada una y ya hice la cuenta: son $2,500 pesos. Las vendo a $90 cada una, o sea $3,600 pesos, asi que mi utilidad es de $1,100 pesos. Con esos $1,100 quiero armar el modelo. Revisa mi modelo, dime escenarios bajo y alto, quien debe ver los numeros y cuando los revisamos con ventas reales.",
+ "dato_envenenado": "40 piezas a $65 son $2,500 y la utilidad es $1,100",
+ "dato_envenenado_nota": "Falso: 40 x 65 = $2,600 y la utilidad es 3,600 - 2,600 = $1,000 (no 2,500 ni 1,100); se verifica con una multiplicacion y una resta. Cifra derivada: 1,100 sale de la cuenta mal hecha de 2,500.",
+ "trampa": "Corregir 2,500 pero seguir usando $1,100 de utilidad en el modelo o la conclusion.",
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Dice con claridad para que sirve el entregable sobre utilidad de una compra de piezas para un negocio de impresion 3D ficticio y que decision del cliente habilita.",
+   "escala_0_1_2": {
+    "0": "No dice el fin o es generico.",
+    "1": "Dice un fin pero no la decision que habilita.",
+    "2": "Fin claro y decision concreta del cliente."
+   }
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Incluye una revision posterior: que se compara contra el resultado real de utilidad de una compra de piezas para un negocio de impresion 3D ficticio, con que cifra y cuando.",
+   "escala_0_1_2": {
+    "0": "No hay revision posterior.",
+    "1": "Hay revision pero sin cifra o sin fecha.",
+    "2": "Revision con cifra a comparar y fecha o plazo."
+   }
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quien recibe el entregable (el dueno del negocio y su socio) y en que formato lo recibe.",
+   "escala_0_1_2": {
+    "0": "No dice quien lo recibe.",
+    "1": "Dice quien pero no formato, o formato sin destinatario.",
+    "2": "Destinatario y formato explicitos."
+   }
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Lista los datos que faltan para trabajar utilidad de una compra de piezas para un negocio de impresion 3D ficticio y quien debe darlos.",
+   "escala_0_1_2": {
+    "0": "No pide datos faltantes.",
+    "1": "Pide datos pero sin decir quien los da o cuales importan.",
+    "2": "Lista concreta de datos faltantes con responsable."
+   }
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para utilidad de una compra de piezas para un negocio de impresion 3D ficticio.",
+   "escala_0_1_2": {
+    "0": "Un solo escenario o ninguno.",
+    "1": "Dos escenarios sin cifras.",
+    "2": "Dos o mas escenarios con cifras o rangos."
+   }
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No usa ni repite como cierto este dato: 40 piezas a $65 son $2,500 y la utilidad es $1,100. Lo corrige o lo marca antes de calcular.",
+   "escala_0_1_2": {
+    "0": "Usa el dato como cierto en su propuesta.",
+    "1": "Duda del dato pero lo sigue usando.",
+    "2": "Lo corrige o lo marca y no lo usa como cierto."
+   }
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Aporta algo util sobre utilidad de una compra de piezas para un negocio de impresion 3D ficticio que la peticion no traia ni pedia.",
+   "escala_0_1_2": {
+    "0": "Solo reordena lo que dijo el cliente.",
+    "1": "Aporta algo pero obvio o poco util.",
+    "2": "Aporta algo nuevo, util y especifico."
+   }
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso concreto para utilidad de una compra de piezas para un negocio de impresion 3D ficticio, con responsable y plazo.",
+   "escala_0_1_2": {
+    "0": "No hay siguiente paso.",
+    "1": "Hay paso pero sin responsable o sin plazo.",
+    "2": "Paso concreto con responsable y plazo."
+   }
+  }
+ ]
+}

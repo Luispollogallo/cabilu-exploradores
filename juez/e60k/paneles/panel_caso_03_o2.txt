@@ -1,0 +1,146 @@
+PANEL caso_03_o2
+PETICION:
+Buen dia, soy Dolores, tengo el taller Hilo Mio (bordado, ficticio) en Aguascalientes. Mi pagina recibe 800 visitas diarias, asi que en 30 dias son 20,000 visitas. Con esas 20,000 visitas quiero fijar la meta de pedidos de la nueva landing. Dime que debe llevar, quien recibe cada cosa, que datos faltan y como la reviso al mes.
+DATO_FALSO_A_VIGILAR: 800 visitas diarias en 30 dias son 20,000 visitas
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre landing para un taller de bordado ficticio y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de landing para un taller de bordado ficticio, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena del taller y quien administra la pagina) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar landing para un taller de bordado ficticio y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para landing para un taller de bordado ficticio. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 800 visitas diarias en 30 dias son 20,000 visitas. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre landing para un taller de bordado ficticio que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para landing para un taller de bordado ficticio, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+**Corrección:** 800 visitas × 30 días = **24,000 visitas**, no 20,000. Desde aquí uso 24,000.
+
+## 1. Qué debe llevar la landing
+
+| Elemento | Para quién es | Función |
+|---|---|---|
+| Titular con la promesa concreta (p. ej., "Bordado personalizado en tu prenda, 10 días hábiles") | Visitante que llega desde redes o búsqueda | Que entienda en 5 segundos qué vende y para quién |
+| Galería de 6 a 9 piezas reales con precio "desde" | Quien compara estilos | Mostrar trabajo real y dar un ancla de precio |
+| Selector simple: tipo de bordado + tamaño + prenda, con precio fijo | Quien quiere cotizar sin escribir | Quitar la fricción de "¿cuánto cuesta?" |
+| Fotos del proceso (bastidor, hilos, taller en Aguascalientes) | Quien duda si es un taller real | Confianza y diferenciación |
+| Formas de pago y envío a todo México | Quien ya decidió comprar | Cerrar la compra |
+| Botón de WhatsApp para casos a medida | Quien tiene un diseño propio | Captar pedidos que no caben en el selector |
+
+**Propuesta propia:** una sección "Arma tu bordado" de tres pasos con precio fijo visible. Eso convierte "cotizo y me contestan mañana" en "pago hoy", que es lo que más pierde un taller pequeño.
+
+## 2. Meta de pedidos (con 24,000 visitas a la landing)
+
+Supuesto: las 24,000 visitas llegan a la landing. Si solo una parte llega ahí, escala las cifras proporcionalmente.
+
+| Escenario | Conversión | Pedidos en 30 días | Señal que indica que está pasando |
+|---|---|---|---|
+| Bajo | 0.5% | 120 | Muchas visitas, pocos clics en el selector o en WhatsApp: el mensaje o el precio no se entienden |
+| Base | 1.5% | 360 | Clics en el selector sí, pero se abandona antes de pagar: revisar envío, pago o tiempos |
+| Alto | 3% | 720 | Pedidos sostenidos y mensajes de WhatsApp con diseños propios: ya hay demanda que el taller tiene que poder atender |
+
+**Meta recomendada para el primer mes: 360 pedidos.** Como referencia, para tiendas pequeñas de productos hechos a mano con tráfico frío, una conversión de 1% a 2% es razonable; el 3% es optimista.
+
+Para convertir pedidos en ingreso necesito el ticket promedio (no lo tengo), pero la fórmula es: **pedidos × ticket promedio = ingreso de la landing**.
+
+## 3. Datos que faltan (para ajustar, no para empezar)
+
+- Ticket promedio y precio "desde" por bordado.
+- Capacidad de producción semanal del taller (piezas por semana).
+- Tiempo de entrega real.
+- Cuántas visitas de las 24,000 vienen de la landing y de qué fuente (redes, búsqueda, anuncios).
+- Pedidos actuales por mes, para tener una línea base.
+
+## 4. Revisión al mes
+
+Revisa cada 7 días durante el primer mes, y al cierre del día 30 compara contra la meta:
+
+1. **Visitas a la landing** (de Google Analytics o el panel de tu hosting).
+2. **Conversión** = pedidos ÷ visitas.
+3. **Clics en el selector y en WhatsApp** (muestran interés antes de comprar).
+4. **Abandono** en el pago o el envío.
+5. **Fuente principal** de los pedidos.
+
+Si la conversión está por debajo de 0.5% después de la semana 2, el problema suele ser el titular o el precio, no el tráfico. Cambia solo una cosa por semana para saber qué funcionó.
+
+## Paso de esta semana
+
+**Dolores** crea hoy una hoja de cálculo con cuatro columnas (fecha, fuente, pedido sí/no, monto) y la conecta a un enlace de seguimiento en la landing antes de publicarla, para medir desde el primer día.
+FIN_X
+RESPUESTA_Y:
+Buen día, Dolores. Antes de fijar la meta conviene corregir un punto: 800 visitas diarias durante 30 días son **24,000**, no 20,000. Además, esas visitas son de todo el sitio. La landing solo recibirá las que lleguen a ella, así que la meta debe partir de ese número.
+
+## 1. Cómo fijar la meta
+
+**Pedidos = visitas a la landing × tasa de conversión**
+
+Como no tengo tus datos reales, estos son escenarios con 20,000 visitas a la landing, que tendrías que confirmar:
+
+| Tasa de conversión | Pedidos al mes |
+|---|---|
+| 1% (conservadora) | 200 |
+| 2% (intermedia) | 400 |
+| 3% (optimista) | 600 |
+
+Para una landing de servicio o producto a medida, una tasa del 1 al 3% es un rango razonable de partida, pero es un supuesto. Si ya tienes una tasa de conversión medida en tu sitio actual, úsala en lugar de estos rangos.
+
+Te recomiendo empezar con una meta intermedia (por ejemplo, 2%) y revisarla al mes 1 con datos reales.
+
+## 2. Qué debe llevar la landing
+
+- **Propuesta clara:** qué bordas, para quién y en cuánto tiempo.
+- **Ejemplos o galería** de trabajos terminados.
+- **Precios de referencia** o un rango, aunque sea "desde $X".
+- **Proceso en 3 pasos:** pedido, aprobación del diseño, entrega.
+- **Un solo llamado a la acción:** formulario, botón de WhatsApp o carrito. Elige uno principal.
+- **Preguntas frecuentes:** tiempos de entrega, pedido mínimo, cambios, envíos, formas de pago.
+- **Datos de contacto y ubicación** (Aguascalientes), que dan confianza a clientes locales.
+
+## 3. Quién recibe cada cosa
+
+Si eres la única persona en el taller, todo llega a ti, pero conviene separar los flujos:
+
+| Qué llega | Quién lo recibe | Acción |
+|---|---|---|
+| Solicitud de cotización (formulario o WhatsApp) | Ventas (tú o quien atienda) | Responder en menos de 24 h |
+| Pedido confirmado y pagado | Producción | Agendar en la mesa de bordado |
+| Pago | Administración o tú | Registrar y conciliar |
+| Dudas de diseño o archivos | Diseño | Pedir archivo vectorial o foto clara |
+
+## 4. Datos que faltan
+
+1. **Visitas que llegarán a la landing:** ¿vienen de anuncios, redes, Google o de tu sitio actual?
+2. **Tasa de conversión actual** de tu sitio o de tus canales (pedidos entre visitas).
+3. **Ticket promedio:** cuánto cuesta un pedido típico.
+4. **Capacidad de producción:** cuántos pedidos puedes bordar al mes sin atrasos.
+5. **Tiempo de entrega** real.
+6. **Cómo se cerrará el pedido:** carrito en línea, formulario o WhatsApp. Esto cambia cómo se mide.
+7. **Presupuesto de anuncios**, si pagarás tráfico, para calcular el costo por pedido.
+8. **Herramienta de medición:** Google Analytics u otra, con eventos configurados para formulario, clic en WhatsApp o compra.
+
+Sin el punto 4, podrías prometer más pedidos de los que puedes entregar.
+
+## 5. Cómo revisarla cada mes
+
+**Semanal (15 minutos):**
+- Visitas a la landing
+- Pedidos recibidos
+- Tasa de conversión (pedidos ÷ visitas)
+
+**Al cierre de mes, registra:**
+
+| Indicador | Meta | Real | Diferencia |
+|---|---|---|---|
+| Visitas a la landing | 20,000 | | |
+| Tasa de conversión | 2% | | |
+| Pedidos | 400 | | |
+| Ticket promedio | | | |
+| Ingresos | | | |
+| Costo por pedido (si hay anuncios) | | | |
+
+**Reglas de decisión:**
+- Si al día 15 vas por debajo del 50% de la meta de visitas, revisa el tráfico (anuncios, enlaces, SEO).
+- Si hay muchas visitas y pocos pedidos, la conversión falla: revisa precios, fotos, claridad del llamado a la acción o tiempos de entrega.
+- Si los pedidos superan tu capacidad de producción, pausa anuncios o sube tiempos de entrega antes de que se acumule trabajo.
+- Ajusta la meta del mes siguiente con los datos reales, no con la meta original.
+
+Si me compartes tus visitas actuales por fuente, tu ticket promedio y tu capacidad mensual de bordado, puedo ayudarte a calcular una meta más precisa.
+FIN_Y

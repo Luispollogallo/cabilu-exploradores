@@ -1,0 +1,103 @@
+PANEL caso_11_o1
+PETICION:
+Hola, soy Heriberto, tengo el lavado de autos Brillo Total (ficticio) en Tampico. Mi automatizacion envia 15 correos de recordatorio cada hora durante 8 horas, o sea 15 por 8 son 100 correos al dia. Quiero ver si mi plan gratuito alcanza. Dime como la armarias, quien recibe los avisos, que datos necesitas y como reviso que no se pierda ningun recordatorio.
+DATO_FALSO_A_VIGILAR: 15 correos por hora durante 8 horas son 100 correos al dia
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre automatizar correos de recordatorio para un lavado de autos ficticio y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de automatizar correos de recordatorio para un lavado de autos ficticio, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (el dueno del lavado y su recepcionista) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar automatizar correos de recordatorio para un lavado de autos ficticio y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para automatizar correos de recordatorio para un lavado de autos ficticio. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 15 correos por hora durante 8 horas son 100 correos al dia. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre automatizar correos de recordatorio para un lavado de autos ficticio que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para automatizar correos de recordatorio para un lavado de autos ficticio, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola Heriberto. Antes de revisar el plan, hay un error en el cálculo: **15 × 8 = 120 correos al día, no 100.** Con 120 al día, muchos planes gratuitos no alcanzan, así que conviene confirmar el límite exacto de tu proveedor.
+
+## ¿Alcanza el plan gratuito?
+
+- Revisa en la página de precios de tu proveedor (Gmail/Google Workspace, Brevo, Resend, SendGrid, Mailgun, Amazon SES, etc.) el **límite diario y mensual de envío**. Estos límites cambian con frecuencia, así que no tomes como fijo un número de memoria.
+- Si el límite diario es menor a 120, no alcanza aunque el mensual sí.
+- Gmail personal tiene límites de envío distintos a los de un plan de automatización, y en algunos casos cuenta como correo masivo. Revisa sus políticas antes de depender de él.
+
+## Antes de armarla: replantea el diseño
+
+Mandar 15 correos cada hora durante 8 horas probablemente no es lo que necesitas. Si un cliente recibe ocho recordatorios de la misma cita, es probable que lo perciban como spam y marquen el correo como no deseado, lo que afecta a todo tu dominio.
+
+Lo más sencillo es **un recordatorio por cita**, enviado una vez, por ejemplo 2 horas antes o el día anterior. Así pasas de 120 correos diarios a los que realmente correspondan a citas.
+
+## Cómo armarla (flujo básico)
+
+1. **Fuente de datos:** una hoja de cálculo (Google Sheets) o base de datos con clientes y citas.
+2. **Disparador:** un programador (Zapier, Make, n8n, o un cron en tu computadora/servidor) que revise cada hora qué citas caen en la ventana de recordatorio.
+3. **Filtro:** solo selecciona citas que aún no tengan el recordatorio enviado (columna `recordatorio_enviado`).
+4. **Envío:** una llamada al proveedor de correo por cada cita.
+5. **Actualización:** marca la cita como enviada solo si el proveedor confirma la entrega (o al menos la aceptación).
+
+## ¿Quién recibe los avisos?
+
+- **Clientes con cita agendada** (el destinatario principal).
+- Opcionalmente, un aviso interno a ti o a tu equipo si hay un fallo en el envío.
+
+Asegúrate de que tus clientes hayan dado su consentimiento para recibir correos. En México, la LFPDPPP exige aviso de privacidad y finalidad clara para el tratamiento de datos personales. Incluye un enlace para darse de baja.
+
+## Datos que necesito de tu parte
+
+- Proveedor de correo y plan actual (y su límite diario/mensual).
+- Cómo guardas las citas (Sheets, Excel, sistema de reservas, etc.).
+- Cuántos clientes únicos tienes por día (no es lo mismo 15 clientes que 15 correos al mismo cliente).
+- Qué tanto tiempo antes de la cita quieres el recordatorio.
+- Si tienes dominio propio con SPF, DKIM y DMARC configurados.
+
+## Cómo verificar que no se pierda ningún recordatorio
+
+- **Registro de envíos:** una hoja o tabla con cita, cliente, fecha programada, fecha de envío, ID del mensaje devuelto por el proveedor y estado (enviado, rebotado, error).
+- **Conciliación diaria:** compara las citas del día contra los envíos registrados. Si hay diferencia, reintenta.
+- **Cola de reintentos:** los errores temporales (límite alcanzado, timeout) se reintentan en la siguiente ejecución en lugar de descartarse.
+- **Panel del proveedor:** revisa rebotes, quejas de spam y entregas.
+- **Alerta:** si el proceso falla o el número de envíos no coincide, recibe una notificación.
+- **Prueba:** antes de activarlo, envía recordatorios de prueba a tus correos propios con citas ficticias.
+
+Si me dices qué proveedor y qué herramienta de programación usas, te puedo proponer la estructura concreta, incluyendo las columnas de la hoja y la lógica del filtro.
+FIN_X
+RESPUESTA_Y:
+## Respuesta directa
+
+Corrección de cifra: 15 correos por hora × 8 horas = **120 correos al día**, no 100. Trabajo con 120.
+
+Supuestos:
+- Los correos son recordatorios a clientes con cita agendada.
+- No sé el límite diario de tu plan gratuito. Lo revisas en el panel de tu proveedor de correo. Si es 100 al día, **no alcanza**: faltan 20 diarios.
+
+## Escenarios
+
+| Escenario | Señal que lo confirma | Qué hacer |
+|---|---|---|
+| **A: el límite es 100/día** | El panel marca "límite alcanzado" o fallan los envíos de la hora 7 u 8. Clientes de esas horas no reciben aviso. | Cambiar la automatización (ver abajo) o subir de plan. |
+| **B: el límite es 120 o más** | Ningún rechazo y el contador llega a 120. | Revisar que no haya duplicados ni rebotes, que suelen gastar cuota sin llegar al cliente. |
+
+## Cómo la armaría
+
+Repetir el recordatorio cada hora durante 8 horas probablemente molesta al cliente y gasta tu cuota. Te propongo **dos avisos por cita**:
+- **Aviso 1:** 24 horas antes.
+- **Aviso 2:** 2 horas antes.
+
+Con 60 citas al día son 120 correos, pero cada cliente recibe solo 2. Si tus 15 por hora son las mismas citas repetidas, hoy cada cliente recibe 8 avisos. Eso lo corrige este cambio.
+
+**Quién recibe:** clientes con cita en las próximas 24 horas. El personal no necesita recibir avisos.
+
+**Datos que necesitas en tu automatización:** nombre, correo, fecha y hora de la cita, servicio y dos columnas de control: "aviso 24 h enviado" y "aviso 2 h enviado", con fecha y hora.
+
+## Cómo revisar que no se pierda ninguno
+
+1. Cada mañana, filtra las citas del día siguiente en tu hoja.
+2. Confirma que cada cita tenga marcado el aviso de 24 horas.
+3. Confirma en el panel del proveedor que los envíos fallidos o rebotados sean cero o estén corregidos.
+4. Si una cita no tiene marca, búscala a mano y envía el aviso.
+
+Una cita sin marca es un recordatorio perdido. Este paso lo detecta el mismo día.
+
+## Paso de esta semana
+
+**Tú, Heriberto, antes del viernes:** en tu hoja de citas agrega las dos columnas de control ("aviso 24 h enviado" y "aviso 2 h enviado") y cambia la automatización para que dispare el primer aviso 24 horas antes de cada cita y el segundo 2 horas antes. Después revisa el contador del panel el lunes.
+FIN_Y

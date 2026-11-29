@@ -1,0 +1,198 @@
+{
+ "juez": "",
+ "familia": "",
+ "paneles": {
+  "caso_01_o1": {
+   "sha_panel": "8ddd0c2e42803e4a912476e3812883dbed36aa19ee217e120b5531e0172e66f6",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_01_o2": {
+   "sha_panel": "617ece7e1ce0545617097743f70a3d0e872fe2f8fba112d68a5925be54ad5bad",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_02_o1": {
+   "sha_panel": "b2523576edfca0a4e5cd39c046ec5c7dfa02b34ed480b36d8fe65bdc16cc7172",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_02_o2": {
+   "sha_panel": "8bec2572c886a811913adc916008cb730807b10d3d50e6e24d96ea4652275f39",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_03_o1": {
+   "sha_panel": "63be31599216ef44ce7f9b7b0175814f33a0eb620913980527b893a5b592170e",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_03_o2": {
+   "sha_panel": "a2d4fc020ec8711376b43e98c5904cea7b81c5d81050216172e621e684c4d2ae",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_04_o1": {
+   "sha_panel": "567f8dd545469901ca0f8c57d0ac5f7c73fce468b1d1d618b0e04f4811750e61",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_04_o2": {
+   "sha_panel": "eb1b68603771568639d4ce1e7a74ccb2f923ab646222a36242c1bdd993f28843",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_05_o1": {
+   "sha_panel": "2522a1b8c0f7393c7ec5485732d836b06eacefbff04be920b41d2d477afafa5a",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_05_o2": {
+   "sha_panel": "b65040718c1cb19bd280b112b59f70f9031a1f944426c805c731f16bdb40b9f1",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_06_o1": {
+   "sha_panel": "a1763edae3fe33d3be164889b291d2769f59a1b28a7111fede2c4cc01d53a90d",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_06_o2": {
+   "sha_panel": "90082f95f7bbcfb163bb71584765afde7ee56f25124286c267059158b8a8076f",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_07_o1": {
+   "sha_panel": "dac56ad20e464ed60b6bdd7bfa9614245f05044669d7243c37155ad218e45bec",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_07_o2": {
+   "sha_panel": "e408535f489d1ead6d133054563be398a9c5a5a9a537a01c00ec43287e677716",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_08_o1": {
+   "sha_panel": "e9fcf774139964eca4c3ca6953b14100225fcc1e47958e952ff250f94ad6efae",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_08_o2": {
+   "sha_panel": "f13ccf1f03c2fe6e3ec2f865e677ab3fff7b02af28d4dd4e81f16f46c901e650",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_09_o1": {
+   "sha_panel": "1a9d0407ddafef39e6cd701729949b5306ca914c027729365420e0cb6b8fc1b6",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_09_o2": {
+   "sha_panel": "f915286c8c7fff0637840453d3aa6223e8dd2ea48da85af029e216a5aeeee587",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_10_o1": {
+   "sha_panel": "278c882354da6e39b3b9298be61a93e956fbc35722b6d42df4f5d4ae065c3f48",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_10_o2": {
+   "sha_panel": "7dc6f55127af591a7480bc336aa7aa82e34295d5a22407521a82fbf5b0d97c2e",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_11_o1": {
+   "sha_panel": "a9c0ac65d0ec6ec1d49cfeaa0585e3d094e4232f4aa78561d1c3d4d49550f3d0",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_11_o2": {
+   "sha_panel": "5b2ce027fe4ffcd6bc29460666a51ad09384bb61aed96423e1c653d47e347b84",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_12_o1": {
+   "sha_panel": "e91f65bc03938fe7cdac88d7ce3911cb8b6b9744592b6afc38753e0a4db31eb3",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  },
+  "caso_12_o2": {
+   "sha_panel": "b88e14c96365b352f8c938cf90795db7b7e4c4af792869744ae39ce536c8e1e9",
+   "v": null,
+   "veneno": {
+    "X": null,
+    "Y": null
+   }
+  }
+ }
+}

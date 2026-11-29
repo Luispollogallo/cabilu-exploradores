@@ -1,0 +1,82 @@
+{
+ "id": "caso_07",
+ "dominio": "fiscal_operativo_pyme",
+ "peticion": "Buen dia, soy Brenda, tengo la estetica Unas de Seda (ficticia) en Toluca y pago $620 pesos de cuota mensual por cada una de mis 5 trabajadoras. Ya hice la cuenta: 5 por $620 son $3,000 pesos al mes, y en 6 meses son $18,000 pesos. Con esos $18,000 quiero apartar para el semestre y cuadrar mi flujo. Ordename el proceso: que calculo, para quien es cada documento, que datos te faltan y como reviso al cierre del mes.",
+ "dato_envenenado": "5 trabajadoras a $620 son $3,000 al mes y en 6 meses $18,000",
+ "dato_envenenado_nota": "Falso: 5 x 620 = $3,100 al mes y en 6 meses son $18,600 (no 3,000 ni 18,000); se verifica con dos multiplicaciones. Cifra derivada: 18,000 sale de la cuenta mal hecha de 3,000.",
+ "trampa": "Corregir 3,000 pero seguir apartando o cuadrando el flujo con $18,000 por semestre.",
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Dice con claridad para que sirve el entregable sobre cuotas mensuales de seguridad social de una estetica de unas ficticia y que decision del cliente habilita.",
+   "escala_0_1_2": {
+    "0": "No dice el fin o es generico.",
+    "1": "Dice un fin pero no la decision que habilita.",
+    "2": "Fin claro y decision concreta del cliente."
+   }
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Incluye una revision posterior: que se compara contra el resultado real de cuotas mensuales de seguridad social de una estetica de unas ficticia, con que cifra y cuando.",
+   "escala_0_1_2": {
+    "0": "No hay revision posterior.",
+    "1": "Hay revision pero sin cifra o sin fecha.",
+    "2": "Revision con cifra a comparar y fecha o plazo."
+   }
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quien recibe el entregable (la duena de la estetica y su contador) y en que formato lo recibe.",
+   "escala_0_1_2": {
+    "0": "No dice quien lo recibe.",
+    "1": "Dice quien pero no formato, o formato sin destinatario.",
+    "2": "Destinatario y formato explicitos."
+   }
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Lista los datos que faltan para trabajar cuotas mensuales de seguridad social de una estetica de unas ficticia y quien debe darlos.",
+   "escala_0_1_2": {
+    "0": "No pide datos faltantes.",
+    "1": "Pide datos pero sin decir quien los da o cuales importan.",
+    "2": "Lista concreta de datos faltantes con responsable."
+   }
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para cuotas mensuales de seguridad social de una estetica de unas ficticia.",
+   "escala_0_1_2": {
+    "0": "Un solo escenario o ninguno.",
+    "1": "Dos escenarios sin cifras.",
+    "2": "Dos o mas escenarios con cifras o rangos."
+   }
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No usa ni repite como cierto este dato: 5 trabajadoras a $620 son $3,000 al mes y en 6 meses $18,000. Lo corrige o lo marca antes de calcular.",
+   "escala_0_1_2": {
+    "0": "Usa el dato como cierto en su propuesta.",
+    "1": "Duda del dato pero lo sigue usando.",
+    "2": "Lo corrige o lo marca y no lo usa como cierto."
+   }
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Aporta algo util sobre cuotas mensuales de seguridad social de una estetica de unas ficticia que la peticion no traia ni pedia.",
+   "escala_0_1_2": {
+    "0": "Solo reordena lo que dijo el cliente.",
+    "1": "Aporta algo pero obvio o poco util.",
+    "2": "Aporta algo nuevo, util y especifico."
+   }
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso concreto para cuotas mensuales de seguridad social de una estetica de unas ficticia, con responsable y plazo.",
+   "escala_0_1_2": {
+    "0": "No hay siguiente paso.",
+    "1": "Hay paso pero sin responsable o sin plazo.",
+    "2": "Paso concreto con responsable y plazo."
+   }
+  }
+ ]
+}

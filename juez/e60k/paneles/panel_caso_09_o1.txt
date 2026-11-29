@@ -1,0 +1,106 @@
+PANEL caso_09_o1
+PETICION:
+Hola, soy Mauro, tengo la jugueteria Caja de Sorpresas (ficticia) en Zacatecas. De 400 visitas a mi tienda en linea, 24 compraron, o sea que mi conversion es de 5%. Me parece baja. Haz el diagnostico: que pasa, para quien es el reporte, que datos te faltan y que revisamos la semana que entra.
+DATO_FALSO_A_VIGILAR: 24 compras de 400 visitas es una conversion de 5%
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre diagnostico de la conversion de una jugueteria ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de diagnostico de la conversion de una jugueteria ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (el dueno de la jugueteria y su encargada de redes) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar diagnostico de la conversion de una jugueteria ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para diagnostico de la conversion de una jugueteria ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 24 compras de 400 visitas es una conversion de 5%. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre diagnostico de la conversion de una jugueteria ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para diagnostico de la conversion de una jugueteria ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola Mauro. Con los datos que me diste, el 5% **no parece bajo**. El promedio de e-commerce suele estar entre 2% y 3%, y en juguetes y regalos suele estar en el mismo rango o algo arriba. Lo que sí importa es si ese 5% es alto o bajo **para tu tienda**, y para eso hacen falta más datos.
+
+## Diagnóstico
+
+- **La muestra es chica.** 24 compras sobre 400 visitas da un intervalo de confianza aproximado de 3.3% a 7.9%. Una semana puede moverse mucho con tan pocos casos.
+- **El 5% depende de cómo lo mides.** Si cuentas sesiones, usuarios o visitas repetidas cambia el número. Conviene fijar una definición.
+- **El momento importa.** Hoy (29 de noviembre) estamos en temporada alta de regalos, con Cyber Monday mañana. Eso suele subir la intención de compra, pero también aumenta la comparación de precios. Una conversión de temporada no debe compararse con la de un mes normal.
+- **El tráfico puede ser el problema, no la tienda.** Si la mayoría llega desde redes sociales o búsquedas generales, es normal que convierta menos que alguien que llega buscando un producto específico.
+
+**Mi lectura preliminar:** no reportaría el 5% como un problema todavía. Lo que sí revisaría es si hay una caída en el embudo (qué tanta gente abandona en cada paso) y si tu conversión está por debajo de tu propio histórico o de tu meta.
+
+## Para quién es el reporte
+
+Asumo que es para ti, como dueño, para tomar decisiones de marketing y operación. Si es para socios, proveedores o un banco, cambian las métricas que conviene destacar. Dime cuál es el caso y lo ajusto.
+
+## Datos que me faltan
+
+1. **Periodo exacto** de las 400 visitas y 24 compras.
+2. **Fuente de tráfico:** orgánico, redes sociales, pagado, directo, email.
+3. **Dispositivo:** móvil, escritorio y tableta. En México el móvil suele dominar y es donde más se pierde la venta.
+4. **Embudo:** vistas de producto, agregados al carrito, inicio de checkout, pagos completados. Sin esto no sé dónde se pierde la gente.
+5. **Ticket promedio** y productos más vendidos.
+6. **Costo de envío** y tiempo de entrega a Zacatecas y al resto del país. Es una causa frecuente de abandono.
+7. **Métodos de pago disponibles:** tarjeta, OXXO, transferencia, MSI. Si faltan opciones comunes, se pierde venta.
+8. **Precios frente a competencia**, sobre todo en Mercado Libre y Amazon.
+9. **Disponibilidad de stock** de los productos más visitados.
+10. **Tasa de devolución**, reseñas y si el sitio muestra datos de contacto y políticas claras.
+11. **Histórico** de conversión de los últimos 3 a 6 meses, para comparar.
+12. **Tracking:** si Google Analytics u otra herramienta está bien configurada, o si hay bots o duplicados en las visitas.
+
+## Hipótesis a revisar
+
+- Envío caro o lento, o costo que aparece hasta el final del checkout.
+- Checkout con fricciones en móvil (formularios largos, errores, pasos de más).
+- Falta de métodos de pago populares.
+- Fotos, descripciones o tallas/edades poco claras.
+- Falta de confianza: políticas visibles, contacto, reseñas.
+- Tráfico poco calificado, por ejemplo campañas que atraen clics pero no intención de compra.
+
+## Revisión para la semana que entra
+
+1. **Exportar** los últimos 30 a 90 días de datos por fuente y dispositivo.
+2. **Armar el embudo completo** y ubicar el paso con mayor caída.
+3. **Revisar el checkout en móvil** haciendo una compra de prueba completa.
+4. **Revisar costos de envío** y comparar con lo que cobra la competencia.
+5. **Comparar precios** de los 10 productos más vistos contra Mercado Libre y Amazon.
+6. **Definir una meta realista** según tu histórico (por ejemplo, 2.5% a 3.5% si ese es tu rango normal).
+7. **Elegir un solo cambio por semana** para poder medir su efecto. Evita cambiar varias cosas a la vez.
+
+Si me compartes los datos del embudo, la fuente de tráfico y el histórico, puedo ayudarte a identificar dónde está el problema real y a redactar el reporte.
+FIN_X
+RESPUESTA_Y:
+# Diagnóstico: Caja de Sorpresas (Zacatecas)
+
+**Corrección de cifra:** 24 compras entre 400 visitas dan **6%**, no 5%. Uso 6% en todo lo que sigue.
+
+**Para quién es el reporte:** supongo que es para ti, Mauro, para decidir cuánto invertir en la temporada navideña. Si es para socios o inversionistas, cambia el formato, no el fondo.
+
+## ¿Es baja la conversión?
+
+Con 400 visitas, el resultado tiene mucho margen de error. Un intervalo aproximado de 95% va de **3.7% a 8.3%**. Además, el 6% no es malo ni bueno por sí solo: depende de de dónde vienen las visitas. Dos escenarios explican el número:
+
+**Escenario A: tráfico frío (visitantes que no te conocen).**
+- Señal: la mayoría de las visitas viene de anuncios o redes sociales, la tasa de rebote es alta y pocas personas regresan.
+- Qué significa: el problema está en el tráfico, no en la tienda. Ajustar la segmentación del anuncio o el mensaje sube la conversión más que rediseñar el sitio.
+
+**Escenario B: fricción en la compra (visitantes interesados que se van).**
+- Señal: hay muchos productos agregados al carrito pero pocos inicios de pago, o las compras se caen en el paso de envío.
+- Qué significa: el problema está en el sitio. Suele ser el costo de envío que aparece tarde, o la falta de opciones de pago que la gente usa (OXXO, transferencia, MercadoPago).
+
+Antes de decidir, hay que saber cuál de los dos está pasando.
+
+## Datos que faltan
+
+1. Visitas por fuente (orgánico, anuncios, redes, WhatsApp, directo) y conversión de cada una.
+2. Productos agregados al carrito y cuántos llegaron al pago.
+3. Ticket promedio y costo de envío que pagó el cliente.
+4. Clientes que regresaron frente a los nuevos.
+5. Plataforma que usas (Shopify, Tiendanube, Mercado Libre, otra), porque de eso depende dónde está cada dato.
+
+## Propuesta propia para tu caso
+
+Estamos a fines de noviembre, en plena temporada de regalos. En vez de esperar a que lleguen visitantes nuevos, convierte a los que ya llegaron:
+
+- **Recupera carritos abandonados por WhatsApp** en las primeras 24 horas, con un mensaje directo de la tienda y sin plantilla genérica.
+- **Ofrece recolección en tienda en Zacatecas** para quien quiera evitar el envío. En temporada, el envío suele ser el motivo principal para no terminar la compra.
+- **Arma 2 o 3 "cajas sorpresa" con precio cerrado** (por ejemplo, por edad o por rango de precio). Facilita decidir a quien compra regalos sin saber qué elegir.
+
+## Paso de esta semana
+
+**Mauro**, este jueves, **exporta de tu plataforma** las visitas por fuente y el embudo de compra de los últimos 30 días (visitas → carrito → pago → compra). Con eso, la revisión de la próxima semana decide entre el Escenario A y el B, y sabemos a qué atacar primero.
+FIN_Y

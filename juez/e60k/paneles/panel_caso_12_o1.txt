@@ -1,0 +1,131 @@
+PANEL caso_12_o1
+PETICION:
+Que onda, soy Silvia, tengo la tienda de acuarios Agua Quieta (ficticia) en Veracruz. Mi sobrino dice que en JSON un objeto empieza y termina con corchetes [ ], y quiere armar el archivo de pedidos asi. Yo quiero automatizar el aviso de pedidos. Dime como lo armarias, quien recibe el aviso, que datos faltan y como reviso despues de una semana.
+DATO_FALSO_A_VIGILAR: En JSON un objeto empieza y termina con corchetes [ ]
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre automatizar el intercambio de datos de una tienda de acuarios ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de automatizar el intercambio de datos de una tienda de acuarios ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena de la tienda y su sobrino programador) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar automatizar el intercambio de datos de una tienda de acuarios ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para automatizar el intercambio de datos de una tienda de acuarios ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: En JSON un objeto empieza y termina con corchetes [ ]. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre automatizar el intercambio de datos de una tienda de acuarios ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para automatizar el intercambio de datos de una tienda de acuarios ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+¡Hola, Silvia! Tu sobrino se equivocó en un detalle: en JSON, un **objeto** va entre llaves `{ }`, y una **lista** va entre corchetes `[ ]`. Para tus pedidos conviene una lista de objetos: el archivo empieza con `[`, cada pedido es un `{ ... }` y las entradas van separadas por comas.
+
+**Ejemplo:**
+
+```json
+[
+  {
+    "id_pedido": "AQ-0001",
+    "fecha": "2026-11-29T10:30:00-06:00",
+    "cliente": {
+      "nombre": "Juan Pérez",
+      "telefono": "+52 229 000 0000",
+      "correo": "juan@ejemplo.com"
+    },
+    "productos": [
+      { "nombre": "Filtro interior 20 gal", "cantidad": 1, "precio_unitario": 450.00 },
+      { "nombre": "Grava fina 2 kg", "cantidad": 2, "precio_unitario": 85.00 }
+    ],
+    "total": 620.00,
+    "metodo_pago": "transferencia",
+    "estado_pago": "pendiente",
+    "entrega": "recoger en tienda",
+    "estado_pedido": "nuevo"
+  }
+]
+```
+
+**Cómo lo armaría:**
+
+1. **Captura:** que cada pedido se guarde en el archivo en cuanto se confirme, sin editarlo a mano después.
+2. **Aviso:** cuando se agrega un pedido nuevo, se manda un mensaje. Las opciones más prácticas para una tienda chica son:
+   - **WhatsApp** (con la API de WhatsApp Business o un servicio como Twilio o similar).
+   - **Correo electrónico** a tu cuenta o a la de quien atiende pedidos.
+   - **Telegram**, que es gratis y fácil de configurar con un bot.
+   
+   El aviso debe llegar a una persona concreta: tú o quien surte. Si varias personas lo reciben, define quién responde primero para no duplicar trabajo.
+3. **Respaldo:** guarda una copia del archivo cada día, porque un error de escritura puede dañarlo.
+
+**Datos que probablemente te faltan:**
+
+- Número de pedido único (para no duplicar ni perder pedidos).
+- Fecha y hora con zona horaria.
+- Datos del cliente: nombre, teléfono o WhatsApp, y correo si lo tienes.
+- Dirección de entrega, si envían a domicilio.
+- Productos con cantidad, precio unitario y total.
+- Método de pago y si ya está pagado.
+- Estado del pedido (nuevo, en preparación, enviado, entregado, cancelado).
+- Notas del cliente (por ejemplo, "sin aireador" o "entregar después de las 5").
+- Si el aviso se envió y a quién.
+
+**Revisión después de una semana:**
+
+- **Conteo:** compara el número de pedidos del archivo con los que tienes en tu registro de ventas, tickets o WhatsApp.
+- **Duplicados:** revisa que no haya dos pedidos con el mismo `id_pedido` o con mismo cliente, fecha y total.
+- **Avisos:** verifica que cada pedido tenga aviso enviado. Si alguno no llegó, anótalo.
+- **Totales:** suma los `total` y compara con lo cobrado.
+- **Estados:** revisa que no haya pedidos "nuevos" de hace días sin atender.
+- **Formato:** confirma que el archivo sigue siendo JSON válido. Puedes pegarlo en un validador en línea, o pedir a alguien que lo revise.
+
+Si me dices qué herramienta usas para recibir pedidos (formulario, WhatsApp, Shopify, otra) y qué canal quieres para el aviso, te puedo proponer los pasos concretos. No tengo acceso a archivos ni a tu sistema desde aquí, así que lo haríamos juntos paso a paso.
+FIN_X
+RESPUESTA_Y:
+**Supuestos:** Agua Quieta vende en línea o por WhatsApp, no tiene un sistema de pedidos automatizado, y el aviso lo recibirán tú y la persona que empaca. Si usas Shopify, Mercado Libre o un formulario, el disparador cambia, pero la estructura de datos es la misma.
+
+**1. Sobre el JSON:** tu sobrino tiene una confusión común. Un **objeto** va entre llaves `{ }` y guarda pares de nombre y valor. Una **lista** de varios objetos va entre corchetes `[ ]`. Un archivo de pedidos es una lista de pedidos, así que el archivo completo empieza con `[` y cada pedido es un `{ }`:
+
+```json
+[
+  {
+    "id_pedido": "AQ-0001",
+    "fecha": "2026-11-24T10:32:00-06:00",
+    "cliente": { "nombre": "Ejemplo Uno", "telefono": "+52 229 000 0000", "ciudad": "Xalapa" },
+    "productos": [
+      { "sku": "ACU-60L", "descripcion": "Acuario 60 L", "cantidad": 1, "precio_unitario": 2400.00 }
+    ],
+    "envio": 180.00,
+    "total": 2580.00,
+    "estado_pago": "pagado",
+    "estado_envio": "pendiente",
+    "tiene_seres_vivos": false
+  },
+  {
+    "id_pedido": "AQ-0002",
+    ...
+  }
+]
+```
+
+Los precios de ese ejemplo son inventados.
+
+**2. Cómo lo armaría:** un solo archivo `pedidos.json` con esa lista, donde cada pedido nuevo se agrega al final. Cada vez que entra un pedido, un proceso revisa si `estado_pago` es `"pagado"` y, si lo es, manda el aviso. Si no tienes a alguien que programe, una hoja de cálculo con una fila por pedido y el mismo orden de campos hace el mismo trabajo, y luego puedes exportarla a JSON.
+
+**3. Quién recibe el aviso:** tú, para control, y la persona de empaque o envíos, para acción. El canal sugerido es WhatsApp (un grupo solo con ustedes dos) o correo, lo que ya revisen más seguido.
+
+**4. Datos que faltan:**
+- Teléfono y dirección completa de envío, no solo la ciudad.
+- Método de envío y paquetería.
+- Fecha y hora con zona horaria, para no confundir pedidos de madrugada.
+- Un número de pedido único, para detectar duplicados.
+- Estado del pago distinto de "pagado", por ejemplo "pendiente" o "rechazado".
+- Un indicador de productos delicados o vivos (peces, plantas, filtros frágiles).
+
+**5. Escenarios con señal:**
+- **Pedido normal:** `estado_pago = "pagado"` y el número de pedido es nuevo. Se manda el aviso y el pedido pasa a empaque.
+- **Pago pendiente o pedido repetido:** `estado_pago = "pendiente"`, o el mismo `id_pedido` aparece dos veces. No se manda aviso hasta que el pago se confirme o se revise el duplicado; si no, se empaca algo que no se va a cobrar o se envía doble.
+- **Pedido con seres vivos:** `tiene_seres_vivos = true`. El aviso debe decir que el envío se programa para días frescos y que el empaque lleva bolsa térmica. En Veracruz, un paquete de peces que queda al sol horas antes de salir es la falla más cara.
+
+**6. Propuesta propia para Agua Quieta:** el aviso sale solo cuando el pago está confirmado, y los pedidos con seres vivos tienen su propio mensaje con la alerta de clima. Así el aviso no se convierte en ruido y los pedidos delicados no se mezclan con los normales.
+
+**7. Revisión después de una semana:**
+- Cuenta los pedidos en `pedidos.json` y compáralos con los pedidos reales de tu plataforma o de tu registro de WhatsApp. Deben coincidir.
+- Verifica que no haya `id_pedido` repetidos.
+- Recalcula cada `total` como suma de productos más envío. Si alguno no cuadra, corrige el dato y no lo uses como base de nada más.
+- Cuenta cuántos avisos llegaron contra cuántos pedidos pagados hubo. Si faltan avisos, revisa el disparador.
+
+**Paso de esta semana:** tú, este lunes, toma los últimos 10 pedidos reales de tu tienda y anótalos en una hoja con los campos de la lista de arriba, sumando cada total a mano para comprobar que cuadra.
+FIN_Y

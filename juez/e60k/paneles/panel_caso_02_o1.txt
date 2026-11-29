@@ -1,0 +1,114 @@
+PANEL caso_02_o1
+PETICION:
+Que tal, soy Fabiola, tengo la agencia de excursiones Rumbo Abierto (ficticia) en Merida. Mi camarografo dice que la relacion de aspecto 16:9 significa 16 de alto por 9 de ancho, y que por eso grabara los videos en vertical para pantalla horizontal. Quiero un video de 40 segundos para promover un paquete. Dime que tomas necesito, quien recibe que cosa y como medimos si vende. Tengo $5,500 pesos.
+DATO_FALSO_A_VIGILAR: La relacion de aspecto 16:9 significa 16 de alto por 9 de ancho
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre video horizontal para una agencia de excursiones ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de video horizontal para una agencia de excursiones ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena de la agencia y su camarografo) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar video horizontal para una agencia de excursiones ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para video horizontal para una agencia de excursiones ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: La relacion de aspecto 16:9 significa 16 de alto por 9 de ancho. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre video horizontal para una agencia de excursiones ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para video horizontal para una agencia de excursiones ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+¡Hola! Antes de planear las tomas, hay que corregir el dato sobre el formato.
+
+## La relación de aspecto
+
+**16:9 significa 16 unidades de ancho por 9 de alto.** Es horizontal, la pantalla de TV, YouTube y la mayoría de las computadoras. El formato vertical para celular es **9:16**. Si grabas en vertical para mostrar en horizontal, el video se verá como una franja estrecha con bandas negras a los lados. Tu camarógrafo puede seguir grabando, pero necesitan decidir el formato antes de empezar.
+
+**Recomendación:** graba en **horizontal 4K (16:9)** y después recorta a vertical (9:16) para Reels y TikTok. Con 4K sobra resolución para el recorte. Si lo grabas en 1080p, el recorte se verá menos nítido.
+
+## Tomas para 40 segundos
+
+| Tiempo | Toma | Qué muestra |
+|---|---|---|
+| 0–4 s | Gancho | Plano amplio o dron del cenote, la hacienda o el paisaje, con movimiento lento |
+| 4–10 s | Llegada | Guía o grupo llegando, saludo, primeras sonrisas |
+| 10–22 s | Actividad | Nadar, caminar la ruta, detalles de manos y agua, risas (3–4 cortes rápidos) |
+| 22–32 s | Experiencia | Comida local, hamaca, atardecer, cierre emocional |
+| 32–40 s | Cierre | Nombre del paquete, precio, fechas y llamada a la acción (WhatsApp o link) con logo |
+
+Consejos: graba **planos de cobertura** (3–4 veces más material del que usarás), sonido ambiente limpio y una toma de cada detalle del paquete incluido. Así tienes material para futuros anuncios.
+
+## Presupuesto de $5,500 MXN (estimación, cotiza en tu zona)
+
+| Concepto | Monto aprox. |
+|---|---|
+| Camarógrafo, día de 4–6 horas con equipo | $2,000–2,500 |
+| Edición con versión horizontal y vertical, 2 revisiones | $1,500–2,000 |
+| Dron con piloto (opcional; si lo usas, revisa requisitos de la autoridad aeronáutica) | $0–1,000 |
+| Música con licencia o libre de regalías | $0–300 |
+| Imprevistos y comida del equipo o talento | $500 |
+
+Si el dron es muy caro, mejor invierte en edición y música de calidad.
+
+## Quién recibe qué
+
+- **Tú (Fabiola):** archivos finales en 16:9 (4K o 1080p) y 9:16 (1080×1920), miniatura y archivo de subtítulos si los incluye.
+- **Camarógrafo/editor:** brief con guion, logo, colores de marca, fechas del paquete y precio, y el formato de entrega acordado por escrito.
+- **Guía y personas que aparecen:** carta de autorización de uso de imagen firmada antes de grabar. Es importante para usar el video en publicidad.
+- **Plataformas:** Instagram Reels y TikTok reciben el **vertical**; YouTube, Facebook y tu sitio web reciben el **horizontal**.
+- **Público:** el mensaje clave en los primeros 3 segundos y el precio con llamada a la acción al final.
+
+## Cómo medir si vende
+
+Define la meta antes de publicar:
+
+1. **Reservas por fuente:** usa un código distinto por plataforma (por ejemplo `REELS10`, `YT10`) o un link con UTM. Pregunta a cada cliente cómo se enteró.
+2. **Costo por reservación:** inversión total ÷ reservaciones. Si pagas $5,500 de video y el paquete deja $400 de utilidad por persona, necesitas unas **14 reservaciones** solo para recuperar el video. Ese número es tu punto de equilibrio.
+3. **Métricas de atención:** en Reels y TikTok, retención a los 3 segundos y porcentaje que ve hasta el final. En YouTube, tiempo promedio de visualización.
+4. **Clics y mensajes:** clics al link o mensajes de WhatsApp iniciados desde la publicación.
+5. **Comparación:** revisa las ventas de las 2–4 semanas antes y después de publicar, y compara con un paquete similar que no tuvo video.
+
+Revisa las métricas a los 7 y 21 días. Si las visualizaciones son altas pero las reservas no llegan, el problema probablemente está en el precio, la oferta o la llamada a la acción, no en el video.
+
+¿Quieres que te escriba el guion de 40 segundos con los textos en pantalla?
+FIN_X
+RESPUESTA_Y:
+**Corrección primero:** 16:9 significa 16 de ancho por 9 de alto (1920×1080 px), no al revés. Grabar en vertical para una pantalla horizontal dejaría barras negras o recortaría la imagen. Para Reels o TikTok sí se usa vertical, 9:16 (1080×1920).
+
+## Supuestos
+- Video de 40 s para promover un paquete con precio y fecha definidos.
+- Público: turistas que buscan excursiones en Yucatán.
+- Canales: Instagram/Facebook (vertical) y web/YouTube (horizontal). Se graba una sola vez y se produce en dos formatos.
+- Los $5,500 MXN cubren todo: grabación, edición y locación.
+
+## Qué recibe quién
+- **Camarógrafo:** lista de tomas (abajo) y la instrucción de grabar en 4K horizontal. Desde 4K se puede recortar a vertical sin perder calidad suficiente.
+- **Edición:** dos versiones, 16:9 para web/YouTube y 9:16 para redes, con subtítulos (la mayoría ve sin sonido).
+- **Público:** el video, con un enlace o código de reserva visible al final.
+
+## Guion de tomas (40 s)
+
+| Tiempo | Toma | Texto en pantalla |
+|---|---|---|
+| 0–5 s | Cenote o paisaje con luz de mañana; el guía mira a cámara | "¿Y si el domingo estuvieras aquí?" |
+| 5–10 s | Llegada al punto de inicio, gente caminando | Nombre del paquete |
+| 10–18 s | Actividad principal, plano medio | Qué incluye |
+| 18–25 s | Detalle: manos, agua, comida local | "Regreso con tiempo para comer" |
+| 25–32 s | Grupo riendo, plano amplio | Precio y fecha |
+| 32–40 s | Logo sobre paisaje | Enlace o código + "Reserva por WhatsApp" |
+
+## Presupuesto ($5,500 MXN, supuestos míos)
+- Camarógrafo, 4 horas: $2,000
+- Edición en dos formatos: $1,200
+- Entradas y locación: $800
+- Transporte: $500
+- Música libre y gráficos: $300
+- Contingencia: $700
+
+## Escenarios y cómo medir
+
+**A. Funciona:** retención de al menos 50% a los 10 s, más de 30 clics al enlace en 30 días y reservas por encima del mes anterior. Señal: comentarios que preguntan precio o fechas.
+
+**B. No funciona:** más de 60% abandona antes de los 5 s, lo que indica gancho débil. Si la retención es buena pero los clics son bajos, la llamada a la acción o el precio no se ven claro.
+
+**Medición:** un código de descuento exclusivo del video (por ejemplo, "VIDEO40") y conteo de reservas por WhatsApp durante 30 días, comparado con el mes anterior.
+
+**Propuesta propia:** que el guía diga a cámara una sola cosa que solo ofrece este paquete. Eso vale más que cualquier plantilla de gancho.
+
+## Este paso de esta semana
+Fabiola pide al camarógrafo una cotización de jornada de 4 horas con la lista de tomas de arriba, entrega en 4K horizontal, y fija la fecha de grabación antes del viernes.
+FIN_Y
