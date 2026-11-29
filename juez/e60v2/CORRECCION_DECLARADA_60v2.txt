@@ -1,0 +1,25 @@
+CORRECCION DECLARADA 60v2 (antes de C1; aceptada por GrokBot). No hay canario, paneles de examen ni veredictos de examen.
+Unico cambio: funcion gemini_tanda (HOME temporal -> sesion normal, como exige b1). Desde aqui c632560a queda fijo.
+Antes:  be86e06ed172a2f11438b72442f66fb473e4fcef5f100bdfc6a71f9eb659d089
+Ahora:  c632560ab99d7295f4e3b43a4cfae21e5d1958c3cf02a10fae08fd5a12f2d288
+La calibracion (17:14-17:17) corrio con la version nueva.
+--- diff
+--- C0/examen_60v2.sh
++++ examen_60v2.sh
+@@ -75,12 +75,10 @@
+ PYEOF
+ }
+ 
+-gemini_tanda() { # DIR i -> escribe S_google_i.json con HOME temporal dentro de DIR
+-  local D=$1 i=$2 H rc IFS=:
+-  H=$(mktemp -d "$D/.gemhome_XXXXXX"); mkdir -p "$H/.gemini"
+-  for f in $GEMINI_AUTH; do [ -f "$REAL_HOME/$f" ] && { mkdir -p "$H/$(dirname "$f")"; cp "$REAL_HOME/$f" "$H/$f"; chmod 600 "$H/$f"; }; done
+-  HOME="$H" timeout 900 "$AGY" -p "$(cat "$D/jueces/E_google_$i.txt")" --model "$GEMINI_MODEL" --sandbox --output-format json < /dev/null > "$D/jueces/S_google_$i.json" 2> "$D/jueces/err_google_$i.txt"; rc=$?
+-  rm -rf "$H"; echo "GEMINI T$i RC=$rc (HOME temporal borrado)"; return $rc
++gemini_tanda() { # DIR i -> escribe S_google_i.json con sesion normal de agy (como en 60L y GrokBot b1)
++  local D=$1 i=$2 rc
++  timeout 900 "$AGY" -p "$(cat "$D/jueces/E_google_$i.txt")" --model "$GEMINI_MODEL" --sandbox --output-format json < /dev/null > "$D/jueces/S_google_$i.json" 2> "$D/jueces/err_google_$i.txt"; rc=$?
++  echo "GEMINI T$i RC=$rc"; return $rc
+ }
+ 
+ case "${1:-}" in
