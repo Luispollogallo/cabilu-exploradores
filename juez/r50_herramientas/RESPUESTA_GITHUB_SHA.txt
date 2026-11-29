@@ -1,0 +1,1 @@
+respuesta cruda de api.github.com/repos/Luispollogallo/cabilu-exploradores/commits/adfae4ab8aad8268d85db633820273151d98afa6 sha256=8315dd9e4c7c9545b4851fcaf2d30221e208b67931a93193d2403b3b3de7b540 (no se publica: trae correo del commit; bajala tu y comparala con el manifiesto del ZIP)

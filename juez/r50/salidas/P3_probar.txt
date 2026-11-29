@@ -1,0 +1,28 @@
+PRODUCTO alfa TABLA {"1": "ganaB", "2": "ganaA", "3": "empate", "4": "ganaB", "5": "ganaB"}
+ORDEN: mejorar SOLO la parte2 del producto alfa (la candidata B perdio frente a la actual A). No se ejecuta mejora aqui. No tocar ninguna otra parte.
+PRODUCTO beta TABLA {"1": "ganaB", "2": "ganaB", "3": "ganaB", "4": "ganaA", "5": "empate"}
+ORDEN: mejorar SOLO la parte4 del producto beta (la candidata B perdio frente a la actual A). No se ejecuta mejora aqui. No tocar ninguna otra parte.
+CABEZA_REGISTRO=1e26649464545869c1e60d044e304b993c1ee0dc38d930c72b83b1de892abab5
+
+OK   T1 tabla alfa igual a la esperada                    {'1': 'ganaB', '2': 'ganaA', '3': 'empate', '4': 'ganaB', '5': 'ganaB'}
+OK   T1 tabla beta igual a la esperada                    {'1': 'ganaB', '2': 'ganaB', '3': 'ganaB', '4': 'ganaA', '5': 'empate'}
+OK   T1 perdedoras identificadas 2/2, ni mas ni menos     ordenes=[(2, 'alfa'), (4, 'beta')] esperado=[(2, 'alfa'), (4, 'beta')]
+OK   T1 ORDEN no nombra ganadoras ni empates              
+OK   T1 rc=0                                              
+OK   T2 archivos de productos sin cambio (sha A y B)      
+OK   T9 panel alfa sin semilla, sello ni rutas A/B        
+OK   T10 X/Y mezclado en alfa                             ['B', 'B', 'B', 'A', 'B']
+OK   T11 sello fuera de la carpeta del juez/panel         
+OK   T9 panel beta sin semilla, sello ni rutas A/B        
+OK   T10 X/Y mezclado en beta                             ['A', 'A', 'A', 'A', 'B']
+OK   T11 sello fuera de la carpeta del juez/panel         
+OK   T7 misma semilla, mismo panel                        
+OK   T3 juez altera el panel: error y sin ORDEN           ERROR alfa: SHA del panel no coincide con el sello: panel alterado (sin ORDEN)
+OK   T4 juez JSON invalido: error y sin ORDEN             ERROR alfa: stdout del juez no es JSON (sin ORDEN)
+OK   T5 juez omite partes: error y sin ORDEN              ERROR alfa: falta parte2 en la respuesta del juez (sin ORDEN)
+OK   T6 juez valor raro: error y sin ORDEN                ERROR alfa: valor invalido en parte1: 'Z' (sin ORDEN)
+OK   T12 juez rc!=0: error y sin ORDEN                    ERROR alfa: juez rc=3 (sin ORDEN)
+FALLA T8 juez recibe solo 1 argumento (ruta del panel)     9y891zux/trab_t8/panel_ciego_01_beta.txt
+FALLA T8 cwd vacio y entorno solo PATH (+LC_CTYPE que anade Python) ['LC_CTYPE', 'PATH', '__CF_USER_TEXT_ENCODING']
+OK   T13 registro del LogEncadenado original: GENESIS..FIN entradas=8
+resultados con juez FALSO sintetico; HAY expectativas incumplidas

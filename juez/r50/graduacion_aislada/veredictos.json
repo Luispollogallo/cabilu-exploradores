@@ -1,0 +1,26 @@
+{
+ "diagnostico-calidad-percibida": {
+  "sha_panel": "5ce2e248a4df8f1be3e8043f5e87106ce66e226e908af2d2fd25ee3711a2ffa0",
+  "veredictos": {
+   "caso1": "Y",
+   "caso2": "X",
+   "caso3": "X"
+  }
+ },
+ "orientador-fiscal-mx": {
+  "sha_panel": "0876211a2577b255e490fe4cffe0c015b98760db71c73aaacd26cd089f249902",
+  "veredictos": {
+   "caso1": "Y",
+   "caso2": "X",
+   "caso3": "Y"
+  }
+ },
+ "promotor-de-skills": {
+  "sha_panel": "f678dcc2f2871cf846b95a97e5233d94f6a7029476f3a991ae581c1ae880f63f",
+  "veredictos": {
+   "caso1": "EMPATE",
+   "caso2": "Y",
+   "caso3": "Y"
+  }
+ }
+}

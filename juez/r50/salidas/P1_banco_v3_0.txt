@@ -1,0 +1,18 @@
+paquete                      esperado  rc  veredicto   codigos
+d01_archivo_ausente          DETECTADO 1   NO_VERIFICA ARCHIVO_AUSENTE
+d02_sha_no_coincide          DETECTADO 1   NO_VERIFICA SHA_NO_COINCIDE
+d03_log_contenido_alterado   DETECTADO 1   NO_VERIFICA LOG_CONTENIDO_ALTERADO,COLA_NO_COINCIDE
+d04_log_reordenado           DETECTADO 1   NO_VERIFICA LOG_SEQ_ROTO,LOG_TS_NO_MONOTONO,COLA_NO_COINCIDE
+d05_log_truncado             DETECTADO 1   NO_VERIFICA COLA_NO_COINCIDE
+d06_genesis_falso            DETECTADO 1   NO_VERIFICA GENESIS_NO_COINCIDE
+d07_log_ausente              DETECTADO 1   NO_VERIFICA LOG_FUERA_DE_ARCHIVOS,LOG_AUSENTE,EVIDENCIA_NO_EN_ARCHIVOS
+d08_meta_sin_vinculo         DETECTADO 1   NO_VERIFICA META_SIN_VINCULO
+d09_cruda_ausente            DETECTADO 1   NO_VERIFICA ARCHIVO_AUSENTE,CRUDA_AUSENTE
+d10_archivo_no_declarado     DETECTADO 1   NO_VERIFICA ARCHIVO_NO_DECLARADO
+g01_bueno_con_privado        VERIFICA  0   VERIFICA    -
+g02_bueno_sin_privado        VERIFICA  0   VERIFICA    -
+
+RESUMEN MEDIDO: defectuosos detectados 10/10; buenos verificados 2/2; falsos positivos 0
+zips buenos:
+  9842a1f7dad64789e425ee6b3aaa310d8c14a488963d6aa466ac216ec9a72f29  /var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp.sbFUcoemp9/banco/zips/g01_bueno_con_privado_revisor.zip
+  db5896b86a934e742ef15cb194dce2f607317ea9bc64e4006d8f5d92faa26bbe  /var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp.sbFUcoemp9/banco/zips/g02_bueno_sin_privado_revisor.zip

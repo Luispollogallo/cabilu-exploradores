@@ -1,0 +1,23 @@
+{
+ "paquete": "<tmp>",
+ "veredicto": "NO_VERIFICA",
+ "fallos": [
+  {
+   "codigo": "GENESIS_REDACTADO_FUERA_DE_ARCHIVOS",
+   "detalle": "log_modelo_seq0_GENESIS_redactado.json"
+  },
+  {
+   "codigo": "COMPROMISO_NO_EXISTE",
+   "detalle": "el vinculo no es un hash de commit (40 o 64 hex minusculas)"
+  },
+  {
+   "codigo": "EVIDENCIA_NO_EN_ARCHIVOS",
+   "detalle": "afirmacion 0: 'log_modelo_seq0_GENESIS_redactado.json'"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "log_modelo_seq0_GENESIS_redactado.json"
+  }
+ ],
+ "zip": null
+}

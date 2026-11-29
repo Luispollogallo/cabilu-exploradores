@@ -1,0 +1,27 @@
+{
+ "paquete": "<tmp>",
+ "veredicto": "NO_VERIFICA",
+ "fallos": [
+  {
+   "codigo": "LOG_NO_DECLARADO",
+   "detalle": "falta log_modelo.ruta en afirmaciones"
+  },
+  {
+   "codigo": "CRUDAS_NO_DECLARADAS",
+   "detalle": "crudas_juez vacio o ausente"
+  },
+  {
+   "codigo": "META_SIN_VINCULO",
+   "detalle": "meta.vinculo_compromiso_anterior ausente o vacio"
+  },
+  {
+   "codigo": "META_SIN_COMPROMISO_ESPERADO",
+   "detalle": "compromiso_anterior_esperado es obligatorio"
+  },
+  {
+   "codigo": "AFIRMACIONES_LISTA_INVALIDA",
+   "detalle": "afirmaciones debe ser una lista no vacia de {texto, evidencia:[rutas]}"
+  }
+ ],
+ "zip": null
+}

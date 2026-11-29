@@ -1,0 +1,107 @@
+{
+ "paquete": "<tmp>",
+ "veredicto": "NO_VERIFICA",
+ "fallos": [
+  {
+   "codigo": "AFIRMACIONES_AUSENTE",
+   "detalle": "<tmp>"
+  },
+  {
+   "codigo": "LOG_NO_DECLARADO",
+   "detalle": "falta log_modelo.ruta en afirmaciones"
+  },
+  {
+   "codigo": "CRUDAS_NO_DECLARADAS",
+   "detalle": "crudas_juez vacio o ausente"
+  },
+  {
+   "codigo": "META_SIN_VINCULO",
+   "detalle": "meta.vinculo_compromiso_anterior ausente o vacio"
+  },
+  {
+   "codigo": "META_SIN_COMPROMISO_ESPERADO",
+   "detalle": "compromiso_anterior_esperado es obligatorio"
+  },
+  {
+   "codigo": "AFIRMACIONES_LISTA_INVALIDA",
+   "detalle": "afirmaciones debe ser una lista no vacia de {texto, evidencia:[rutas]}"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "verificar_desde.py"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "panel_ciego.txt"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "stdout_evaluar.txt"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "stdout_auditar_r16.txt"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "juez_gemini_SALIDA_cruda.json"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "banco_r19_25casos.json"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "AUDITORIA_GROK_v2.md"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "sello_panel.json"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "respuestas_modelo.json"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "evaluar.py"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "peticiones.json"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "log_modelo_seq0_GENESIS_redactado.json"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "juez_gemini_ENTRADA_exacta.txt"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "log_modelo_seq1_a_83.jsonl"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "PROMPT_SELECTOR.md"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "AUDITORIA_GROK.md"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "verificacion_log_modelo.txt"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "validar_salida.py"
+  },
+  {
+   "codigo": "ARCHIVO_NO_DECLARADO",
+   "detalle": "juez_gemini.txt"
+  }
+ ],
+ "zip": null
+}

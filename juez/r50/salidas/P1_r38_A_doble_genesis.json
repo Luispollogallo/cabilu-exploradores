@@ -1,0 +1,19 @@
+{
+ "paquete": "<tmp>",
+ "veredicto": "NO_VERIFICA",
+ "fallos": [
+  {
+   "codigo": "GENESIS_DOBLE",
+   "detalle": "linea 1: el log trae seq 0 y ademas se declara genesis_redactado"
+  },
+  {
+   "codigo": "LOG_TS_NO_MONOTONO",
+   "detalle": "linea 1"
+  },
+  {
+   "codigo": "COMPROMISO_NO_EXISTE",
+   "detalle": "el vinculo no es un hash de commit (40 o 64 hex minusculas)"
+  }
+ ],
+ "zip": null
+}

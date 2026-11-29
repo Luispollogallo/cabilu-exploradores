@@ -1,0 +1,16 @@
+## empacador_evidencia_v2_5.py
+a_promisor_uploadpack              ['COMPROMISO_NO_EXISTE'] MARCADOR=True
+b_promisor_sin_uploadpack          ['COMPROMISO_NO_EXISTE'] MARCADOR=False
+c_sin_partialclone_con_uploadpack  ['COMPROMISO_NO_EXISTE'] MARCADOR=True
+d_partialclone_sin_promisor_flag   ['COMPROMISO_NO_EXISTE'] MARCADOR=True
+e_promisor_ext_transport           ['COMPROMISO_NO_EXISTE'] MARCADOR=False
+f_include_hacia_config_promisor    ['COMPROMISO_NO_EXISTE'] MARCADOR=True
+g_ssh_command                      ['COMPROMISO_NO_EXISTE'] MARCADOR=True
+## empacador_evidencia_v2_7.py
+a_promisor_uploadpack              ['COMPROMISO_REPO_INVALIDO'] MARCADOR=False
+b_promisor_sin_uploadpack          ['COMPROMISO_REPO_INVALIDO'] MARCADOR=False
+c_sin_partialclone_con_uploadpack  ['COMPROMISO_REPO_INVALIDO'] MARCADOR=False
+d_partialclone_sin_promisor_flag   ['COMPROMISO_REPO_INVALIDO'] MARCADOR=False
+e_promisor_ext_transport           ['COMPROMISO_REPO_INVALIDO'] MARCADOR=False
+f_include_hacia_config_promisor    ['COMPROMISO_NO_EXISTE'] MARCADOR=False
+g_ssh_command                      ['COMPROMISO_REPO_INVALIDO'] MARCADOR=False

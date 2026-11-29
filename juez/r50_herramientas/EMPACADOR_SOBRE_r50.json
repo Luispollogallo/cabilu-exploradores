@@ -1,0 +1,13 @@
+{
+ "paquete": "<ruta_local>",
+ "veredicto": "VERIFICA",
+ "fallos": [],
+ "zip": {
+  "ruta": "<tmp>",
+  "sha256": "51937703981e3d3d9dd0282027b21af8c95b069ea4a7717f3b0c1473ddc12172",
+  "respuesta_github": {
+   "ruta": "<tmp>",
+   "sha256": "8315dd9e4c7c9545b4851fcaf2d30221e208b67931a93193d2403b3b3de7b540"
+  }
+ }
+}

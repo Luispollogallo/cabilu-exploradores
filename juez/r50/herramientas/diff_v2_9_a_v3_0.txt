@@ -1,0 +1,221 @@
+2c2
+< """empacador_evidencia_v2_9.py - R30, I1 (v2.8 + UNA correccion pedida en la tarea r30, declarada no verificada: sin --includes y con --no-includes explicito y lectura de la config en Python antes de cualquier llamada a git, porque git abre el include al iniciar cualquier subcomando (git ya no abre archivos incluidos; include.*/includeif.* se rechazan por su clave); GIT_DIR explicito y GIT_CEILING_DIRECTORIES=padre del repo; la base debe tener HEAD, objects/ y refs/ reales; --repo symlink o con symlink en su ruta se rechaza (excepcion macOS /var /tmp /etc); v2.8 2d470451 intacto. Antes v2_8: (v2.7 + UNA correccion pedida en la tarea r29, declarada no verificada: config leida con --includes y rechazo de claves include.*/includeif.* (parseo en Python con DOTALL sobre git config --list -z); rechazo de .git archivo/symlink, objects/info/alternates y http-alternates, commondir y cualquier symlink dentro del git-dir (os.walk followlinks=False; repo bare: la carpeta misma); v2.7 4c78f7c2 intacto. Antes v2_7: (v2.6 + UNA correccion pedida en la tarea r28, declarada no verificada: _git agrega GIT_NO_LAZY_FETCH=1, --no-lazy-fetch (solo si el git local lo soporta; sondeo), -c protocol.allow=never, -c core.alternateRefsCommand=; y antes de cat-file se rechaza el repo con extensions.partialclone o remote.*.promisor/uploadpack/receivepack en su config local (COMPROMISO_REPO_INVALIDO, "repo con remoto ejecutable/promisor"); v2.6 260d5add intacto. Antes v2_6: (v2.5 + UNA correccion pedida en la tarea r27, declarada no verificada: la fecha del commit se lee con git cat-file commit y se parsea la linea committer en Python (NO git show, que puede ejecutar gpg.program); entorno GIT_CONFIG_GLOBAL=/dev/null, GIT_CONFIG_NOSYSTEM=1 y -c core.hooksPath=/dev/null core.fsmonitor=false gpg.program=/usr/bin/false log.showSignature=false; --repo que empieza con "-" da COMPROMISO_REPO_INVALIDO en JSON; v2.5 8ee295de intacto. Antes v2_5: (v2.4 + UNA correccion pedida en la tarea r26, declarada no verificada: argumento opcional --repo RUTA_GIT; con el, vinculo_compromiso_anterior debe existir (git cat-file -e, sin shell, lista de argumentos) y su fecha de commit ser anterior al genesis, si no COMPROMISO_NO_EXISTE / COMPROMISO_NO_ANTERIOR; repo no valido: COMPROMISO_REPO_INVALIDO; sin --repo igual que v2.4 pero el manifiesto dice "compromiso NO verificado contra git"; v2.4 b9901ddc intacto). Antes: v2_4 R25, I1 (v2.3 + SEGUNDA correccion, 5 puntos: LOG_VACIO tambien con genesis_redactado; COLA_NO_COINCIDE si log vacio; HEX64 con \\Z; seq int 0 exacto; ancla de 64 ceros invalida; v2.3 d16f9a46 intacto). Antes: v2_3 R24, I1 (v2.2 + UNA correccion: log_modelo.genesis_redactado opcional; v2.2 105763ba intacto). Antes: v2_2 R23, I1 (v2.1 + UNA correccion de plataforma macOS; v2.1 41ea12f9 intacto; v2.1 =  v2 + UNA correccion tras el ataque de I3; v2 efb6154f intacto) sobre el empacador de I2 (76e41921...). CAMBIOS v2 al final de este docstring.
+---
+> """empacador_evidencia_v3_0.py - R31, I1 (CAMBIO DE DISEÑO pedido en la tarea r31, declarado no verificado: v2.9 3e21e3a5 intacto. Se QUITA --repo y TODA llamada a git. Nuevo --github OWNER/REPO: el compromiso se verifica solo con urllib contra https://api.github.com/repos/OWNER/REPO/commits/<hash> (timeout 20 s, max 1 MB, sin redireccion a otro host). 200: commit.committer.date y sha igual al hash; 404/422: COMPROMISO_NO_EXISTE; red caida u otra respuesta: COMPROMISO_NO_VERIFICABLE (nunca VERIFICA). Sin --github todo queda como v2.4: manifiesto dice compromiso NO verificado. El manifiesto registra la URL y el sha256 de la respuesta cruda, guardada junto al ZIP como <zip>.respuesta_github.json. LIMITE: la fecha del commit la escribe quien hace el commit; solo prueba que el hash existe publicamente. Linea de historia anterior: ver v2.9 y sus diffs.
+93c93,94
+< import subprocess
+---
+> import urllib.request
+> import urllib.error
+348c349,351
+< GIT_VERIF = {"estado": "compromiso NO verificado contra git"}
+---
+> GIT_VERIF = {"estado": "compromiso NO verificado"}
+> GH = {"url": None, "sha": None, "raw": None}
+> GH_RE = re.compile(r"^[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}\Z")
+351,417c354,362
+< def _base_git(repo):
+<     gd = os.path.join(repo, ".git")
+<     return gd if os.path.lexists(gd) else repo
+< 
+< 
+< def _git(repo, args):
+<     """Solo git, lista de argumentos, sin shell, sin ejecutar nada del paquete."""
+<     env = {"PATH": os.environ.get("PATH", ""), "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null", "HOME": "/nonexistent"}
+<     env["GIT_DIR"] = _base_git(repo)
+<     env["GIT_CEILING_DIRECTORIES"] = os.path.dirname(os.path.abspath(repo)) or os.sep
+<     env["GIT_NO_LAZY_FETCH"] = "1"
+<     glob = ["--no-lazy-fetch"] if _soporta_no_lazy(env) else []
+<     return subprocess.run(["git"] + glob + ["-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-c", "gpg.program=/usr/bin/false", "-c", "log.showSignature=false", "-c", "protocol.allow=never", "-c", "core.alternateRefsCommand=", "-C", repo] + args, capture_output=True, text=True, timeout=30, env=env, stdin=subprocess.DEVNULL)
+< 
+< 
+< _NO_LAZY = {}
+< def _soporta_no_lazy(env):
+<     """Sondea una vez si este git acepta --no-lazy-fetch (git >= 2.44); si no, solo GIT_NO_LAZY_FETCH y el rechazo de config."""
+<     if "v" not in _NO_LAZY:
+<         try: _NO_LAZY["v"] = subprocess.run(["git", "--no-lazy-fetch", "--version"], capture_output=True, text=True, timeout=10, env=env, stdin=subprocess.DEVNULL).returncode == 0
+<         except (OSError, subprocess.SubprocessError): _NO_LAZY["v"] = False
+<     return _NO_LAZY["v"]
+< 
+< 
+< _CFG_PROHIBIDA = re.compile(r"^(extensions\.partialclone|remote\..*\.(promisor|uploadpack|receivepack|partialclonefilter)|include\..*|includeif\..*)(\n|\Z)", re.I | re.S)
+< 
+< 
+< def _config_ejecutable(repo):
+<     """True si la config LOCAL (sin seguir includes) trae partialclone/promisor/uploadpack/receivepack o claves include/includeif (o no se pudo leer)."""
+<     r = _git(repo, ["config", "--local", "--no-includes", "--get-regexp", r"^(extensions\.partialclone|remote\..*\.(promisor|uploadpack|receivepack|partialclonefilter))$"])
+<     if r.returncode == 0 and r.stdout.strip(): return True
+<     if r.returncode not in (0, 1): return True
+<     r = _git(repo, ["config", "--local", "--no-includes", "--list", "-z"])
+<     if r.returncode != 0: return True
+<     return any(_CFG_PROHIBIDA.search(e) for e in r.stdout.split("\0") if e)
+< 
+< 
+< def _estructura_git_invalida(repo):
+<     """Devuelve un detalle si el git-dir es un archivo/symlink, tiene alternates/commondir o cualquier symlink; si no, None."""
+<     ra, rr = os.path.abspath(repo), os.path.realpath(repo)
+<     if os.path.islink(repo.rstrip(os.sep) or os.sep): return "--repo es symlink"
+<     if rr != ra and not (rr == "/private" + ra and ra.split(os.sep)[1] in ("var", "tmp", "etc")):
+<         return "--repo con symlink en su ruta"
+<     gd = os.path.join(repo, ".git")
+<     if os.path.lexists(gd):
+<         if os.path.islink(gd) or not os.path.isdir(gd): return ".git es archivo o symlink"
+<         base = gd
+<     else:
+<         base = repo  # repo bare: la carpeta misma
+<     if os.path.islink(base): return "git-dir es symlink"
+<     if not (os.path.isfile(os.path.join(base, "HEAD")) and os.path.isdir(os.path.join(base, "objects")) and os.path.isdir(os.path.join(base, "refs"))):
+<         return "git-dir sin HEAD, objects/ o refs/ reales"
+<     for rel in ("objects/info/alternates", "objects/info/http-alternates", "commondir"):
+<         if os.path.lexists(os.path.join(base, rel)): return "git-dir con " + rel
+<     for raiz, dirs, files in os.walk(base, followlinks=False):
+<         for n in dirs + files:
+<             if os.path.islink(os.path.join(raiz, n)): return "symlink dentro del git-dir"
+<     return None
+< 
+< 
+< _SEC_INCLUDE = re.compile(r"^[ \t]*\[[ \t]*(include|includeif)[ \t.\]\"]", re.I | re.M)
+< 
+< 
+< def _config_con_include(repo):
+<     """v2.9: lectura en Python PURA de <git-dir>/config (sin git, que abriria el archivo incluido y puede colgarse en un FIFO). True si trae secciones include/includeIf o no se pudo leer."""
+<     base = _base_git(repo)
+<     cp = os.path.join(base, "config")
+---
+> class _MismoHost(urllib.request.HTTPRedirectHandler):
+>     def redirect_request(self, req, fp, code, msg, headers, newurl):
+>         from urllib.parse import urlparse
+>         if urlparse(newurl).scheme != "https" or urlparse(newurl).hostname != "api.github.com":
+>             return None
+>         return super().redirect_request(req, fp, code, msg, headers, newurl)
+> 
+> 
+> def _fecha_iso(txt):
+419,424c364,367
+<         if os.path.islink(cp) or not os.path.isfile(cp): return True
+<         with open(cp, "rb") as fh: data = fh.read(2000001)
+<     except OSError:
+<         return True
+<     if len(data) > 2000000: return True
+<     return bool(_SEC_INCLUDE.search(data.decode("utf-8", "replace")))
+---
+>         d = datetime.fromisoformat(txt.replace("Z", "+00:00"))
+>     except (ValueError, AttributeError):
+>         return None
+>     return d if d.tzinfo else None
+427,442c370,373
+< def _fecha_committer(texto):
+<     """Parsea la linea 'committer ... <epoch> <tz>' de la cabecera de un objeto commit (git cat-file commit). No verifica firmas."""
+<     for linea in texto.split("\n"):
+<         if linea == "": break
+<         if linea.startswith("committer "):
+<             m = re.search(r" (\d{1,12}) ([+-]\d{4})$", linea)
+<             if not m: return None
+<             try: return datetime.fromtimestamp(int(m.group(1)), timezone.utc)
+<             except (ValueError, OverflowError, OSError): return None
+<     return None
+< 
+< 
+< def verificar_compromiso_git(repo, vinculo, genesis_ts):
+<     """Devuelve lista de (codigo, detalle). Solo git cat-file -e y git show -s --format=%cI."""
+<     if not (isinstance(repo, str) and not repo.startswith("-") and os.path.isdir(repo)):
+<         return [("COMPROMISO_REPO_INVALIDO", "--repo no es una carpeta")]
+---
+> def verificar_compromiso_github(github, vinculo, genesis_ts):
+>     """Devuelve lista de (codigo, detalle). Solo urllib (stdlib) contra api.github.com; nunca git ni subprocesos."""
+>     if not isinstance(github, str) or not GH_RE.match(github) or github.split("/")[1] in (".", ".."):
+>         return [("COMPROMISO_GITHUB_INVALIDO", "--github debe ser OWNER/REPO valido")]
+444a376,393
+>     url = "https://api.github.com/repos/%s/commits/%s" % (github, vinculo)
+>     GH["url"] = url
+>     try:
+>         op = urllib.request.build_opener(_MismoHost)
+>         req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "empacador-evidencia-v3_0"})
+>         with op.open(req, timeout=20) as r:
+>             raw = r.read(1000001)
+>             codigo = r.status
+>     except urllib.error.HTTPError as e:
+>         if e.code in (404, 422):
+>             return [("COMPROMISO_NO_EXISTE", "GitHub respondio %d: el commit %s no existe en %s" % (e.code, vinculo, github))]
+>         return [("COMPROMISO_NO_VERIFICABLE", "GitHub respondio %d" % e.code)]
+>     except (OSError, ValueError) as e:
+>         return [("COMPROMISO_NO_VERIFICABLE", "red o respuesta fallida: %s" % type(e).__name__)]
+>     if codigo != 200 or len(raw) > 1000000:
+>         return [("COMPROMISO_NO_VERIFICABLE", "respuesta no usable (estado %s, %d bytes)" % (codigo, len(raw)))]
+>     GH["raw"] = raw
+>     GH["sha"] = hashlib.sha256(raw).hexdigest()
+446,462c395,401
+<         _det = _estructura_git_invalida(repo)
+<         if _det:
+<             return [("COMPROMISO_REPO_INVALIDO", "repo con estructura git no permitida: " + _det)]
+<         if _config_con_include(repo):
+<             return [("COMPROMISO_REPO_INVALIDO", "repo con include/includeIf en su config (rechazado sin abrir el archivo)")]
+<         r = _git(repo, ["rev-parse", "--git-dir"])
+<         if r.returncode != 0:
+<             return [("COMPROMISO_REPO_INVALIDO", "--repo no es un repo git")]
+<         if _config_ejecutable(repo):
+<             return [("COMPROMISO_REPO_INVALIDO", "repo con remoto ejecutable/promisor")]
+<         r = _git(repo, ["cat-file", "-e", vinculo + "^{commit}"])
+<         if r.returncode != 0:
+<             return [("COMPROMISO_NO_EXISTE", "el commit %s no existe en el repo" % vinculo)]
+<         r = _git(repo, ["cat-file", "commit", vinculo])
+<         cd = _fecha_committer(r.stdout) if r.returncode == 0 else None
+<     except (OSError, subprocess.SubprocessError):
+<         return [("COMPROMISO_REPO_INVALIDO", "no se pudo ejecutar git")]
+---
+>         d = json.loads(raw.decode("utf-8"))
+>         sha = d["sha"]; fecha = d["commit"]["committer"]["date"]
+>     except (ValueError, KeyError, TypeError, UnicodeDecodeError):
+>         return [("COMPROMISO_NO_VERIFICABLE", "respuesta de GitHub sin sha o commit.committer.date")]
+>     if sha != vinculo:
+>         return [("COMPROMISO_NO_EXISTE", "el sha de la respuesta (%s) no es el hash pedido" % sha)]
+>     cd = _fecha_iso(fecha)
+464c403
+<         return [("COMPROMISO_NO_EXISTE", "no se pudo leer la fecha del commit")]
+---
+>         return [("COMPROMISO_NO_VERIFICABLE", "fecha del commit ilegible")]
+469c408
+<     GIT_VERIF["estado"] = "compromiso verificado contra git: %s fecha %s anterior al genesis" % (vinculo, cd.isoformat())
+---
+>     GIT_VERIF["estado"] = "compromiso existe en GitHub (%s): %s, committer.date %s anterior al genesis; la fecha la escribe quien hizo el commit" % (github, vinculo, cd.isoformat())
+473c412
+< def validar(raiz, zipdest, patrones_extra, repo=None):
+---
+> def validar(raiz, zipdest, patrones_extra, github=None):
+669,671c608,613
+<     if repo is not None and vinculo:
+<         for c, d in verificar_compromiso_git(repo, vinculo, locals().get("primero")):
+<             f(c, d)
+---
+>     if github is not None:
+>         if not isinstance(github, str) or not GH_RE.match(github) or github.split("/")[1] in (".", ".."):
+>             f("COMPROMISO_GITHUB_INVALIDO", "--github debe ser OWNER/REPO valido")
+>         elif vinculo:
+>             for c, d in verificar_compromiso_github(github, vinculo, locals().get("primero")):
+>                 f(c, d)
+756c698
+<     ap.add_argument("--repo", default=None, help="repo git para verificar que el compromiso anterior existe y es anterior al genesis")
+---
+>     ap.add_argument("--github", default=None, help="OWNER/REPO: verifica por la API publica de GitHub (urllib) que el compromiso anterior existe y su fecha es anterior al genesis")
+760,761c702,703
+<         if _x == "--repo" and _i + 1 < len(_av) and _av[_i + 1].startswith("-"):
+<             _av[_i:_i + 2] = ["--repo=" + _av[_i + 1]]
+---
+>         if _x == "--github" and _i + 1 < len(_av) and _av[_i + 1].startswith("-"):
+>             _av[_i:_i + 2] = ["--github=" + _av[_i + 1]]
+771c713
+<         fallos, ctx, af = validar(raiz, zipdest, extra, a.repo)
+---
+>         fallos, ctx, af = validar(raiz, zipdest, extra, a.github)
+775c717
+<             lineas = ["MANIFIESTO DE VERIFICACION MECANICA (empacador_evidencia_v2_9.py, R30)",
+---
+>             lineas = ["MANIFIESTO DE VERIFICACION MECANICA (empacador_evidencia_v3_0.py, R31)",
+780a723,724
+>                       ("github_url: %s" % GH["url"]) if GH["raw"] is not None else "github_url: (no consultado)",
+>                       ("github_respuesta_sha256: %s" % GH["sha"]) if GH["raw"] is not None else "github_respuesta_sha256: (no consultado)",
+793a738,741
+>             if GH["raw"] is not None:
+>                 rp = zip_abs + ".respuesta_github.json"
+>                 with open(rp, "wb") as fh: fh.write(GH["raw"])
+>                 zip_info["respuesta_github"] = {"ruta": rp, "sha256": GH["sha"]}

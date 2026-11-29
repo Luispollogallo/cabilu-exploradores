@@ -1,0 +1,20 @@
+{
+ "seq": 0,
+ "ts": "2026-11-29T07:54:59.775338+00:00",
+ "tipo": "GENESIS_COMPROMISO",
+ "datos": {
+  "fase": "correr",
+  "fecha": "2026-11-29T07:54:59.774954+00:00",
+  "modelo_cmd": "$HOME/.../RONDA_39/R26/modelo_aislado.sh",
+  "candidatas": {
+   "diagnostico-calidad-percibida": "f37deedc5cd4c340c718a7a8ffd87991f5f5e64b8023aabc3c00bdeccbc7b55c",
+   "orientador-fiscal-mx": "97793ca472fcc20242c7436c0e4c011416d221d6595c2e166cfb57d42ffd0e6d",
+   "promotor-de-skills": "1902876504282746a97f6aeab06e87bb4294c278c648b1ac0e1f52ff8f8ac5f7"
+  },
+  "sha_script": "0f2fb0cf775ed74303b52f2442b3c750d69669affd9c5044d117c40e561d07a3",
+  "sha_paquete_codex": "7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8"
+ },
+ "sha_previo": "0000000000000000000000000000000000000000000000000000000000000000",
+ "sha_entrada": "f36e269178cf67ad43c83251c1d0fdd4ec7bd626f2d54ba5aee6f3964202e94f",
+ "nota_redaccion": "datos.modelo_cmd redactado (ruta privada del usuario); sha_entrada es el ORIGINAL, no recomputable a proposito"
+}

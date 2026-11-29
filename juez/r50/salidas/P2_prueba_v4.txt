@@ -1,0 +1,24 @@
+C0 correr rc 0
+C0 dictamen rc 0 {'c1_graduar': 'GRADUA', 'c2_graduar': 'GRADUA', 'c3_no_graduar_igual': 'RECHAZA', 'c4_no_graduar_empeora': 'RECHAZA'} OK
+limbo: []
+G6a misma corrida otra ruta rc 5  log o privado/log_dictaminar.jsonl ya existen o son symlink; no se escribe nada
+G6b mismo --dictamen rc 5  log o privado/log_dictaminar.jsonl ya existen o son symlink; no se escribe nada
+G1 {'c1_graduar': 'GRADUA', 'c2_graduar': 'GRADUA', 'c3_no_graduar_igual': 'RECHAZA', 'c4_no_graduar_empeora': 'SIN_DATOS(sello_no_coincide_con_log)'}
+G2 {'c1_graduar': 'GRADUA', 'c2_graduar': 'GRADUA', 'c3_no_graduar_igual': 'RECHAZA', 'c4_no_graduar_empeora': 'SIN_DATOS(sello_no_coincide_con_log)'}
+G3 {'c1_graduar': 'SIN_DATOS(veredicto_de_otro_panel_o_sin_sha_panel)', 'c2_graduar': 'SIN_DATOS(veredicto_de_otro_panel_o_sin_sha_panel)', 'c3_no_graduar_igual': 'RECHAZA', 'c4_no_graduar_empeora': 'SIN_DATOS(veredicto_de_otro_panel_o_sin_sha_panel)'}
+G5 lineas panel c1: 9 (esperadas 9)
+G4 alertas: {'c1_graduar': ['c1_k1', 'c1_k2', 'c1_k3'], 'c2_graduar': ['c2_k1', 'c2_k2', 'c2_k3'], 'c3_no_graduar_igual': ['c3_k1', 'c3_k2', 'c3_k3'], 'c4_no_graduar_empeora': ['c4_k1', 'c4_k2', 'c4_k3']}
+G7 lista rc 3 ERROR: veredictos debe ser {candidata: {sha_panel, veredictos}}
+G7 null rc 3 ERROR: veredictos debe ser {candidata: {sha_panel, veredictos}}
+G7 invalido rc 3 ting property name enclosed in double quotes: line 1 column 2 (char 1)
+G7 sin_sha rc 0 {'c1_graduar': 'SIN_DATOS(veredicto_de_otro_panel_o_sin_sha_panel)', 'c2_graduar': 'SIN_DATOS(veredicto_de_otro_panel_o_sin_sha_panel)', 'c3_no_graduar_igual': 'SIN_DATOS(veredicto_de_otro_panel_o_sin_sha_panel)', 'c4_no_graduar_empeora': 'SIN_DATOS(veredicto_de_otro_panel_o_sin_sha_panel)'}
+G7 tras el caso sin_sha (que SI emitio un dictamen SIN_DATOS) otro dictamen en la misma corrida: rc 5 (consecuencia de diseno: una corrida, un dictamen)
+G9 correr rc 2 ERROR: 24 llamadas al modelo fallaron o vinieron vacias; esas candidatas saldran SIN_DATOS
+G9 dictamen: {'c1_graduar': 'SIN_DATOS(respuesta_modelo_fallida_o_vacia)', 'c2_graduar': 'SIN_DATOS(respuesta_modelo_fallida_o_vacia)', 'c3_no_graduar_igual': 'SIN_DATOS(respuesta_modelo_fallida_o_vacia)', 'c4_no_graduar_empeora': 'SIN_DATOS(respuesta_modelo_fallida_o_vacia)'}
+GLOG log editado rc 6 ERROR: log de la corrida invalido: hash_incorrecto_en_2
+SIN_JUEZ rc 1  sin archivo de veredictos; no hay dictamen sin juez externo
+N(a) alertas del correr: {'c1_graduar': ['c1_k1']}
+N(a) rc 0 {'c1_graduar': 'SIN_DATOS(filtracion)', 'c2_graduar': 'GRADUA', 'c3_no_graduar_igual': 'RECHAZA', 'c4_no_graduar_empeora': 'RECHAZA'}
+N(a) c1 detalle: {'dictamen': 'SIN_DATOS', 'motivo': 'filtracion', 'casos_limpios': 2, 'casos_excluidos': ['c1_k1']}
+N(a) log_dictaminar dentro de la salida: True True
+N(b) C0 (3 limpios) igual que v2 sin alertas: {'c1_graduar': {'dictamen': 'GRADUA', 'B_gana': 3, 'A_gana': 0, 'empates': 0}, 'c2_graduar': {'dictamen': 'GRADUA', 'B_gana': 3, 'A_gana': 0, 'empates': 0}, 'c3_no_graduar_igual': {'dictamen': 'RECHAZA', 'B_gana': 0, 'A_gana': 0, 'empates': 3}, 'c4_no_graduar_empeora': {'dictamen': 'RECHAZA', 'B_gana': 0, 'A_gana': 3, 'empates': 0}}

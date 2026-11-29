@@ -1,0 +1,30 @@
+{
+ "dictamen": {
+  "diagnostico-calidad-percibida": {
+   "dictamen": "SIN_DATOS",
+   "motivo": "filtracion",
+   "casos_limpios": 2,
+   "casos_excluidos": [
+    "caso3"
+   ]
+  },
+  "orientador-fiscal-mx": {
+   "dictamen": "SIN_DATOS",
+   "motivo": "filtracion",
+   "casos_limpios": 2,
+   "casos_excluidos": [
+    "caso2"
+   ]
+  },
+  "promotor-de-skills": {
+   "dictamen": "GRADUA",
+   "B_gana": 2,
+   "A_gana": 0,
+   "empates": 1
+  }
+ },
+ "sha_veredictos": "fd1c30a73ec6724e374c535ece72a57c6819c42bc92cacb350f67261ee6a3b05",
+ "cabeza_log_dictamen": "a1261dbf2d347c5fca1ce6499493c7d0968c9356f361221e88ed498f6d26044d",
+ "cola": "4a0ff6c3e2ecdf956cd9020ca68501302e7767559bc467aada85e5d975ff07ba",
+ "limbo": []
+}

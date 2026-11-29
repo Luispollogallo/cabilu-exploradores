@@ -1,0 +1,15 @@
+1a2,15
+> import builtins as _b, glob as _g, os as _o, re as _re
+> _open0=_b.open
+> _e0=_o.path.exists
+> def _res(p):
+>     p=str(p)
+>     if _e0(p): return p
+>     m=_re.match(r"(.*/)(panel_ciego_|SELLO_PRIVADO_)([^/]+)$",p)
+>     if m:
+>         c=_g.glob(m.group(1)+m.group(2)+"*_"+m.group(3))
+>         if len(c)==1: return c[0]
+>     return p
+> _b.open=lambda p,*a,**k: _open0(_res(p),*a,**k)
+> _o.path.exists=lambda p: _e0(_res(p))
+> # ADAPTACION Claude R50: ciclo_auto v2 antepone indice 01_/02_ a panel_ciego_* y SELLO_PRIVADO_*; este shim solo resuelve ese nombre.

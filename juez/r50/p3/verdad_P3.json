@@ -1,0 +1,19 @@
+{"sellado_antes_del_codigo":true,
+ "alcance":"fixtures sinteticos; ciclo_partes es SUSTITUTO NO ORIGINAL escrito por I3; juez FALSO (decide por 'calidad: N' en el texto); no hay sandbox",
+ "regla_perdida":"propuesta I1: la parte candidata B pierde frente a la actual A (ganaA). EMPATE no es perdida.",
+ "productos":{
+  "alfa":{"calidad_A":[5,5,5,5,5],"calidad_B":[7,3,5,8,9],"tabla_esperada":["ganaB","ganaA","empate","ganaB","ganaB"],"perdedoras":[2],"semilla":17},
+  "beta":{"calidad_A":[6,6,6,6,6],"calidad_B":[9,8,7,2,6],"tabla_esperada":["ganaB","ganaB","ganaB","ganaA","empate"],"perdedoras":[4],"semilla":99}},
+ "esperado":{
+  "identifica_perdedora":"2/2 (alfa:parte2, beta:parte4)",
+  "orden_toca_ganadoras":false,
+  "orden_nombra_solo":"la parte perdedora de su producto",
+  "archivos_de_productos_sin_cambio":"sha de A y B identico antes y despues",
+  "panel_no_contiene_A_ni_B_ni_semilla":true,
+  "x_y_mezclado":"al menos una parte con X=A y al menos una con X=B por producto",
+  "T3_panel_alterado":"abrir rechaza (SHA no coincide), sin tabla",
+  "T4_juez_json_invalido":"error, sin ORDEN",
+  "T5_juez_partes_faltantes":"error, sin ORDEN",
+  "T6_juez_con_valor_raro":"error, sin ORDEN",
+  "T7_semilla_igual_panel_igual":"mismo panel y mismo sello (determinista)"},
+ "limites":["el juez es un proceso con acceso al mismo disco: no se prueba aislamiento del sello","el juez FALSO no mide calidad real","registro encadenado propio, no LogEncadenado original (no recibido)"]}

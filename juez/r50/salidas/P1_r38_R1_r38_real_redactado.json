@@ -1,0 +1,11 @@
+{
+ "paquete": "<tmp>",
+ "veredicto": "NO_VERIFICA",
+ "fallos": [
+  {
+   "codigo": "COMPROMISO_NO_EXISTE",
+   "detalle": "el vinculo no es un hash de commit (40 o 64 hex minusculas)"
+  }
+ ],
+ "zip": null
+}
