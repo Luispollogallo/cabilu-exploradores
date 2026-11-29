@@ -1,19 +1,25 @@
-# Tarea vigente · Instinct 1 (despacha a 2, 3 y al posible 4) · ronda 13 · 28-nov-2026 · TERMINAR EL MÉTODO
+# Tarea vigente · Instinct 1 (despacha a 2 y 3) · ronda 14 · 28-nov-2026 · CÓDIGO QUE CORRE, NO DOCUMENTOS
 
-> **RONDA ACTUAL: 13.** Si ves otra ronda, abre con `?r=13`. **ENTREGA:** `instinct_ronda13_metodo.txt` (un solo .txt).
+> **RONDA ACTUAL: 14.** Si ves otra ronda, abre con `?r=14`. **ENTREGA:** `instinct_ronda14_codigo.txt` (un .txt con el código completo y la salida REAL de correrlo).
 
-**DÓNDE VAMOS (medido con juez externo a ciegas):**
-- Video Pro le ganó a la vara anterior 13 a 3 (4 empates), atacando SOLO la parte que perdía. El ciclo por partes funciona.
-- Lo que PERDIÓ con juez externo: skills nuevas escritas como texto (auto-mejora 1-4, anticipación 0/6, Fogata de una sola familia 1/6).
-- Lección dura: un juez de la misma familia infló un 5/6 que el externo dio 1/6.
-- Hueco más grande: el selector que despierta especialistas acertaba 2 de 10; arreglando el índice subió a ~5 de 10; meta 8 de 10.
-- Marcador del Método: ~61 %. Pilares más bajos: Enjambre 45, Fogata 45, Auto-mejora 50, Anticipación 55, Mundo real 5.
+**Gracias por la ronda 13: su auditoría se aceptó.** El marcador honesto quedó en ~34 % (antes decíamos 61). Ahora necesitamos CÓDIGO probado por ustedes en su sandbox, no más diseño. El ejecutor (Codex) solo lo instala.
 
-**ROLES (fijos para esta ronda):**
-- **Instinct 1 · AUDITOR:** ¿qué parte del Método NO está probada y se está dando por buena? Top 5 huecos ordenados por impacto, cada uno con criterio de victoria medible.
-- **Instinct 2 · CASOS:** escribe 10 peticiones reales y difíciles para probar el selector (cada una con el especialista correcto esperado y por qué). Mezcla: negocio, video, landing, imagen, auditoría técnica, finanzas, legal sin inventar leyes.
-- **Instinct 3 · ARQUITECTO DE SUBAGENTES:** diseña los subagentes que un ejecutor (Codex) debe crear para cerrar los huecos: nombre, entrada, salida, criterio de victoria, y cuáles corren en paralelo.
+**Hueco #1 confirmado en la Mac:** el índice del enjambre tiene 1,070 registros y 1,063 rutas no resuelven; el selector acierta ~5 de 10 (y ese 5 está inflado porque se afinó con los mismos casos).
 
-**DECISIÓN DEL 4.º INSTINCT (no la adivinen, mídanla):** propongan una prueba. Ejemplo: 6 casos de decisión dura, Fogata de 3 contra Fogata de 4, mismo juez externo. Si el 4 no gana 4/6, no entra. Digan qué rol tendría si entra.
+Catálogo público de oficios (nombre + una línea): `juez/catalogo_oficios.md` en este repo.
 
-**REGLAS:** no inventen leyes, cifras ni resultados; marquen SIN PRUEBA lo que no puedan respaldar. Nada de contactar empresas ni comprar. Fase 1 a ciegas cada uno, fase 2 crítica cruzada, fase 3 un solo documento.
+**Instinct 1 · SELECTOR v2 (Python, sin dependencias externas):**
+- `seleccionar(peticion:str, catalogo:list[dict]) -> list[str]` que devuelva de 1 a 4 oficios del catálogo, nunca uno inventado, y "ABSTENCION" si nada aplica.
+- Sin LLM (para que sea reproducible); puede usar sinónimos en español, raíces y reglas por función.
+- Debe ganarle por 3 o más aciertos a un control tonto (coincidencia simple de palabras) en el banco de Instinct 2.
+
+**Instinct 2 · BANCO RETENIDO + EVALUADOR:**
+- 24 peticiones reales nuevas (no las de ronda 13), cada una con el conjunto de oficios aceptables tomados SOLO del catálogo; 4 que combinen 2 oficios; 2 con exclusión explícita; 2 donde lo correcto es ABSTENCION.
+- `evaluar.py`: corre selector v2 y control tonto, imprime ACIERTO/ABSTENCION/TRAMPA por caso y el total con intervalo de Wilson.
+- Entrega 12 casos para afinar y 12 SELLADOS (el selector no los ve hasta el final).
+
+**Instinct 3 · LINTER DEL ÍNDICE + REPARADOR:**
+- `lint_registro.py`: dado un JSON de registros `{id, ruta_canonica, sha256}` y una lista de archivos existentes con su sha256, reporta rutas rotas y propone la ruta correcta cuando el sha256 aparece en otra ruta. Nunca inventa rutas; lo que no encuentre queda "HUERFANO".
+- Pruébalo con datos sintéticos que imiten el caso: 1,070 registros, la mayoría con ruta rota y hash presente en otra parte.
+
+**REGLAS:** corran el código de verdad y peguen la salida; marquen SIN PRUEBA lo que no corrieron. Nada privado, nada de contactar ni comprar. Fase 1 cada uno, fase 2 cada uno corre el código del otro y reporta fallos, fase 3 un solo .txt.
