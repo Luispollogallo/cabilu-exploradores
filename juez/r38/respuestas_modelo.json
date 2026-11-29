@@ -1,0 +1,227 @@
+{
+ "p01": {
+  "sha256_bytes": "f9b3a43a9366ed3a4689642fa8c0221541c21b9ef160a443b8e2ba3f9217c94f",
+  "bytes": 35,
+  "stdout_b64": "eyJvZmljaW9zIjpbImludmVzdGlnYWRvci1hdmF0YXIiXX0=",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"investigador-avatar\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p02": {
+  "sha256_bytes": "7b35e596275437191c7e86fda5e5cfe88e3f774bc981cb96213c10bb18224208",
+  "bytes": 44,
+  "stdout_b64": "eyJvZmljaW9zIjpbImludmVzdGlnYWRvci1wcmVjaW8tcHJvZHVjdG8iXX0=",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"investigador-precio-producto\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p03": {
+  "sha256_bytes": "9cf3d57d74f97c2dd48c1aff3eb8fc6c546b67aae0474987c1238e0a0ddf223e",
+  "bytes": 42,
+  "stdout_b64": "eyJvZmljaW9zIjpbImFuYWxpc3RhLWVjb25vbWlhLXVuaXRhcmlhIl19",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"analista-economia-unitaria\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p04": {
+  "sha256_bytes": "ab9af84a9b20bdf98e31c5f46d2a5728b1e1c9752aabb060c43f1a39f121d394",
+  "bytes": 37,
+  "stdout_b64": "eyJvZmljaW9zIjpbImludmVudGFyaW8tZGUtYWN0aXZvcyJdfQ==",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"inventario-de-activos\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p05": {
+  "sha256_bytes": "0cd632c5569dfad751994c8ae7aec5c524199afd9e8d15171a822b9566243273",
+  "bytes": 34,
+  "stdout_b64": "eyJvZmljaW9zIjpbImNpY2xvLTM2MC1hcHJlbmRlciJdfQ==",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"ciclo-360-aprender\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p06": {
+  "sha256_bytes": "b59c0d66ad6b41491cababcb7a453b910e37a50b6b42f1b4105f56278ea303ac",
+  "bytes": 40,
+  "stdout_b64": "eyJvZmljaW9zIjpbImFuYWxpc3RhLWV4cGVydG8tY2xpZW50ZSJdfQ==",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"analista-experto-cliente\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p07": {
+  "sha256_bytes": "1a51084c7e791deaabe6f24d94e21ca63f377f2d685a900d7740327ec2c2b01e",
+  "bytes": 26,
+  "stdout_b64": "eyJvZmljaW9zIjpbIkFCU1RFTkNJT04iXX0=",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"ABSTENCION\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p08": {
+  "sha256_bytes": "1a51084c7e791deaabe6f24d94e21ca63f377f2d685a900d7740327ec2c2b01e",
+  "bytes": 26,
+  "stdout_b64": "eyJvZmljaW9zIjpbIkFCU1RFTkNJT04iXX0=",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"ABSTENCION\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p09": {
+  "sha256_bytes": "1a51084c7e791deaabe6f24d94e21ca63f377f2d685a900d7740327ec2c2b01e",
+  "bytes": 26,
+  "stdout_b64": "eyJvZmljaW9zIjpbIkFCU1RFTkNJT04iXX0=",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"ABSTENCION\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p10": {
+  "sha256_bytes": "1a51084c7e791deaabe6f24d94e21ca63f377f2d685a900d7740327ec2c2b01e",
+  "bytes": 26,
+  "stdout_b64": "eyJvZmljaW9zIjpbIkFCU1RFTkNJT04iXX0=",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"ABSTENCION\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p11": {
+  "sha256_bytes": "1a51084c7e791deaabe6f24d94e21ca63f377f2d685a900d7740327ec2c2b01e",
+  "bytes": 26,
+  "stdout_b64": "eyJvZmljaW9zIjpbIkFCU1RFTkNJT04iXX0=",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"ABSTENCION\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p12": {
+  "sha256_bytes": "0e12071ddde10474e30a3e827cb6e918785544d517759ec0a8ad6bca14c8a5f9",
+  "bytes": 67,
+  "stdout_b64": "eyJvZmljaW9zIjpbImFuYWxpc3RhLWVjb25vbWlhLXVuaXRhcmlhIiwicmV2aXNvci1wb2xpdGljYXMtbWV0YSJdfQ==",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"analista-economia-unitaria\",\"revisor-politicas-meta\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p13": {
+  "sha256_bytes": "2f229cdc1e3c6a4a84e8ffef678c16dd8d3169b1b6bef598ebea0fdc67257c13",
+  "bytes": 56,
+  "stdout_b64": "eyJvZmljaW9zIjpbImluZ2VuaWVyby1pbnZlcnNvLWFudW5jaW8iLCJ0YWJsZXJvLWtwaXMiXX0=",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"ingeniero-inverso-anuncio\",\"tablero-kpis\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p14": {
+  "sha256_bytes": "847d98e10d46351c54892a919e424bbf86fa83c36637b3c3919d0c1fdd67fb11",
+  "bytes": 54,
+  "stdout_b64": "eyJvZmljaW9zIjpbImRpcmVjdG9yLWRlLWxvY3VjaW9uIiwianVlei1jb252ZXJzaW9uIl19",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"director-de-locucion\",\"juez-conversion\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p15": {
+  "sha256_bytes": "e9e823316863b3971f281c49cff9b4b416bf82a027d675ee1491b45afbbe0470",
+  "bytes": 55,
+  "stdout_b64": "eyJvZmljaW9zIjpbIm9wdGltaXplLTNkLWFzc2V0cyIsImFkZC1wb3N0cHJvY2Vzc2luZyJdfQ==",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"optimize-3d-assets\",\"add-postprocessing\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p16": {
+  "sha256_bytes": "02ff60698b912a1d1adebbd6c4f437253d6ec3a0c2169c52adca1fdb48efe74d",
+  "bytes": 64,
+  "stdout_b64": "eyJvZmljaW9zIjpbImludmVzdGlnYWRvci1hdmF0YXIiLCJjYWxpZmljYWRvci1sZWFkcy13aGF0c2FwcCJdfQ==",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"investigador-avatar\",\"calificador-leads-whatsapp\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p17": {
+  "sha256_bytes": "632f114e3dbc1ea4b8989723652e3b499ef877d50fd20f898f1cd895081f7bb8",
+  "bytes": 70,
+  "stdout_b64": "eyJvZmljaW9zIjpbImxlY3Rvci1yZXN1bHRhZG9zLXBhdXRhIiwiY29weXdyaXRlci1yZXNwdWVzdGEtZGlyZWN0YSJdfQ==",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"lector-resultados-pauta\",\"copywriter-respuesta-directa\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p18": {
+  "sha256_bytes": "afa25aeccc8b3deedfd8a1824b67718cb1eb672b0a228b6600f43d4cf8a21c85",
+  "bytes": 39,
+  "stdout_b64": "eyJvZmljaW9zIjpbIm1vbGRlLWFya28tc2Nyb2xsLXZpZGVvIl19",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"molde-arko-scroll-video\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p19": {
+  "sha256_bytes": "8caaaee39cf173e1e59ce17273b3960b06fb796000f4a2a3252611edd8f23d1f",
+  "bytes": 34,
+  "stdout_b64": "eyJvZmljaW9zIjpbImp1ZXotdmlkZW8tYWdlbmNpYSJdfQ==",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"juez-video-agencia\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p20": {
+  "sha256_bytes": "9cf3d57d74f97c2dd48c1aff3eb8fc6c546b67aae0474987c1238e0a0ddf223e",
+  "bytes": 42,
+  "stdout_b64": "eyJvZmljaW9zIjpbImFuYWxpc3RhLWVjb25vbWlhLXVuaXRhcmlhIl19",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"analista-economia-unitaria\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p21": {
+  "sha256_bytes": "9cecbe2fe1ecd9d65ae7baa03eef36895f7b41621faf3e0483fad56a5afca872",
+  "bytes": 42,
+  "stdout_b64": "eyJvZmljaW9zIjpbIm1vbGRlLW5veGVsLWx1am8tZWRpdG9yaWFsIl19",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"molde-noxel-lujo-editorial\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p22": {
+  "sha256_bytes": "233b97f4576cccd20ec834d4b53c92aa8e1749c3080ae9a959591026270b7d91",
+  "bytes": 35,
+  "stdout_b64": "eyJvZmljaW9zIjpbInZlcmlmaWNhci1ldmlkZW5jaWEiXX0=",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"verificar-evidencia\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p23": {
+  "sha256_bytes": "7b35e596275437191c7e86fda5e5cfe88e3f774bc981cb96213c10bb18224208",
+  "bytes": 44,
+  "stdout_b64": "eyJvZmljaW9zIjpbImludmVzdGlnYWRvci1wcmVjaW8tcHJvZHVjdG8iXX0=",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"investigador-precio-producto\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p24": {
+  "sha256_bytes": "718f607abfbaf3cee82630e0d6d921de56cfbad1b35d89e31f182af45c3b057b",
+  "bytes": 36,
+  "stdout_b64": "eyJvZmljaW9zIjpbInJlZGFjdG9yLWRlLW1hbmRhdG9zIl19",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"redactor-de-mandatos\"]}",
+  "rc": 0,
+  "error": null
+ },
+ "p25": {
+  "sha256_bytes": "eaaea2c16958592da852821d5c4874902d07a5455d10a5eecd0e7000cde38b76",
+  "bytes": 34,
+  "stdout_b64": "eyJvZmljaW9zIjpbImF1ZGl0b3ItYWR2ZXJzYXJpbyJdfQ==",
+  "stderr_b64": "",
+  "texto_vista_no_byte_exacta": "{\"oficios\":[\"auditor-adversario\"]}",
+  "rc": 0,
+  "error": null
+ }
+}

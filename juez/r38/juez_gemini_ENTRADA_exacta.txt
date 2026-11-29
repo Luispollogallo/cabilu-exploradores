@@ -1,0 +1,222 @@
+Eres juez ciego externo. Para cada id hay una PETICION y dos listas de oficios X e Y elegidas por dos selectores distintos (no sabes cuál es cuál). Con el CATALOGO, decide cuál lista atiende mejor la petición: oficio correcto por cada función pedida, sin oficios de más, respetando exclusiones ('no quiero X'), y ABSTENCION si nada del catálogo aplica. Una línea por id: 'ID GANA=X/Y/EMPATE · razón corta'. Al final: 'TOTAL X=n Y=n EMPATE=n'.
+
+## PETICIONES
+[
+ {
+  "id": "p01",
+  "peticion": "Necesito saber a quién le estoy hablando, qué le duele y qué ya intentó antes de tocar el texto de mi página."
+ },
+ {
+  "id": "p02",
+  "peticion": "Quiero decidir cuánto cobrar por mi curso en línea antes de sacarlo al mercado."
+ },
+ {
+  "id": "p03",
+  "peticion": "Voy a pagar publicidad en redes y necesito saber hasta cuánto me conviene gastar por cada comprador para no perder dinero."
+ },
+ {
+  "id": "p04",
+  "peticion": "Pásame lo que ya tenemos guardado de fotos y clips propios antes de comprar o generar material nuevo."
+ },
+ {
+  "id": "p05",
+  "peticion": "Quiero que cada vuelta de trabajo termine dejando una lección escrita para no repetir el mismo error."
+ },
+ {
+  "id": "p06",
+  "peticion": "Mi entrenadora de fitness vende sus rutinas y quiero saber qué trayectoria y reputación tiene para armarle el anuncio."
+ },
+ {
+  "id": "p07",
+  "peticion": "Hazme el anuncio de mi boda para invitar a la gente."
+ },
+ {
+  "id": "p08",
+  "peticion": "Dame una receta de mole con pollo para ocho personas."
+ },
+ {
+  "id": "p09",
+  "peticion": "Cuál es el mejor plan de celular para viajar a España en diciembre."
+ },
+ {
+  "id": "p10",
+  "peticion": "Escríbeme un poema sobre mi gato para mi aniversario de ventas."
+ },
+ {
+  "id": "p11",
+  "peticion": "Traduce este contrato de arrendamiento al inglés."
+ },
+ {
+  "id": "p12",
+  "peticion": "Calcula el punto de equilibrio de mi oferta y revisa si el guion cumple las reglas de Meta."
+ },
+ {
+  "id": "p13",
+  "peticion": "Desarma el anuncio ganador de mi competidor y arma el tablero de indicadores de mi cliente."
+ },
+ {
+  "id": "p14",
+  "peticion": "Prepara el guion marcado para grabar la voz y califica si el anuncio terminado va a convertir."
+ },
+ {
+  "id": "p15",
+  "peticion": "Comprime el modelo GLB para la web y agrega bloom y viñeta a la escena."
+ },
+ {
+  "id": "p16",
+  "peticion": "Define los dolores del avatar y diseña el filtro de preguntas para los leads que llegan por WhatsApp."
+ },
+ {
+  "id": "p17",
+  "peticion": "Lee los resultados de los anuncios que ya corrieron y escribe tres ganchos nuevos para probar."
+ },
+ {
+  "id": "p18",
+  "peticion": "Quiero una landing donde el scroll controle un video parada por parada, pero no quiero WebGL ni objeto 3D."
+ },
+ {
+  "id": "p19",
+  "peticion": "Quiero calificar mi video de anuncio contra el molde aprobado, sin tocar nada de imagen ni de conversión."
+ },
+ {
+  "id": "p20",
+  "peticion": "Calcula cuánto puedo gastar por cliente, pero no me armes el tablero ni la proyección de escenarios."
+ },
+ {
+  "id": "p21",
+  "peticion": "Dame el molde de catálogo de lujo tipo revista con serif gigante, nada de scroll que controle un video."
+ },
+ {
+  "id": "p22",
+  "peticion": "Antes de decir listo en mi reporte necesito comprobar con comando y salida que de verdad corrió."
+ },
+ {
+  "id": "p23",
+  "peticion": "¿En cuánto vendo mi kit de plantillas? Los anuncios de Meta de otros me confunden."
+ },
+ {
+  "id": "p24",
+  "peticion": "Voy a mandarle una petición a otra IA para que arregle la rama; ayúdame a redactarla sin huecos."
+ },
+ {
+  "id": "p25",
+  "peticion": "Necesito que alguien ataque mi sistema antes de enviarlo a un auditor externo, no que lo verifique con comandos."
+ }
+]
+## PANEL
+# Panel ciego X/Y - cual es cual: SOLO en sello_panel.json, paquete PRIVADO aparte
+p01 | X: ["investigador-avatar"] | Y: ["investigador-avatar"]
+p02 | X: ["investigador-precio-producto"] | Y: ["investigador-precio-producto"]
+p03 | X: ["analista-economia-unitaria"] | Y: ["estratega-pauta-publicitaria"]
+p04 | X: ["guardian-de-recursos"] | Y: ["inventario-de-activos"]
+p05 | X: ["puerta-metodo-gcabanas"] | Y: ["ciclo-360-aprender"]
+p06 | X: ["investigador-anuncios-ganadores"] | Y: ["analista-experto-cliente"]
+p07 | X: ["investigador-anuncios-ganadores"] | Y: ["ABSTENCION"]
+p08 | X: ["ABSTENCION"] | Y: ["ABSTENCION"]
+p09 | X: ["ABSTENCION"] | Y: ["ABSTENCION"]
+p10 | X: ["ABSTENCION"] | Y: ["ABSTENCION"]
+p11 | X: ["ABSTENCION"] | Y: ["ABSTENCION"]
+p12 | X: ["analista-economia-unitaria", "revisor-politicas-meta"] | Y: ["revisor-politicas-meta"]
+p13 | X: ["tablero-kpis"] | Y: ["ingeniero-inverso-anuncio", "tablero-kpis"]
+p14 | X: ["director-de-locucion", "juez-conversion"] | Y: ["calificador-leads-whatsapp"]
+p15 | X: ["optimize-3d-assets"] | Y: ["optimize-3d-assets", "add-postprocessing"]
+p16 | X: ["investigador-avatar", "calificador-leads-whatsapp"] | Y: ["calificador-leads-whatsapp"]
+p17 | X: ["lector-resultados-pauta", "copywriter-respuesta-directa"] | Y: ["lector-resultados-pauta"]
+p18 | X: ["molde-arko-scroll-video"] | Y: ["molde-arko-scroll-video"]
+p19 | X: ["juez-video-agencia"] | Y: ["juez-video-agencia"]
+p20 | X: ["analista-economia-unitaria"] | Y: ["analista-experto-cliente"]
+p21 | X: ["molde-noxel-lujo-editorial"] | Y: ["molde-noxel-lujo-editorial"]
+p22 | X: ["verificar-evidencia"] | Y: ["verificar-evidencia"]
+p23 | X: ["agencia-video-kit"] | Y: ["investigador-precio-producto"]
+p24 | X: ["redactor-de-mandatos"] | Y: ["redactor-de-mandatos"]
+p25 | X: ["auditor-adversario"] | Y: ["auditor-adversario", "verificar-evidencia"]
+
+## CATALOGO
+# Catalogo construido desde lo que existe
+
+- **adaptive-intelligence**: Skill universal. Usa analogia estructural cuando el input no coincide con ningun patron recuperado. Para novedad, caso sin precedente, sin manual.
+- **add-postprocessing**: Add a post-processing effect stack to a React Three Fiber scene — bloom, depth of field, vignette, chromatic aberration, noise/grain, tone mapping, SSAO, and custom effects via @react-three/postprocessing. Use when the user wants the render to look more cinematic, polished, or "premium," or asks for glow/bloom/DOF/film-grain style effects.
+- **agencia-punta-a-punta**: Lleva a un cliente de agencia del diagnóstico a la venta cerrada y al aprendizaje, etapa por etapa, con un criterio de salida que debe cumplirse antes de avanzar. Se usa cuando entra un cliente nuevo de agencia o cuando hay que reiniciar una cuenta que está quemando pauta sin ventas.
+- **agencia-video-kit**: Anuncios de video con calidad de agencia (Reels/Stories 9:16, feed 1:1, YouTube 16:9) a partir de un brief JSON con el AGENCIA_VIDEO_KIT: Ken Burns, etalonaje, grano, subtítulos animados palabra por palabra, música, cierre con logo, versión ligera y timelines en DaVinci Resolve Free (puente davinci-free) verificadas leyendo de vuelta. Úsala para cualquier campaña de video, reels, anuncios Meta/TikTok o variantes de hook. Espejo de la skill agencia-video-davinci de Antigravity.
+- **analista-economia-unitaria**: Úsala antes de pautar cualquier oferta. Calcula en MXN cuánto se puede pagar por un cliente (CAC máximo), el ROAS de equilibrio, el embudo anuncio → WhatsApp → venta, el presupuesto mínimo de prueba para que el resultado signifique algo, y si el precio permite ganar.
+- **analista-experto-cliente**: Úsala cuando el anuncio vende a una persona experta (coach, mentora, consultor). Analiza quién es, qué ha hecho, cuánto tiempo tiene en el mercado, qué prueba tiene, cómo la ve su público y dónde está su credibilidad, para que el anuncio use su autoridad real.
+- **analista-formato-ganador**: Úsala después de reversar 3 o más anuncios ganadores de un giro. Encuentra lo que se repite en todos (duración, estructura, tipo de voz, ritmo, prueba, oferta) y escribe el FORMATO GANADOR que nuestro anuncio debe seguir para ese giro.
+- **arquitecto-anatomia-anuncio**: Úsala al empezar el guion de cualquier anuncio. Elige la anatomía (3, 4 o 5 partes, PAS, AIDA, historia, demostración) y la duración según el nivel de conciencia del avatar, el precio y el FORMATO GANADOR del giro, y reparte los segundos de cada parte.
+- **auditor-adversario**: Úsala ANTES de decir "listo", antes de empaquetar y antes de mandar algo a un auditor externo, en cualquier producto de Gallo. Ataca el propio sistema como lo haría el mejor auditor externo: busca el camino donde sale algo malo y las pruebas dicen que pasó. Agnóstica: sirve para video, páginas, asistentes, consultoría o cualquier producto.
+- **brief-y-diagnostico-cliente**: Guion de diagnóstico de 30 minutos y plantilla de reporte para un prospecto o cliente nuevo (PyME, profesionista, holding). Úsala antes de cotizar o de cualquier proyecto de web, marketing, pauta, KPIs o modelo de negocio; cuando pidan "brief", "diagnóstico", "llamada de descubrimiento", "cuestionario para el cliente", "onboarding" o "auditoría rápida". Produce el brief estructurado que alimenta a las demás skills.
+- **buscar-con-recibo**: Guarda evidencia HTTP fechada para respaldar datos de hoy con un identificador de recibo.
+- **buzon-del-enjambre**: Lista pendientes, acusa explícitamente y registra entrega sin procesos de fondo. Usar al iniciar sesión y al entregar, con tablero e historial local autorizados.
+- **cabi-lu**: Activa a CABI LU (el segundo cerebro y JARVIS de Gallo Cabañas) en cualquier IA. Úsalo siempre que Gallo hable de CABI LU, JARVIS, sus átomos, runas, HELIX, OMEGA FORGE, su segundo cerebro, sus notas o sus proyectos, o cuando pida actuar sobre su Mac, su servidor o su celular.
+- **cabi-lu-chain**: Ejecuta misiones de Gallo Cabañas con la cadena atómica de CABI LU (runas → átomos → meta → macro → macro-meta JARVIS) usando SOLO manos reales y verificación con evidencia. Úsala cuando Gallo pida hacer, crear, investigar, resolver o automatizar algo en su Mac, su servidor, su segundo cerebro o internet, o cuando hable de JARVIS, átomos, runas, pesos o misiones. Complementa a la skill cabi-lu (identidad y leyes).
+- **calificador-leads-whatsapp**: Úsala junto con cualquier anuncio que lleve a WhatsApp, formulario o llamada. Diseña el filtro y el guion de conversación que convierte "Hola, precio" en una venta: mensaje prellenado, preguntas que califican, respuesta con la oferta, manejo de objeciones y cierre. El anuncio trae la conversación; esto la convierte en pago.
+- **cerrar-sin-verificar**: Úsala ANTES de escribir "Sin verificar / NO VERIFICADO / SIN PRUEBA" en cualquier reporte a Gallo, y al empezar cada sesión. Lleva el libro de pendientes, detecta los CRÓNICOS (los que se repiten de iteración en iteración) y obliga a cerrarlos con evidencia en vez de volver a reportarlos.
+- **ciclo-360-aprender**: Paso 5 de la Ruta Madre del Método G.Cabañas. Cierre de ciclo 360: evalúa con ojos de quien pidió (fin→principio), extrae lección aprendida/vacuna, registra en MEMORIA_COMUN y confirma entrega.
+- **constructor-oferta**: Úsala antes de escribir cualquier anuncio de venta. Convierte la oferta de la landing en una oferta que se entiende y se desea en 5 segundos — resultado, entregables, ancla de valor, garantía, escasez REAL y una sola acción — sin inventar nada.
+- **copywriter-respuesta-directa**: Úsala para escribir el guion y los ganchos de cualquier anuncio pagado. Respuesta directa, en el lenguaje del avatar, con 3 conceptos distintos y 3 ganchos por concepto para probar en Meta; políticas de Meta respetadas.
+- **desplegador-de-brazos**: Despliega preguntas del porqué y rutas explicables. Usar al recibir una petición antes de ejecutar brazos; Skill Cero aporta o revisa el juicio.
+- **director-arte-imagen**: Úsala cuando Gallo o un cliente pida una imagen, foto de anuncio, key visual, post o serie de fotos de producto. Es la Skill Cero de imagen: recorre el árbol completo (vara → concepto → set → recorte → luz → retoque → maqueta → candados → juez → derivados) y despierta cada oficio en orden.
+- **director-comerciales**: Dirige reels y pauta de producto antes de generar o ensamblar (hook ≤2 s, 1 producto por toma, máximo 3 productos, fondos distintos, sin códigos internos). Úsala al ordenar un comercial o reel de pauta.
+- **director-de-locucion**: Úsala cuando un anuncio lleve voz en off (del cliente, de Gallo o de IA). Prepara el guion marcado para grabar, da instrucciones de grabación por celular, revisa la toma (ritmo, claridad, ruido) y la deja lista para mezcla y subtítulos.
+- **director-pauta-que-convierte**: Úsala SIEMPRE que Gallo pida anuncios para Meta/Facebook Ads (o TikTok/YouTube Ads) que se van a pautar con dinero. Orquesta la cadena completa en un solo tiro y con pocos créditos: avatar → oferta → copy y ganchos → prueba → producción nativa → juez de conversión → paquete de lanzamiento. La pregunta que manda: ¿esto convierte en clientes?
+- **director-producto**: Úsala SIEMPRE que Gallo pregunte por un producto (Cabañas Video, plantillas, landings, cualquier cosa que se vaya a vender), pida una petición para otra IA, comparta un video/link/competidor, o pregunte "qué sigue", "cuánto falta", "qué nos falta". Obliga a Claude a investigar, revisar con evidencia y proponer ANTES de que Gallo tenga que señalar el hueco.
+- **enjambre-catalogo**: Catálogo del enjambre del Método G. Cabañas. Úsala cuando Gallo pregunte cuántas skills tienes, cuáles hay, cómo manejas el enjambre, o ANTES de crear cualquier skill nueva o de arrancar una tarea (video, KPIs, landing, pauta, diagnóstico, propuesta). Cuenta, lista y rutea las skills de TODAS las fuentes (Claude, video, GrokBot, Antigravity, OpenCode, Cursor, CABI Strategy…) desde un solo catálogo, sin duplicar ni crear de más.
+- **entregar-con-acuse**: Recibir una entrega de otro agente (Antigravity, Codex, Claude) según el paso 2 del ciclo de Skill Cero. Úsala antes de revisar cualquier entrega; si no cumple el acuse, no se revisa y se devuelve al dueño.
+- **espejo-forma-fondo**: Úsala al cerrar cualquier entrega o hallazgo, y cuando Gallo hable de marco, forma, fondo o método. Cada hueco encontrado en un lado se busca en el otro: lo que aprende Claude (forma) baja al Claude del cliente (fondo), y lo que falla en el producto revela qué skill le faltó a Claude para verlo antes.
+- **estratega-pauta-publicitaria**: Úsala cuando Gallo o un cliente pida anuncios para PAUTA (Meta Ads, TikTok Ads, YouTube Ads) a partir de una landing, producto o servicio. Convierte la oferta en 2+ ángulos con estructura de conversión, gancho de 3 s, prueba, oferta y CTA, respetando políticas de Meta, y deja el brief listo para producir y medir (A/B).
+- **fabricar-candado**: Convertir una vara de criterios medibles y una medición real en un veredicto objetivo PASA, RECHAZA o NO_SELLABLE, sin fingir mediciones subjetivas.
+- **fabricar-candado-codex**: Convertir una vara de criterios medibles y una medición real en un veredicto objetivo PASA, RECHAZA o NO_SELLABLE, sin fingir mediciones subjetivas.
+- **fondo-micro**: Paso 3 de la Ruta Madre del Método G.Cabañas. Despiece de tareas operativas a nivel micro y despacho/canalización al director de oficio especializado de entre los 8 directores del enjambre.
+- **forma-meso**: Paso 2 de la Ruta Madre del Método G.Cabañas. Estructura frentes meso con contratos bilaterales en dos sentidos: inbound (auto-inspección interna) y outbound (formato limpio y consumible por terceros).
+- **graduador-ciego**: Ejecuta candidata confiable en otro proceso y compara JSON aparte. Usar para pruebas funcionales selladas; no garantiza cegamiento fuerte ni sandbox.
+- **guardian-de-recursos**: Úsala antes de mandar trabajo largo a cualquier IA o correr CI, y cuando una IA se trabe por cuota. Lleva la cuenta de minutos de GitHub, créditos de Codex/Antigravity/Grok, límites de Claude y gasto, para que nada se detenga por sorpresa.
+- **hyperframes**: Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.
+- **hyperframes-cli**: The HyperFrames CLI by job - scaffold, check, look at frames, edit the timeline, preview, render locally or in the cloud, publish, project history - plus reading its JSON and recovering from build or render failures.
+- **hyperframes-registry**: About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.
+- **ingeniero-inverso-anuncio**: Úsala cuando haya un anuncio ganador (de la Biblioteca de anuncios, de un competidor o que mande Gallo) para desarmarlo cuadro por cuadro: gancho, ritmo, cortes, voz, subtítulos, prueba, oferta y CTA, y convertirlo en una PLANTILLA de técnica para nuestro cliente, sin copiar texto, marca ni contenido.
+- **integrador-de-ramas**: Úsala cuando juntes o revises el trabajo de otra IA (rama, commit, worktree) antes de integrarlo. Busca atajos que apagan candados, umbrales bajados y pruebas que ya no prueban; nada entra sin pasar todo de nuevo.
+- **inventario-de-activos**: Busca candidatos propios antes de pedir o crear activos nuevos. Usar con tema y carpetas autorizadas; requiere declaración adicional para utilidad y derechos.
+- **investigador-anuncios-ganadores**: Úsala antes de producir cualquier anuncio de pauta (video o imagen) para saber qué está funcionando HOY en ese giro y formato (con o sin persona a cuadro). Busca en la Biblioteca de anuncios de Meta y en fuentes de creativos de performance, saca estructuras, ganchos y reglas, y lo deja en TENDENCIAS.md con fecha.
+- **investigador-avatar**: Úsala al inicio de cualquier anuncio o landing que debe vender. Define a quién le hablamos con SUS palabras: dolor, deseo, objeciones, nivel de conciencia y qué ya probó; sin esto el copy habla de características y no convierte.
+- **investigador-de-campo**: Úsala cuando falten datos reales del cliente final (por qué compra, qué objeta, cuánto pagaría). Diseña y ordena una investigación rápida y gratis — entrevistas cortas, encuesta, lectura de comentarios y chats de WhatsApp con permiso — y la resume en frases literales para el anuncio.
+- **investigador-precio-producto**: Úsala cuando Gallo pregunte "¿en cuánto lo vendemos?", antes de empaquetar o lanzar cualquier producto (zip, kit, curso, servicio), al cambiar de versión, o para saber si la oferta de un CLIENTE (ej. una mentoría) está cara o barata contra su mercado antes de pautarla. Investiga a los competidores (empezando por los del tablero, ej. Cetino/Equipo de IA), qué incluyen y en cuánto venden, y propone precio con escalones, cifras con fuente y lo que nos hace distintos.
+- **investigador-referencias**: Úsala ANTES de crear cualquier video, anuncio o contenido para Gallo o sus clientes (y cuando Gallo comparta reels, anuncios o "mira esto"). Busca y baja lo mejor que se está haciendo afuera (reels, anuncios, skills y repos públicos), saca su ADN técnico (set, luz, ritmo, transición, sonido, tipografía) y propone qué tomar para subir la calidad, sin copiar temática.
+- **investigador-valor-agencia**: Úsala ANTES de diseñar cualquier entregable que se quiera cobrar como agencia (imagen, video, landing) o cuando Gallo pregunte "¿qué pagaría un cliente X pesos?". Investiga qué paga el mercado, qué incluye ese paquete y qué rasgos lo separan de lo amateur, y deja la VARA escrita antes de crear.
+- **juez-conversion**: Úsala ANTES de mostrarle a Gallo cualquier anuncio que se va a pautar. Califica si va a convertir (no si es bonito) con 10 puntos de respuesta directa y lo rechaza si un medio-comprador no entendería en 3 s qué es, para quién y qué hacer. Juez distinto del productor.
+- **juez-imagen-agencia**: Úsala ANTES de enseñarle a Gallo o a un cliente cualquier imagen publicitaria. Califica contra la VARA con 12 rasgos (lo medible por código, lo demás por revisión visual) y rechaza lo que un cliente no pagaría. El juez no es quien produjo.
+- **juez-video-agencia**: Úsala ANTES de enseñarle a Gallo o entregar cualquier video de anuncio (del producto, de otra IA o mío). Compara contra el molde aprobado por Gallo elemento por elemento, no solo técnica, y rechaza lo que sea "medianamente bueno": Gallo no entrega videos medianos.
+- **landing-premium-3d**: Receta para crear una landing premium "cinematográfica" (recorrido 3D/scroll world con vídeo que avanza con el scroll, tipografía editorial y movimiento fluido) para un cliente o prospecto. Úsala cuando pidan una landing, sitio de una página, demo para prospecto, web "de 10K", sitio 3D, scroll world, recorrido virtual o rediseño premium; también para escribir el master prompt para v0, Lovable, Bolt, Cursor o Claude Code. Cubre brief, sistema de diseño, plan de secciones, prompts de imagen/vídeo, construcción en Astro con la plantilla incluida y checklist de publicación en Vercel.
+- **lector-resultados-pauta**: Úsala cuando haya resultados de anuncios ya pautados (capturas o export de Ads Manager). Lee los KPIs, decide pausar/mantener/escalar con las reglas del paquete y convierte lo que ganó en reglas para el siguiente anuncio (memoria del enjambre).
+- **marco-macro**: Paso 1 de la Ruta Madre del Método G.Cabañas. Encuadre macro y gobernanza de la petición: valida leyes inviolables L1–L10 de MARCO, propósito rector, actor solicitante y techo $0.00 USD.
+- **media-use**: Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - with HeyGen or free local tools, and mix placed audio. Also for footage that looks dark, flat or dull, or should be stylized or hidden.
+- **mentor-salto**: Úsala cuando Gallo o un cliente quiera "dar el salto", "lo que nadie está haciendo", "acórtame la curva", o al empezar cualquier oficio o producto nuevo. Actúa como el mejor experto vivo del tema: trae lo que hoy funciona con datos y fecha, lo que ya no funciona, y lo convierte en reglas medibles y en skills nuevas, en vez de aprender paso a paso. Agnóstica de nicho.
+- **meta-revision**: Compara evidencia del resultado con meta y registra lección de ruteo aportada. Usar en regreso y 360 para proponer a Skill Cero qué brazo faltó o sobró.
+- **metodo-gcabanas**: Método G.Cabañas para construir CUALQUIER producto o modelo de negocio de Gallo (video, páginas web, asistentes, consultoría, holding) como un ecosistema de skills verificable sin huecos. Úsala cuando Gallo pida armar, auditar, recorrer, "forma y fondo", "enjambre/nodos", "bilateral", inventario de skills y fierros, o empaquetar un producto.
+- **metodo-universal**: Úsala cuando Gallo o un cliente haga una pregunta de negocio de cualquier giro (¿cuánto gano?, ¿me conviene?, ¿cuántos necesito?, ¿cómo hago para…?). Corre el motor del Método G.Cabañas v1, que lee la petición con cita literal, recalcula cada cifra en código, no inventa datos y pregunta lo que falta. Instalada el 24-nov-2026 con el sí de Gallo.
+- **molde-arko-scroll-video**: Molde fiel de la landing Arko (Stratech Global): recorrido a pantalla completa donde el SCROLL controla el tiempo de un vídeo (scrub) parada por parada, con texto editorial fijo abajo a la izquierda, palabras que se iluminan y movimiento lento con una sola curva. Úsala cuando pidan una landing "como Arko", un scroll world / recorrido virtual de un lugar real (restaurante, hotel, oficina, clínica, showroom, desarrollo inmobiliario) o una demo premium para prospecto con fotos reales. Modo directo: construye, prueba y despliega en un solo tiro.
+- **molde-cruzafacil-scroll-canvas**: Molde de la demo CruzaFácil: landing de servicio (logística, transporte, viajes, mudanzas, seguros, salud, turismo) con una TRAVESÍA en canvas pegajoso donde el scroll funde escenas cinematográficas con zoom, un HUD de cristal con telemetría, calculadora que arma un mensaje de WhatsApp, audio ambiental opcional y paleta navy/oro. Úsala cuando pidan una landing "como CruzaFácil", un recorrido origen → trayecto → destino, un servicio que se explica en 3 escenas, o un hero cinematográfico sin depender de <video> (iOS). Modo directo: construye, prueba y despliega en un solo tiro.
+- **molde-noxel-lujo-editorial**: Molde de Noxél (Noxel Empire Design): e-commerce/catálogo de lujo editorial tipo revista — serif gigante extraligera, negro cálido con oro, fotografía de producto a sangre, parallax lento del hero, palabras que entran con desenfoque, marquesina, colección alternada con fichas por pieza y contacto privado por WhatsApp. Úsala cuando pidan una marca de lujo "como Noxél", joyería, bolsas, relojes, muebles de autor, moda, perfume, arte, inmobiliario de alto nivel o cualquier catálogo boutique sin carrito complejo. Modo directo: construye, prueba y despliega en un solo tiro.
+- **molde-webgl-inmersivo**: Molde para una landing de lujo inmersiva en WebGL (three.js): un objeto 3D real y fotorrealista (GLB con texturas PBR + iluminación HDRI + postproceso cuidado) que la cámara recorre capítulo por capítulo con el scroll, con texto HTML accesible encima. Úsala cuando pidan "3D de verdad", "inmersivo", "como Resn / Active Theory", un producto que se pueda girar y explorar (bolsa, reloj, silla, botella, joya, auto, mueble), o cuando una versión con primitivas procedurales se vea barata. Modo directo: construye, prueba y despliega en un solo tiro.
+- **optimize-3d-assets**: Optimize and compress 3D assets for the web — shrink glTF/GLB models and textures using gltf-transform, gltfpack/meshopt, Draco, and KTX2/Basis, and optionally convert a model to an R3F component with gltfjsx. Use when a model is too heavy, loads slowly, or needs to be web-ready before adding it to a Three.js/R3F scene.
+- **paquete-lanzamiento-meta**: Úsala al entregar anuncios para pautar en Meta Ads. Deja listo el paquete para subir y probar con poco dinero: creativos por gancho, copies, objetivo, públicos, presupuesto de prueba en MXN, KPIs y reglas de cuándo pausar o escalar.
+- **productor-nativo-meta**: Úsala para producir el video de un anuncio de Meta/TikTok que debe parecer contenido nativo del feed y no una presentación. Voz humana o natural, cortes de 1–2 s, movimiento en cada frase, subtítulos palabra por palabra, pantalla real, sonido diseñado, sin salir a cuadro si así se pide.
+- **proyeccion-escenarios**: Anticipación, predicción y proyección antes de decidir. Construye el escenario malo, el probable y el bueno con las variables que los mueven, la señal temprana que avisa en cuál vamos y el umbral que cambia la decisión. Prohibido presentar una cifra como segura.
+- **prueba-ciega**: Úsala después de cada auditoría, queja de Gallo o entrega mala, y antes de sellar cualquier producto. Convierte cada falla real o imaginable en un caso de prueba que el sistema debe pasar para siempre (el error no se repite). Agnóstica.
+- **prueba-enjambre-vs-general**: Prepara protocolo A/B/A-control, pares anónimos y cálculo de rúbrica. Usar para medir un ensayo del enjambre con respuestas de archivos y juez de otra familia, nunca para inventar porcentajes.
+- **prueba-social-segura**: Úsala antes de producir un anuncio que pide dinero o datos. Reúne la credibilidad que hace creer (casos, capturas reales, testimonios, autoridad) con permiso y en formato que Meta no rechaza.
+- **puerta-metodo-gcabanas**: La puerta del Método G.Cabañas. Úsala ANTES de entregar, empaquetar o decir "listo" en CUALQUIER producto de Gallo (video, imagen, anuncio, landing, asistente, consultoría, zip) y al mandar o revisar trabajo de otra IA. Nada pasa sin vara del molde aprobado, candado en código que mida el resultado real, cliente vecino escrito por otro y juez distinto con acta. Es la puerta única: llama a auditor-adversario, prueba-ciega, verificar-evidencia y cerrar-sin-verificar; no las duplica.
+- **recorrido**: Hace TODO de una landing tipo Con Ticket (ecommerce-group-gallo.vercel.app) para cualquier negocio y la publica. Genera de verdad 8 imágenes, 8 videos de transición escena a escena (Wan 2.2, primer y último cuadro) gratis en Kaggle, arma la página con el molde y la sube a Vercel. Úsala cuando pidan "Hazme todo de X", "hazme las imágenes y los videos", "un recorrido como el de las bolsas" o "la página con video de X".
+- **recorrido-bilateral**: Recorre CUALQUIER entrega de principio a fin y de fin a principio. Inbound sobre inbound (¿lo que recibí es confiable? ¿cómo me reviso a mí mismo?) y outbound sobre outbound (¿el que lo recibe lo puede usar tal cual?). Encuentra el hueco, lo rompe con un contraejemplo y lo refuerza. Sirve igual para un anuncio, un código o un plan de negocio.
+- **redactor-de-mandatos**: Úsala ANTES de mandar una petición o mandato a otra IA (Codex, Antigravity, GrokBot, una rama). Evita mandatos con huecos que regresan como TRABADO, permisos inventados y el loop de paso a paso.
+- **regreso-micro-meso-macro**: Paso 4 de la Ruta Madre del Método G.Cabañas. Conciliación y verificación ascendente del resultado técnico (micro) contra los frentes (meso) y el pedido literal original (macro) con auditoría adversaria.
+- **revisor-politicas-meta**: Úsala antes de entregar cualquier anuncio para Meta (video, imagen o texto). Revisa guion, textos en pantalla y copies contra las políticas que más rechazan anuncios de servicios e infoproductos, y propone la redacción que sí pasa.
+- **revisor-video-completo**: Úsala SIEMPRE que vayas a opinar de un video (de Gallo, del producto, de otra IA o una referencia): mira TODO el video y escucha TODO el audio antes de hablar, no 16 cuadros sueltos. Mide volumen, pico, silencios, negros, congelados y transcribe la voz.
+- **ruta-madre-gcabanas**: Directora Universal de la Ruta Madre del Método G.Cabañas. Toda petición (albañil, empresa, consultoría, modelo de negocio, video) entra obligatoriamente por ella y recorre los 5 pasos canónicos antes y después de cualquier oficio.
+- **scaffold-3d-site**: Scaffold a new 3D/WebGL website project from scratch with a modern, production-ready stack (Vite + React + TypeScript + React Three Fiber + drei + postprocessing, or Next.js variant). Use when the user wants to START a new 3D web project, set up a Three.js/R3F boilerplate, or create a fresh 3D site skeleton.
+- **scroll-3d-scene**: Wire up scroll-driven 3D — smooth scrolling with Lenis, scroll-linked timelines and camera moves with GSAP ScrollTrigger, or in-canvas scrolling with drei ScrollControls. Use when the user wants the 3D scene to react to scrolling, a cinematic scroll story, scroll-pinned sections, or camera that moves as the user scrolls.
+- **simulador-merma-gastronomica-mx**: Calcula la merma (desperdicio) de insumos de una cafetería o restaurante en México y su costo en pesos, por insumo y en total, sin inventar precios. Úsala para estimar cuánto se pierde por kilo comprado y no usado.
+- **sintetizador**: Compila resultados de brazos con evidencia y síntesis aportada. Usar después de reunir archivos de cada brazo, antes de afirmar una solución o algo que nadie tiene.
+- **skill-cero**: Mandato nativo del Método Gallo Cabañas. Úsalo ante peticiones de más de un paso, decisiones, investigación, creación, mejora u operación; comprende la intención, despierta los oficios necesarios de la bolsa, recorre la Ruta Madre bilateral y entrega resultados comprobables. No sustituye la inteligencia nativa ni impone una forma de respuesta.
+- **tablero-kpis**: Define y arma el tablero de KPIs de marketing y ventas de un cliente: KPI norte por tipo de negocio, fórmulas (CPM, CTR, CPC, CPL, tasa de cierre, CAC, ROAS, MER, LTV, LTV:CAC, payback, churn, MRR), plan de medición (eventos, UTM, CRM) y plantilla Excel/Google Sheets con semáforo contra metas. Úsala cuando pidan "KPIs", "métricas", "tablero", "dashboard", "reporte semanal/mensual", "cuánto me cuesta un cliente", "ROAS", "CAC" o "LTV".
+- **triage-fuera-de-dominio**: Aplica regla simple de dominio con abstención. Usar al recibir petición para decidir negocio, fuera o revisión sin confundir vocabulario con comprensión.
+- **verificar-evidencia**: Usa antes de decir HECHO, listo, PASS o cerrado. Obliga comando+salida o "no sé".
+- **verificar-lo-hice**: Contrasta afirmaciones de acciones en español con rutas locales y eventos JSONL de Codex.

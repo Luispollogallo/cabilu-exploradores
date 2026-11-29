@@ -1,0 +1,42 @@
+{
+ "seq": 0,
+ "tipo": "GENESIS_COMPROMISO",
+ "ts": "2026-11-29T05:28:47.121061+00:00",
+ "sha_entrada": "c849ad41a6e9deab741c875bc239572500ba825931c10c17243873ea05e1a45c",
+ "nota": "contenido REDACTADO: trae rutas privadas de la Mac (nombre de usuario). Solo se publica su sha_entrada; la cadena desde seq 1 se verifica con ese ancla.",
+ "datos_publicables": {
+  "ts_compromiso": "2026-11-29T05:28:47.120453+00:00",
+  "sha_paquete_codex_este_script": "7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8",
+  "sha_originales": {
+   "evaluar.py": "9207f63f7fe0c294d567f61af999bfd1f1222e95b6546c87935935e0f05f30d2",
+   "validar_salida.py": "4eb3f5528bfc980fe187040eec776e23518ef654a7eda451df269cc0f9df5b9b",
+   "correr_unico.py": "9734559e57f260833ca1d776d6037549479e7796ecbe9c7090734d8208af956d",
+   "construir_catalogo_v2.py": "c3866b5e1c4b002c6da52dfe2d508899cc1380fde9543676fbbda8d6fa3e8a2e",
+   "selector_v4_1.py": "ae59a839c724957f950dc29aa9f90623caf856353c8acb4265365ae7bdaf4c35",
+   "auditar_r16.py": "5fdb5589d1c4a73f146ebb0d8b86cc9a9187d1dbbcc7c932a6a699855b23b625"
+  },
+  "sha_prompt": "6dd4aeb1e81ae5b70d9e22cacabbb99676dcf363599336a57e9f7920078ce0ee",
+  "sha_banco": "c257cb084518e371697557716dcd221d2f65cc9b634b7951e7518d20fef45ab5",
+  "sha_catalogo_json": "9d70f4f1a27478b6ab16572c426a32de7799bd137d6b8816ae6da3c552b5fe1f",
+  "sha_catalogo_md": "b44faa1312f7ac9772429b90b98c15391921845b80fe3b3239374ddaa67f7529",
+  "alcance": {
+   "originales_invocados": [
+    "evaluar.py",
+    "validar_salida.py",
+    "correr_unico.py",
+    "construir_catalogo_v2.py",
+    "selector_v4_1.py",
+    "auditar_r16.py"
+   ],
+   "codigo_nuevo": [
+    "lazo modelo-cmd",
+    "log propio de la fase modelo",
+    "panel ciego",
+    "split revisor/privado"
+   ],
+   "evaluacion_D1_D2": "SOLO evaluar.py oficial",
+   "validacion_salidas": "SOLO validar_salida.py oficial",
+   "auditoria": "auditar_r16.py OFICIAL sobre la corrida del control; fase modelo fuera de su alcance, declarado"
+  }
+ }
+}

@@ -1,0 +1,1 @@
+OK: entradas 1..83 integras; ancla GENESIS y cola coinciden
