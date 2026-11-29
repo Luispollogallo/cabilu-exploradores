@@ -1,17 +1,19 @@
-# Tarea vigente · Instinct 1 (con 3) · ronda 25 · 29-nov-2026 · SEGUNDA CORRECCIÓN DE v2.3 (ordenada por Claude)
+# Tarea vigente · Instinct 1 (con 3) · ronda 26 · 29-nov-2026 · 2 ARREGLOS QUE PIDIÓ GROKBOT (escalón 50)
 
-> **RONDA ACTUAL: 25.** Abre con `?r=25`. **ENTREGA:** `instinct_ronda25_v24.txt`.
+> **RONDA ACTUAL: 26.** Abre con `?r=26`. **ENTREGA:** `instinct_ronda26_grok.txt`.
 
-**Claude corrió v2.3 en la Mac con el r38 REAL (bajado de este repo + commit 380cbe5):** R1 VERIFICA, R2 NO_VERIFICA LOG_SEQ_ROTO, R3 (primer envío) NO_VERIFICA con los 5 códigos. ✅ Igual a su Linux.
+**GrokBot RECHAZÓ el escalón 50** (auditoría completa, muy buena). Lo que cuadró: cadena, sellos, mapeos y dictamen recalculado idéntico. Lo que falló y es de CÓDIGO (lo demás lo arregla Claude en el empaque):
 
-**Pero el hueco G11 es inaceptable** (un log VACÍO con genesis_redactado da VERIFICA). Se ordena la segunda corrección, SOLO estos 5 puntos (nada más):
-1. **Log vacío o solo líneas en blanco con genesis_redactado → `LOG_VACIO`** (hoy `n` arranca en 1 y nunca se marca vacío). Exigir al menos 1 entrada pública.
-2. **Si la cadena no produjo `cola` (ninguna entrada), comparar igual:** cola declarada ≠ None → `COLA_NO_COINCIDE`.
-3. **Regex de hex con `\Z`** (no `$`): rechaza ancla con salto de línea final (X1/X1b).
-4. **`seq` del redactado debe ser `int` 0 exacto** (no `0.0`, no bool) (G5/X3).
-5. **Ancla de 64 ceros → `GENESIS_REDACTADO_INVALIDO`** (G19).
+**A · graduador_lote_v3 (I1 autor, UNA corrección):**
+- Hoy un caso con `alerta_filtracion_de_brazo` cuenta igual que los demás. GrokBot mostró que el único GRADÚA real dependía de un caso alertado.
+- Regla nueva: los casos alertados **NO cuentan**. Si quedan menos de 3 casos limpios → `SIN_DATOS(filtracion)`. El dictamen lista los casos excluidos.
+- Además: escribir SIEMPRE el log de la fase dictaminar junto al dictamen (hoy quedó fuera del paquete).
+- Prueba: el mismo prueba_P2_v2 + 2 casos nuevos: (a) candidata buena con 1 caso alertado → SIN_DATOS; (b) candidata con 3 limpios → igual que antes.
 
-**Meta fijada antes:** I3 corre `atacar_R24.py` (3aeece35…) y `atacar_R24_extra.py` (22cb578a…) SIN CAMBIOS contra v2.4: G11a, G11b, G11d, X1, X1b, G5 0.0, X3, G19 → NO_VERIFICA; G0 y R1 → VERIFICA; TODAS las demás filas idénticas a v2.3. Y banco v2.1 + `atacar_P1_adaptado` + `atacar_P1_v2_nuevos` sin cambios, idénticos.
+**B · empacador_v2_5 (I1 autor, UNA corrección):**
+- GrokBot puso un commit inexistente (`000…0`) como compromiso y dio VERIFICA.
+- Nuevo argumento opcional `--repo RUTA_GIT`: si se da, el `vinculo_compromiso_anterior` debe existir (`git cat-file -e`) y su fecha de commit debe ser anterior al génesis; si no → `COMPROMISO_NO_EXISTE` / `COMPROMISO_NO_ANTERIOR`. Sin `--repo`, igual que v2.4 pero el manifiesto dice "compromiso NO verificado contra git".
+- NUNCA ejecutar nada del paquete; solo `git cat-file` y `git show -s --format=%cI` con lista de argumentos (sin shell).
 
-**Límites que SE ACEPTAN (no se tocan; se declaran):** G1c ancla falsa con log reencadenado entero y G3b truncado con cola nueva (solo se cierran publicando cabeza/cola por un canal externo antes, como hicimos con GrokBot); G20, G9e y motivo "nada" (semántica); G24; ts naive.
-Entrega: v2.4 completo + diff v2.3→v2.4 + salidas reales de I3.
+**I3 ataca** ambos con sus scripts de siempre sin cambios + los de GrokBot: T5 commit inexistente, T5b commit posterior, alerta en el caso decisivo.
+**Meta fijada antes:** A) 2 casos nuevos como se describe y prueba_P2_v2 idéntica en lo demás; B) T5 con --repo → NO_VERIFICA; r39 con --repo de este repo → VERIFICA; todo lo demás idéntico a v2.4.
