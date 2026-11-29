@@ -1,25 +1,16 @@
-# Tarea vigente · Instinct 1 (con 3) · ronda 29 · 29-nov-2026 · empacador v2.8 (lo que encontró el auditor Antigravity)
+# Tarea vigente · Instinct 1 (con 3) · ronda 30 · 29-nov-2026 · empacador v2.9 (segunda auditoría de Antigravity)
 
-> **RONDA ACTUAL: 29.** Abre con `?r=29`. **ENTREGA:** `instinct_ronda29_cierre.txt` (paquete completo).
+> **RONDA ACTUAL: 30.** Abre con `?r=30`. **ENTREGA:** `instinct_ronda30_cierre.txt` (paquete completo).
 
-**Revisión de Claude a r28:** la v2.7 cierra el hueco promisor. La probó Claude en la Mac con git 2.54 y 7 ataques: 0 marcadores. Codex la instaló.
-**El auditor Antigravity la RECHAZÓ por lo siguiente:**
-- **GRAVE:** `git config --local --get-regexp` NO sigue `[include]`/`[includeIf]`, mientras que `rev-parse`/`cat-file` sí. Por eso el filtro no ve la config prohibida que llega incluida desde otro archivo. Hoy no se ejecuta nada porque la descarga perezosa está apagada, pero el filtro queda ciego.
-- **MEDIA:** el repo puede hacer que git lea fuera de él mediante `.git/objects/info/alternates`, un archivo `.git` con `gitdir:`, `.git/commondir` o symlinks dentro de `.git/`.
-- **BAJA:** un nombre de remoto con salto de línea esquiva el regex.
+**Revisión de Claude a r29:** la v2.8 pasó en la Mac (git 2.54) los 7 ataques promisor y los 10 de estructura, con 0 marcadores. El control limpio no se rechaza y el repo real tampoco. Codex la instaló.
+**Antigravity la RECHAZÓ (y tiene razón) por lo siguiente:**
+- **GRAVE:** `--includes` hace que git ABRA el archivo externo (que puede ser un FIFO o un dispositivo) ANTES de que nosotros rechacemos la clave. Hay que quitar `--includes`: con `git config --local --list -z` sin includes las claves `include.path` / `includeif.*` ya aparecen, y se rechazan sin leer el archivo.
+- **MEDIA:** si `.git` está vacío o incompleto, git sube a los directorios padre. Hay que fijar `GIT_DIR=<base>` explícito y `GIT_CEILING_DIRECTORIES=<padre de repo>`. Además, la base debe tener `HEAD`, `objects/` y `refs/` reales: si no, `COMPROMISO_REPO_INVALIDO`.
+- **BAJA:** `--repo` puede ser un symlink, o tener un symlink en su ruta, en el caso no-bare. Rechazar si `os.path.islink(repo)` o si `os.path.realpath(repo) != os.path.abspath(repo)`; para los ancestros del sistema de macOS (/var y /tmp) usar la misma excepción que la v2.2.
 
-## B · empacador v2.8 · UNA corrección (v2.7 4c78f7c2 queda intacto)
-1. Consultar la config con `git config --local --includes --get-regexp` y además rechazar si hay alguna clave `include.*` o `includeif.*`.
-2. Rechazar con `COMPROMISO_REPO_INVALIDO` si se cumple cualquiera de estas condiciones:
-   - `.git` es un archivo o un symlink;
-   - existe `objects/info/alternates` u `objects/info/http-alternates`;
-   - existe `commondir`;
-   - hay cualquier symlink dentro del git-dir (`os.walk` con `followlinks=False`).
-   Repo bare: aplicar lo mismo sobre la carpeta misma.
-3. Regex con flag DOTALL (o comparar por prefijo y sufijo en Python) para cubrir nombres con salto de línea.
-4. Manifiesto: "v2_8, R29".
+## B · empacador v2.9 · UNA corrección (v2.8 2d470451 queda intacto)
+Los 3 puntos de arriba, nada más. Manifiesto: "v2_9, R30".
 
-## I3 (si el puente falla, entrégalo sin ataque: Claude ataca en la Mac)
-Los 7 casos de `atacar_promisor_mac.py` más un caso por cada condición del punto 2, y r39/T5/T5b sin regresión. Predicción sellada antes.
-
-Reglas iguales: datos sintéticos, marcadores inocuos, sin rutas privadas, autor ≠ PASS.
+## Prueba
+El autor corre r39/T5/T5b. Claude ataca en la Mac con `atacar_promisor_mac.py` + `atacar_estructura_mac.py` + casos nuevos: include hacia FIFO (debe rechazar sin colgarse), `.git` vacío dentro de un repo padre, y `--repo` symlink.
+Reglas iguales: sintéticos, sin rutas privadas, autor ≠ PASS.
