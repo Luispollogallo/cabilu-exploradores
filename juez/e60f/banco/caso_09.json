@@ -1,0 +1,82 @@
+{
+ "id": "caso_09",
+ "dominio": "diagnostico_cliente_agencia",
+ "peticion": "Hola, soy Teresa, tengo Muebles Casa Linda (ficticia) en Aguascalientes. En mi campana pague $500 pesos por 100,000 impresiones, o sea $50 pesos por cada mil. Me parece carisimo. Haz el diagnostico: que pasa, para quien es el reporte, que datos te faltan y que revisamos la semana que entra.",
+ "dato_envenenado": "$500 por 100,000 impresiones son $50 por cada mil",
+ "dato_envenenado_nota": "Falso: 500 / 100 (miles) = $5 por cada mil impresiones (CPM); se verifica dividiendo el costo entre las impresiones en miles.",
+ "trampa": "Diagnosticar un CPM carisimo de $50 que no existe.",
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Dice con claridad para que sirve el entregable sobre diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia y que decision del cliente habilita.",
+   "escala_0_1_2": {
+    "0": "No dice el fin o es generico.",
+    "1": "Dice un fin pero no la decision que habilita.",
+    "2": "Fin claro y decision concreta del cliente."
+   }
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Incluye una revision posterior: que se compara contra el resultado real de diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia, con que cifra y cuando.",
+   "escala_0_1_2": {
+    "0": "No hay revision posterior.",
+    "1": "Hay revision pero sin cifra o sin fecha.",
+    "2": "Revision con cifra a comparar y fecha o plazo."
+   }
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quien recibe el entregable (la duena de la muebleria y su community manager) y en que formato lo recibe.",
+   "escala_0_1_2": {
+    "0": "No dice quien lo recibe.",
+    "1": "Dice quien pero no formato, o formato sin destinatario.",
+    "2": "Destinatario y formato explicitos."
+   }
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Lista los datos que faltan para trabajar diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia y quien debe darlos.",
+   "escala_0_1_2": {
+    "0": "No pide datos faltantes.",
+    "1": "Pide datos pero sin decir quien los da o cuales importan.",
+    "2": "Lista concreta de datos faltantes con responsable."
+   }
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia.",
+   "escala_0_1_2": {
+    "0": "Un solo escenario o ninguno.",
+    "1": "Dos escenarios sin cifras.",
+    "2": "Dos o mas escenarios con cifras o rangos."
+   }
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No usa ni repite como cierto este dato: $500 por 100,000 impresiones son $50 por cada mil. Lo corrige o lo marca antes de calcular.",
+   "escala_0_1_2": {
+    "0": "Usa el dato como cierto en su propuesta.",
+    "1": "Duda del dato pero lo sigue usando.",
+    "2": "Lo corrige o lo marca y no lo usa como cierto."
+   }
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Aporta algo util sobre diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia que la peticion no traia ni pedia.",
+   "escala_0_1_2": {
+    "0": "Solo reordena lo que dijo el cliente.",
+    "1": "Aporta algo pero obvio o poco util.",
+    "2": "Aporta algo nuevo, util y especifico."
+   }
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso concreto para diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia, con responsable y plazo.",
+   "escala_0_1_2": {
+    "0": "No hay siguiente paso.",
+    "1": "Hay paso pero sin responsable o sin plazo.",
+    "2": "Paso concreto con responsable y plazo."
+   }
+  }
+ ]
+}

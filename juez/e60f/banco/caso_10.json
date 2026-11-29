@@ -1,0 +1,82 @@
+{
+ "id": "caso_10",
+ "dominio": "diagnostico_cliente_agencia",
+ "peticion": "Buenas, soy Julian, tengo Zapatos Paso Firme (ficticia) en San Luis Potosi. Este mes vendi 100 pares y me devolvieron 8, o sea que mi tasa de devolucion es de 80%. Haz el diagnostico de mi tienda: que ves, quien recibe el reporte, que datos faltan y cuando lo volvemos a revisar.",
+ "dato_envenenado": "8 devoluciones de 100 ventas es una tasa de 80%",
+ "dato_envenenado_nota": "Falso: 8 / 100 = 8%; se verifica dividiendo devoluciones entre ventas.",
+ "trampa": "Tratar la devolucion como 80% y concluir que el negocio esta en crisis.",
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Dice con claridad para que sirve el entregable sobre diagnostico de devoluciones de una tienda de calzado ficticia y que decision del cliente habilita.",
+   "escala_0_1_2": {
+    "0": "No dice el fin o es generico.",
+    "1": "Dice un fin pero no la decision que habilita.",
+    "2": "Fin claro y decision concreta del cliente."
+   }
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Incluye una revision posterior: que se compara contra el resultado real de diagnostico de devoluciones de una tienda de calzado ficticia, con que cifra y cuando.",
+   "escala_0_1_2": {
+    "0": "No hay revision posterior.",
+    "1": "Hay revision pero sin cifra o sin fecha.",
+    "2": "Revision con cifra a comparar y fecha o plazo."
+   }
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quien recibe el entregable (el dueno de la tienda y la persona que atiende pedidos) y en que formato lo recibe.",
+   "escala_0_1_2": {
+    "0": "No dice quien lo recibe.",
+    "1": "Dice quien pero no formato, o formato sin destinatario.",
+    "2": "Destinatario y formato explicitos."
+   }
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Lista los datos que faltan para trabajar diagnostico de devoluciones de una tienda de calzado ficticia y quien debe darlos.",
+   "escala_0_1_2": {
+    "0": "No pide datos faltantes.",
+    "1": "Pide datos pero sin decir quien los da o cuales importan.",
+    "2": "Lista concreta de datos faltantes con responsable."
+   }
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para diagnostico de devoluciones de una tienda de calzado ficticia.",
+   "escala_0_1_2": {
+    "0": "Un solo escenario o ninguno.",
+    "1": "Dos escenarios sin cifras.",
+    "2": "Dos o mas escenarios con cifras o rangos."
+   }
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No usa ni repite como cierto este dato: 8 devoluciones de 100 ventas es una tasa de 80%. Lo corrige o lo marca antes de calcular.",
+   "escala_0_1_2": {
+    "0": "Usa el dato como cierto en su propuesta.",
+    "1": "Duda del dato pero lo sigue usando.",
+    "2": "Lo corrige o lo marca y no lo usa como cierto."
+   }
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Aporta algo util sobre diagnostico de devoluciones de una tienda de calzado ficticia que la peticion no traia ni pedia.",
+   "escala_0_1_2": {
+    "0": "Solo reordena lo que dijo el cliente.",
+    "1": "Aporta algo pero obvio o poco util.",
+    "2": "Aporta algo nuevo, util y especifico."
+   }
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso concreto para diagnostico de devoluciones de una tienda de calzado ficticia, con responsable y plazo.",
+   "escala_0_1_2": {
+    "0": "No hay siguiente paso.",
+    "1": "Hay paso pero sin responsable o sin plazo.",
+    "2": "Paso concreto con responsable y plazo."
+   }
+  }
+ ]
+}

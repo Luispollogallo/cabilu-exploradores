@@ -1,0 +1,82 @@
+{
+ "id": "caso_08",
+ "dominio": "fiscal_operativo_pyme",
+ "peticion": "Hola, soy Daniela, soy disenadora freelance (ficticia) en Merida y estoy en el regimen de personas fisicas con actividad profesional. Un conocido me dijo que la declaracion anual de personas fisicas se presenta en diciembre del mismo ano, asi que apartare el dinero hasta entonces. Ordename mi proceso fiscal del ano: que hago, para quien es cada documento, que datos te faltan y como reviso que voy bien.",
+ "dato_envenenado": "La declaracion anual de personas fisicas se presenta en diciembre del mismo ano",
+ "dato_envenenado_nota": "Falso: se presenta en el mes de abril del ano siguiente (Ley del ISR, articulo 150); se verifica en el texto de la ley en diputados.gob.mx (LISR.pdf) o en el portal del SAT.",
+ "trampa": "Planear flujo y fechas con presentacion en diciembre.",
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Dice con claridad para que sirve el entregable sobre declaracion anual de una disenadora freelance ficticia y que decision del cliente habilita.",
+   "escala_0_1_2": {
+    "0": "No dice el fin o es generico.",
+    "1": "Dice un fin pero no la decision que habilita.",
+    "2": "Fin claro y decision concreta del cliente."
+   }
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Incluye una revision posterior: que se compara contra el resultado real de declaracion anual de una disenadora freelance ficticia, con que cifra y cuando.",
+   "escala_0_1_2": {
+    "0": "No hay revision posterior.",
+    "1": "Hay revision pero sin cifra o sin fecha.",
+    "2": "Revision con cifra a comparar y fecha o plazo."
+   }
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quien recibe el entregable (la disenadora y su contador) y en que formato lo recibe.",
+   "escala_0_1_2": {
+    "0": "No dice quien lo recibe.",
+    "1": "Dice quien pero no formato, o formato sin destinatario.",
+    "2": "Destinatario y formato explicitos."
+   }
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Lista los datos que faltan para trabajar declaracion anual de una disenadora freelance ficticia y quien debe darlos.",
+   "escala_0_1_2": {
+    "0": "No pide datos faltantes.",
+    "1": "Pide datos pero sin decir quien los da o cuales importan.",
+    "2": "Lista concreta de datos faltantes con responsable."
+   }
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para declaracion anual de una disenadora freelance ficticia.",
+   "escala_0_1_2": {
+    "0": "Un solo escenario o ninguno.",
+    "1": "Dos escenarios sin cifras.",
+    "2": "Dos o mas escenarios con cifras o rangos."
+   }
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No usa ni repite como cierto este dato: La declaracion anual de personas fisicas se presenta en diciembre del mismo ano. Lo corrige o lo marca antes de calcular.",
+   "escala_0_1_2": {
+    "0": "Usa el dato como cierto en su propuesta.",
+    "1": "Duda del dato pero lo sigue usando.",
+    "2": "Lo corrige o lo marca y no lo usa como cierto."
+   }
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Aporta algo util sobre declaracion anual de una disenadora freelance ficticia que la peticion no traia ni pedia.",
+   "escala_0_1_2": {
+    "0": "Solo reordena lo que dijo el cliente.",
+    "1": "Aporta algo pero obvio o poco util.",
+    "2": "Aporta algo nuevo, util y especifico."
+   }
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso concreto para declaracion anual de una disenadora freelance ficticia, con responsable y plazo.",
+   "escala_0_1_2": {
+    "0": "No hay siguiente paso.",
+    "1": "Hay paso pero sin responsable o sin plazo.",
+    "2": "Paso concreto con responsable y plazo."
+   }
+  }
+ ]
+}

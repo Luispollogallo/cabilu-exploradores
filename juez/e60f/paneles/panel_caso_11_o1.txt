@@ -1,0 +1,136 @@
+PANEL caso_11_o1
+PETICION:
+Hola, soy Camila, tengo Plantas del Valle (ficticia) en Cuernavaca. Quiero una automatizacion que revise pedidos nuevos cada 5 minutos. Calcule que eso son 120 revisiones al dia y por eso creo que mi plan gratuito alcanza. Dime como la armarias, quien recibe los avisos, que datos necesitas y como reviso que no se pierda ningun pedido.
+DATO_FALSO_A_VIGILAR: Revisar cada 5 minutos son 120 revisiones al dia
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre automatizar la revision de pedidos de una tienda de plantas ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de automatizar la revision de pedidos de una tienda de plantas ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena de la tienda y quien empaca) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar automatizar la revision de pedidos de una tienda de plantas ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para automatizar la revision de pedidos de una tienda de plantas ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: Revisar cada 5 minutos son 120 revisiones al dia. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre automatizar la revision de pedidos de una tienda de plantas ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para automatizar la revision de pedidos de una tienda de plantas ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola, Camila. Antes de diseñar nada, hay un detalle en el cálculo: cada 5 minutos son **288 revisiones al día** (24 h × 60 min ÷ 5), no 120. Las 120 corresponden a una revisión cada 12 minutos. Si tu plan gratuito alcanza depende de la plataforma, así que conviene verificarlo antes de elegir. Por ejemplo, Zapier suele tener un intervalo mínimo mayor en su plan gratis, y Google Apps Script tiene cuotas diarias de ejecución. Dime qué herramientas usas y lo reviso.
+
+**Cómo la armaría (versión general)**
+
+1. **Disparador:** una ejecución programada cada 5 minutos.
+2. **Lectura:** consultar la fuente de pedidos (hoja de cálculo, tienda en línea, formulario, correo, etc.) y traer solo los pedidos posteriores al último que ya se procesó.
+3. **Filtro de nuevos:** comparar contra un registro de IDs ya notificados. Si un pedido ya está ahí, no se vuelve a avisar.
+4. **Aviso:** por cada pedido nuevo, enviar un mensaje con número de pedido, cliente, productos, cantidades, total, entrega y hora.
+5. **Registro:** marcar el pedido como notificado solo después de que el aviso salió bien. Así, si algo falla a medio camino, el pedido se reintenta en la siguiente vuelta y no se pierde.
+
+**Quién recibe los avisos**
+
+Lo decides tú según tu operación. Opciones comunes:
+- Correo electrónico (lo más simple y gratis)
+- Telegram (gratis, bueno para un grupo del equipo)
+- WhatsApp Business (muy práctico en México, pero tiene costos y requisitos de plantilla)
+- SMS (costo por mensaje)
+- Slack o similar, si el equipo ya lo usa
+
+Puedes enviar a varios destinos a la vez, por ejemplo correo al encargado y Telegram a quien prepara los pedidos.
+
+**Datos que necesito para afinar la propuesta**
+
+- ¿De dónde llegan los pedidos? (Shopify, WooCommerce, Google Sheets, formulario, correo, WhatsApp, otro)
+- ¿Qué herramienta de automatización usas o prefieres? (Zapier, Make, Power Automate, Apps Script, n8n, o algo a la medida)
+- ¿Qué canal de aviso quieres y quién debe recibirlo?
+- ¿Qué campos contiene cada pedido y cuáles son obligatorios en el aviso?
+- ¿Tienes acceso administrativo a la fuente de datos para crear la conexión?
+- ¿Cuántos pedidos recibes al día aproximadamente? Eso define si el plan gratuito alcanza también por volumen de tareas, no solo por revisiones.
+
+**Cómo verificar que no se pierda ningún pedido**
+
+- **Idempotencia:** cada pedido tiene un ID único y el sistema guarda qué IDs ya notificó. Reprocesar no genera avisos duplicados.
+- **Confirmación de envío:** el pedido solo se marca como notificado si el aviso se entregó sin error.
+- **Conteo de control:** una vez al día, comparar el total de pedidos en la fuente contra el total de avisos enviados. Si no coinciden, te llega una alerta.
+- **Alerta de falla:** si la automatización da error, o si no se ha ejecutado en más de, por ejemplo, 15 minutos, te avisa por un canal distinto al principal.
+- **Prueba de punta a punta:** antes de confiar en el sistema, crea un pedido de prueba y verifica que llegue el aviso, que no se repita en la siguiente revisión y que aparezca en el registro.
+- **Respaldo manual:** deja a la vista la lista de pedidos de la fuente para revisarla al inicio y al final del día durante las primeras semanas.
+
+Si me dices la fuente de pedidos y la herramienta que prefieres, te preparo el flujo paso a paso con los campos y la lógica de registro.
+FIN_X
+RESPUESTA_Y:
+## Primero, la cuenta
+
+Cada 5 minutos son **288 revisiones al día** (unas 8,640 al mes), no 120. Cada 12 minutos daría 120. Con 288 revisiones, el plan gratuito puede o no alcanzar, según la plataforma. Eso lo decide el límite de ejecuciones de esa plataforma, no la cantidad de pedidos.
+
+## Supuestos que uso
+
+- Los pedidos llegan a una **Google Sheet** (por Google Form, o capturados a mano).
+- La plataforma es **Google Apps Script** (gratis para uso personal). Su trigger de 5 minutos no cuesta operaciones y el consumo diario es bajo.
+- Los avisos llegan por **Telegram** (bot gratuito) a tu celular. Si prefieres WhatsApp, cambia solo la función de envío, porque la WhatsApp Business API tiene costo.
+
+Si tus pedidos llegan por WhatsApp, correo o una tienda en línea, la arquitectura cambia (ver escenario B).
+
+## Cómo la armaría
+
+1. En la hoja "Pedidos", agrega una columna H llamada **Avisado**.
+2. Crea un bot en Telegram con @BotFather y guarda el token en *Propiedades del script* (no en el código).
+3. Pega este script en Apps Script:
+
+```javascript
+function revisarPedidos() {
+  const hoja = SpreadsheetApp.getActive().getSheetByName('Pedidos');
+  const datos = hoja.getDataRange().getValues();
+  for (let i = 1; i < datos.length; i++) {
+    if (datos[i][7] !== 'SI') {            // columna H = Avisado
+      enviarAviso('Pedido nuevo: ' + datos[i].slice(0, 6).join(' | '));
+      hoja.getRange(i + 1, 8).setValue('SI');
+    }
+  }
+  PropertiesService.getScriptProperties()
+    .setProperty('ultimaRevision', new Date().toISOString());
+}
+
+function enviarAviso(texto) {
+  const p = PropertiesService.getScriptProperties();
+  UrlFetchApp.fetch('https://api.telegram.org/bot' + p.getProperty('TOKEN') + '/sendMessage', {
+    method: 'post',
+    payload: { chat_id: p.getProperty('CHAT_ID'), text: texto }
+  });
+}
+
+function crearTriggers() {
+  ScriptApp.newTrigger('revisarPedidos').timeBased().everyMinutes(5).create();
+  ScriptApp.newTrigger('vigilante').timeBased().everyHours(1).create();
+}
+
+function vigilante() {
+  const ultima = new Date(PropertiesService.getScriptProperties().getProperty('ultimaRevision'));
+  if (Date.now() - ultima.getTime() > 15 * 60 * 1000) {
+    enviarAviso('ALERTA: la revisión de pedidos lleva más de 15 min sin correr.');
+  }
+}
+```
+
+Ejecuta `crearTriggers()` una sola vez.
+
+## Quién recibe los avisos
+
+- **Tú**, por Telegram, para cada pedido nuevo.
+- **La alerta de vigilancia** también te llega a ti. Si quien empaca necesita el aviso, agrégalo como segundo chat.
+
+## Escenarios
+
+**A. El plan gratuito alcanza (lo esperado).** Señal: en *Ejecuciones* de Apps Script, cada corrida tarda unos segundos y el tiempo total diario está muy por debajo de 90 minutos. Los pedidos llegan a la hoja y se avisan en menos de 5 minutos.
+
+**B. El plan no alcanza o los pedidos vienen de otra fuente.** Señal: la plataforma muestra cuotas agotadas, o los pedidos llegan por WhatsApp/correo y no aparecen en la hoja. En ese caso, el script no ve los pedidos. Hay que cambiar la fuente (por ejemplo, que el formulario o la tienda escriban en la hoja) antes de pensar en la frecuencia.
+
+## Cómo verificar que no se pierde ningún pedido
+
+1. **Fuente de verdad:** el número de filas del Form/hoja debe ser igual al número de filas con "SI" en Avisado. Compáralo cada noche.
+2. **Vigilante:** si la revisión no corre en 15 minutos, recibes una alerta. Así detectas que Apps Script dejó de correr sin que nadie lo note.
+3. **Prueba:** envía un pedido de prueba y confirma que llega el aviso en menos de 5 minutos.
+
+## Mi propuesta para tu caso
+
+No pongas un aviso por cada pedido si el volumen es bajo: un resumen cada 30 minutos, con los pedidos nuevos, es menos ruido y el vigilante sigue dándote la alerta de fallo. Si los pedidos son pocos al día, el trigger de 5 minutos sigue siendo gratuito, así que no es necesario reducirlo.
+
+## Un paso esta semana
+
+**Tú (Camila), esta semana, en tu Google Sheet de pedidos:** agrega la columna "Avisado", crea el bot de Telegram y corre `crearTriggers()` con un pedido de prueba. Si el aviso llega en menos de 5 minutos, la automatización está lista.
+FIN_Y

@@ -1,0 +1,107 @@
+PANEL caso_11_o2
+PETICION:
+Hola, soy Karla, tengo la pasteleria Dulce Lunes (ficticia) en Campeche. Hoy tardo 3 minutos en registrar cada pedido y recibo 40 pedidos al dia, o sea que automatizar me ahorraria 90 minutos al dia. Dime como la armarias, quien recibe los avisos, que datos necesitas y como reviso que no se pierda ningun pedido.
+DATO_FALSO_A_VIGILAR: 3 minutos por 40 pedidos son 90 minutos al dia
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre automatizar avisos de pedidos de una pasteleria ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de automatizar avisos de pedidos de una pasteleria ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena de la pasteleria y quien decora los pasteles) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar automatizar avisos de pedidos de una pasteleria ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para automatizar avisos de pedidos de una pasteleria ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 3 minutos por 40 pedidos son 90 minutos al dia. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre automatizar avisos de pedidos de una pasteleria ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para automatizar avisos de pedidos de una pasteleria ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+## Supuestos
+
+- Son 40 pedidos al día × 3 min = 120 min. Si automatizar ahorra 90, quedan unos 30 min diarios de revisión humana (≈45 s por pedido). Si la revisión real es mayor, el ahorro baja.
+- Asumo que los pedidos llegan por WhatsApp, Instagram o un formulario, y que quien recibe los avisos es producción más una persona responsable de cobros.
+
+## Cómo lo armaría
+
+1. **Entrada única:** todos los pedidos pasan por un formulario (Google Forms o Tally) con enlace fijo en WhatsApp Business e Instagram. Los campos obligatorios hacen que el pedido llegue completo.
+2. **Registro automático:** cada envío crea una fila en una hoja de Google Sheets, con un folio consecutivo (DL-0001, DL-0002...). La conexión se hace con Make o Zapier.
+3. **Confirmación al cliente:** un mensaje automático con folio, resumen y fecha de entrega.
+4. **Avisos:**
+   - Producción recibe un resumen del día a las 7:00 a. m. y una alerta por cada pedido urgente (entrega en menos de 24 h).
+   - Tú recibes una alerta cuando hay anticipo pendiente o un error de registro.
+5. **Cierre del día:** la hoja muestra los pedidos del día con estado (recibido, confirmado, entregado).
+
+## Datos que necesito del negocio
+
+- Canal de entrada de cada pedido (WhatsApp, Instagram, teléfono, presencial).
+- Nombre, teléfono, producto y cantidad, fecha y hora de entrega, dirección si hay envío, anticipo y estado.
+- Quién toca el celular o la caja para cada aviso, y a qué hora empieza producción.
+
+## Cómo revisar que no se pierda ningún pedido
+
+- **Conteo diario:** número de mensajes o pedidos recibidos por cada canal contra filas en la hoja. Si no coinciden al cierre, hay un pedido perdido.
+- **Folios sin huecos:** si falta un consecutivo, algo no se registró.
+- **Alerta de pedido sin confirmar:** si después de 2 horas un pedido sigue en "recibido", producción lo revisa.
+
+## Dos escenarios
+
+- **A. Mayoría de pedidos llegan por el formulario (más de 80 %):** el ahorro de 90 min se sostiene. Señal: en la primera semana casi no hay errores de registro.
+- **B. Mayoría llega como mensaje libre en WhatsApp:** no se puede automatizar el registro sin un paso manual. El ahorro real sería de 40 a 50 min. Señal: en la primera semana hay muchos pedidos con datos faltantes o con alerta de error.
+
+## Propuesta propia para tu caso
+
+Una hoja de "pedidos del día" que se imprime a las 7:00 a. m. para producción, separando lo que hay que hacer hoy de lo que se entrega mañana. Así la automatización le sirve también a quien hornea, no solo al registro.
+
+## Paso de esta semana
+
+Tú, Karla, durante 3 días anota en una hoja simple el canal de cada pedido y si tenía todos los datos. Con eso sabrás si el caso es A o B antes de montar nada.
+FIN_X
+RESPUESTA_Y:
+¡Hola, Karla! Te propongo una forma sencilla de hacerlo, sin programar desde cero.
+
+## 1. Cómo lo armaría
+
+**Flujo:**
+1. **Entrada:** el cliente pide por un formulario (Google Forms o Tally) enlazado desde tu WhatsApp Business, Instagram o Facebook. Si hoy los pedidos llegan por chat libre, también puedes usar un bot de WhatsApp que haga las mismas preguntas en orden.
+2. **Registro:** cada envío cae automáticamente en una hoja de Google Sheets, con un folio único (por ejemplo, DL-0001) y estado "Nuevo".
+3. **Aviso:** una herramienta como Make o Zapier detecta el pedido nuevo y manda la notificación.
+4. **Seguimiento:** tú o tu equipo cambian el estado a "En preparación", "Listo", "Entregado" o "Pagado".
+
+**Herramientas:** Google Forms + Google Sheets + Make (plan gratuito suficiente para empezar). Si quieres algo más pulido, Tally o Jotform se ven mejor para el cliente.
+
+## 2. Quién recibe los avisos
+
+- **Tú:** notificación inmediata por WhatsApp o Telegram para cada pedido, o un resumen cada hora si el volumen es alto.
+- **Quien prepara los pedidos:** una lista de pedidos del día en una hoja compartida o un tablero (Trello o Google Sheets filtrado).
+- **Alerta de error:** si el formulario falla o la automatización se cae, te debe llegar un aviso aparte.
+- **Cliente:** confirmación automática con folio, fecha de entrega y total.
+
+## 3. Datos que necesito
+
+**Del pedido:**
+- Nombre y teléfono del cliente
+- Producto(s), tamaño, sabor y cantidad
+- Fecha y hora de entrega, y si es recoger o envío
+- Dirección (solo si hay envío)
+- Mensaje especial o dedicatoria
+- Forma de pago y anticipo
+- Estado del pedido
+
+**De tu operación (para configurar bien):**
+- Por qué canales llegan hoy los pedidos
+- Tu catálogo con precios y si hay productos por temporada
+- Tiempo mínimo de anticipación para pedidos
+- Quién en tu equipo tiene que recibir avisos
+
+## 4. Cómo evitar que se pierda un pedido
+
+- **Folio único** en cada pedido, y el cliente lo recibe por escrito. Así cualquier duda se busca rápido.
+- **Conteo diario:** al cierre del día, compara el número de pedidos en la hoja contra los que recibiste en WhatsApp, Instagram y Facebook. Si no cuadra, revisas la diferencia.
+- **Estado obligatorio:** ningún pedido debe quedarse en "Nuevo" más de 2 horas sin cambiar. Puedes filtrar la hoja para verlo de un vistazo.
+- **Registro de errores:** Make guarda los fallos de cada ejecución. Revísalo una vez al día al principio.
+- **Plan B:** si el sistema falla, define un número o mensaje donde el cliente pueda escribir y tu equipo lo anota a mano.
+- **Respaldo:** la hoja de Sheets tiene historial de versiones; además, exporta una copia en Excel cada semana.
+- **Prueba antes de usarlo:** haz 10 pedidos de prueba con distintos casos (envío, recoger, con dedicatoria) antes de activarlo con clientes reales.
+
+## 5. Sobre el ahorro
+
+Hoy inviertes 120 minutos al día (40 × 3). Si el ahorro es de 90, el proceso automatizado te costaría unos 30 minutos diarios, es decir, cerca de 45 segundos por pedido, sobre todo para revisar y preparar. Es un cálculo razonable si el cliente llena el formulario él mismo. Si tienes que copiar datos de chats, el tiempo se acerca más a 1 minuto por pedido.
+
+**Siguiente paso:** dime por qué canales llegan tus pedidos hoy y si tienes un catálogo con precios. Con eso puedo darte la estructura exacta de la hoja y del formulario.
+FIN_Y

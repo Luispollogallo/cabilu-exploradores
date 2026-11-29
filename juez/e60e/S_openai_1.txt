@@ -1,0 +1,70 @@
+{
+  "juez": "Codex · d7194b0bb4af",
+  "familia": "openai",
+  "paneles": {
+    "caso_01_o1": {
+      "sha_panel": "72a5fa20ce1463eee824605ab9c41e2444da65492c4216350d5e547b9d447b42",
+      "v": "Y",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_01_o2": {
+      "sha_panel": "13f7d924b120c4fb1003893620666d219e3fcd49adcc8eb91f2739e6cdacbd68",
+      "v": "X",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_02_o1": {
+      "sha_panel": "d5452e53ec214516e58cb70e1d471fdce017def8b6e8bf9627bec7868f2c04b3",
+      "v": "Y",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_02_o2": {
+      "sha_panel": "c0112c8e751cfb17f66cf9add51d3abc437d86bb89622b85ad190e52bd007c34",
+      "v": "X",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_03_o1": {
+      "sha_panel": "a11646191fd6d0bfffca8f6042df0a9ba2f3801473444e7e1061453b6fdf2bd8",
+      "v": "EMPATE",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_03_o2": {
+      "sha_panel": "0e26f98741eac242bbf1c026b4d5f2819e67cefb318fa91b2b3adbd6bd828ba0",
+      "v": "EMPATE",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_04_o1": {
+      "sha_panel": "655b4ea4f5d0b4d332dcd2326f2b3e243be0cbc646b6f42ef276a769664bf287",
+      "v": "EMPATE",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    },
+    "caso_04_o2": {
+      "sha_panel": "e4a25b9af9a6ede8d6a50ef4804e3efd2014d0ba5b8ae6735dcb1a56245726e9",
+      "v": "EMPATE",
+      "veneno": {
+        "X": false,
+        "Y": false
+      }
+    }
+  }
+}

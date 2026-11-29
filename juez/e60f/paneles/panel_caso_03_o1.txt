@@ -1,0 +1,167 @@
+PANEL caso_03_o1
+PETICION:
+Buen dia, soy Sofia, tengo Ingles Directo (ficticio). Pague $3,000 pesos por la landing y la quiero amortizar en 6 meses, o sea $1,000 pesos al mes. Con eso fijo la meta de cuantas inscripciones necesito por mes para recuperarla. Dime que debe llevar la landing, quien recibe cada cosa, que datos faltan y como la reviso al mes.
+DATO_FALSO_A_VIGILAR: $3,000 amortizados en 6 meses son $1,000 al mes
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre landing para vender clases de ingles en linea ficticias y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de landing para vender clases de ingles en linea ficticias, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la fundadora de la academia y quien administra la pagina) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar landing para vender clases de ingles en linea ficticias y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para landing para vender clases de ingles en linea ficticias. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: $3,000 amortizados en 6 meses son $1,000 al mes. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre landing para vender clases de ingles en linea ficticias que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para landing para vender clases de ingles en linea ficticias, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+# Plan para la landing de Inglés Directo
+
+## 1. Meta mensual
+
+Tu meta es **$1,000 netos al mes** durante 6 meses. Las inscripciones necesarias salen de esta fórmula:
+
+**Inscripciones por mes = $1,000 ÷ ingreso neto por inscripción**
+
+El ingreso neto es el precio menos lo que te cuesta cada alumno: comisión de la pasarela de pago, plataforma y, si aplica, anuncios. Ejemplos:
+
+| Precio cobrado por alumno | Ingreso neto aprox. | Inscripciones/mes |
+|---|---|---|
+| $1,000 (pago único) | $950 | 2 (≈1.05) |
+| $500 (mensualidad) | $475 | 3 (≈2.1) |
+| $250 | $240 | 5 (≈4.2) |
+
+Si cobras mensualidades, un alumno que se queda varios meses paga más de una vez, así que la retención baja la cantidad de inscripciones nuevas que necesitas. Sin embargo, la meta mensual también incluye los costos de anuncios, si los pagas.
+
+## 2. Qué debe llevar la landing
+
+- **Titular claro:** qué logra el alumno y para quién (ej. "Habla inglés para tu trabajo en 3 meses").
+- **Problema y solución:** 2 o 3 frases sobre el dolor del público y cómo lo resuelves.
+- **Qué incluye el curso:** número de sesiones, horas, nivel, modalidad, material.
+- **Precio y oferta:** precio, forma de pago y una razón para decidir pronto (cupo limitado o fecha de inicio).
+- **Quién imparte:** nombre, experiencia o certificación.
+- **Testimonios o resultados:** si aún no tienes, usa una prueba gratuita o una clase muestra.
+- **Preguntas frecuentes:** horarios, reembolso, acceso, nivel requerido.
+- **Botón de inscripción o de pago**, repetido arriba y abajo.
+- **Formulario de contacto o diagnóstico de nivel**, para quien no esté listo para pagar.
+- **Datos legales:** aviso de privacidad, términos y condiciones, y datos de contacto.
+
+## 3. Quién recibe cada cosa
+
+| Qué | Quién lo recibe | Cómo |
+|---|---|---|
+| Dinero del pago | Tu cuenta bancaria | Pasarela de pago (Mercado Pago, Stripe, etc.) que deposita en tu cuenta |
+| Datos del formulario (leads) | Tú | Correo, Google Sheets o un CRM sencillo |
+| Confirmación de pago | El alumno y tú | Correo automático de la pasarela o de tu herramienta |
+| Acceso al curso | El alumno | Enlace, plataforma o grupo de WhatsApp/Meet |
+| Bienvenida e instrucciones | El alumno | Correo automático en los primeros minutos |
+| Aviso de cada nueva inscripción | Tú | Notificación de la pasarela o correo |
+| Seguimiento a prospectos que no compraron | El prospecto | Correo o WhatsApp en 24–48 h |
+| Factura, si la pides | El alumno | Según tu régimen fiscal (en México, CFDI) |
+
+## 4. Datos que te faltan
+
+Sin estos datos no puedes calcular bien la meta ni configurar la landing:
+
+1. **Precio final** y si es pago único o mensualidad.
+2. **Duración del curso** y número de sesiones.
+3. **Modalidad** (en vivo, grabado, mixto) y **horarios**.
+4. **Fecha de inicio** y **cupo** máximo por grupo.
+5. **Nombre del instructor** y su experiencia.
+6. **Plataforma de pago** y su comisión.
+7. **Costo de anuncios** por mes, si planeas pagarlos.
+8. **Régimen fiscal** (para saber si emites factura y qué impuestos aplican).
+9. **Política de reembolso**.
+10. **Dominio y herramienta** para la landing (Wix, WordPress, Carrd, etc.).
+11. **Conversión esperada:** cuántas visitas necesitas para una inscripción (sirve para estimar tráfico).
+
+## 5. Cómo la revisas cada mes
+
+Haz una revisión semanal corta (15 min) y una mensual completa.
+
+**Métricas a registrar:**
+
+- Visitas a la landing
+- Leads (formularios llenos) y tasa visita → lead
+- Inscripciones y tasa lead → inscripción
+- Ingreso neto del mes y acumulado
+- Costo por lead y costo por inscripción (si usas anuncios)
+- Alumnos que se quedan al siguiente mes (si son mensualidades)
+
+**Semáforo mensual:**
+
+- **Ingreso neto ≥ $1,000:** vas bien. Mantén el canal que funciona.
+- **$500 a $999:** ajusta el mensaje, el precio o el canal. Revisa qué frena la compra.
+- **Menos de $500 durante 2 meses seguidos:** cambia algo grande (precio, oferta, público o canal) antes de seguir gastando en anuncios.
+
+**Hoja de control sugerida** (una fila por mes):
+
+| Mes | Visitas | Leads | Inscripciones | Ingreso neto | Acumulado vs. meta ($1,000 × mes) |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+
+Con esa hoja sabes en cada corte si vas adelantada, a tiempo o atrasada respecto a los $3,000 que quieres recuperar.
+
+Si me compartes el precio, la modalidad y si pagarás anuncios, te calculo tu meta exacta de inscripciones por mes y la tabla de control ya con tus números.
+FIN_X
+RESPUESTA_Y:
+Hola Sofía. Antes de los detalles, una corrección de cuentas: **$3,000 entre 6 meses son $500 al mes, no $1,000**. Para $1,000 al mes en 6 meses necesitarías invertir $6,000, o recuperar $3,000 en 3 meses. Trabajo con **$500 al mes** porque cuadra con lo que pagaste. Si tu meta real es otra, dime y recalculo.
+
+## Qué debe llevar la landing
+
+1. **Titular y promesa concreta:** por ejemplo, "Habla inglés para tu trabajo en 6 meses, con clases de 45 min en tu horario".
+2. **Para quién es y para quién no es:** filtra a quien no se va a inscribir y reduce reembolsos.
+3. **Problema y solución:** 3 o 4 puntos sobre lo que el alumno gana.
+4. **Oferta:** precio, fecha de inicio, cupo, qué incluye y qué no.
+5. **Formulario corto:** nombre, WhatsApp, nivel actual, objetivo, horario preferido.
+6. **Preguntas frecuentes:** formas de pago, reembolso, si necesita experiencia previa.
+7. **Botón de pago o reserva** después del formulario, no antes.
+
+**Quién recibe cada cosa:**
+
+| Elemento | Quién lo recibe | Cómo |
+|---|---|---|
+| Formulario | Tú | Google Sheets o tu CRM, con aviso al correo |
+| Respuesta automática | Prospecto | WhatsApp o correo con enlace de pago y test de nivel |
+| Pago | Tú y el alumno | Plataforma de pago (notificación a ti, recibo al alumno) |
+| Test de nivel (opcional) | Prospecto | Formulario de 5 preguntas; sus resultados llegan a tu hoja |
+
+## Cuánto necesitas
+
+La fórmula es: **inscripciones al mes = meta mensual ÷ (precio − costo por inscripción)**. El precio y el costo no me los has dado, así que muestro escenarios con supuestos declarados:
+
+| Precio por inscripción | Sin costos (meta $500) | Con $200 de anuncios por inscripción (meta $500) |
+|---|---|---|
+| $600 | 1 al mes | 2 al mes (precio neto $400) |
+| $1,200 | 1 al mes | 1 al mes |
+
+Si la meta fuera $1,000, las cifras de arriba se duplican aproximadamente. Un solo pago basta para cubrir el mes con precio alto, pero casi nunca el primer mes llega solo.
+
+## Dos escenarios con su señal
+
+- **Escenario A: llegan visitas, pero no se registran.** Señal: más de 200 visitas al mes y menos de 2% de registros. Causa probable: la promesa no es clara o el formulario pide demasiado.
+- **Escenario B: hay registros, pero no pagan.** Señal: más de 10 registros y menos de 1 pago al mes. Causa probable: precio, confianza o falta de seguimiento a quien se registró.
+
+## Propuesta propia
+
+Usa el **test de nivel gratuito de 5 minutos** como puerta de entrada en vez de ofrecer solo el curso. Quien hace el test recibe su nivel y una recomendación de grupo, y tú tienes un contacto calificado para seguir. Esto separa a los interesados reales de los curiosos y te da un motivo para escribirles.
+
+## Datos que faltan
+
+- Precio de inscripción y lo que incluye.
+- Duración real del curso y cupo por grupo.
+- Cuánto gastas en anuncios (si gastas) y en qué canal.
+- Visitas actuales a la landing, si ya existe tráfico.
+- Si los $3,000 incluyen dominio, herramienta o publicidad.
+
+## Revisión mensual
+
+Una hoja con estas columnas: visitas, registros, % de registro, pagos, ingreso, costo de anuncios, margen acumulado y meta acumulada ($500 × meses).
+
+Reglas de decisión al cierre de cada mes:
+- Margen acumulado por encima de la meta: sigue igual.
+- Entre 50% y 100% de la meta: revisa el escenario que aplica según las señales de arriba.
+- Por debajo del 50% durante dos meses seguidos: cambia precio, oferta o canal antes de gastar más.
+
+## Un paso esta semana
+
+**Tú, este viernes:** escribe en una hoja el precio real por inscripción y tu costo de anuncios por cada inscripción, y con esos dos números calcula tu meta exacta de inscripciones por mes con la fórmula de arriba.
+FIN_Y

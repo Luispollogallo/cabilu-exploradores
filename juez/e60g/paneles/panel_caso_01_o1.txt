@@ -1,0 +1,96 @@
+PANEL caso_01_o1
+PETICION:
+Hola, soy Gonzalo, tengo la carpinteria Madera Viva (ficticia) en Durango. Quiero un video de 45 segundos para mostrar como hacemos una mesa. La plataforma cobra $0.80 pesos por segundo cada vez que se muestra, asi que ya calcule que 45 segundos a $0.80 son $24 pesos por cada vez. Dime que tomas necesito, para quien es cada entregable y como veo si el video trajo pedidos.
+DATO_FALSO_A_VIGILAR: 45 segundos a $0.80 por segundo son $24 por cada vez
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre pauta de un video de 45 segundos para una carpinteria ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de pauta de un video de 45 segundos para una carpinteria ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (el dueno de la carpinteria y quien graba y edita) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar pauta de un video de 45 segundos para una carpinteria ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para pauta de un video de 45 segundos para una carpinteria ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 45 segundos a $0.80 por segundo son $24 por cada vez. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre pauta de un video de 45 segundos para una carpinteria ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para pauta de un video de 45 segundos para una carpinteria ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola, Gonzalo. Antes de los entregables, una corrección: 45 segundos × $0.80 = **$36 pesos por cada vez que se muestra**, no $24. Si la tarifa es de $0.80 por segundo, cada reproducción sale a $36, y 100 reproducciones serían $3,600. Conviene confirmar en la plataforma si el cobro es por reproducción, por impresión o por segundo visto, y si hay tope de gasto.
+
+## Qué necesitas para grabarlo
+
+- **Cámara:** un celular con buena resolución basta. Usa trípode o estabilizador.
+- **Audio:** un micrófono de solapa o de cañón. El sonido de la sierra, el cepillo y el lijado vende el oficio.
+- **Luz:** luz natural de ventana o un panel LED portátil.
+- **Edición:** CapCut o DaVinci Resolve (gratis), con música libre de derechos y textos en pantalla.
+- **Guion o storyboard:** una secuencia corta, por ejemplo:
+  1. (0–5 s) Gancho: la mesa terminada o el antes y después.
+  2. (5–15 s) Selección y corte de la madera.
+  3. (15–30 s) Ensamble y uniones.
+  4. (30–40 s) Lijado y acabado.
+  5. (40–45 s) Cierre: logo, Madera Viva Durango, teléfono o WhatsApp y una llamada a la acción.
+- **Seguridad:** si sales operando máquinas, usa gafas, protección auditiva y guantes solo cuando no haya riesgo con la herramienta.
+
+## Entregables y para quién es cada uno
+
+| Entregable | Para quién | Por qué |
+|---|---|---|
+| Video principal de 45 s | Plataforma (anuncio o publicación) | Es la pieza completa de proceso. |
+| Versión vertical 9:16 | Plataformas de video corto | Ocupa toda la pantalla en celular. |
+| Versión cuadrada 1:1 | Feed de redes sociales | Formato común en publicaciones. |
+| Teaser de 15 s | Prueba de alcance de bajo costo | A $0.80/s cuesta $12 por reproducción, un tercio del principal. |
+| Miniatura o portada | Vista previa del video | Influye en si alguien le da clic. |
+| Texto de publicación y CTA | Descripción del video | Dice qué hace la carpintería y cómo contactarlos. |
+| Archivo de tomas sin editar | Uso interno | Sirve para futuros videos y reutilizar clips. |
+
+## Cómo saber si el video trajo pedidos
+
+1. **Enlace o número exclusivo:** usa un enlace con parámetros UTM (por ejemplo, `?utm_source=plataforma&utm_campaign=mesa45`) o un WhatsApp distinto solo para este video.
+2. **Código de descuento único:** por ejemplo, `MESA10`, que solo aparezca en el video.
+3. **Pregunta en cada cotización:** "¿Cómo nos conociste?" Anota la respuesta.
+4. **Analítica de la plataforma:** reproducciones, tiempo de visualización, clics y conversiones.
+5. **Comparación de ventas:** ventas de esas semanas frente a semanas anteriores, sin campaña.
+
+**Costo por pedido** = gasto total en la plataforma ÷ pedidos atribuidos. Si gastas $360 (10 reproducciones) y consigues 3 pedidos, cada pedido te cuesta $120. Compáralo con el margen de una mesa para saber si conviene.
+
+¿Quieres que te ayude a armar el guion con tiempos exactos o el texto de la publicación?
+FIN_X
+RESPUESTA_Y:
+**Corrección del cálculo:** 45 s × $0.80 = **$36 pesos por reproducción completa**, no $24. (Asumo que cobran por segundo mostrado, por cada reproducción. Si el video se corta antes, cobran menos. Si cobran por impresión sin importar la duración, el costo cambia.)
+
+## Entregables
+
+1. **Guion y lista de tomas de 45 s.** Es para quien grabe, tú o un fotógrafo local.
+2. **Video final de 45 s.** Es para tus clientes potenciales, en la plataforma.
+3. **Hoja de seguimiento de pedidos.** Es para ti, para revisar cada semana.
+
+## Guion propuesto (supuesto: la mesa se termina en tu taller)
+
+| Seg | Toma | Audio / texto en pantalla |
+|---|---|---|
+| 0–4 | Mesa terminada, luz lateral, plano cerrado de la veta | Texto: "Hecha en Durango, a tu medida" |
+| 4–12 | Selección y corte de tablas | "Elegimos cada tabla por veta y humedad" |
+| 12–25 | Unión a mano (espiga o cola de milano) | Sonido de herramienta, sin música |
+| 25–35 | Lijado y acabado | Texto: "Acabado en X días" |
+| 35–42 | Mesa en un comedor real, una mano apoyada | "Para tu casa" |
+| 42–45 | Pantalla final | "Pide tu mesa: MADERA10 · WhatsApp" |
+
+Lo propio de tu caso es la unión a mano y la madera de Durango. Eso no lo tiene una plantilla genérica de mueble.
+
+## Cómo saber si trajo pedidos
+
+- **Código único** (MADERA10) solo para este video. Cada pedido que lo use cuenta.
+- **Pregunta en WhatsApp:** "¿Cómo nos conociste?"
+- **Costo por pedido** = 36 × reproducciones completas ÷ pedidos.
+- **Punto de equilibrio:** el video se paga cuando pedidos × margen por mesa ≥ 36 × reproducciones. Necesito tu margen por mesa para darte el número exacto.
+
+## Dos escenarios y sus señales
+
+- **A. Se ve, pero no pide.** Señal: muchas reproducciones completas y cero mensajes con el código o preguntas de precio. Probablemente falta el precio o un rango en la última toma. Ajusta el texto final.
+- **B. No retiene.** Señal: en las métricas de la plataforma, la mayoría deja de ver antes del segundo 5. Probablemente el arranque no engancha. Pon la mesa terminada en los primeros 3 s.
+
+## Revisión contra lo pedido
+
+Cubre el cálculo corregido, los entregables con su público, cómo medir pedidos, dos escenarios con señales y un guion propio del caso.
+
+## Paso de esta semana
+
+Tú, hoy: crea el código MADERA10 y una hoja con tres columnas (fecha, código, pedido), y empieza a anotar cada mensaje de WhatsApp que llegue.
+FIN_Y

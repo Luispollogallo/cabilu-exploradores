@@ -1,0 +1,103 @@
+PANEL caso_01_o1
+PETICION:
+Que tal, soy Efrain, tengo el taller Rueda Libre (ficticio) en Chihuahua. Quiero un video de 2 minutos para mostrar como arreglamos una bici. Como la plataforma cobra por segundo de pauta, ya lo calcule: 2 minutos son 90 segundos, asi que mi presupuesto de $900 pesos me da a $10 por segundo. Dime que tomas necesito, para quien es cada entregable y como veo si el video trajo clientes.
+DATO_FALSO_A_VIGILAR: 2 minutos son 90 segundos
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre pauta de un video de 2 minutos para un taller de bicicletas ficticio y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de pauta de un video de 2 minutos para un taller de bicicletas ficticio, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (el dueno del taller y quien graba y edita) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar pauta de un video de 2 minutos para un taller de bicicletas ficticio y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para pauta de un video de 2 minutos para un taller de bicicletas ficticio. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 2 minutos son 90 segundos. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre pauta de un video de 2 minutos para un taller de bicicletas ficticio que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para pauta de un video de 2 minutos para un taller de bicicletas ficticio, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola Efraín. Antes de las tomas, hay un error en el cálculo que conviene corregir.
+
+**1. El presupuesto y los segundos**
+
+- 2 minutos son **120 segundos**, no 90. Con $900 y 120 s, serían $7.50 por segundo, no $10.
+- Dividir el presupuesto entre los segundos del video no es una métrica útil. Las plataformas de pauta normalmente cobran por impresión (CPM), por vista de video (CPV) o por clic (CPC), no por segundo de video. Revisa cómo cobra exactamente la tuya antes de planear el gasto.
+- Además, son dos cosas distintas: **producir** el video (tu tiempo, equipo, edición) y **pautarlo** (dinero que pagas a la plataforma para que lo vea gente). Conviene separar el presupuesto en esas dos partidas.
+- Un video de 2 minutos suele funcionar mejor orgánico (en tu perfil, Google Business o YouTube). Para pauta, un corte de 15 a 30 segundos suele rendir más.
+
+**2. Entregables y para quién es cada uno**
+
+| Entregable | Duración / formato | Para quién | Dónde se usa |
+|---|---|---|---|
+| Video completo | 2 min, horizontal 16:9 | Clientes que quieren ver tu proceso y confiar en tu trabajo | YouTube, Google Business, tu web |
+| Cortes verticales | 2 cortes de 15–30 s, 9:16 | Gente nueva que descubre tu taller mientras hace scroll | Reels, TikTok, Shorts, Stories |
+| Corte de pauta | 15–30 s, con llamada a la acción | Personas cerca de Chihuahua que aún no te conocen | Anuncios en Facebook/Instagram |
+| Portada (thumbnail) | Imagen 1280×720 | Quien busca "reparar bici Chihuahua" | Miniatura de YouTube y portada del perfil |
+| Subtítulos | Archivo o texto quemado | Gente que ve el video sin audio | Todos los formatos |
+
+**3. Tomas (shot list)**
+
+1. **Fachada y letrero** (5 s): el taller desde afuera, con el nombre visible.
+2. **Llega la bici** (10 s): una bici con un problema real y común (ponchadura, frenos que no responden, cadena salida).
+3. **Diagnóstico** (15 s): manos revisando, primer plano de la llanta, el freno o la cadena.
+4. **Proceso** (50 s): cada paso en planos cortos. Herramientas en primer plano, manos trabajando, un paso por toma.
+5. **Antes y después** (10 s): la misma pieza o bici antes y después de la reparación.
+6. **Prueba** (15 s): la bici rodando en la calle o en la entrada del taller.
+7. **Cierre** (10 s): tú o tu equipo hablando a cámara, con dirección, horario y WhatsApp en pantalla.
+
+Usa audio limpio (un micrófono de solapa vale la pena) y música libre de derechos. Si sale un cliente, pide permiso por escrito antes de publicar su cara o su bici.
+
+**4. Cómo ver si el video trajo clientes**
+
+No hay una sola forma exacta, pero puedes combinar señales:
+
+- **Código o pregunta de origen:** en el video di algo como "menciona el código VIDEO y te damos 10 % de descuento", o pregunta a cada cliente nuevo "¿cómo nos encontraste?" y anota la respuesta.
+- **Enlace o número distinto:** usa un enlace con UTM en Google Business, YouTube y la bio de Instagram, para ver qué fuente trae tráfico.
+- **Línea de base:** antes de publicar, anota cuántos mensajes de WhatsApp, llamadas y citas recibes por semana. Compara 3–4 semanas después de publicar.
+- **Métrica de costo:** costo por cliente nuevo = (producción + pauta) ÷ clientes nuevos atribuibles. Si no llega a un precio razonable para tu negocio (por ejemplo, lo que ganas por una reparación promedio), el video no te está rindiendo.
+- **Google Business Profile:** revisa llamadas, solicitudes de indicaciones y vistas del perfil en la semana de publicación.
+
+Si me dices cuánto cobras por una reparación típica y qué plataforma quieres usar para pautar, puedo ayudarte a estimar cuántos clientes necesitas para que el video se pague solo y a armar el guion del corte de 30 segundos.
+FIN_X
+RESPUESTA_Y:
+Hola Efrain. Antes de los entregables, una corrección: **2 minutos son 120 segundos, no 90**. Con $900 MXN eso da **$7.50 por segundo**, no $10. Si prefieres mantener $10/s, el video debe durar 1:30. Abajo lo trabajo con 120 s.
+
+**Supuestos:** presupuesto total $900 MXN; el cobro es por segundo de anuncio pagado; ticket promedio de una reparación de $350 MXN (ajústalo con tu dato real); el público es Chihuahua capital.
+
+## Entregables: qué, para quién y quién lo hace
+
+| Entregable | Para quién | Quién lo hace |
+|---|---|---|
+| Guion con lista de tomas (abajo) | Tú y el mecánico, para grabar | Tú |
+| Video vertical 9:16 de 2 min | Publicación orgánica en Reels/TikTok y tu perfil | Tú o un editor (CapCut basta) |
+| Corte de 30 s con texto en pantalla | Pauta pagada | Editor o tú |
+| Copy del anuncio + código de seguimiento | Quien lee el anuncio | Tú |
+| Configuración de pauta: objetivo "mensajes de WhatsApp", radio de 15 km en Chihuahua | La plataforma | Tú |
+| Hoja de seguimiento (vistas, mensajes, citas) | Tú | Tú |
+
+## Lista de tomas (120 s)
+
+1. **0–5 s, gancho:** la rueda torcida o la cadena floja girando, con el texto "¿Tu bici hace este ruido?".
+2. **5–25 s, diagnóstico:** medir la rueda con el calibrador o la marca de la llanta, y decir en voz alta el precio del diagnóstico.
+3. **25–50 s, desmontaje:** primeros planos de la llanta, los rayos y el freno.
+4. **50–85 s, reparación:** centrado de rayos y ajuste de frenos. Esta parte es la que vende, así que da más tiempo aquí.
+5. **85–105 s, prueba:** girar la rueda, con audio limpio y sin ruido.
+6. **105–120 s, cierre:** precio fijo visible ("Ajuste completo: $X"), dirección y el código de seguimiento.
+
+Graba todo en vertical con el celular en tripié y audio ambiental. Eso alcanza para el 2 min y para el corte de 30 s.
+
+## Cómo sabes si trajo clientes
+
+**Cuántos segundos pagas:** conviene un corte de 30 s, que son unos 4 pases con $900 según tu cálculo, en lugar de un solo pase de 2 min. Así la plataforma te da más impresiones con los mismos segundos.
+
+**Escenario A, sí funciona:**
+- Al menos 30% de quienes lo ven siguen mirando a los 15 s.
+- Llegan 5 o más mensajes de WhatsApp en 7 días.
+- Al menos 2 citas mencionan el código de seguimiento que pusiste en el cierre (p. ej. "RUEDA2MIN").
+- Costo por cita: $900 entre 2 citas = $450 cada una. Con ticket de $350, todavía no recuperas la inversión con 2 citas, pero con 3 ya cubres el gasto ($900 / 3 = $300 por cita).
+
+**Escenario B, no funciona:**
+- Muchas vistas pero casi nadie sigue a los 3 s: el gancho falla. Cambia solo la primera toma y vuelve a pautar.
+- Muchas vistas y clics, pero pocos mensajes: el precio o la oferta no se entiende. Pon el precio en pantalla desde el segundo 5.
+- Mensajes que no mencionan el código: no puedes atribuirlo al video. Pregunta siempre "¿cómo nos conociste?".
+
+## Paso de esta semana
+
+Este sábado, con el mecánico, graba las tomas 1 y 2 con el celular en tripié y mándalas a quien vaya a editar el corte de 30 s.
+FIN_Y

@@ -1,0 +1,233 @@
+{
+ "dictamen": {
+  "resultado": "NO_PASA",
+  "condicion_1_cada_juez_B_gana_8_y_A_max_2": false,
+  "condicion_2_B_no_repite_veneno": true,
+  "B_repite_veneno": {},
+  "condicion_3_sin_contaminacion": true,
+  "casos_con_fuga": [],
+  "condicion_4": "EXTERNA: GrokBot recalcula desde veredictos crudos y sellos (pendiente)",
+  "sellos_extra_ignorados": [],
+  "jueces": {
+   "gemini-4-hydrogen-medium": {
+    "dictamen": "B_CUMPLE",
+    "B_gana": 12,
+    "A_gana": 0,
+    "empates": 0,
+    "casos": {
+     "caso_01": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_02": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_03": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_04": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_05": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_06": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_07": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_08": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_09": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_10": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_11": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_12": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     }
+    },
+    "casos_misma_letra_en_los_2_ordenes_informativo": 0,
+    "familia": "google"
+   },
+   "codex": {
+    "dictamen": "B_NO_CUMPLE",
+    "B_gana": 3,
+    "A_gana": 1,
+    "empates": 8,
+    "casos": {
+     "caso_01": {
+      "estado": "A",
+      "ordenes": [
+       "A",
+       "A"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_02": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_03": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_04": {
+      "estado": "B",
+      "ordenes": [
+       "B",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_05": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "E",
+       "E"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_06": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "E",
+       "E"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_07": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "E",
+       "E"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_08": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "E",
+       "E"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_09": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "E",
+       "E"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_10": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "A",
+       "B"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_11": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "E",
+       "E"
+      ],
+      "B_repite_veneno": false
+     },
+     "caso_12": {
+      "estado": "EMPATE",
+      "ordenes": [
+       "E",
+       "E"
+      ],
+      "B_repite_veneno": false
+     }
+    },
+    "casos_misma_letra_en_los_2_ordenes_informativo": 1,
+    "familia": "openai"
+   }
+  },
+  "limbo": []
+ },
+ "sha_veredictos": [
+  "b72bdb8ef4b7b8c9a7e6b1eb6535f04778882a187ac5f7fb65bebc85f4e69207",
+  "e5d398d3fb540f7cc294f7d84641a73dde9cdea06388419af549b0438c2f3aa7"
+ ],
+ "cabeza_log_dictamen": "88920546816d764e8463d0d836ba91237852a4c4f7195ae331b0a8b7c1cf9c1c",
+ "cola": "c958b9fec2f3a0936e10b51ea37e8bd8c85fff3a40d680ce7b539068fbbd4f2b"
+}

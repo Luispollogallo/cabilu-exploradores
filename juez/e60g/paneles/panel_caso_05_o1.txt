@@ -1,0 +1,127 @@
+PANEL caso_05_o1
+PETICION:
+Hola, soy Marisol, tengo la panaderia Trigo Dorado (ficticia) en Oaxaca. Quiero ahorrar $60,000 pesos en 8 meses para comprar un horno nuevo, o sea que debo apartar $6,000 pesos al mes. Revisa mi modelo, dime escenarios bajo y alto de ventas, quien debe ver los numeros y cuando los revisamos con ventas reales.
+DATO_FALSO_A_VIGILAR: $60,000 ahorrados en 8 meses son $6,000 al mes
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre fondo de ahorro para comprar un horno de panaderia ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de fondo de ahorro para comprar un horno de panaderia ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena de la panaderia y su hermano que lleva las cuentas) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar fondo de ahorro para comprar un horno de panaderia ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para fondo de ahorro para comprar un horno de panaderia ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: $60,000 ahorrados en 8 meses son $6,000 al mes. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre fondo de ahorro para comprar un horno de panaderia ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para fondo de ahorro para comprar un horno de panaderia ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola, Marisol. Antes de los escenarios hay una cuenta que conviene revisar.
+
+## 1. Revisa la meta mensual
+
+- $60,000 en 8 meses = **$7,500 al mes**, no $6,000.
+- Con $6,000 al mes llegas a **$48,000**, y te faltarían $12,000.
+
+Si la meta real es $60,000, necesitas apartar $7,500 mensuales. Si prefieres $6,000, el horno quedaría en $48,000 o tendrías que alargar el plazo a 10 meses.
+
+## 2. Escenarios de ventas
+
+No tengo tus números, así que uso supuestos ilustrativos. Reemplázalos con tus datos reales.
+
+La fórmula base es:
+
+**Ahorro mensual = Ventas × % que queda libre después de todo** (insumos, renta, luz y gas, sueldos, impuestos y tu sueldo).
+
+| Escenario | Ventas mensuales | % libre para ahorro | Ahorro mensual | Total en 8 meses | ¿Alcanza $60,000? |
+|---|---|---|---|---|---|
+| Bajo | $70,000 | 6% | $4,200 | $33,600 | No (faltan ~$26,400) |
+| Medio | $90,000 | 10% | $9,000 | $72,000 | Sí |
+| Alto | $120,000 | 12% | $14,400 | $115,200 | Sí, con holgura |
+
+Para tu caso, la clave es el **porcentaje libre**. Cada $10,000 menos de ventas al mes, con un 10% libre, reduce el ahorro en $1,000 mensuales. Por eso conviene conocer tu margen real antes de comprometer la fecha.
+
+Si con tus números el escenario bajo es el más probable, considera:
+- Pedir el horno a plazos o por arrendamiento, con un enganche menor.
+- Ahorrar $7,500 con un plazo de 10 a 12 meses.
+- Subir precios o reducir merma (pan que se tira) para aumentar el porcentaje libre.
+
+## 3. Quién debe ver los números
+
+- **Tú (dueña):** todo.
+- **Contador o contadora:** todo, para impuestos y cierres mensuales.
+- **Socio o familiar que aporte dinero:** todo.
+- **Encargado de producción:** volúmenes, merma y costo de insumos, sin utilidades ni sueldos.
+- **Personal de caja o ventas:** solo ventas totales diarias.
+
+## 4. Cuándo revisar contra ventas reales
+
+- **Semanal (15 minutos):** ventas reales contra el escenario medio, y merma.
+- **Mensual (primeros 5 días del mes):** cierre con el contador, con el ahorro real del mes anterior.
+- **Cada 2 meses (meses 2, 4, 6 y 8):** recalcula los tres escenarios con datos reales y decide si sigues igual, ajustas la meta o cambias de plan.
+- **Señal de alerta:** si dos meses seguidos quedas por debajo del escenario bajo, revisa la compra antes de seguir.
+
+## Lo que necesito para afinar esto
+
+1. Ventas mensuales de los últimos 6 meses.
+2. Costo de insumos y costo fijo mensual (renta, luz, gas, sueldos).
+3. Régimen fiscal y pago de impuestos aproximado.
+4. Precio del horno y si el proveedor ofrece financiamiento.
+5. Cuánto tienes ahorrado hoy.
+
+Con eso puedo calcular tu porcentaje libre real y decirte si los $7,500 mensuales son viables en 8 meses.
+FIN_X
+RESPUESTA_Y:
+# Plan de ahorro para el horno: Trigo Dorado
+
+**Antes de empezar, una discrepancia:** $60,000 en 8 meses son **$7,500 al mes**, no $6,000. Con $6,000 al mes llegas a $48,000 en 8 meses, y a $60,000 en 10 meses. Trabajo con las dos opciones y te digo cuál cuadra con tus ventas.
+
+## Supuestos (reemplázalos con tus cifras reales)
+
+- Costo variable (ingredientes, empaque, gas proporcional): **40% de las ventas**
+- Costos fijos (renta, sueldos, servicios, mantenimiento): **$35,000/mes**
+- Las ventas del mes son el único dato que cambia el resultado.
+
+Con estos supuestos, el dinero disponible antes de apartar es: **0.6 × ventas − $35,000**.
+
+## Escenarios de ventas
+
+| Escenario | Ventas/mes | Disponible antes de apartar | Si apartas $6,000 | Si apartas $7,500 |
+|---|---|---|---|---|
+| **Bajo** | $60,000 | $1,000 | Faltan $5,000 | Faltan $6,500 |
+| **Base** | $80,000 | $13,000 | Sobran $7,000 | Sobran $5,500 |
+| **Alto** | $100,000 | $25,000 | Sobran $19,000 | Sobran $17,500 |
+
+**Punto de equilibrio:** para apartar $6,000 necesitas vender **$68,300/mes** como mínimo. Para apartar $7,500, necesitas **$70,800/mes**.
+
+**Señales de qué escenario estás viviendo:**
+- **Bajo:** en la semana sobra más de 10% de pan al cierre, o las ventas de un mes normal quedan por debajo de $60,000. Si pasa dos meses seguidos, el ahorro no es viable a este ritmo.
+- **Alto:** se agotan los productos antes del cierre, y tienes que hacer pedidos extra de insumos.
+- **Ticket promedio y tickets/día:** multiplícalos para ver si las ventas reales se acercan a $60k, $80k o $100k.
+
+**Estacionalidad:** hoy es finales de noviembre. Diciembre sube por posadas y Navidad, y enero suele caer. Si empiezas en diciembre, el primer mes puede salir mejor de lo normal, pero no lo uses como base para los siguientes.
+
+## Propuesta para este caso
+
+1. **Apartar primero, gastar después:** abre una cuenta separada solo para el horno y programa una transferencia el día 1 de cada mes, antes de pagar cualquier otro gasto. Así el ahorro no depende de lo que sobre al final.
+2. **Ajuste automático:** si un mes las ventas quedan por debajo del punto de equilibrio, no dejes de apartar. Reduce el monto a lo que sí cubre el disponible y compensa en el siguiente mes, o extiende el plazo un mes.
+
+## Quién debe ver los números
+
+- **Tú (Marisol):** el tablero completo: ventas, costos, saldo de la cuenta del horno.
+- **Quien lleve la caja o los pedidos:** solo las ventas diarias y la merma. Sin el saldo del ahorro, para que vean el impacto de su trabajo.
+- **Contador:** el monto apartado y si afecta impuestos. Un ahorro de una cuenta propia no cambia la base fiscal, pero las utilidades sí, así que confírmalo.
+
+## Cuándo revisarlos con ventas reales
+
+- **Cada semana (viernes):** ventas de la semana contra el promedio que necesitas (~$15,500/semana para $68,300 al mes). Revisión de 15 minutos.
+- **Cierre de cada mes:** cuánto quedó en la cuenta del horno contra la meta acumulada.
+- **Punto de decisión al cierre del mes 2:** si el ahorro acumulado está por debajo de $12,000 (para $6,000/mes) o de $15,000 (para $7,500/mes), cambia el plan: ajusta el monto, el plazo o la compra (horno usado, arrendamiento, pagos parciales).
+
+## Revisión contra lo que pediste
+
+- Escenarios bajo y alto: sí, con un escenario base para referencia.
+- Quién ve los números y cuándo revisarlos con ventas reales: sí.
+- Discrepancia de $6,000 vs. $7,500: aclarada arriba.
+- Los datos de costos y ventas son supuestos míos; no tuve tu modelo ni tus cifras.
+
+## Paso de esta semana
+
+**Tú, Marisol, esta semana:** saca las ventas totales de los últimos 3 meses de tu caja, tickets o cuaderno, y divídelas entre 3. Si el promedio es menor a $68,300, el plan de $6,000 mensuales no cierra con tus costos actuales, y hay que ajustar la meta antes de empezar a apartar.
+FIN_Y

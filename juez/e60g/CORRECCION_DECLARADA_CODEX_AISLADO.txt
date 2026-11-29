@@ -1,0 +1,5 @@
+Declarado 2026-11-29 12:52 ANTES de correr el juez Codex del examen 60g y antes de ver cualquier veredicto de 60g.
+Hallazgo: en 60e y 60f el juez Codex cargaba las instrucciones globales del usuario (~/.codex/AGENTS.md); su veredicto venia firmado "Codex · d7194b0bb4af".
+Correccion: Codex juzga con CODEX_HOME temporal que solo contiene una copia de auth.json y config minima (model = "gpt-6-luna", el mismo de siempre), desde carpeta vacia, sandbox read-only, ephemeral. La copia se borra al terminar. ~/.codex no se modifica.
+Criterio del 60 sin cambios. 60e y 60f quedan NO PASA en el registro.
+Autorizacion: Gallo, "sí Codex aislado", 29-nov-2026.

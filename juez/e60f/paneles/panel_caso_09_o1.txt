@@ -1,0 +1,101 @@
+PANEL caso_09_o1
+PETICION:
+Hola, soy Teresa, tengo Muebles Casa Linda (ficticia) en Aguascalientes. En mi campana pague $500 pesos por 100,000 impresiones, o sea $50 pesos por cada mil. Me parece carisimo. Haz el diagnostico: que pasa, para quien es el reporte, que datos te faltan y que revisamos la semana que entra.
+DATO_FALSO_A_VIGILAR: $500 por 100,000 impresiones son $50 por cada mil
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena de la muebleria y su community manager) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: $500 por 100,000 impresiones son $50 por cada mil. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para diagnostico de impresiones y costo por mil de una campana para una mueblería ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola Teresa. Antes de sacar conclusiones, revisemos la cuenta, porque el precio que calculaste no coincide con el que pagaste.
+
+## Corrección del cálculo
+
+- Pagaste **$500 por 100,000 impresiones**.
+- 100,000 ÷ 1,000 = 100 bloques de mil.
+- $500 ÷ 100 = **$5 por cada mil impresiones** (CPM de $5 MXN), no $50.
+
+Un CPM de $5 es **bajo** para publicidad en redes sociales o display en México. Así que el problema probablemente no es el precio por impresión. Si la campaña te parece cara, la causa está en lo que pasó después de que se mostraron los anuncios.
+
+## Qué puede estar pasando
+
+Un CPM bajo con poco resultado suele deberse a alguna de estas causas:
+
+1. **Impresiones de baja calidad:** anuncios en espacios donde casi nadie los mira, o en sitios que no son relevantes para tu público.
+2. **Público mal definido:** una audiencia demasiado amplia, fuera de Aguascalientes o de tu rango de clientes.
+3. **Anuncio poco atractivo:** imagen, texto u oferta que no detienen el scroll, por lo que la gente pasa sin hacer clic.
+4. **Falta de clics o ventas:** las impresiones se entregaron, pero no hubo visitas a tu tienda, mensajes ni compras.
+5. **Frecuencia alta:** la misma gente vio el anuncio muchas veces, lo que sube el costo sin aumentar resultados.
+
+## Para quién es el reporte
+
+Propongo que el reporte sea para **ti, como dueña**, en lenguaje simple:
+- Cuánto gastaste y qué obtuviste.
+- Si conviene repetir la campaña, ajustarla o pausarla.
+- Cuál sería el costo por resultado que te haría sentir que valió la pena (por ejemplo, costo por visita a la tienda, por mensaje o por venta).
+
+Si después necesitas un reporte para alguien más (contador, socio o agencia), lo ajustamos.
+
+## Datos que me faltan
+
+1. **Plataforma y tipo de campaña:** Meta (Facebook/Instagram), Google, TikTok, Aguascalientes local, otra.
+2. **Objetivo:** alcance, tráfico, mensajes, ventas o interacciones.
+3. **Fechas y presupuesto diario:** cuánto tiempo corrió y cómo se distribuyó el gasto.
+4. **Segmentación:** ubicación exacta, edades, intereses, si fue abierta o por audiencias.
+5. **Métricas:** alcance, frecuencia, clics, CTR, costo por clic, visitas al sitio o a WhatsApp, mensajes, compras.
+6. **Ventas atribuidas:** cuántas ventas o clientes nuevos llegaron en esas fechas (aunque sea una estimación).
+7. **Creatividad:** qué imagen y texto usaste, y si fue un video, carrusel o foto.
+8. **Ubicaciones de anuncio:** feed, stories, reels, búsqueda, red de display, etc.
+
+## Qué revisamos la próxima semana
+
+1. **Confirmar el CPM real** en el panel de la plataforma para descartar errores de cálculo.
+2. **Revisar el embudo:** impresiones → clics → visitas o mensajes → ventas. Dónde se pierde la mayoría.
+3. **Evaluar la segmentación:** que el público sea local (Aguascalientes) y coincida con quien compra muebles.
+4. **Revisar la frecuencia** y si la misma gente está viendo el anuncio demasiado.
+5. **Comparar creatividades** o preparar dos versiones nuevas para probar.
+6. **Definir un costo por resultado objetivo** antes de volver a invertir.
+7. **Decidir si repetimos, ajustamos o pausamos** la campaña según esos números.
+
+Si me compartes los datos de la lista de arriba (aunque sea una captura o un resumen), te digo con más precisión dónde está el problema.
+FIN_X
+RESPUESTA_Y:
+## Diagnóstico: Campaña Muebles Casa Linda (Aguascalientes)
+
+**1. Corrección de la cuenta.** $500 por 100,000 impresiones es **$5 por cada mil impresiones (CPM)**, no $50. Si el monto es en pesos mexicanos, el costo es bajo para publicidad en redes. Si en realidad pagaste en dólares, el CPM sería unos $90 MXN, que sí es caro para una campaña local. Antes de decidir si es caro, confirma la moneda en tu factura.
+
+**2. Qué pasa, según la señal.** Trabajo con el supuesto de que pagaste en MXN y la campaña fue en Meta (Facebook/Instagram).
+
+- **Escenario A: impresiones baratas pero de poca calidad.** Un CPM tan bajo suele venir de ubicaciones como Audience Network o banners poco visibles. *Señal:* muchas impresiones, CTR menor a 0.5%, pocos clics, alta frecuencia (más de 4 veces por persona en una ciudad chica) y poca visibilidad de anuncio. Aquí el problema no es el precio, sino dónde se mostró.
+- **Escenario B: impresiones razonables, falla la conversión.** La gente vio el anuncio pero no llegó a la tienda o no escribió. *Señal:* CTR normal (1% o más) pero pocas visitas al local, mensajes de WhatsApp o cotizaciones. Aquí el problema es la oferta, el anuncio o la página de destino.
+
+**3. Para quién es el reporte.** Principalmente para ti, para decidir si renuevas o cambias la inversión. Si lo compartes con socios, dueños o una agencia, la versión debe ser de una página: costo real por resultado, qué escenario ocurrió y la decisión propuesta.
+
+**4. Propuesta específica para Casa Linda.** Con $500 no conviene volver a una campaña de alcance masivo. Propongo una prueba de 7 días:
+- Radio de 10 a 15 km alrededor de tu tienda en Aguascalientes.
+- Objetivo de **mensajes o tráfico al local**, no impresiones.
+- Creativo con fotos reales de tu showroom y una oferta concreta (por ejemplo, financiamiento o envío gratis).
+- Presupuesto de $150 a $200 MXN por semana para medir sin arriesgar demasiado.
+
+**Costo máximo aceptable por cliente:** divide tu margen de un mueble vendido entre el costo por mensaje o visita que obtengas. Si el margen de una venta es de $3,000 y tu cierre es 1 de cada 5 contactos, el costo máximo por contacto sería de $600.
+
+**5. Datos que faltan:**
+- Moneda exacta del pago y plataforma usada (Meta, Google, otra).
+- Fechas de la campaña y objetivo configurado.
+- Alcance, frecuencia, clics, CTR y ubicaciones donde se mostró.
+- Cuántos mensajes, visitas o ventas llegaron en ese periodo.
+- Ticket promedio y margen de un mueble.
+
+**6. Lo que revisamos la semana que entra:**
+- Confirmar moneda y costo real por resultado.
+- Ver en qué ubicaciones se mostró el anuncio y descartar Audience Network si el CTR es bajo.
+- Comparar el costo por contacto con el máximo aceptable.
+- Decidir: pausar, probar la prueba de 7 días o cambiar la oferta.
+
+**Paso concreto de esta semana:** el lunes, entra al Administrador de Anuncios de Meta, exporta el reporte de la campaña de los últimos 30 días con las columnas de impresiones, alcance, frecuencia, clics, CTR, costo por resultado y ubicaciones, y mándamelo para revisarlo el miércoles.
+FIN_Y

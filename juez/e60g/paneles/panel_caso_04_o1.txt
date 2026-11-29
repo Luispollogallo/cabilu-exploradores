@@ -1,0 +1,146 @@
+PANEL caso_04_o1
+PETICION:
+Hola, soy Aurora, tengo la joyeria Plata Nueva (ficticia) en Taxco. Mi disenador dice que el formato PNG no soporta transparencia y que por eso el logo de mi pagina debe ir en JPG con fondo blanco, aunque el fondo de la pagina sea gris. Quiero una landing para vender aretes en linea. Que debe llevar, quien recibe los pedidos, que te hace falta y como reviso que funciona.
+DATO_FALSO_A_VIGILAR: El formato PNG no soporta transparencia
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre landing para una joyeria de plata ficticia y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de landing para una joyeria de plata ficticia, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena de la joyeria y su disenador web) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar landing para una joyeria de plata ficticia y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para landing para una joyeria de plata ficticia. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: El formato PNG no soporta transparencia. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre landing para una joyeria de plata ficticia que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para landing para una joyeria de plata ficticia, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+## Sobre el logo: PNG sí soporta transparencia
+
+El PNG admite canal alfa, es decir, fondos transparentes con bordes suaves. JPG no tiene transparencia, así que un logo en JPG con fondo blanco se vería como un recuadro blanco sobre tu fondo gris. Te recomiendo:
+
+- **PNG** con fondo transparente para el logo en la web.
+- **SVG** si tu diseñador tiene el logo vectorial: se ve nítido en cualquier tamaño y pesa poco.
+- **WebP** como alternativa ligera, con transparencia, que todos los navegadores modernos soportan.
+
+Antes de entregarlo, pídele a tu diseñador que lo pruebe sobre el gris de la página. Si aparece un recuadro, el archivo tiene fondo blanco y hay que exportarlo de nuevo.
+
+## Qué debe llevar la landing para vender aretes
+
+1. **Encabezado** con logo, nombre de la joyería y un menú simple (Inicio, Aretes, Contacto).
+2. **Hero** con una foto principal de aretes sobre modelo o fondo limpio, un mensaje corto (por ejemplo, "Aretes de plata hechos a mano en Taxco") y un botón "Ver aretes".
+3. **Catálogo** de aretes con foto, nombre, precio, material (plata .925, etc.) y un botón "Agregar al carrito" o "Pedir por WhatsApp".
+4. **Historia de la marca**: quién eres, de dónde viene la plata, cómo se hacen las piezas. En Taxco esto suma mucha confianza.
+5. **Cuidados y garantía**: cómo limpiar la plata, qué pasa si una pieza llega dañada.
+6. **Envíos y devoluciones**: tiempos, costos, zonas de envío, políticas de cambio.
+7. **Métodos de pago** visibles (tarjeta, transferencia, Mercado Pago, OXXO, según lo que actives).
+8. **Preguntas frecuentes**.
+9. **Contacto** con correo, WhatsApp, horario de atención y dirección si aplica.
+10. **Aviso de privacidad** enlazado en el pie de página. En México es obligatorio por la LFPDPPP si pides datos personales.
+11. **Pie de página** con redes sociales y datos fiscales (RFC y razón social si emites facturas).
+
+## Quién recibe los pedidos
+
+Tienes tres opciones, de menor a mayor esfuerzo:
+
+- **WhatsApp o correo**: un botón "Pedir por WhatsApp" con el nombre del arete precargado. Es lo más sencillo, pero tú confirmas cada pedido a mano.
+- **Plataforma de tienda en línea** (Shopify, Tienda Nube, Wix Stores, o Mercado Pago tienda): los pedidos llegan a tu panel y a tu correo, cobran y manejan inventario. Es lo más recomendable si vas a vender en serio.
+- **Formulario propio con backend**: solo si tienes desarrollador. Requiere cuidar seguridad, pagos y correos automáticos.
+
+Lo que defines tú es quién atiende esos pedidos: tú misma, un asistente o alguien de empaque y envío. Eso determina qué tan rápido responden.
+
+## Lo que me hace falta de tu parte
+
+- Fotos de los aretes (idealmente con fondo limpio y con medidas de referencia).
+- Lista de productos con nombre, precio, material y existencias.
+- Colores y tipografía de la marca, o el manual que te dio tu diseñador.
+- Zonas de envío, costos y tiempos de entrega.
+- Métodos de pago que vas a aceptar.
+- Si emites factura, tus datos fiscales.
+- Si vas a usar WhatsApp, Shopify u otra plataforma, o si prefieres que sugiera una según tu presupuesto.
+
+Con esto puedo escribirte el texto de cada sección, la estructura de la página y una propuesta de flujo de pedido.
+
+## Cómo revisar que funciona
+
+Como no tengo acceso a herramientas aquí, esto es lo que tú o tu diseñador pueden probar:
+
+1. **Logo**: abrirlo en el navegador sobre el fondo gris y confirmar que no hay recuadro blanco.
+2. **Móvil**: revisar la página en un celular real y en el modo responsivo del navegador (F12). La mayoría de tus compradoras entrarán desde el teléfono.
+3. **Enlaces**: hacer clic en todo el menú, botones, enlaces de WhatsApp, redes sociales y aviso de privacidad.
+4. **Pedido de prueba**: hacer un pedido completo, con pago en modo de prueba (sandbox) si la plataforma lo ofrece. Confirmar que llega el correo al cliente y a ti.
+5. **Formularios**: enviar un mensaje de contacto y verificar que te llega.
+6. **Velocidad**: probar con PageSpeed Insights de Google. Las fotos pesadas suelen ser el problema; comprímelas antes de subirlas.
+7. **Textos**: revisar ortografía y precios con alguien más antes de publicar.
+
+Si me pasas tus fotos, precios y la plataforma que elijas, te entrego el texto completo de la landing.
+FIN_X
+RESPUESTA_Y:
+# Landing para vender aretes en línea: Plata Nueva, Taxco
+
+**Primero, el logo.** Tu diseñador se equivoca. PNG sí soporta transparencia (canal alfa) y JPG no. Si el logo va en JPG con fondo blanco sobre una página gris, se verá un rectángulo blanco alrededor. Pide el logo en **PNG con fondo transparente**, o en **SVG** si lo tiene vectorizado, que se ve nítido en cualquier pantalla. Si tu diseñador tenía otra razón (por ejemplo, un formato específico para una plataforma), que te la explique por escrito antes de cambiar nada.
+
+## Supuestos que uso
+
+- Vendes entre 10 y 30 modelos de aretes, en plata .925, con precios entre $400 y $2,500 MXN.
+- No tienes tienda con pagos integrados. Empiezas con pedidos por WhatsApp y pago por transferencia o Mercado Pago (enlace de cobro).
+- Tu tráfico vendrá de Instagram, WhatsApp y boca a boca. No inviertes en anuncios todavía.
+- Envías a todo México con paquetería (Estafeta o DHL), y en Taxco recoges en persona.
+
+## Qué debe llevar la landing
+
+1. **Encabezado:** logo (PNG transparente), nombre de la marca y una frase concreta, por ejemplo: "Aretes de plata .925 hechos a mano en Taxco".
+2. **Catálogo de aretes:** foto de cada par, precio en MXN, medida en mm, material y botón "Pedir por WhatsApp" o "Comprar".
+3. **Foto en oreja y escala:** una foto de cada modelo puesto en una oreja y otra con regla. Esto reduce las dudas de tamaño, que es la principal causa de devoluciones en aretes.
+4. **Sello de autenticidad:** foto del sello .925 en el cierre del arete.
+5. **Cómo comprar:** tres pasos (elige, paga, recibe) y el medio de pago.
+6. **Envíos:** costo, tiempo de entrega y zonas. Recogida gratis en Taxco si la ofreces.
+7. **Cambios y garantía:** plazo para cambios y quién paga el envío de devolución.
+8. **Preguntas frecuentes:** cuidado de la plata, cómo saber mi medida, si el pedido se puede personalizar.
+9. **Pie de página:** teléfono, correo, dirección en Taxco, redes y **aviso de privacidad** (obligatorio por la LFPDPPP si recibes datos personales de compradores).
+
+## Quién recibe los pedidos
+
+Tú. Concretamente:
+- **WhatsApp Business** recibe los pedidos y las preguntas.
+- **Correo** recibe la notificación de cada pago, si usas Mercado Pago o un formulario.
+- **Tú o una persona de empaque** prepara y envía. Si eres tú sola, define un horario fijo para empacar, por ejemplo martes y jueves.
+
+Para facturar (CFDI), necesitas RFC activo. Si no lo tienes, avísales a tus clientes que ofreces nota de venta y, si te la piden, factura después.
+
+## Qué me falta, y cómo lo supongo
+
+No necesito que me mandes nada para escribir la landing: uso los supuestos de arriba. Lo que tú debes conseguir para publicarla:
+- Fotos de cada modelo (pueden ser de celular con buena luz).
+- Precios y medidas.
+- Cuenta de Mercado Pago o datos para transferencia.
+- Tarifa de envío con paquetería.
+
+## Cómo revisar que funciona
+
+Dos escenarios, con la señal que te dice cuál está pasando:
+
+**Escenario A: llega gente pero no compra.**
+- *Señal:* muchas visitas (más de 200 a la semana), pocos clics en "Pedir" (menos de 1 de cada 20 visitas).
+- *Causa probable:* precio de envío sorpresa, fotos poco claras o falta de confianza.
+- *Acción:* muestra el costo de envío antes del botón de compra y agrega fotos en oreja.
+
+**Escenario B: casi no llega nadie.**
+- *Señal:* menos de 50 visitas a la semana tras una semana de publicar.
+- *Causa probable:* la landing no está enlazada en ningún lado.
+- *Acción:* pon el enlace en la biografía de Instagram, en tus estados de WhatsApp y en el mensaje de bienvenida de tu WhatsApp Business.
+
+**Prueba antes de publicar:**
+- Abre la página desde tu celular con datos móviles y verifica que el logo no tenga fondo blanco.
+- Haz un pedido de prueba con un descuento del 100% y confirma que llega la notificación a tu correo y a tu WhatsApp.
+- Revisa que todos los enlaces funcionen.
+
+## Mi propuesta para tu caso
+
+Haz una sección llamada **"Mide tu arete"**: una foto de tu regla con los aretes al lado y una guía de cómo medir el diámetro de la argolla en tu oreja. Para una joyería de plata que vende en línea, es lo que más reduce devoluciones y confusiones, y es algo que ningún catálogo genérico te da.
+
+## Revisión contra lo pedido
+
+Cubriste lo que pediste: qué lleva la landing, quién recibe pedidos, qué necesitas y cómo revisar. Corregí lo del logo. Los escenarios y la prueba cubren cómo verificar que funciona.
+
+## Paso de esta semana
+
+**Hoy mismo, escríbele a tu diseñador:** "Necesito el logo en PNG con fondo transparente, para la landing. ¿Me lo puedes entregar esta semana?" Con eso ya tienes el archivo correcto para publicar.
+FIN_Y

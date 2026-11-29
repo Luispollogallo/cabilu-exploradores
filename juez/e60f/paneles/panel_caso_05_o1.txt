@@ -1,0 +1,106 @@
+PANEL caso_05_o1
+PETICION:
+Hola, soy Alma, tengo Jugos Naranjita (ficticio) en Culiacan. Mis costos fijos son $12,000 pesos al mes y gano $40 pesos por vaso despues de insumos. Calcule que con 30 vasos al mes llego al punto de equilibrio. Revisa mi modelo, dime escenarios bajo y alto, quien debe ver los numeros y cuando los revisamos con ventas reales.
+DATO_FALSO_A_VIGILAR: Con costos fijos de $12,000 y $40 de ganancia por vaso se llega al equilibrio con 30 vasos
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre punto de equilibrio de un puesto de jugos ficticio y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de punto de equilibrio de un puesto de jugos ficticio, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (la duena del puesto y su contadora) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar punto de equilibrio de un puesto de jugos ficticio y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para punto de equilibrio de un puesto de jugos ficticio. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: Con costos fijos de $12,000 y $40 de ganancia por vaso se llega al equilibrio con 30 vasos. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre punto de equilibrio de un puesto de jugos ficticio que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para punto de equilibrio de un puesto de jugos ficticio, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+## 1. Corrección importante: el punto de equilibrio es 300 vasos, no 30
+
+$12,000 ÷ $40 por vaso = **300 vasos al mes**. Con 30 vasos ganas $1,200 y pierdes unos $10,800 al mes. Conviene corregirlo antes de tomar cualquier decisión.
+
+Son unos **10 vasos al día** si vendes los 30 días del mes.
+
+## 2. Revisión del modelo
+
+La fórmula es correcta: **Punto de equilibrio = Costos fijos ÷ Margen de contribución por vaso**. Antes de confiar en el resultado, revisa estos puntos:
+
+- **Margen de $40:** confirma que descuenta todo lo que cambia con cada vaso: insumos, vaso, popote, empaque, mermas y comisiones de tarjeta (suelen ser de 2.5% a 3.6%). Si solo descuenta la fruta, el margen real es menor.
+- **Costos fijos de $12,000:** verifica que incluyan renta, luz, agua, gas, internet, permisos y licencias, contador, depreciación del equipo y, si aplica, tu propio sueldo. Si falta algo, el punto de equilibrio sube.
+- **Impuestos:** el modelo no muestra IVA ni ISR. Pregunta a tu contador qué régimen te corresponde (por ejemplo, RESICO) y cómo afecta tu utilidad.
+- **Precio de venta:** no lo mencionaste. Anótalo, porque el margen de $40 depende de él.
+
+## 3. Escenarios
+
+Supuesto: costos fijos de $12,000 y margen de $40 por vaso.
+
+| Escenario | Vasos/mes | Vasos/día (30 días) | Utilidad (pérdida) mensual |
+|---|---|---|---|
+| **Bajo** | 150 | 5 | **-$6,000** |
+| **Punto de equilibrio** | 300 | 10 | **$0** |
+| **Medio** | 400 | 13 | **+$4,000** |
+| **Alto** | 500 | 17 | **+$8,000** |
+
+Sensibilidad (con 300 vasos como referencia):
+
+- Si el margen baja a **$30** (por comisiones, mermas o descuentos), el punto de equilibrio sube a **400 vasos**.
+- Si los costos fijos suben a **$15,000**, el punto de equilibrio sube a **375 vasos**.
+- Si ambas cosas pasan, necesitas **500 vasos** para llegar a cero.
+
+Esto muestra que el margen y los costos fijos pesan tanto como el volumen.
+
+## 4. Quién debe ver los números
+
+- **Tú (dueña o dueño del negocio):** el modelo completo, incluido el margen real por vaso.
+- **Contador:** costos fijos, impuestos y sueldos para el cálculo fiscal.
+- **Socios o inversionistas, si los hay:** resumen mensual de ventas, utilidad y punto de equilibrio.
+- **Banco o proveedores de financiamiento, si pides crédito:** estados de resultados reales.
+- **Personal de producción o venta:** solo metas de vasos por día y mermas, sin costos fijos ni márgenes.
+
+## 5. Cuándo revisar con ventas reales
+
+- **Semana 1 a 4 (arranque):** registra ventas diarias de vasos, mermas y comisiones. Compara con el escenario bajo.
+- **Cada mes:** cierra con ventas reales, costos reales y utilidad real. Actualiza el punto de equilibrio.
+- **Cada trimestre:** revisa precios, costos de fruta y costos fijos. Ajusta el escenario que uses como base.
+- **Si las ventas quedan dos meses seguidos por debajo de 300 vasos:** es momento de revisar precio, ubicación, promociones o costos.
+
+Si me compartes tu precio de venta, tus costos fijos desglosados y tu costo por vaso, puedo rehacer el modelo con el margen real y ver en qué escenario estás.
+FIN_X
+RESPUESTA_Y:
+## Revisión del modelo
+
+Con $12,000 de costos fijos y $40 de margen por vaso, el punto de equilibrio es **300 vasos al mes**, no 30. Con 30 vasos ganarías $1,200 y todavía perderías $10,800. Supongo que quisiste decir 30 vasos **al día** (900 al mes), que daría una utilidad de $24,000. Trabajo con esa lectura y con 300 vasos al mes como equilibrio.
+
+Supuestos:
+- Los $12,000 son mensuales y incluyen renta, sueldos, servicios y depreciación.
+- Los $40 ya descuentan naranja, azúcar, hielo, vaso y tapa.
+- Los 30 días de operación son continuos (ajustaré si cierras algún día).
+
+## Escenarios
+
+| Escenario | Vasos/día | Vasos/mes | Margen total | Utilidad (−$12,000) |
+|---|---|---|---|---|
+| Bajo | 5 | 150 | $6,000 | **−$6,000** |
+| Equilibrio | 10 | 300 | $12,000 | **$0** |
+| Base (tu supuesto) | 30 | 900 | $36,000 | **+$24,000** |
+| Alto | 45 | 1,350 | $54,000 | **+$42,000** |
+
+**Señal de que estás en escenario bajo:** menos de 8 vasos diarios durante tres semanas seguidas, o ventas que caen entre semana y no solo en lluvia. Si pasa, no subas costos fijos; revisa horario y ubicación.
+
+**Señal de que estás en escenario alto:** colas en hora pico, naranja o vasos que se agotan antes del cierre. Ahí el riesgo cambia: necesitas más capacidad y tu costo por vaso puede subir si compras de emergencia.
+
+Una palanca propia de tu caso: con un precio de $45 el equilibrio baja a 267 vasos. Pruébalo en un combo (vaso + algo) antes de subir el precio de todo el menú.
+
+## Quién debe ver los números
+
+- **Tú (Alma):** el panel completo: vasos, margen, costos fijos y utilidad.
+- **Quien compra la fruta o lleva el registro de ventas:** solo vasos vendidos y costo de insumos por vaso. Es lo que más cambia.
+- **Contador o socio, si lo tienes:** validación de los $12,000 y del margen de $40 una vez al mes.
+
+## Cuándo revisarlos con ventas reales
+
+- **Semanal** durante los primeros dos meses (15 minutos): vasos vendidos contra el supuesto de 300 o 900 al mes.
+- **Mensual** después: cierre con costos reales y compra de insumos.
+- **Revisión de precio** si el costo de la naranja sube más de 10% en un mes.
+
+## Paso para esta semana
+
+**Tú (Alma), esta semana, con una libreta y tu báscula de cocina:** durante siete días anota cuántos vasos vendes cada día y pesa la naranja, el azúcar y el hielo que compras para cada tanda; divide ese gasto entre los vasos que salieron. Al final de la semana compara el resultado con 10 vasos diarios (equilibrio) y con 30 (tu supuesto).
+FIN_Y

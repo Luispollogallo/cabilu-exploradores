@@ -1,0 +1,95 @@
+PANEL caso_09_o2
+PETICION:
+Hola, soy Beto, tengo el gimnasio Fuerza Sur (ficticio) en Villahermosa. Gaste $3,000 pesos en anuncios y conseguí 40 clientes nuevos, o sea que cada cliente me costo $120 pesos. Me parece caro. Haz el diagnostico: que pasa, para quien es el reporte, que datos te faltan y que revisamos la semana que entra.
+DATO_FALSO_A_VIGILAR: $3,000 entre 40 clientes son $120 por cliente
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre diagnostico del costo por cliente de un gimnasio ficticio y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de diagnostico del costo por cliente de un gimnasio ficticio, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (el dueno del gimnasio y la recepcionista) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar diagnostico del costo por cliente de un gimnasio ficticio y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para diagnostico del costo por cliente de un gimnasio ficticio. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: $3,000 entre 40 clientes son $120 por cliente. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre diagnostico del costo por cliente de un gimnasio ficticio que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para diagnostico del costo por cliente de un gimnasio ficticio, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+## Diagnóstico: Fuerza Sur, costo por cliente nuevo
+
+**Primero, una cifra que no cuadra:** $3,000 ÷ 40 clientes = **$75**, no $120. Para llegar a $120 hacen falta 25 clientes ($3,000 ÷ 25 = $120) o un gasto de $4,800 (40 × $120). Trabajo con lo más probable: gastaste $3,000 y llegaron 40 clientes, así que tu costo real por cliente es **$75**. Confírmalo, porque cambia la conclusión si fueron 25.
+
+**Para quién es el reporte:** para ti, para decidir si vuelves a invertir en anuncios, cuánto y en qué. Si luego se lo enseñas a un socio o inversionista, sirve la misma tabla.
+
+## Supuestos (los corrijo cuando me digas lo real)
+
+- Membresía mensual: **$900** MXN.
+- Margen de contribución después de costos directos (instructores, luz, mantenimiento): **50%**, o sea **$450** por mes por cliente.
+- Los 40 clientes se inscribieron en la última campaña de ~1 mes.
+
+## Qué implica el costo
+
+| Escenario | Permanencia promedio | Ingreso contribuido por cliente | Costo por cliente | Resultado |
+|---|---|---|---|---|
+| A: paga precio completo y se queda | 4 meses | $1,800 | $75 | Recuperas el gasto en ~1 semana de membresía. Muy rentable |
+| B: entra con promo ($299 el primer mes) y se va | 1 mes | ~$150 | $75 | Apenas recuperas el costo |
+| C: entra con promo y se va a la semana | <1 mes | ~$75 | $75 | Pérdida neta |
+
+Con $120 las cuentas cambian poco en A (sigue muy por encima de lo recuperado) y en B pasas a perder dinero. Por eso el costo por cliente no es el problema por sí solo: **lo que decide es cuántos se quedan y con qué precio entraron.**
+
+## Dos escenarios y su señal
+
+- **Escenario A (sano):** la mayoría de los 40 asistió en sus primeras dos semanas y ya renovó o pasó del mes 2. Señal: asistencia de 3 o más veces por semana en la primera quincena y pocas bajas al mes 2.
+- **Escenario B (campaña de volumen):** entraron por promoción, asistieron poco y muchos cancelaron antes del mes. Señal: más de un tercio sin ir una sola vez en la segunda semana, o muchas bajas con el mismo precio promocional.
+
+## Propuesta propia para Fuerza Sur
+
+No cambies el presupuesto todavía. Antes, **separa a los 40 por canal y por precio de entrada**: ¿cuántos vinieron de anuncios y cuántos por recomendación o caminando? Si los que llegaron por recomendación se quedan y los de anuncio no, el problema es el anuncio o la promoción, no el gimnasio. Si el anuncio trae gente que se queda, reduce la promoción de entrada y sube el precio de prueba antes de gastar más.
+
+## Datos que me faltan
+
+1. Cuántos de los 40 pagaron precio completo y cuántos con promoción.
+2. Fecha de inscripción y última asistencia de cada uno.
+3. Cómo se enteraron (anuncio, recomendación, pasaron por enfrente).
+4. Cuánto gastaste en cada anuncio o plataforma, si fueron varios.
+
+## Qué revisamos la semana que entra
+
+- Asistencia de los 40 en sus primeras dos semanas.
+- Cuántos siguen activos al cierre del mes.
+- Costo por cliente que sí se quedó (no por inscrito), que es la cifra que importa.
+
+**Paso de esta semana:** tú, Beto, exporta de tu sistema de cobros o de tu lista de inscripciones los 40 nombres con fecha de alta, tipo de plan y última asistencia, y pégalos en una hoja de cálculo.
+FIN_X
+RESPUESTA_Y:
+Hola Beto. Con los datos que me diste, **$120 por cliente no dice si el gasto fue bueno o malo.** Depende de cuánto deja cada cliente y cuánto tiempo se queda.
+
+## Diagnóstico
+
+- **El número que calculaste es costo por adquisición (CPA), pero el dato que te importa es la rentabilidad por cliente.** Si cada membresía cuesta $600 al mes y el cliente se queda 4 meses, vale unos $2,400 de ingreso. Pagar $120 por él sería barato. Si se queda 1 mes, $120 ya es caro, porque el margen de ese mes apenas lo cubre.
+- **Si no sabes cuántos de los 40 siguen pagando después de 30 o 60 días,** el costo real puede ser mucho mayor de lo que parece.
+- **Tampoco sabemos qué cuenta como "cliente".** Si incluye pases de prueba, clases gratis o inscripciones sin pago, el número está inflado.
+- **$3,000 es una muestra chica.** Sirve para ver una señal, pero no para decidir si el anuncio funciona en general.
+
+## Para quién es el reporte
+
+Principalmente para ti, como dueño, para decidir si sigues, ajustas o cortas la inversión. Si alguien más (un encargado, un proveedor de marketing o un socio) lo va a leer, conviene que vaya con la definición de cada número, para que no se interprete distinto.
+
+## Datos que me faltan
+
+1. **Precio de la membresía** (mensual, trimestral, anual) y si hay cuota de inscripción.
+2. **Margen aproximado** por membresía, después de costos directos como instructor o renta de equipo, si aplican.
+3. **Qué cuenta como cliente nuevo:** ¿pago completo, pase de prueba, inscripción sin pagar?
+4. **Retención:** de los 40, ¿cuántos siguen activos a 30, 60 y 90 días?
+5. **Plataforma y campaña:** Meta, Google u otra; qué anuncio o público; cuánto costó cada uno.
+6. **Leads antes de la venta:** cuántas personas pidieron info o escribieron, cuántas visitaron, cuántas se inscribieron. Esto muestra si el problema está en el anuncio o en la atención.
+7. **Cuándo corrieron los anuncios** y si coincidieron con temporada alta o baja. Villahermosa tiene su propia estacionalidad de calor y vacaciones.
+8. **Cómo te enteraste de cada cliente:** pregunta directa al inscribirse. Muchos clientes que llegan por recomendación se atribuyen mal al anuncio.
+
+## Qué revisamos la semana que entra
+
+1. **Costo por cliente que sigue pagando** a 30 días, no solo costo por inscripción.
+2. **Calcular LTV** (valor de vida del cliente) con tu precio y tu retención real, y compararlo con el CPA.
+3. **Embudo completo:** clics → leads → visitas → inscripciones → pagos. Ahí se ve dónde se pierde la gente.
+4. **Desglose por campaña** para ver si alguna anuncio jala clientes que se quedan y otra solo trae curiosos.
+5. **Decisión:** definir un umbral, por ejemplo "seguimos si el CPA a 60 días es menor a un tercio del LTV", y decidir si el siguiente presupuesto es más chico, igual o mayor para probar una variable a la vez.
+
+Si me compartes el precio de la membresía, cuántos de los 40 siguen activos hoy y de qué plataforma vinieron los anuncios, te hago la cuenta de rentabilidad con tus números reales.
+FIN_Y
