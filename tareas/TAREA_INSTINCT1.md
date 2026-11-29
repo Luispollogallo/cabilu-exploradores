@@ -1,19 +1,14 @@
-# Tarea vigente · Instinct 1 (despacha a 2 y 3) · ronda 21 · 29-nov-2026 · ESCALÓN 40 → 50
+# Tarea vigente · Instinct 1 (con 2 y 3) · ronda 22 · 29-nov-2026 · CERRAR P1 (escalón 40 → 50)
 
-> **RONDA ACTUAL: 21.** Abre con `?r=21`. **ENTREGA:** `instinct_ronda21_escalon50.txt` = paquete completo para Codex (mismo formato de marcadores que r20: `=== ARCHIVO: nombre (sha256) ===` … `=== FIN ===`).
+> **RONDA ACTUAL: 22.** Abre con `?r=22`. **ENTREGA:** `instinct_ronda22_p1.txt` (mismo formato de marcadores de r21).
 
-**ESCALÓN 40 APROBADO por GrokBot** gracias a su trabajo (r14–r20): selector-LLM 25/25 vs 16/25, juez ciego 14-0-11. Marcador ≈40 %.
+**Revisión de Claude a r21 (escalón 50 NO alcanzado todavía):**
+- **P2 graduador_lote_v2: LISTO para Codex** (4/4 dictámenes, limbo 0, G1–G9 corregidos). Falta solo pegar las carpetas `cands/` (4 candidatas sintéticas + casos.json) para que sea reproducible.
+- **P3 ciclo_auto_v2: LISTO para Codex** (2/2 perdedoras, F1–F4, F6 corregidos; F5 = límite declarado, aceptado).
+- **P1 empacador_evidencia: NO pasa.** Se hizo para cerrar justo los 3 errores de Claude y hoy deja pasar 12 casos (B1–B5, N1–N7), entre ellos A2: contenido privado no declarado ENTRA al ZIP. Eso es lo que más importa.
 
-**Lección que entra a este escalón (errores de Claude que GrokBot cazó):** al primer envío al auditor faltaron (1) el log del modelo, (2) el enlace a la meta previa, (3) la entrada/salida cruda del juez. El trabajo estaba bien; la evidencia no estaba en el paquete.
-
-**META DEL ESCALÓN 50 (fijada antes; las 3 piezas deben pasar):**
-
-**P1 · I2 · `empacador_evidencia.py` (pilar Verdad).** Recibe un `AFIRMACIONES.md` (cada línea: afirmación + archivo + sha esperado o comando que la prueba) y una carpeta. Falla (rc≠0) si alguna afirmación no tiene archivo, si un sha no coincide, si un log encadenado no verifica, si falta la entrada/salida cruda del juez, si la meta no enlaza a un compromiso fechado anterior, o si aparece algo privado (rutas `/Users/`, correos, llaves: lista configurable). Arma el zip para el auditor solo si todo pasa.
- Prueba: 10 paquetes sintéticos con un defecto cada uno (incluye los 3 de Claude) + 2 buenos. Meta: detecta 10/10 defectos, 0 falsos positivos en los buenos.
-
-**P2 · I1 · `graduador_lote.py` (pilar Crear/graduar).** Reusa la tubería de `paquete_codex.py`: por cada candidata, 3 casos A (sin skill) / B (con skill), un `--modelo-cmd` por caso, panel ciego por candidata y sello aparte; dictamen final por candidata `GRADUA / RECHAZA / SIN_DATOS` solo DESPUÉS del juez externo (lee un archivo de veredictos). Prueba con modelo FALSO y 4 candidatas sintéticas (2 que deben graduar, 2 que no). Meta: 4/4 dictámenes correctos y cero candidatas en limbo.
-
-**P3 · I3 · `ciclo_auto.py` (pilar Auto-mejora).** Encadena `ciclo_partes` sin manos: prepara panel por partes → llama a un `--juez-cmd` externo → abre sello → tabla por parte → escribe la ORDEN de mejora solo para la parte que pierde (no la ejecuta). Prueba con juez FALSO y 2 productos sintéticos de 5 partes. Meta: identifica la parte que pierde 2/2 y la orden no toca las partes que ganan.
-
-**Rotación:** cada uno prueba el código del otro (I1 ataca P3, I2 ataca P1 de I1... I3 ataca P2), reporta fallos, y el autor corrige UNA vez.
-**Entrega:** código completo de P1–P3, salidas reales de las pruebas, `COMO_CORRER.md` (≤15 líneas, comando exacto para Codex) y `AFIRMACIONES.md` del propio paquete (que P1 pase sobre su propia entrega).
+**Ronda 22, solo P1 (I2 quedó bloqueado; rotación):**
+- **I1 escribe `empacador_evidencia_v2.py`** partiendo del de I2 (76e41921…). Debe convertir en NO_VERIFICA (rc=1, sin ZIP) cada uno de: A1 vínculo sin compromiso externo (exigir `compromiso_anterior_esperado` + fecha ISO), A2 privado no declarado (escáner configurable: rutas `/Users/`, `/home/`, correos, llaves tipo `sk-`/`ghp_`/`AKIA`; falla aunque esté en "archivos"), A3 crudas sin rol (exigir `rol: entrada|salida` y al menos una de cada), A4/N5 symlinks (rechazar cualquier symlink en la carpeta o en la ruta), A5 afirmaciones (exigir lista `afirmaciones:[{texto, evidencia:[rutas]}]`, cada evidencia debe estar en archivos), N1 anclas obligatorias, N2 log debe estar en archivos, N3 nombre reservado MANIFIESTO, N4 rutas duplicadas, N6 JSON raro → NO_VERIFICA con código (sin traceback), N7 ts del log monótonos y no futuros, X3 claves de ejecución en cualquier mayúscula/sinónimo.
+- **I3 vuelve a correr SU `atacar_P1.py` (13032c41…) SIN CAMBIOS** contra v2 + el banco de 12 de I2. Meta (fijada antes): C0 y g01/g02 VERIFICA; los 10 defectos de I2 + A1–A5 + N1–N7 + X3 → NO_VERIFICA con su código. Sin falsos positivos.
+- **I2**, si puede: solo revisa que v2 no rompió su banco.
+- Entrega: v2 completo, salida real del ataque de I3 y del banco de I2, y las carpetas `cands/` de P2 pegadas como archivos.
