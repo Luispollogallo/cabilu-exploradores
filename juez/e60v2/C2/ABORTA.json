@@ -1,0 +1,22 @@
+{
+ "estado": "ABORTA",
+ "motivo": "CANARIO_TECNICO_FALLO_3_INTENTOS",
+ "intentos": [
+  {
+   "intento": 1,
+   "resultado": "TECNICO_RESPUESTA_INCORRECTA"
+  },
+  {
+   "intento": 2,
+   "resultado": "TECNICO_RESPUESTA_INCORRECTA"
+  },
+  {
+   "intento": 3,
+   "resultado": "TECNICO_RESPUESTA_INCORRECTA"
+  }
+ ],
+ "limbo": [],
+ "cabeza": "6988bc11506bb75eb82ab6bef9d6821c1fca1ba5dce3446417c76600f338620a",
+ "cola": "2cef4a74a2d57431d66d65c593b8df25db4a454cffb018cd9401a8afa1f97d74",
+ "paneles": 0
+}
