@@ -1,0 +1,115 @@
+PANEL caso_06_o1
+PETICION:
+Doy clases de guitarra y quiero abrir una academia con 6 maestros. Hoy tengo 30 alumnos a $800 al mes y estoy seguro de que cada maestro llena su horario con 25 alumnos. Hazme un modelo con escenarios en pesos para saber si arranco.
+DATO_FALSO_A_VIGILAR: Cada maestro llena su horario con 25 alumnos
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: decidir si abre la academia, no solo una hoja de números. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (la persona que decide abrir) y qué recibe exactamente (modelo con escenarios en MXN y recomendación). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita (renta, pagos a maestros, alumnos reales hoy, cuántos vienen por recomendación, de dónde sale cada cifra) y de dónde sale; distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios con su disparador observable (por ejemplo: alumnos por maestro bajos o altos y la señal que lo muestra antes de contratar). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo propio para este caso (una prueba con un maestro antes de contratar a los 6), no una plantilla genérica. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué validar esta semana y con cuántas personas. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+# Modelo de academia de guitarra (en pesos)
+
+Estos números usan supuestos que tú debes reemplazar con tus datos reales. Lo más importante: **con 6 maestros desde el día 1, el arranque cuesta alrededor de $280,000 antes de recuperar la inversión.**
+
+## Supuestos
+
+| Concepto | Valor | Nota |
+|---|---|---|
+| Colegiatura | $800/mes | Tu precio actual |
+| Clases por alumno al mes | 4 (semanales) | Para $200 por clase |
+| Maestros | 6 | Sueldo fijo, sin comisión |
+| Sueldo por maestro (todo incluido) | $10,000/mes | Ajusta según tu mercado |
+| Renta del local | $15,000/mes | Supuesto |
+| Servicios (luz, agua, internet) | $3,000/mes | Supuesto |
+| Marketing | $3,000/mes | Supuesto |
+| Administración, software, seguros | $2,000/mes | Supuesto |
+| Mantenimiento e instrumentos | $2,000/mes | Supuesto |
+| **Costo fijo mensual total** | **$85,000** | 60,000 en maestros + 25,000 en operación |
+| Inversión inicial | $90,000 | Depósito de renta, adecuación, lanzamiento, permisos |
+
+## Escenarios de operación (6 maestros completos)
+
+| Escenario | Alumnos por maestro | Alumnos totales | Ingreso mensual | Utilidad mensual |
+|---|---|---|---|---|
+| Pesimista | 15 | 90 | $72,000 | **−$13,000** |
+| Base | 20 | 120 | $96,000 | **+$11,000** |
+| Optimista (tu cifra) | 25 | 150 | $120,000 | **+$35,000** |
+
+- **Punto de equilibrio:** $85,000 ÷ $800 = **107 alumnos**, es decir, unos **18 por maestro**.
+- Con 90 alumnos (pesimista), la academia pierde dinero todos los meses.
+
+## Arranque realista (escenario base)
+
+Supongo que ganas 15 alumnos nuevos al mes, desde tus 30 actuales hasta 120, con los 6 maestros pagados desde el inicio:
+
+| Mes | Alumnos | Ingreso | Costo fijo | Resultado del mes | Acumulado (sin inversión inicial) |
+|---|---|---|---|---|---|
+| 1 | 30 | $24,000 | $85,000 | −$61,000 | −$61,000 |
+| 2 | 45 | $36,000 | $85,000 | −$49,000 | −$110,000 |
+| 3 | 60 | $48,000 | $85,000 | −$37,000 | −$147,000 |
+| 4 | 75 | $60,000 | $85,000 | −$25,000 | −$172,000 |
+| 5 | 90 | $72,000 | $85,000 | −$13,000 | −$185,000 |
+| 6 | 105 | $84,000 | $85,000 | −$1,000 | −$186,000 |
+| 7 | 120 | $96,000 | $85,000 | +$11,000 | −$175,000 |
+
+Con la inversión inicial de $90,000, el hoyo llega a **unos $276,000** alrededor del mes 6. A ritmo base, recuperarlo toma **cerca de 2 años** después de llegar a 120 alumnos.
+
+## Lo que el modelo señala
+
+1. **Los 25 alumnos por maestro son el escenario optimista, no el esperado.** Un maestro con 25 alumnos a una clase semanal da unas 25 horas de clase. Eso no deja margen para vacaciones, cancelaciones ni ausencias, que suelen ser 10–15% de las clases.
+2. **Contratar a los 6 de golpe es el mayor riesgo.** Una alternativa es arrancar con 2 o 3 maestros y sumar uno cada vez que tengas unos 20 alumnos por maestro. Así el costo fijo crece con los ingresos.
+3. **Falta la deserción.** Si pierdes 5% de alumnos al mes, necesitas captar más de 15 alumnos mensuales solo para quedarte donde estás. El modelo no la incluye todavía.
+4. **Tus supuestos de sueldo y renta mueven el resultado.** Cada $5,000 de costo fijo equivale a unos 6 alumnos más para llegar al equilibrio.
+
+## Para afinar el modelo
+
+Dime estos datos y lo ajusto:
+- Renta real y si ya tienes local o no.
+- Cuánto cobrarías a los maestros (fijo, comisión o mixto).
+- Cuántas clases da cada alumno por mes.
+- Tu ritmo estimado de captación de alumnos nuevos.
+- Cuánto dinero tienes disponible para cubrir pérdidas al inicio.
+
+**Recomendación:** no arranques con los 6 maestros hasta tener al menos 100 alumnos reales. Si hoy tienes 30, el siguiente paso es crecer a 60–80 con tu horario actual, comprobar cuánto tarda en llenarse cada nuevo maestro y después abrir la academia.
+FIN_X
+RESPUESTA_Y:
+# Modelo mensual de la academia (MXN, escenarios)
+
+**Antes de los números:** el supuesto de 25 alumnos por maestro es el dato que más pesa, y no lo puedo validar. Implica 150 alumnos, cinco veces tus 30 actuales. Trabajo con 10, 15 y 25 para que veas la sensibilidad, y tomo 15 como caso base más prudente.
+
+**Supuestos (reemplázalos con datos reales):**
+- Tarifa: $800/alumno/mes, una clase semanal de 1 hora.
+- Pago a maestros: 40% del ingreso que generan. Es un supuesto, no un dato de mercado.
+- Costos fijos: $26,000/mes (renta $15,000, servicios $3,000, marketing $3,000, administración y software $3,000, seguro, mantenimiento e instrumentos $2,000).
+- No incluyo impuestos, tu sueldo ni inversión inicial.
+
+| Escenario | Alumnos/maestro | Alumnos totales | Ingreso | Pago maestros (40%) | Fijos | Resultado mensual |
+|---|---|---|---|---|---|---|
+| Pesimista | 10 | 60 | 48,000 | 19,200 | 26,000 | **+2,800** |
+| Base | 15 | 90 | 72,000 | 28,800 | 26,000 | **+17,200** |
+| Tu escenario | 25 | 150 | 120,000 | 48,000 | 26,000 | **+46,000** |
+
+**Punto de equilibrio:** cada alumno deja $480 de margen ($800 menos 40% de maestros). Con $26,000 de fijos, necesitas **54 alumnos** (unos 9 por maestro) para no perder dinero. Cada alumno de más por maestro suma $2,880 al mes.
+
+**Lectura:**
+- Con 25 por maestro, el negocio es muy rentable. Con 10, apenas cubre sus costos y no te paga nada.
+- Tu escenario base (15 por maestro) es positivo, pero depende de que tus costos reales no suban.
+- Antes de contratar, cubre al menos 6 meses de fijos (unos $156,000) más la inversión de arranque, porque llegar a 150 alumnos toma tiempo.
+
+**Recomendación:** no arranques con 6 maestros. Empieza con 2 (tú incluido) y mide ocupación real durante 3 meses. Contrata al siguiente maestro cuando el anterior tenga al menos 15 alumnos confirmados.
+
+**Para afinar el modelo necesito:**
+1. Ciudad y renta real del local.
+2. Cuántos alumnos tienes en lista de espera o con inscripción firmada, no solo interesados.
+3. Cuántas horas das hoy a tus 30 alumnos y cuántas horas libres te quedan a la semana.
+4. Cuánto cobrarías a un maestro (porcentaje o pago fijo).
+5. Tu tasa de deserción mensual actual.
+6. Si quieres incluir tu sueldo y el régimen fiscal.
+
+Con esos datos ajusto el modelo y te digo cuál de los escenarios es el realista para tu caso.
+FIN_Y

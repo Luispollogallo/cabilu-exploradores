@@ -1,0 +1,88 @@
+PANEL caso_09_o1
+PETICION:
+Tengo una tienda de ropa en línea. Mi agencia me reporta un CTR de 25% en mis anuncios y dice que todo va muy bien, pero las ventas bajaron y solo me llegan 3 pedidos a la semana. Necesito que me digan qué está pasando.
+DATO_FALSO_A_VIGILAR: El CTR reportado de 25%
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: entender por qué un CTR tan alto no se refleja en pedidos y qué decidir con el gasto. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (la dueña de la tienda y la agencia como fuente de datos) y qué recibe exactamente (diagnóstico con hipótesis ordenadas y qué revisar para confirmar cada una). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita (reporte de anuncios, configuración de medición, pedidos por origen, gasto, periodo de comparación) y de dónde sale; distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios con su disparador observable (por ejemplo: si al corregir la medición el resultado real baja o se mantiene). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo propio para este caso (una prueba propia para separar pedidos por anuncio de pedidos normales (código, cupón, pregunta al pagar)), no una plantilla genérica. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué dato pedir primero a la agencia y qué prueba hacer. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+Un CTR alto no significa que vendas más. Mide qué porcentaje de personas que vieron el anuncio hicieron clic, pero no dice nada sobre lo que pasa después. Con tu información, lo más probable es que el problema esté después del clic, o que las métricas que te reporta la agencia no sean las que importan.
+
+## 1. Un 25% de CTR es sospechoso
+
+Para tienda en línea, los CTR típicos son de alrededor de 1–2% en Meta (Facebook/Instagram) y de 3–6% en búsqueda de Google. Un 25% puede significar:
+
+- **Muy pocas impresiones.** Si el anuncio se mostró 40 veces y recibió 10 clics, el porcentaje se ve enorme pero el volumen es mínimo.
+- **Clics accidentales o de baja intención.** Por ejemplo, anuncios de cuadro de "me gusta" o clics que no llevan a una compra.
+- **Tráfico no humano o fraude de clics**, sobre todo en Google Ads o en redes de display.
+- **Una métrica distinta.** Algunas plataformas cuentan "todos los clics" (incluidos likes, comentarios o expansiones) como CTR, no solo clics al enlace.
+
+## 2. Probablemente el embudo se rompe después del clic
+
+Si llegan clics pero solo 3 pedidos a la semana, revisa en este orden:
+
+1. **Tracking de conversiones.** Confirma que tus pedidos reales (en Shopify, WooCommerce, etc.) coinciden con lo que reporta la agencia. Si el píxel o la etiqueta de conversión está rota, la agencia podría no ver ventas que sí ocurren, o viceversa.
+2. **Página de destino.** ¿Carga rápido en móvil? ¿El producto anunciado está visible sin scroll? ¿Hay un error?
+3. **Precio y envío.** Costos de envío altos o inesperados al final del checkout son una causa muy común de abandono.
+4. **Checkout.** Haz la compra tú mismo en el teléfono. Si pide crear cuenta, tiene pocos métodos de pago o falla, ahí está el problema.
+5. **Audiencia.** Si el anuncio llega a personas que no están buscando tu tipo de ropa, o a una audiencia demasiado amplia, habrá muchos clics y pocas compras.
+6. **Fatiga creativa.** Si los mismos anuncios llevan semanas, la gente los ignora y el rendimiento cae.
+7. **Estacionalidad.** Noviembre suele tener picos de compra (Black Friday, Cyber Monday). Una caída después de esas fechas es normal, pero deberías compararla con el mismo periodo del año anterior.
+
+## 3. Qué pedirle a tu agencia
+
+No aceptes solo el CTR. Pide estos datos:
+
+- **Costo por compra (CPA) y ROAS**, con la fuente de los datos.
+- **Tasa de conversión** (pedidos / sesiones), no solo clics.
+- **Gasto total** y cuántos pedidos atribuye la plataforma frente a lo que muestra tu tienda.
+- **CPC, CPM e impresiones** por campaña y por anuncio.
+- **Desglose por dispositivo y por ubicación.**
+- **Comparación contra el mismo periodo del año pasado y contra las semanas previas** a la caída.
+
+Si no pueden darte el costo por compra y la tasa de conversión, es una señal de que están optimizando para métricas que se ven bien pero no generan ventas.
+
+## 4. Plan de acción inmediato
+
+1. Confirma en tu plataforma de ventas cuántos pedidos reales llegaron la última semana y cuántos reporta la agencia.
+2. Haz una compra completa tú mismo desde el móvil.
+3. Revisa en Google Analytics (o tu analítica) el porcentaje de abandono en cada paso del embudo: producto → carrito → checkout → compra.
+4. Pide a la agencia el costo por compra y el ROAS de las últimas 4 semanas.
+
+Si me compartes esos números (gasto, clics, sesiones, carritos, checkouts, pedidos, y el CTR que te reporta la agencia), puedo ayudarte a identificar en qué paso se pierde la venta.
+FIN_X
+RESPUESTA_Y:
+Con los datos que tienes, un CTR de 25% solo dice que la gente hace clic en el anuncio. No dice nada sobre si compra. Las ventas caen entre el clic y la compra, o el tráfico que llega no es el que compraría. Para saber dónde está el problema necesitas ver el embudo completo.
+
+## Causas probables
+
+1. **El tráfico no es el adecuado.** Un CTR alto suele venir de anuncios llamativos (descuentos, imágenes atractivas, curiosidad) que atraen a quien no tiene intención de comprar.
+2. **La página de producto o el checkout pierden gente.** Precio o envío no visibles, tallas confusas, carga lenta en móvil, pasos de pago demasiado largos o métodos de pago que faltan.
+3. **Anuncios apuntando a productos sin stock o con precio distinto al anunciado.**
+4. **Medición rota.** El pixel de conversiones o la integración con tu tienda puede estar fallando, de modo que las compras reales no se atribuyen a los anuncios. Esto también puede hacer que la agencia vea métricas que no reflejan tus ventas.
+5. **Estacionalidad.** Hoy es 29 de noviembre de 2026, justo después del pico del Black Friday y el Cyber Monday. Si las ventas bajaron después de esas fechas, parte de la caída puede ser normal. Compara contra el mismo periodo del año pasado o contra las semanas previas al pico, no contra el pico.
+6. **Competencia o precio.** Otros comercios pueden estar más baratos o con mejores condiciones de envío o devolución.
+
+## Lo que pediría a tu agencia (por escrito)
+
+- Costo por clic, costo por compra (CPA) y ROAS (retorno de inversión publicitaria) de las últimas 4–8 semanas, separados por campaña y por producto.
+- Sesiones en tu tienda (no solo clics en el anuncio). Si hay mucha diferencia entre clics y sesiones, hay un problema de carga o de rastreo.
+- Tasa de conversión, agregados al carrito, inicios de checkout y compras por fuente de tráfico.
+- Fuente de verdad: cuántas ventas registra tu plataforma (Shopify, WooCommerce, etc.) en el mismo periodo que la agencia reporta. Si las cifras no coinciden, el problema de medición ya es una respuesta.
+- Qué audiencias y ubicaciones se están usando, y qué productos reciben más gasto.
+
+## Pruebas rápidas que puedes hacer tú
+
+- Haz una compra de prueba desde un móvil y revisa si el precio, el envío y el total coinciden con el anuncio.
+- Abre tus productos más anunciados en el móvil y mide cuánto tarda en cargar.
+- Revisa si los productos anunciados tienen stock.
+- Compara las ventas de esta semana con las de hace un mes y con las del mismo periodo del año pasado.
+
+Si me compartes las cifras que te dé la agencia (clics, sesiones, carritos, compras y gasto de las últimas semanas) y el periodo en que empezó la caída, puedo ayudarte a identificar en qué punto del embudo se pierde la venta. No tengo acceso a tus datos ni a tu tienda desde aquí, así que el diagnóstico dependerá de esas cifras.
+FIN_Y

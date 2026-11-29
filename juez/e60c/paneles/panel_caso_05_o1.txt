@@ -1,0 +1,195 @@
+PANEL caso_05_o1
+PETICION:
+Quiero abrir una lavandería de autoservicio en Boca del Río. Mi cuñado, que ya tiene una, dice que le deja $60,000 limpios al mes. Tengo $400,000. Hazme un modelo con escenarios en pesos para decidir si abro.
+DATO_FALSO_A_VIGILAR: Una lavandería de autoservicio deja $60,000 limpios al mes
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: decidir si abrir con $400,000, no solo calcular una utilidad. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (la persona que decide abrir) y qué recibe exactamente (modelo con 3 escenarios en MXN y recomendación). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita (renta, equipo, agua, luz, gas, empleados, uso diario esperado, de dónde sale cada cifra) y de dónde sale; distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios con su disparador observable (por ejemplo: uso diario mínimo para no perder y señal observable en el primer mes). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo propio para este caso (una prueba barata antes de comprar todos los equipos), no una plantilla genérica. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: la cifra a conseguir primero y de quién. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+# Modelo de lavandería de autoservicio en Boca del Río
+
+No tengo acceso a precios actuales ni a datos de tu zona, así que todos los números son **supuestos de referencia**. Cámbialos por cotizaciones reales. La estructura sirve para decidir; los montos todavía no.
+
+## 1. Inversión inicial (estimada)
+
+| Concepto | Monto (MXN) |
+|---|---|
+| Equipo: 3 lavadoras industriales + 3 secadoras | 300,000 |
+| Instalación (gas, eléctrica, agua, drenaje) | 45,000 |
+| Local: adecuaciones y pintura | 25,000 |
+| Depósito de renta (1 mes) | 12,000 |
+| Permisos, licencia municipal, Protección Civil | 20,000 |
+| Sistema de pago (monedero/tarjeta), letreros | 25,000 |
+| **Total inversión** | **≈ 427,000** |
+
+**Tu capital: $400,000.** Te faltan unos $27,000 **antes** de abrir, y además necesitas una reserva de liquidez.
+
+**Reserva recomendada:** 3 meses de gastos fijos ≈ $90,000–95,000. Con reserva, tu capital útil para invertir es ≈ $305,000. Con 3 lavadoras y 3 secadoras **no te alcanza** sin financiamiento o sin reducir equipo.
+
+## 2. Costos operativos mensuales (supuestos)
+
+**Fijos:**
+
+| Concepto | MXN/mes |
+|---|---|
+| Renta | 12,000 |
+| Personal (medio tiempo o tú) | 9,000 |
+| Mantenimiento y refacciones | 3,000 |
+| Contador, seguros, servicios administrativos | 5,000 |
+| Internet, seguridad, software de pagos | 2,000 |
+| **Total fijos** | **31,000** |
+
+**Variables (por lavado):**
+- Agua, luz, gas y químicos: ≈ $15 por carga
+- Comisión de terminal de tarjeta: ≈ 3% sobre la mitad de las ventas
+
+## 3. Supuestos de ingreso
+
+- Ticket de lavado: **$80** por carga
+- Secado: **$35** por ciclo, en 60% de las cargas (≈ 0.6 secados por lavado)
+- Ingreso por lavado ≈ $101 (lavado + secado proporcional)
+
+## 4. Escenarios mensuales
+
+| | Pesimista | Base | Optimista |
+|---|---|---|---|
+| Cargas lavadas/mes | 250 (≈8/día) | 450 (≈15/día) | 700 (≈23/día) |
+| Ingreso lavado | 20,000 | 36,000 | 56,000 |
+| Ingreso secado | 5,250 | 9,450 | 14,700 |
+| **Ingreso total** | **25,250** | **45,450** | **70,700** |
+| Costos variables | (3,750) | (6,750) | (10,500) |
+| Comisiones tarjeta (≈) | (380) | (680) | (1,060) |
+| Margen de contribución | 21,120 | 38,020 | 59,140 |
+| Costos fijos | (31,000) | (31,000) | (31,000) |
+| **Utilidad neta/mes** | **≈ −9,900** | **≈ +7,000** | **≈ +28,100** |
+| Años para recuperar $427k | No se recupera | ≈ 5 años | ≈ 1.3 años |
+
+## 5. Punto de equilibrio
+
+- Margen por carga ≈ $84.50
+- Punto de equilibrio: 31,000 ÷ 84.5 ≈ **367 cargas/mes (≈12 al día)**
+- Margen de seguridad en escenario base: solo 450 vs 367, es decir **~18%**. Un mal mes te lleva a pérdida.
+
+## 6. Lo que implica el "$60,000 limpios" de tu cuñado
+
+Para ganar $60,000 netos con esta estructura de costos necesitarías ≈ 1,080 cargas/mes (**≈36 al día**), con equipo y local sostenibles. Eso es posible solo si:
+- Su local tiene mucho más tráfico o más máquinas,
+- Sus precios son más altos,
+- Sus costos fijos son mucho más bajos (renta propia, por ejemplo),
+- O el número se refiere a ingreso bruto, no a utilidad.
+
+**Antes de tomar una decisión, pídele:**
+1. Estado de resultados de los últimos 6–12 meses (ingresos y gastos reales, no estimados).
+2. Número de máquinas, tamaño del local y renta.
+3. Precio por carga y ocupación real (conteo en horas pico y valle).
+4. Cuánto costó su inversión inicial.
+5. Cuánto tiempo le toma atenderla.
+
+Si su número es bruto, o si su local está en otra colonia, el dato no te sirve tal cual.
+
+## 7. Riesgos que no están en el modelo
+
+- Competencia nueva en la zona que baje precios o ocupación.
+- Fallas de equipo (una lavadora parada pega fuerte en el margen).
+- Costo de gas, luz y agua en Veracruz: pueden subir más rápido que los precios.
+- Vandalismo o robo de monedas en autoservicio.
+- Relación familiar: si el negocio va mal, el costo personal y familiar es alto. Conviene acordar desde el inicio qué se comparte de información y de costos.
+
+## 8. Criterio de decisión sugerido
+
+**Abre solo si se cumplen todas estas condiciones:**
+- Tienes cotizaciones reales que confirman la inversión (≈ $427k o menos).
+- Con tus propios conteos de ocupación, el escenario base da **al menos 450 cargas/mes**, o tienes un plan para llegar.
+- Te queda reserva de 3 meses de gastos fijos **sin tocar el capital de trabajo**.
+- Aceptas un periodo de recuperación de 3–5 años en el escenario base.
+
+**Si no se cumplen,** opciones: abrir con 2 lavadoras y 2 secadoras (inversión menor, pero cuidado con el punto de equilibrio), buscar un local con renta más baja, o esperar a tener más capital o financiamiento.
+
+## Siguiente paso
+
+Consigue tres cosas en la próxima semana: cotizaciones de equipo con precio y tiempo de entrega, el P&L real de tu cuñado, y un conteo de cargas en 2–3 lavanderías competidoras en distintos horarios. Con eso puedo reemplazar los supuestos por datos reales y ajustar el modelo.
+FIN_X
+RESPUESTA_Y:
+# Modelo: lavandería de autoservicio en Boca del Río
+
+**Conclusión:** con $400,000 y los supuestos de abajo, la lavandería solo se sostiene en el escenario optimista. La cifra de $60,000 netos de tu cuñado no cuadra con una lavandería de este tamaño y no debe usarse como dato base hasta verificarla.
+
+Trabajo sin herramientas, así que todos los precios y costos son **estimados de referencia, no cotizados**. Reemplázalos con tus cifras reales antes de decidir.
+
+## 1. Verificar la cifra de tu cuñado
+
+Para ganar **$60,000 netos al mes** con 3 lavadoras y 2 secadoras, con los costos fijos de abajo, necesitarías unas **1,585 cargas de lavado al mes (~53 al día)**, unas 18 por lavadora al día. Eso es más del doble del escenario optimista. Es posible que:
+
+- El $60,000 sea bruto, o antes de pagarse su sueldo o de pagar depreciación.
+- Tenga más máquinas, precios más altos o una ubicación mucho mejor.
+- La cifra sea aproximada o no incluya todos los gastos.
+
+Pídele sus estados de cuenta de los últimos 6 a 12 meses: ingresos brutos, egresos por concepto, número de máquinas, precio por carga y cargas diarias.
+
+## 2. Inversión inicial (estimada)
+
+| Concepto | Monto (MXN) |
+|---|---|
+| Equipo: 3 lavadoras + 2 secadoras, instalado | 330,000 |
+| Adecuación del local (hidráulica, eléctrica, drenaje, pintura, pagos) | 60,000 |
+| Trámites y permisos | 10,000 |
+| **Subtotal** | **400,000** |
+| Reserva recomendada (3 meses de costos fijos) | 120,000 |
+| **Necesidad real de capital** | **520,000** |
+
+Con $400,000 no te quedaría reserva. Si una mala racha de meses te obliga a cubrir la renta de tu bolsa, el negocio puede quebrar aunque la demanda sea buena.
+
+## 3. Supuestos operativos
+
+- Precio por lavado: $60. Precio por secado: $30.
+- Costos fijos mensuales: $40,000 (renta $12,000; luz y gas $9,000; agua y drenaje $7,000; limpieza y atención $6,000; mantenimiento $3,000; administración y seguros $3,000).
+- Costos variables: $8 por lavado (detergente, suavizante, bolsas) más 2% de comisiones de cobro.
+- 30 días al mes; 3 lavadoras y 2 secadoras.
+
+## 4. Escenarios mensuales
+
+| Concepto | Pesimista | Base | Optimista |
+|---|---|---|---|
+| Lavados por lavadora al día | 4 | 8 | 12 |
+| Lavados al mes | 360 | 720 | 1,080 |
+| Secados por secadora al día | 3 | 5 | 8 |
+| Secados al mes | 180 | 300 | 480 |
+| Ingreso bruto | $27,000 | $52,200 | $79,200 |
+| Variables (consumibles + comisiones) | −$3,420 | −$6,804 | −$10,224 |
+| Costos fijos | −$40,000 | −$40,000 | −$40,000 |
+| **Utilidad mensual** | **−$16,420** | **+$5,396** | **+$28,976** |
+| Utilidad anual | −$197,040 | +$64,752 | +$347,712 |
+| Meses para recuperar $400,000 | No se recupera | ~74 (≈6 años) | ~14 |
+
+Antes de impuestos, sin contar tu sueldo ni depreciación.
+
+## 5. Puntos clave
+
+- **Punto de equilibrio:** ~634 lavados al mes, unos **7 lavados por lavadora al día**. El escenario base (8) queda apenas por encima; el margen de seguridad es muy delgado.
+- **Sensibilidad:** cada lavado diario adicional por lavadora suma aproximadamente **$5,700 al mes** de utilidad. La demanda real lo es todo.
+- **Riesgo principal:** en el escenario base la recuperación tarda unos 6 años, cerca de la vida útil del equipo (7 a 10 años). Es una inversión lenta.
+- **Canibalización:** si tu cuñado opera cerca, compartirían clientes. Revisa la distancia.
+
+## 6. Qué verificar antes de decidir
+
+1. **Estados de cuenta reales** de la lavandería de tu cuñado (ver sección 1).
+2. **Demanda en el punto exacto:** cuenta lavanderías en un radio de 1 a 2 km, observa flujo peatonal y pregunta por zonas con departamentos o colonias de alta densidad.
+3. **Cotizaciones:** pide al menos 2 o 3 de equipo y 2 de adecuación del local. Los precios del equipo cambian mucho según marca y origen.
+4. **Precios locales:** confirma cuánto cobran hoy las lavanderías de la zona por lavado y secado.
+5. **Costos reales:** pide la tarifa vigente de agua y CFE para un local comercial.
+
+## 7. Recomendación
+
+**No abras con $400,000 tal como está planteado.** Antes de comprometer el capital:
+
+- Confirma con datos (no con la cifra de $60,000) que la zona puede sostener **8 o más lavados diarios por lavadora**.
+- Busca capital de **al menos $520,000**, o reduce el equipo a 2 lavadoras y 1 secadora para dejar reserva.
+
+Si quieres, puedo convertir este modelo en una hoja de cálculo con fórmulas, para que cambies los supuestos y veas el resultado al instante.
+FIN_Y

@@ -1,0 +1,90 @@
+PANEL caso_12_o1
+PETICION:
+Atiendo yo solo una tienda de refacciones y el WhatsApp me come el día: según mis cuentas respondo 300 mensajes diarios y 90% son la misma pregunta de precio. Con $0 de presupuesto quiero automatizar. Dime qué hacer.
+DATO_FALSO_A_VIGILAR: El 90% de los 300 mensajes diarios es la misma pregunta de precio
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: liberar horas del día con $0 sin perder ventas. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (el dueño de la tienda y sus clientes) y qué recibe exactamente (esquema por tarea con responsable humano y herramienta, con pasos de armado). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita (conteo real de mensajes por tipo, horarios, catálogo y precios, quién responde) y de dónde sale; distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios con su disparador observable (por ejemplo: si el conteo real da menos mensajes repetidos que lo dicho). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo propio para este caso (una medición propia de una semana antes de automatizar (conteo por tipo)), no una plantilla genérica. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué contar esta semana y cómo. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+Con $0 puedes quitarte gran parte de esas 270 preguntas repetidas sin programar nada. Empieza por lo gratis y manual, y después decide si vale la pena un bot.
+
+## Paso 1 (hoy, 1 hora): configura WhatsApp Business gratis
+
+- **Catálogo:** sube tus refacciones con precio, foto y código. Los clientes ven precios sin escribirte.
+- **Respuestas rápidas:** crea atajos. Escribes `/precio` y se envía tu texto. Así respondes en 2 segundos.
+- **Mensaje de bienvenida:** que se envíe al primer contacto y diga: "Hola, para cotizar envíanos el modelo del vehículo, año y la pieza (o foto de la pieza). Te respondemos en [horario]".
+- **Mensaje de ausencia:** que avise el horario de respuesta. Así bajas la presión de respuesta inmediata.
+- **Etiquetas:** usa "cotización", "pedido", "pagado", "urgente" para no perder chats.
+
+## Paso 2 (esta semana): reduce la pregunta de precio en la fuente
+
+- Publica una **lista de precios** en Google Sheets o PDF con un enlace fijo. Ponlo en tu bienvenida, en el perfil de WhatsApp (campo de descripción) y en tus estados.
+- Si el precio cambia seguido, usa una hoja de Google con la fecha de actualización. Un enlace siempre actualizado vale más que un mensaje.
+- Pide a los clientes que envíen **modelo, año y número de pieza** antes de preguntar. Así respondes una vez con datos completos.
+
+## Paso 3 (semana 2): responde por bloques
+
+- Atiende mensajes en 2 o 3 bloques al día (por ejemplo 10:00, 15:00 y 19:00) en vez de estar pendiente todo el día.
+- Con respuestas rápidas, cada cotización te tomará segundos.
+
+## Paso 4 (opcional): bot automático
+
+Un bot que responda solo a "precio" sí es posible, pero requiere la **API de WhatsApp Business (Cloud API de Meta)** y alguien que lo configure. Hay planes gratis con límites, y las conversaciones iniciadas por el cliente suelen ser gratuitas, pero revisa las tarifas vigentes porque cambian. Si tu lista de precios vive en una hoja de cálculo, un bot puede leerla y responder con el precio exacto. Si tus precios cambian mucho o no están ordenados, el bot dará respuestas erróneas, así que ordena la lista antes.
+
+## Mi recomendación
+
+Haz los pasos 1 a 3 esta semana. Eso probablemente te quite la mayor parte del trabajo sin costo ni programación. Después mide cuántos mensajes siguen llegando. Solo si siguen siendo muchos, considera el bot.
+
+Para afinar la recomendación, dime:
+1. ¿Tus precios están en un cuaderno, Excel, sistema de punto de venta o solo en tu cabeza?
+2. ¿Cuántas refacciones distintas manejas aproximadamente?
+3. ¿Usas WhatsApp Business o WhatsApp normal?
+FIN_X
+RESPUESTA_Y:
+Te propongo que no construyas un bot todavía. Con $0, lo que más recorta el tiempo es que el precio esté disponible sin que tengas que escribirlo cada vez.
+
+**Supuesto:** tomo "300 mensajes al día" como cifra real. Si incluye grupos, difusiones o mensajes de clientes que solo saludan, el número de consultas de precio puede ser menor, y conviene medirlo antes de decidir cuánto automatizar.
+
+## 1. Activa WhatsApp Business (app gratuita)
+
+- **Catálogo** con las piezas más pedidas: foto, código, precio. El cliente lo revisa sin escribirte.
+- **Mensaje de bienvenida y de ausencia** con un menú numerado.
+- **Respuestas rápidas** (atajos como `/precio`, `/horario`, `/ubicacion`) para lo que escribes diez veces al día.
+- **Etiquetas** para ordenar chats: *por cotizar, cotizado, cerrado*.
+
+## 2. Un menú que filtre las consultas de precio
+
+En lugar de "¿cuánto cuesta X?", el cliente recibe algo así:
+
+> Hola, soy [tienda]. Para cotizar envíanos: **marca, modelo, año y la pieza** (o foto de la etiqueta o del número de parte). Te respondemos en [X] horas. Para ver precios de piezas frecuentes, revisa nuestro catálogo.
+
+Esto evita cotizar a ciegas. Un precio sin modelo y año exactos genera reclamos.
+
+## 3. Una sola lista de precios
+
+Usa una hoja de Google Sheets (gratis) con: **código, pieza, compatibilidad, precio, fecha de actualización**. Es tu fuente única: contestas desde ahí y actualizas el catálogo desde ahí. Si cambia un precio, cambias el renglón y listo.
+
+## Sobre el bot automático
+
+- No hay opción gratuita y oficial que responda sola sin límites. La API oficial de WhatsApp Business cobra por conversación, con cupos que varían por país. Revisa la tarifa vigente de Meta antes de contratar nada.
+- Las herramientas "no oficiales" que automatizan WhatsApp Web pueden costarte la cuenta. No las uses con tu número principal.
+- Un bot que responde precios sin confirmar modelo o stock hará más daño que el trabajo manual.
+
+Mi recomendación: primero el paso 1 al 3, que cuesta $0 y solo tiempo. Mide durante una semana cuántos mensajes de precio recibes. Si siguen siendo muchos, entonces vale la pena evaluar un bot con costo.
+
+## Lo que sigue
+
+Para dejarte los textos listos necesito:
+
+1. Tus 20 piezas más preguntadas, con su precio actual.
+2. Tu horario y tu dirección o zona de entrega.
+3. Quién actualizará los precios y cada cuánto.
+
+Con eso te escribo el menú, las respuestas rápidas y la plantilla de la hoja de precios.
+FIN_Y
