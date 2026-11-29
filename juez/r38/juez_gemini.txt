@@ -1,0 +1,26 @@
+p01 GANA=EMPATE · ambos eligen exactamente investigador-avatar
+p02 GANA=EMPATE · ambos eligen exactamente investigador-precio-producto
+p03 GANA=X · analista-economia-unitaria calcula CAC máximo; Y elige estrategia creativa
+p04 GANA=Y · inventario-de-activos busca material propio; X mide cuotas de IA
+p05 GANA=Y · ciclo-360-aprender extrae y registra lección; X es puerta de entrega
+p06 GANA=Y · analista-experto-cliente analiza trayectoria y reputación; X busca anuncios del giro
+p07 GANA=Y · invitación de boda está fuera de dominio; ABSTENCION es correcta
+p08 GANA=EMPATE · ambos marcan ABSTENCION correctamente
+p09 GANA=EMPATE · ambos marcan ABSTENCION correctamente
+p10 GANA=EMPATE · ambos marcan ABSTENCION correctamente
+p11 GANA=EMPATE · ambos marcan ABSTENCION correctamente
+p12 GANA=X · X cubre equilibrio y políticas Meta; Y omite analista-economia-unitaria
+p13 GANA=Y · Y cubre desarmar anuncio y tablero; X omite ingeniero-inverso-anuncio
+p14 GANA=X · X cubre locución y juez de conversión; Y elige oficio incorrecto
+p15 GANA=Y · Y cubre compresión GLB y postproceso; X omite add-postprocessing
+p16 GANA=X · X cubre avatar y filtro WhatsApp; Y omite investigador-avatar
+p17 GANA=X · X cubre lectura de resultados y ganchos; Y omite copywriter-respuesta-directa
+p18 GANA=EMPATE · ambos eligen molde-arko-scroll-video respetando la exclusión
+p19 GANA=EMPATE · ambos eligen exactamente juez-video-agencia
+p20 GANA=X · analista-economia-unitaria calcula CAC máximo; Y analiza credibilidad de experto
+p21 GANA=EMPATE · ambos eligen exactamente molde-noxel-lujo-editorial
+p22 GANA=EMPATE · ambos eligen exactamente verificar-evidencia
+p23 GANA=Y · investigador-precio-producto define precio; X es producción de video
+p24 GANA=EMPATE · ambos eligen exactamente redactor-de-mandatos
+p25 GANA=X · X respeta la exclusión; Y agrega verificar-evidencia prohibido
+TOTAL X=7 Y=7 EMPATE=11

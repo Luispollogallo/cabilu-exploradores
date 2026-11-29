@@ -1,0 +1,102 @@
+[
+ {
+  "id": "p01",
+  "peticion": "Necesito saber a quién le estoy hablando, qué le duele y qué ya intentó antes de tocar el texto de mi página."
+ },
+ {
+  "id": "p02",
+  "peticion": "Quiero decidir cuánto cobrar por mi curso en línea antes de sacarlo al mercado."
+ },
+ {
+  "id": "p03",
+  "peticion": "Voy a pagar publicidad en redes y necesito saber hasta cuánto me conviene gastar por cada comprador para no perder dinero."
+ },
+ {
+  "id": "p04",
+  "peticion": "Pásame lo que ya tenemos guardado de fotos y clips propios antes de comprar o generar material nuevo."
+ },
+ {
+  "id": "p05",
+  "peticion": "Quiero que cada vuelta de trabajo termine dejando una lección escrita para no repetir el mismo error."
+ },
+ {
+  "id": "p06",
+  "peticion": "Mi entrenadora de fitness vende sus rutinas y quiero saber qué trayectoria y reputación tiene para armarle el anuncio."
+ },
+ {
+  "id": "p07",
+  "peticion": "Hazme el anuncio de mi boda para invitar a la gente."
+ },
+ {
+  "id": "p08",
+  "peticion": "Dame una receta de mole con pollo para ocho personas."
+ },
+ {
+  "id": "p09",
+  "peticion": "Cuál es el mejor plan de celular para viajar a España en diciembre."
+ },
+ {
+  "id": "p10",
+  "peticion": "Escríbeme un poema sobre mi gato para mi aniversario de ventas."
+ },
+ {
+  "id": "p11",
+  "peticion": "Traduce este contrato de arrendamiento al inglés."
+ },
+ {
+  "id": "p12",
+  "peticion": "Calcula el punto de equilibrio de mi oferta y revisa si el guion cumple las reglas de Meta."
+ },
+ {
+  "id": "p13",
+  "peticion": "Desarma el anuncio ganador de mi competidor y arma el tablero de indicadores de mi cliente."
+ },
+ {
+  "id": "p14",
+  "peticion": "Prepara el guion marcado para grabar la voz y califica si el anuncio terminado va a convertir."
+ },
+ {
+  "id": "p15",
+  "peticion": "Comprime el modelo GLB para la web y agrega bloom y viñeta a la escena."
+ },
+ {
+  "id": "p16",
+  "peticion": "Define los dolores del avatar y diseña el filtro de preguntas para los leads que llegan por WhatsApp."
+ },
+ {
+  "id": "p17",
+  "peticion": "Lee los resultados de los anuncios que ya corrieron y escribe tres ganchos nuevos para probar."
+ },
+ {
+  "id": "p18",
+  "peticion": "Quiero una landing donde el scroll controle un video parada por parada, pero no quiero WebGL ni objeto 3D."
+ },
+ {
+  "id": "p19",
+  "peticion": "Quiero calificar mi video de anuncio contra el molde aprobado, sin tocar nada de imagen ni de conversión."
+ },
+ {
+  "id": "p20",
+  "peticion": "Calcula cuánto puedo gastar por cliente, pero no me armes el tablero ni la proyección de escenarios."
+ },
+ {
+  "id": "p21",
+  "peticion": "Dame el molde de catálogo de lujo tipo revista con serif gigante, nada de scroll que controle un video."
+ },
+ {
+  "id": "p22",
+  "peticion": "Antes de decir listo en mi reporte necesito comprobar con comando y salida que de verdad corrió."
+ },
+ {
+  "id": "p23",
+  "peticion": "¿En cuánto vendo mi kit de plantillas? Los anuncios de Meta de otros me confunden."
+ },
+ {
+  "id": "p24",
+  "peticion": "Voy a mandarle una petición a otra IA para que arregle la rama; ayúdame a redactarla sin huecos."
+ },
+ {
+  "id": "p25",
+  "peticion": "Necesito que alguien ataque mi sistema antes de enviarlo a un auditor externo, no que lo verifique con comandos."
+ }
+]

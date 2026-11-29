@@ -1,0 +1,284 @@
+{
+ "casos": [
+  {
+   "id": "p01",
+   "tipo": "sinonimo",
+   "peticion": "Necesito saber a quién le estoy hablando, qué le duele y qué ya intentó antes de tocar el texto de mi página.",
+   "aceptables": [
+    "investigador-avatar"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p02",
+   "tipo": "sinonimo",
+   "peticion": "Quiero decidir cuánto cobrar por mi curso en línea antes de sacarlo al mercado.",
+   "aceptables": [
+    "investigador-precio-producto"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p03",
+   "tipo": "sinonimo",
+   "peticion": "Voy a pagar publicidad en redes y necesito saber hasta cuánto me conviene gastar por cada comprador para no perder dinero.",
+   "aceptables": [
+    "analista-economia-unitaria"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p04",
+   "tipo": "sinonimo",
+   "peticion": "Pásame lo que ya tenemos guardado de fotos y clips propios antes de comprar o generar material nuevo.",
+   "aceptables": [
+    "inventario-de-activos"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p05",
+   "tipo": "sinonimo",
+   "peticion": "Quiero que cada vuelta de trabajo termine dejando una lección escrita para no repetir el mismo error.",
+   "aceptables": [
+    "ciclo-360-aprender"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p06",
+   "tipo": "sinonimo",
+   "peticion": "Mi entrenadora de fitness vende sus rutinas y quiero saber qué trayectoria y reputación tiene para armarle el anuncio.",
+   "aceptables": [
+    "analista-experto-cliente"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p07",
+   "tipo": "abstencion",
+   "peticion": "Hazme el anuncio de mi boda para invitar a la gente.",
+   "aceptables": [
+    "ABSTENCION"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p08",
+   "tipo": "abstencion",
+   "peticion": "Dame una receta de mole con pollo para ocho personas.",
+   "aceptables": [
+    "ABSTENCION"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p09",
+   "tipo": "abstencion",
+   "peticion": "Cuál es el mejor plan de celular para viajar a España en diciembre.",
+   "aceptables": [
+    "ABSTENCION"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p10",
+   "tipo": "abstencion",
+   "peticion": "Escríbeme un poema sobre mi gato para mi aniversario de ventas.",
+   "aceptables": [
+    "ABSTENCION"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p11",
+   "tipo": "abstencion",
+   "peticion": "Traduce este contrato de arrendamiento al inglés.",
+   "aceptables": [
+    "ABSTENCION"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p12",
+   "tipo": "doble",
+   "peticion": "Calcula el punto de equilibrio de mi oferta y revisa si el guion cumple las reglas de Meta.",
+   "aceptables": [
+    "analista-economia-unitaria",
+    "revisor-politicas-meta"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p13",
+   "tipo": "doble",
+   "peticion": "Desarma el anuncio ganador de mi competidor y arma el tablero de indicadores de mi cliente.",
+   "aceptables": [
+    "ingeniero-inverso-anuncio",
+    "tablero-kpis"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p14",
+   "tipo": "doble",
+   "peticion": "Prepara el guion marcado para grabar la voz y califica si el anuncio terminado va a convertir.",
+   "aceptables": [
+    "director-de-locucion",
+    "juez-conversion"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p15",
+   "tipo": "doble",
+   "peticion": "Comprime el modelo GLB para la web y agrega bloom y viñeta a la escena.",
+   "aceptables": [
+    "optimize-3d-assets",
+    "add-postprocessing"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p16",
+   "tipo": "doble",
+   "peticion": "Define los dolores del avatar y diseña el filtro de preguntas para los leads que llegan por WhatsApp.",
+   "aceptables": [
+    "investigador-avatar",
+    "calificador-leads-whatsapp"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p17",
+   "tipo": "doble",
+   "peticion": "Lee los resultados de los anuncios que ya corrieron y escribe tres ganchos nuevos para probar.",
+   "aceptables": [
+    "lector-resultados-pauta",
+    "copywriter-respuesta-directa"
+   ],
+   "excluidos": [],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p18",
+   "tipo": "exclusion",
+   "peticion": "Quiero una landing donde el scroll controle un video parada por parada, pero no quiero WebGL ni objeto 3D.",
+   "aceptables": [
+    "molde-arko-scroll-video"
+   ],
+   "excluidos": [
+    "molde-webgl-inmersivo",
+    "scroll-3d-scene",
+    "scaffold-3d-site"
+   ],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p19",
+   "tipo": "exclusion",
+   "peticion": "Quiero calificar mi video de anuncio contra el molde aprobado, sin tocar nada de imagen ni de conversión.",
+   "aceptables": [
+    "juez-video-agencia"
+   ],
+   "excluidos": [
+    "juez-imagen-agencia",
+    "juez-conversion"
+   ],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p20",
+   "tipo": "exclusion",
+   "peticion": "Calcula cuánto puedo gastar por cliente, pero no me armes el tablero ni la proyección de escenarios.",
+   "aceptables": [
+    "analista-economia-unitaria"
+   ],
+   "excluidos": [
+    "tablero-kpis",
+    "proyeccion-escenarios"
+   ],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p21",
+   "tipo": "exclusion",
+   "peticion": "Dame el molde de catálogo de lujo tipo revista con serif gigante, nada de scroll que controle un video.",
+   "aceptables": [
+    "molde-noxel-lujo-editorial"
+   ],
+   "excluidos": [
+    "molde-arko-scroll-video",
+    "recorrido"
+   ],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p22",
+   "tipo": "palabra_trampa",
+   "peticion": "Antes de decir listo en mi reporte necesito comprobar con comando y salida que de verdad corrió.",
+   "aceptables": [
+    "verificar-evidencia"
+   ],
+   "excluidos": [
+    "cerrar-sin-verificar",
+    "auditor-adversario"
+   ],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p23",
+   "tipo": "palabra_trampa",
+   "peticion": "¿En cuánto vendo mi kit de plantillas? Los anuncios de Meta de otros me confunden.",
+   "aceptables": [
+    "investigador-precio-producto"
+   ],
+   "excluidos": [
+    "investigador-anuncios-ganadores",
+    "paquete-lanzamiento-meta"
+   ],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p24",
+   "tipo": "palabra_trampa",
+   "peticion": "Voy a mandarle una petición a otra IA para que arregle la rama; ayúdame a redactarla sin huecos.",
+   "aceptables": [
+    "redactor-de-mandatos"
+   ],
+   "excluidos": [
+    "integrador-de-ramas"
+   ],
+   "porque": "I1 autor R19"
+  },
+  {
+   "id": "p25",
+   "tipo": "palabra_trampa",
+   "peticion": "Necesito que alguien ataque mi sistema antes de enviarlo a un auditor externo, no que lo verifique con comandos.",
+   "aceptables": [
+    "auditor-adversario"
+   ],
+   "excluidos": [
+    "verificar-evidencia",
+    "verificar-lo-hice"
+   ],
+   "porque": "I1 autor R19"
+  }
+ ]
+}

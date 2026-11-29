@@ -1,0 +1,106 @@
+{
+ "semilla": 2039220087,
+ "mapa": {
+  "p01": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p02": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p03": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p04": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p05": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p06": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p07": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p08": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p09": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p10": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p11": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p12": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p13": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p14": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p15": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p16": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p17": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p18": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p19": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p20": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p21": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p22": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p23": {
+   "X": "control",
+   "Y": "modelo"
+  },
+  "p24": {
+   "X": "modelo",
+   "Y": "control"
+  },
+  "p25": {
+   "X": "modelo",
+   "Y": "control"
+  }
+ },
+ "sha_panel_ciego": "07c036dadeab2fd18207b8aaedbc42eacbad5129e288ee81ebf32fd9ef0a79e9"
+}

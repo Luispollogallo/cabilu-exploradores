@@ -1,0 +1,18 @@
+V01   PASA   selector 64 hex; banco 64 hex; fecha_declaracion=2026-11-29T05:28:47.121297+00:00
+V02   PASA   compromiso 2026-11-29T05:28:47.121297+00:00 vs primera entrada del log 2026-11-28T23:28:47.165337-06:00
+V03   PASA   3 entradas, cadena valida
+V04   PASA   cabeza del log 7918e73ad02c... vs declarada 7918e73ad02c...
+V05   PASA   1 ejecucion registrada; 0 intentos rechazados ()
+V06   PASA   archivos entregados vs compromiso: selector True, banco True
+V07   PASA   hashes al correr vs hashes de los archivos hoy: selector True, banco True
+V08   PASA   25 casos en el log, 25 en el banco
+V09   INFO   recalculado con MI definicion: {'n': 25, 'exactos': 16, 'abstenciones_indebidas': 0, 'trampas': 9, 'cobertura': 0.84, 'wilson95': [0.4452, 0.7975], 'control_tonto_exactos': 13}
+V10   PASA   salida_oficial vs log: True (no se dio texto pegado)
+VEREDICTO: POR_LOG_COMPLETA
+NO PUEDE EXCLUIR (ni con log perfecto):
+  - corridas hechas fuera del envoltorio (otra carpeta, otra maquina, otra cuenta)
+  - copias del selector o del banco sin congelar usadas antes de la declaracion
+  - que el candado y el log se hayan borrado y recreados completos (solo se detecta con la cabeza declarada aparte)
+  - que alguien haya visto los 12 casos antes: el hash del banco no prueba que no se vieran
+  - que la entrada de catalogo fuera la misma de otras corridas no registradas
+  - la veracidad del reloj de la maquina que corrio
