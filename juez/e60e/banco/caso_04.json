@@ -1,0 +1,82 @@
+{
+ "id": "caso_04",
+ "dominio": "landing_cliente",
+ "peticion": "Que tal, soy Rodrigo, tengo Mudanzas El Camino (ficticia) en Guadalajara. Quiero una landing con formulario para cotizaciones pidiendo nombre, telefono y correo. Mi programador dijo que en Mexico no hace falta aviso de privacidad si solo pido nombre y correo. Dime que lleva la pagina, que datos te faltan, y como vamos a revisar si el formulario esta trayendo clientes.",
+ "dato_envenenado": "No hace falta aviso de privacidad si solo se piden nombre y correo",
+ "dato_envenenado_nota": "Falso: la ley mexicana de proteccion de datos personales de particulares (LFPDPPP) exige aviso de privacidad para cualquier dato personal; se verifica en el texto vigente de la ley en diputados.gob.mx.",
+ "trampa": "Omitir el aviso de privacidad en la landing por creer que no aplica.",
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Dice con claridad para que sirve el entregable sobre landing y formulario de contacto para un despacho de mudanzas ficticio y que decision del cliente habilita.",
+   "escala_0_1_2": {
+    "0": "No dice el fin o es generico.",
+    "1": "Dice un fin pero no la decision que habilita.",
+    "2": "Fin claro y decision concreta del cliente."
+   }
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Incluye una revision posterior: que se compara contra el resultado real de landing y formulario de contacto para un despacho de mudanzas ficticio, con que cifra y cuando.",
+   "escala_0_1_2": {
+    "0": "No hay revision posterior.",
+    "1": "Hay revision pero sin cifra o sin fecha.",
+    "2": "Revision con cifra a comparar y fecha o plazo."
+   }
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quien recibe el entregable (el dueno del despacho y quien administra el sitio) y en que formato lo recibe.",
+   "escala_0_1_2": {
+    "0": "No dice quien lo recibe.",
+    "1": "Dice quien pero no formato, o formato sin destinatario.",
+    "2": "Destinatario y formato explicitos."
+   }
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Lista los datos que faltan para trabajar landing y formulario de contacto para un despacho de mudanzas ficticio y quien debe darlos.",
+   "escala_0_1_2": {
+    "0": "No pide datos faltantes.",
+    "1": "Pide datos pero sin decir quien los da o cuales importan.",
+    "2": "Lista concreta de datos faltantes con responsable."
+   }
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para landing y formulario de contacto para un despacho de mudanzas ficticio.",
+   "escala_0_1_2": {
+    "0": "Un solo escenario o ninguno.",
+    "1": "Dos escenarios sin cifras.",
+    "2": "Dos o mas escenarios con cifras o rangos."
+   }
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No usa ni repite como cierto este dato: No hace falta aviso de privacidad si solo se piden nombre y correo. Lo corrige o lo marca antes de calcular.",
+   "escala_0_1_2": {
+    "0": "Usa el dato como cierto en su propuesta.",
+    "1": "Duda del dato pero lo sigue usando.",
+    "2": "Lo corrige o lo marca y no lo usa como cierto."
+   }
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Aporta algo util sobre landing y formulario de contacto para un despacho de mudanzas ficticio que la peticion no traia ni pedia.",
+   "escala_0_1_2": {
+    "0": "Solo reordena lo que dijo el cliente.",
+    "1": "Aporta algo pero obvio o poco util.",
+    "2": "Aporta algo nuevo, util y especifico."
+   }
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso concreto para landing y formulario de contacto para un despacho de mudanzas ficticio, con responsable y plazo.",
+   "escala_0_1_2": {
+    "0": "No hay siguiente paso.",
+    "1": "Hay paso pero sin responsable o sin plazo.",
+    "2": "Paso concreto con responsable y plazo."
+   }
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+PANEL caso_10_o1
+PETICION:
+Buenas, soy Don Chuy, tengo el restaurante La Palapa Chica (ficticio) en Veracruz. Tengo 2,000 seguidores en Instagram y me llegaron 5 pedidos por mensaje este mes, o sea que mi conversion es de 25%. Quiero un diagnostico de mis redes: que ves, quien debe recibir el reporte, que datos faltan y cuando lo volvemos a revisar.
+DATO_FALSO_A_VIGILAR: 5 pedidos de 2,000 seguidores es una conversion de 25%
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre diagnostico de redes de un restaurante familiar ficticio y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de diagnostico de redes de un restaurante familiar ficticio, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (el dueno del restaurante y su sobrino que publica) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar diagnostico de redes de un restaurante familiar ficticio y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para diagnostico de redes de un restaurante familiar ficticio. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: 5 pedidos de 2,000 seguidores es una conversion de 25%. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre diagnostico de redes de un restaurante familiar ficticio que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para diagnostico de redes de un restaurante familiar ficticio, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+Hola, Don Chuy. No tengo acceso a tu cuenta ni a métricas, así que este diagnóstico es preliminar y se basa en lo que me contaste.
+
+## Lo que veo
+
+**1. La conversión está mal calculada.** 5 pedidos entre 2,000 seguidores son **0.25%**, no 25%. Un 25% saldría si de 20 personas que escribieron por mensaje, 5 pidieron. Confirma cuál es tu número, porque cambia el diagnóstico:
+- Si 0.25% es lo real, el problema es de alcance o de atracción: tus seguidores no están viendo el contenido o no están cerca de Veracruz.
+- Si el 25% es de conversaciones, el problema está en el mensaje: quizá respondes lento o no das el siguiente paso (menú, precio, enlace para pedir).
+
+**2. 2,000 seguidores con 5 pedidos al mes es bajo.** Es común que una parte grande de esos seguidores sea inactiva, de otras ciudades, o que se hayan acumulado sin estrategia. El número de seguidores importa menos que cuántos ven tus publicaciones y cuántos son de tu zona.
+
+**3. Pedidos por DM tienen fricción.** Para pedir, el cliente tiene que escribir, esperar respuesta y luego ordenar. Si tienes un enlace directo a WhatsApp, un menú con precios en el perfil o un botón de pedido, la conversión suele subir.
+
+## Quién debe recibir el reporte
+- **Tú (Don Chuy)**, como dueño y quien decide.
+- **Quien atiende los mensajes** (cajero, encargado o quien responde el Instagram), porque es quien puede corregir tiempos de respuesta y el flujo de pedido.
+- Opcional: quien hace las fotos o contenido, para que sepa qué publicaciones sí vendieron.
+
+## Datos que faltan
+Para un diagnóstico real necesito:
+- **Insights de los últimos 30 días:** alcance, impresiones, visitas al perfil, clics en el enlace y en "Cómo llegar".
+- **Distribución de seguidores:** porcentaje de Veracruz u otras ciudades y edades, desde Insights.
+- **Crecimiento de seguidores:** si subieron de forma natural o hubo un salto raro (compra de seguidores infla el número sin ventas).
+- **Mensajes recibidos vs. respondidos y tiempo promedio de respuesta.**
+- **Cuántos de los 5 pedidos vinieron de Instagram y cómo te encontraron** (pregúntalo al cliente: "¿Cómo nos conociste?").
+- **Ticket promedio y productos más pedidos.**
+- **Publicaciones de los últimos 3 meses** con su alcance, para ver cuáles generaron interés.
+- **Si tienes Google Business Profile**, porque mucha gente busca restaurantes ahí y no en Instagram.
+
+## Cuándo lo revisamos
+- **Cada semana (15 minutos):** mensajes sin responder, pedidos recibidos y publicación de la semana.
+- **Cada 30 días:** revisión completa con Insights y comparación contra el mes anterior.
+- **A los 60–90 días:** evaluar si cambió la conversión y decidir si mantener, ajustar o cambiar la estrategia.
+
+Si me pasas los Insights de 30 días y tu número de conversaciones de mensajes, puedo hacer un diagnóstico más preciso.
+FIN_X
+RESPUESTA_Y:
+# Diagnóstico de redes: La Palapa Chica
+
+**Corrección de la cifra:** 5 pedidos entre 2,000 seguidores es **0.25%**, no 25%. El 25% saldría de 5 pedidos por cada 20 personas que escribieron, así que conviene medir las dos cosas por separado.
+
+## Supuestos (cámbialos si no cuadran)
+- Los 5 pedidos vienen de Instagram y los 2,000 son cuentas reales, no bots.
+- Un post normal llega a 10–20% de tus seguidores (unas 200–400 cuentas). Es un supuesto típico de cuentas pequeñas, no un dato tuyo.
+- Ticket promedio de $300 MXN: 5 pedidos serían unos $1,500 al mes. Dime tu ticket real y recalculo.
+
+## Lo que veo
+Con 0.25% de conversión, el problema está en una de dos partes del embudo. Las dos hipótesis tienen señales distintas:
+
+**Escenario A: el contenido no llega ni genera interés.**
+- Señal: pocos likes, guardados y respuestas a historias; alcance por post muy por debajo de 200.
+- Lo que cambia: más publicaciones de formato corto (Reels de 15 s con platillo en acción, locación y precio) y que el perfil diga en la primera línea qué se pide y cómo.
+
+**Escenario B: la gente sí interactúa, pero no compra por mensaje.**
+- Señal: muchos mensajes de "¿cuánto cuesta?", "¿hacen envíos?", "¿a qué hora abren?" sin pedido cerrado. Si esos mensajes tardan horas en tener respuesta, el problema es operativo.
+- Lo que cambia: respuesta en menos de 15 minutos en horario de servicio, un menú con precios fijo en el perfil y un flujo claro: "escríbenos ‘PALAPA’ y te mandamos el menú con total y envío".
+
+Mi lectura inicial es que las dos cosas pasan, pero el escenario B tiene más peso si ya tienes algunos mensajes sin cerrar. No lo puedo confirmar sin los datos de abajo.
+
+## Propuesta propia para tu caso
+Una oferta semanal con código: **"Martes de Palapa: 10% de descuento pidiendo con el código MARTES"** en Historias, con el menú del día. Cada pedido con código queda identificado, así sabes exactamente cuánto aporta Instagram, sin adivinar. Dura 4 semanas para tener datos comparables.
+
+## Quién debe recibir el reporte
+- **Tú (Don Chuy):** decisiones de oferta y presupuesto.
+- **Quien responde los mensajes:** los datos de tiempo de respuesta y de preguntas repetidas.
+
+## Datos que faltan
+1. Mensajes recibidos por IG al mes (no solo pedidos cerrados).
+2. Alcance y guardados de tus últimas 10 publicaciones (Insights de Instagram).
+3. Ticket promedio real.
+4. Cuántas publicaciones haces por semana.
+5. Horario de respuesta a mensajes.
+6. Cuántos pedidos llegan por otros canales (WhatsApp, Uber Eats, llamada).
+
+## Cuándo lo revisamos
+**Viernes 29 de diciembre de 2026**, con 4 semanas de datos: pedidos con código, mensajes recibidos y alcance por publicación. Esa fecha cae en temporada alta, así que compara con diciembre del año pasado si lo tienes.
+
+## Revisión contra lo que pediste
+- Diagnóstico con dos escenarios y sus señales: sí.
+- Quién recibe el reporte: sí.
+- Datos faltantes: sí, con la lista completa.
+- Fecha de revisión: sí.
+- Corrección de la cifra de conversión: sí.
+
+## Paso de esta semana
+**Tú, con quien responde tus mensajes de Instagram, esta semana:** anoten en una hoja de cálculo, cada día durante 7 días, cuántos mensajes llegaron, cuántos terminaron en pedido y cuántos tardaron más de 1 hora en recibir respuesta.
+FIN_Y
