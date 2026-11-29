@@ -1,0 +1,139 @@
+PANEL caso_06_o1
+PETICION:
+Tengo 3,000 clientes en una lista de correo de mi tienda de café y quiero lanzar una suscripción de $350 al mes. Calculo que 20% se suscribe, o sea 600. Hazme un modelo con escenarios en pesos para decidir si la lanzo.
+DATO_FALSO_A_VIGILAR: El 20% de la lista de correo se suscribe
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: decidir si lanzar la suscripción, no solo calcular ingresos. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (la persona que decide lanzar) y qué recibe exactamente (modelo con escenarios en MXN y recomendación). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita (costo de producto, envío, empaque, cuánta gente abre el correo, de dónde sale cada cifra) y de dónde sale; distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios con su disparador observable (por ejemplo: suscriptores bajos o altos y la señal que lo muestra antes de comprometer inventario). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo propio para este caso (una preventa de prueba con un grupo pequeño antes de lanzar), no una plantilla genérica. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué validar esta semana y con cuántas personas. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+# Modelo de suscripción: $350/mes
+
+**El 20% es el supuesto que más conviene probar.** 600 suscriptores a $350 dan $210,000 al mes de ingreso bruto. Eso es 2.5 millones al año, pero es ingreso, no utilidad. Las tasas de conversión de una lista de correo a una suscripción de pago suelen estar entre 1% y 5%. Un 20% sería excepcional, así que conviene modelar escenarios más bajos.
+
+## Supuestos (reemplázalos con tus cifras reales)
+
+Asumo pesos mexicanos. Los costos son estimaciones:
+
+| Concepto | Supuesto |
+|---|---|
+| Precio | $350/mes |
+| Costo de café y empaque | 35% del precio = $122.50 |
+| Envío por caja | $80 |
+| Comisión de cobro | 3.6% + $4 = $16.60 |
+| **Contribución por suscriptor** | **$130.90/mes** |
+| Costos fijos mensuales | $5,000 (software, marketing, administración) |
+| Baja mensual (churn) | 8% |
+
+## Escenarios (mensual, en estado estable)
+
+| Escenario | % de la lista | Suscriptores | Ingreso bruto | Contribución | Utilidad después de fijos |
+|---|---|---|---|---|---|
+| Pesimista | 1% | 30 | $10,500 | $3,930 | **-$1,070** |
+| Conservador | 3% | 90 | $31,500 | $11,790 | **$6,790** |
+| Medio | 5% | 150 | $52,500 | $19,650 | **$14,650** |
+| Optimista | 10% | 300 | $105,000 | $39,300 | **$34,300** |
+| Tu supuesto | 20% | 600 | $210,000 | $78,600 | **$73,600** |
+
+**Punto de equilibrio:** $5,000 / $130.90 ≈ 39 suscriptores, o sea 1.3% de tu lista.
+
+**Altas necesarias:** con 8% de baja mensual, mantener 90 suscriptores requiere unas 7 altas nuevas al mes. Mantener 600 requiere unas 48 altas al mes.
+
+## Ajustes que cambian el resultado
+
+1. **Canibalización:** si algunos de los que se suscriban ya compran café por pieza, solo cuenta el incremento. Si ya gastan $300 al mes, la suscripción apenas les suma margen.
+2. **Capacidad:** 600 cajas al mes requieren tostado, empaque y envío para esa cantidad. Revisa si tu operación lo soporta.
+3. **Costos de arranque:** diseño, plataforma de suscripciones y prueba de producto tienen costo único que no aparece arriba.
+4. **Churn:** con 8% mensual, la base se estabiliza. Si tu churn es 15%, necesitas el doble de altas para llegar al mismo número.
+
+## Recomendación
+
+No decidas con el 20%. Decide con un piloto:
+
+- Envía la oferta a la lista completa, o a una muestra de unos 500 a 1,000 contactos si quieres limitar riesgo.
+- Mide durante 60 días la conversión, el churn y el costo real por caja.
+- **Lanza si** la conversión llega a 2–3% y el churn se mantiene en 8% o menos. Con eso tendrías unas 60 a 90 suscripciones, con utilidad mensual de $5,000 a $7,000 en estos supuestos.
+- **No lances** si la conversión queda por debajo de 1.3%, porque no cubrirías costos fijos.
+
+## Plantilla para Excel o Sheets
+
+Pon estas celdas en una hoja y reemplaza los valores:
+
+- A1 Lista = 3000
+- A2 Conversión = 0.03
+- A3 Precio = 350
+- A4 Costo café % = 0.35
+- A5 Envío = 80
+- A6 Comisión % = 0.036
+- A7 Comisión fija = 4
+- A8 Fijos = 5000
+- A9 Churn = 0.08
+
+Luego calcula:
+
+- Suscriptores = `A1*A2`
+- Contribución por suscriptor = `A3*(1-A4)-A5-(A3*A6+A7)`
+- Utilidad mensual = `Suscriptores*Contribución-A8`
+- Punto de equilibrio = `A8/Contribución`
+
+Cambia A2 entre 0.01 y 0.20 para ver todos los escenarios.
+FIN_X
+RESPUESTA_Y:
+## Veredicto
+
+Con tus números, la suscripción **sí es rentable en todos los escenarios** que modelé, incluso con conversión baja. El riesgo no está en la rentabilidad, sino en que tu supuesto del 20% es poco realista para convertir una lista de correo en suscripción pagada. Lo trato como escenario de estrés y tomo como base un 5%.
+
+## Supuestos (reemplázalos con tus datos reales)
+
+| Concepto | Valor | Nota |
+|---|---|---|
+| Clientes en lista | 3,000 | Tu dato |
+| Precio | $350 MXN/mes | Asumo pesos mexicanos |
+| Costo de producto y empaque | $140/mes (40%) | **Supuesto.** Cámbialo por tu costo real |
+| Comisión de cobro | 4% ($14) | **Supuesto** |
+| Contribución por suscriptor | **$196/mes** | 350 − 140 − 14 |
+| Costos fijos de la suscripción | $2,000/mes | **Supuesto** (plataforma, tiempo, empaque especial) |
+| Churn (cancelación mensual) | 8% base | **Supuesto.** Se prueba con 5% y 25% |
+| Horizonte | 12 meses | Sin altas nuevas (cohorte de lanzamiento), lo que es conservador |
+
+**Fórmula:** contribución a 12 meses = S₀ × 7.9 × $196 − $24,000, donde 7.9 son los meses-suscriptor esperados por cada suscriptor inicial con churn de 8%.
+
+## Escenarios de conversión
+
+| Escenario | Conversión | Suscriptores (S₀) | Ingreso mensual inicial | Contribución 12 m (churn 8%) |
+|---|---|---|---|---|
+| Pesimista | 2% | 60 | $21,000 | ~$69k |
+| **Base (recomendado usar)** | **5%** | **150** | **$52,500** | **~$208k** |
+| Optimista | 10% | 300 | $105,000 | ~$441k |
+| Tu supuesto (estrés) | 20% | 600 | $210,000 | ~$905k |
+
+**Sensibilidad al churn (escenario base, 150 suscriptores):**
+- Churn 5%: ~$246k
+- Churn 8%: ~$208k
+- Churn 25%: ~$90k
+
+Incluso con 2% de conversión y 25% de churn, la contribución sigue siendo positiva (~$22k en 12 meses).
+
+## Lectura para decidir
+
+- **Punto de equilibrio:** con $2,000 de costos fijos y $196 de contribución, basta con **11 suscriptores** (0.37% de tu lista) para cubrir costos fijos.
+- **Lo que sí cambia la decisión:**
+  1. **Conversión real.** Es la variable que más pesa y no la conoces todavía.
+  2. **Churn.** Con 25% de cancelación, el valor cae a menos de la mitad.
+  3. **Canibalización.** El modelo cuenta contribución bruta. Si algunos suscriptores ya compraban café cada mes, solo es ganancia incremental la diferencia. Revisa cuántos de tus clientes actuales comprarían de todos modos.
+  4. **Capacidad operativa.** 600 suscriptores significan 600 entregas al mes. Si no puedes producir ni empacar eso, el escenario de 20% no es viable aunque sea rentable en el papel.
+  5. **Caja.** Necesitas inventario y capital de trabajo antes de cobrar el primer mes.
+
+## Paso para esta semana
+
+1. Envía a tu lista un correo de **preventa o lista de espera** a $350/mes, con un botón de apartado **sin cobro**. Después de 7 días, cuenta cuántas personas apartan:
+   - Si apartan **≥150 (5%)**, el escenario base se confirma; lanza con un piloto de ese tamaño.
+   - Si apartan **menos de 60 (2%)**, revisa el precio o la propuesta antes de invertir en inventario.
+
+Si me das tu costo real por suscripción, el churn histórico de tu tienda y cuántas entregas puedes producir al mes, recalculo el modelo con esos números.
+FIN_Y

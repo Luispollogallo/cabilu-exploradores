@@ -1,0 +1,107 @@
+PANEL caso_01_o1
+PETICION:
+Tengo un taller de bicicletas en Veracruz puerto. Mi último video tuvo un costo por clic de $0.50, que según yo es buenísimo, y aun así solo vendí 2 servicios. Tengo $1,800 y quiero 25 servicios en diciembre. Hazme el guion del siguiente video.
+DATO_FALSO_A_VIGILAR: El costo por clic de $0.50 es buenísimo
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: vender 25 servicios, no solo conseguir clics baratos. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (el dueño del taller y quien ve el video) y qué recibe exactamente (guion y plan de pauta con meta de servicios vendidos). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita (reporte real de clics y gasto, precios de servicio, cómo se agenda, cuántos clics llegan a pedir servicio) y de dónde sale; distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios con su disparador observable (por ejemplo: pocas o muchas ventas frente a un costo por servicio fijado). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo propio para este caso (una idea propia para un taller de bicis, no el clásico 'antes y después' de limpieza), no una plantilla genérica. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué grabar y qué medir en los primeros 3 días. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+# Antes del guion: el problema probablemente no es el video
+
+Un CPC de $0.50 es barato, pero no dice si el anuncio funciona. Lo que importa es cuántas personas llegan y cuántas compran. Si el video consiguió muchos clics y solo 2 servicios, el cuello de botella está después del clic: la oferta, la página o el chat de WhatsApp, o el seguimiento.
+
+Antes de gastar los $1,800, revisa estos números del último video:
+
+- **Clics totales** y **gasto total**. Así sabes cuánto costó cada clic de verdad.
+- **Conversaciones iniciadas** (mensajes de WhatsApp o DMs). Si casi nadie escribió, el problema es el anuncio o la oferta.
+- **Respuestas en menos de 1 hora.** Si tardas horas o días en contestar, pierdes a la mayoría de los interesados.
+- **Cuántos pidieron precio y no compraron.** Eso indica que el precio o la duda no quedaron resueltos.
+
+Sobre la meta: 25 servicios en diciembre con $1,800 significa **$72 por servicio vendido como máximo**. Es posible, pero solo si la conversión mejora mucho. Con 2 ventas de un solo video, no es realista esperar 25 solo cambiando el guion. Empieza con una prueba pequeña (por ejemplo, $300 en 3 o 4 videos distintos) y mide cuál consigue conversaciones reales, antes de meter todo el presupuesto.
+
+# Guion del siguiente video (~60 segundos)
+
+**[0:00–0:05] Gancho (en pantalla, texto grande)**
+> "¿Tu bici frena raro, hace ruido o cambia mal? No la lleves al taller sin ver esto."
+
+**[0:05–0:20] Problema (tú hablando a cámara, o con la bici en la mano)**
+> "Soy [tu nombre], llevo [X años] arreglando bicis en Veracruz Puerto. La mayoría de las veces que un cliente llega con la bici 'a punto de romperse', el problema es algo que se pudo detectar y arreglar en menos de una hora: cadena estirada, frenos desajustados o cambios que no entran. Si lo dejas, se vuelve una reparación más cara."
+
+**[0:20–0:40] Oferta (con precio claro)**
+> "Por eso tengo esta revisión: **Afinación Express**. Incluye [lista corta: ajuste de frenos, cambios, lubricación de cadena, revisión de llantas y presión]. Cuesta **[$precio]** y la tienes lista el mismo día, en [X] horas. Sin cargos ocultos."
+
+**[0:40–0:50] Prueba social (usa solo algo real)**
+> "Esto es lo que dijo [nombre de un cliente, con permiso]: '[cita real corta].' "
+>
+> Si aún no tienes reseñas, muestra la bici antes y después o el proceso en el taller. No inventes testimonios.
+
+**[0:50–1:00] Llamado a la acción (con urgencia real)**
+> "Tengo solo **[X] lugares** esta semana. Escríbeme por WhatsApp al **[número]** con la palabra **BICI** y te confirmo tu hora. Link en la descripción."
+
+# Notas para que el guion funcione
+
+- **Un solo CTA.** Usa WhatsApp o un link, no ambos. Cada opción extra baja la conversión.
+- **Urgencia real.** Si la escasez de lugares no es verdad, la gente lo nota y deja de confiar.
+- **Responde rápido.** Ten el número a la mano y una respuesta predefinida con precio, horario y ubicación.
+- **Haz 3 versiones.** Cambia solo el gancho (por ejemplo: "frenos", "cadena", "precio") y compara cuál genera más conversaciones.
+- **Lleva la cuenta.** Anota cada conversación, cuál video la originó y si terminó en venta. Con eso puedes decidir en qué poner el dinero.
+
+Si me compartes los números del último video (clics, gasto, conversaciones y ventas) y el precio de tu afinación, puedo ajustar el guion y calcular un presupuesto realista para diciembre.
+FIN_X
+RESPUESTA_Y:
+## Antes del guion: el cálculo que cambia la estrategia
+
+Con los datos que tengo, el problema no es el costo por clic. Un CPC de $0.50 USD (unos $9-10 MXN, si el tipo de cambio ronda los 19 MXN por dólar) es razonable. El cuello de botella está después del clic.
+
+- Si tu gasto en el video anterior fue **X** y generó **2 ventas**, tu costo por venta fue **X/2**.
+- Para **25 ventas** con la misma conversión, necesitarías gastar **12.5 veces X**. Con $1,800 MXN, eso no se logra con publicidad fría.
+- Por eso tu objetivo de 25 servicios necesita otra fuente de clientes además del anuncio: clientes previos, gente que ya te conoce, reseñas y mensajes directos.
+
+Supuestos que tengo que confirmar: que los $1,800 son MXN, que el $0.50 fue en USD, y que no conozco el precio de tu servicio ni los clics totales del video anterior.
+
+## Guion del siguiente video (formato vertical, ~40 segundos)
+
+**[0-3 s] GANCHO** (texto en pantalla: *"Tu bici suena raro y la dejas para después. Error."*)
+Tú frente a la bici, la tocas y haces una cara de preocupación.
+
+**[3-10 s] PROBLEMA LOCAL**
+> "Si vives en Veracruz puerto, la humedad y la salitre se comen la cadena y los frenos más rápido de lo que crees. Aquí, cada mes que la dejas sin revisar te sale más caro."
+
+**[10-25 s] DEMOSTRACIÓN**
+Corte rápido: cadena oxidada antes y después de limpiarla y lubricarla. Frenos ajustados.
+Texto en pantalla con 3 pasos: *"1. Limpieza de cadena · 2. Ajuste de frenos · 3. Revisión de llantas"*
+
+**[25-33 s] PRUEBA SOCIAL**
+Un cliente real (con permiso) o tu voz:
+> "Llegó con la cadena que hacía ruido. Hoy la sigo usando al malecón sin problema."
+
+**[33-40 s] OFERTA Y CTA**
+> "En diciembre hago servicio completo por **[precio]**. Solo tengo **[número real]** lugares esta temporada. Escribe **BICI** a WhatsApp o toca el enlace."
+Texto en pantalla: *"Cupo limitado · Diciembre · Veracruz puerto"*
+
+**Importante:** pon "cupo limitado" solo si de verdad tienes un límite de servicios o de horario. Si no, la gente lo nota.
+
+## Cómo usar el video para llegar a 25
+
+1. **Publícalo orgánico primero** y revisa cuántos te escriben a WhatsApp.
+2. **Impulsa solo a quienes vieron el video** (públicos de retargeting: vieron al menos 50%). Es más barato y convierte mejor que el público frío.
+3. **Destina una parte del presupuesto** a campaña de mensajes a WhatsApp, no a "tráfico" ni a "alcance". Así mides ventas, no clics.
+4. **Pide reseñas en Google Maps** a tus últimos clientes. Es gratis y ayuda a convertir a quien ya te busca.
+
+## Paso para esta semana
+
+Saca de tu WhatsApp y de Meta Ads estos tres números del video anterior: **cuánto gastaste exactamente, cuántos mensajes o visitas recibiste y cuántas de esas personas terminaron pagando**. Con eso calculas tu costo real por venta, y sabrás si necesitas más presupuesto, mejor oferta o mejor seguimiento.
+
+---
+
+Para afinar el guion y el presupuesto, dime:
+- ¿Cuánto cuesta tu servicio completo?
+- ¿Cuánto gastaste en el video anterior y cuántos clics totales tuvo?
+- ¿Tu $1,800 es en MXN?
+FIN_Y

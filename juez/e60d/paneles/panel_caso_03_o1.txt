@@ -1,0 +1,226 @@
+PANEL caso_03_o1
+PETICION:
+Soy dueño de una agencia de viajes en Veracruz. Mi página recibe 1,500 visitas al mes y yo calculo que 8% pregunta por un paquete, o sea 120 cotizaciones, aunque solo veo 15 mensajes. Quiero una landing nueva que convierta más. Dame la estructura y los textos.
+DATO_FALSO_A_VIGILAR: El 8% de las visitas pregunta por un paquete (120 cotizaciones)
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: subir las cotizaciones reales, no solo rediseñar la página. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (el dueño de la agencia y el viajero) y qué recibe exactamente (estructura y textos de la landing con forma de cotización). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita (visitas reales, mensajes recibidos, de dónde vienen, paquetes y precios, cómo se mide la cotización) y de dónde sale; distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios con su disparador observable (por ejemplo: si las cotizaciones suben con las mismas visitas). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo propio para este caso (una idea propia para vender un paquete de viaje (por ejemplo cotizador de una pregunta)), no una plantilla genérica. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué cambiar primero y qué medir en la primera semana. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+Antes de la landing, una advertencia: el 8% es una suposición, y 120 cotizaciones es una cifra que no has medido. Si la mayoría de tus consultas llegan por WhatsApp directo, llamadas o DMs de Facebook e Instagram, tu página no las registra y tampoco sabrás si la nueva landing funciona. Te recomiendo medir primero: pon un evento de clic en el botón de WhatsApp y otro al enviar el formulario (con GA4 o el panel de tu sitio), y revisa cuántas consultas llegan por cada canal durante dos o tres semanas. Así sabrás si el problema es de conversión o de tráfico que no ves.
+
+Esta es la estructura y los textos. Los datos entre corchetes son tuyos que completar; no inventes testimonios ni cifras.
+
+---
+
+## 1. Hero (lo primero que se ve)
+
+**Título:**
+Tu viaje ideal, armado a tu medida desde Veracruz
+
+**Subtítulo:**
+Cuéntanos a dónde quieres ir y tu presupuesto. En menos de [24 horas] te enviamos una cotización clara, sin letra chica.
+
+**Botón principal:** Cotizar por WhatsApp
+**Botón secundario:** Llenar formulario de 1 minuto
+
+**Línea de confianza:** ✔ Más de [X] años organizando viajes · ✔ Atención de [horario] · ✔ Pagos seguros y factura
+
+---
+
+## 2. Paquetes o destinos
+
+**Título de sección:** Destinos que más nos piden
+
+Una tarjeta por destino con:
+- Foto real del destino
+- Nombre y duración (ej. "Cancún · 4 días / 3 noches")
+- Qué incluye en una línea (vuelo, hotel, traslados)
+- **"Desde $[precio] por persona"**
+- Botón: **Quiero este paquete**
+
+Al final: **"¿No ves tu destino? Cuéntanos y lo armamos."**
+
+---
+
+## 3. Cómo funciona
+
+**Título:** Cotizar es fácil, en 3 pasos
+
+1. **Nos escribes.** Destino, fechas y número de personas. Bastan tres datos.
+2. **Te enviamos tu propuesta.** Con precios desglosados y opciones de hotel.
+3. **Reservas con seguridad.** Confirmas con un anticipo y te damos todo listo para viajar.
+
+---
+
+## 4. Por qué elegirnos
+
+**Título:** Viajar con alguien de confianza
+
+- **Atención personalizada:** una persona real te responde, no un bot.
+- **Precio claro:** lo que cotizamos es lo que pagas. Sin cargos ocultos.
+- **Soporte durante el viaje:** si algo cambia, te ayudamos.
+- **Conocemos Veracruz y la región:** [agrega un detalle real de tu experiencia local].
+
+---
+
+## 5. Testimonios
+
+**Título:** Lo que dicen nuestros viajeros
+
+> "[Cita real de un cliente]" — [Nombre], [Ciudad], viajó a [destino]
+
+Usa solo reseñas reales y con permiso. Si tienes pocas, pide a tus últimos clientes que te dejen una en Google y enlázalas aquí.
+
+---
+
+## 6. Preguntas frecuentes
+
+**¿Cuánto tarda la cotización?**
+Respondemos en menos de [24 horas hábiles].
+
+**¿Qué incluye el precio?**
+[Lista lo que sí incluye y lo que no, por ejemplo: vuelos, hotel, traslados, seguro de viaje].
+
+**¿Puedo pagar en partes?**
+[Sí/no y condiciones: anticipo, pagos a meses sin intereses, etc.].
+
+**¿Qué pasa si cambio de fecha?**
+[Tu política de cambios y cancelaciones, en lenguaje simple].
+
+**¿Emiten factura?**
+Sí, [con tu RFC y el trámite que aplique].
+
+---
+
+## 7. CTA final
+
+**Título:** ¿Listo para tu próximo viaje?
+**Subtítulo:** Cuéntanos a dónde quieres ir. Sin compromiso.
+
+**Formulario corto (máximo 4 campos):**
+- Nombre
+- WhatsApp
+- Destino o idea de viaje
+- Fechas aproximadas
+
+**Botón:** Recibir mi cotización
+**Texto bajo el botón:** Tus datos solo se usan para cotizar tu viaje. [Enlace al aviso de privacidad].
+
+---
+
+## 8. Pie de página
+
+- Dirección, teléfono y WhatsApp
+- Horario de atención
+- Redes sociales
+- Aviso de privacidad
+- Registro en el RNT, si aplica a tu agencia
+
+---
+
+## Consejos de conversión
+
+- **Pon el botón de WhatsApp fijo** en la pantalla del celular; ahí llega la mayoría de tus visitas.
+- **Formulario corto:** cada campo extra reduce las respuestas.
+- **Responde rápido.** Una cotización enviada en menos de 2 horas cierra mucho mejor que una al día siguiente.
+- **Una sola acción principal por sección.** Si todo compite con todo, nadie elige nada.
+
+Si me dices tus destinos principales, precios de referencia y si ya tienes reseñas, puedo ajustar los textos a tu caso.
+FIN_X
+RESPUESTA_Y:
+# Landing para tu agencia en Veracruz
+
+## Antes de la landing: revisa los números
+
+Tus 15 mensajes sobre 1,500 visitas dan una tasa real de **1%**. El 8% (120 cotizaciones) es un supuesto que aún no has medido. Si la tasa real es 1%, una landing nueva sube el resultado, pero hay que medirlo bien para saber cuánto.
+
+Las 105 consultas que faltan pueden llegar por llamada, WhatsApp directo, redes o en persona, y la landing no las contaría. Antes de invertir en diseño, mide una semana. Escenarios sobre 1,500 visitas:
+
+| Tasa de consulta | Consultas/mes |
+|---|---|
+| 1% (lo que ves hoy) | 15 |
+| 2% | 30 |
+| 3% | 45 |
+| 8% (tu supuesto) | 120 |
+
+## Estructura de la landing
+
+1. **Hero**: titular, subtítulo, botón principal de WhatsApp y un formulario corto.
+2. **Confianza**: reseñas reales, años de operación, viajeros atendidos (solo cifras verificables).
+3. **Paquetes destacados**: 3 tarjetas con destino, duración, qué incluye y precio desde.
+4. **Cómo funciona**: 3 pasos.
+5. **Por qué nosotros**: 3 beneficios concretos.
+6. **Preguntas frecuentes**: 5 preguntas.
+7. **Cierre**: formulario completo y botón de WhatsApp.
+8. **Pie de página**: teléfono, dirección, aviso de privacidad.
+
+## Textos
+
+**Titular:**
+> Tu viaje a [destino] con todo resuelto, desde Veracruz
+
+**Subtítulo:**
+> Vuelo, hotel y traslados en un solo presupuesto claro. Sin sorpresas. Te atiende un asesor que conoce tu ciudad.
+
+**Botón principal:** Quiero mi cotización por WhatsApp
+**Botón secundario:** Llenar formulario (2 minutos)
+
+**Confianza:**
+> ★ ★ ★ ★ ★ "[Reseña real y con nombre]" — [Nombre], [ciudad]
+> Más de [X] viajeros atendidos desde [año]
+
+**Paquetes destacados** (una tarjeta por paquete):
+> **[Destino] · [X] días**
+> Incluye: [vuelo / hotel / traslados / excursiones]
+> Desde **$[precio]** por persona
+> Botón: Ver detalles
+
+**Cómo funciona:**
+1. **Cuéntanos tu viaje.** Destino, fechas y número de viajeros. Toma 2 minutos.
+2. **Recibe tu cotización.** Te respondemos en [plazo que sí cumplas].
+3. **Confirma y viaja.** Un solo asesor te acompaña de principio a fin.
+
+**Por qué nosotros:**
+- **Precio cerrado.** Lo que ves en la cotización es lo que pagas.
+- **Un solo contacto.** Sin hablar con cinco proveedores.
+- **Asesoría de Veracruz.** [Un dato real: años, especialidad, ruta que conoces bien.]
+
+**Preguntas frecuentes:**
+- **¿Cómo se paga?** [Formas de pago reales, anticipo y cuándo se liquida.]
+- **¿Puedo cambiar las fechas?** [Política real de cambios.]
+- **¿Hay cargos ocultos?** No. Todo lo que incluye la cotización aparece desglosado.
+- **¿Cuál es la política de cancelación?** [Tu política real.]
+- **¿Cómo empiezo?** Escríbenos por WhatsApp o llena el formulario. Sin compromiso.
+
+**Cierre:**
+> ¿Listo para tu próximo viaje? Cuéntanos a dónde quieres ir y te enviamos una cotización clara.
+
+## Formulario (solo estos campos)
+
+- Nombre
+- WhatsApp (con lada)
+- Destino de interés
+- Fecha aproximada de salida
+- Número de viajeros
+- Presupuesto aproximado por persona (rangos)
+- Botón: Recibir cotización
+- Casilla de consentimiento y enlace al aviso de privacidad (la LFPDPPP lo exige para recabar datos personales)
+
+Menos campos suelen dar más envíos. Pide solo lo necesario para cotizar.
+
+## Medición (para saber si funciona)
+
+- Etiqueta cada enlace de anuncios y redes con parámetros UTM para ver qué canal trae consultas.
+- Registra un evento cuando alguien toque el botón de WhatsApp y cuando envíe el formulario.
+- Revisa cada semana: visitas, clics en WhatsApp, formularios enviados y cotizaciones. Así sabes dónde se pierde la gente.
+
+## Paso para esta semana
+
+Durante 7 días, anota en una hoja cada consulta que te llegue por cualquier canal: fecha, canal (WhatsApp, llamada, redes, presencial) y destino pedido. Al final de la semana sabrás si realmente tienes 15 consultas al mes o si el resto ya estaba llegando por otro lado.
+FIN_Y

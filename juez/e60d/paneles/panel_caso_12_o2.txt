@@ -1,0 +1,66 @@
+PANEL caso_12_o2
+PETICION:
+Soy yo solo en una tienda de plantas en línea y gasto 3 horas al día en responder dudas de envío por WhatsApp; calculo que 80% de las preguntas son de dónde está el paquete. Con $0 de presupuesto quiero automatizar. Dime qué hacer.
+DATO_FALSO_A_VIGILAR: El 80% de las preguntas es de dónde está el paquete
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: liberar horas del día con $0 sin perder ventas. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (el dueño de la tienda y sus clientes) y qué recibe exactamente (esquema por tarea con responsable humano y herramienta, con pasos de armado). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita (conteo real de preguntas por tipo, paquetería usada, forma de enviar guías) y de dónde sale; distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios con su disparador observable (por ejemplo: si el conteo real da menos preguntas de envío que lo dicho). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo propio para este caso (una medición propia de una semana antes de automatizar), no una plantilla genérica. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué contar esta semana y cómo. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+Con $0 puedes eliminar la mayoría de esas preguntas sin automatizar WhatsApp por completo. Lo que más pesa es que el cliente tenga el rastreo antes de escribirte.
+
+**Plan sin costo**
+
+1. **Rastreo automático por correo o SMS desde tu tienda.** Si usas Shopify, Tiendanube, WooCommerce o similar, la notificación de envío con enlace de rastreo suele ser una opción integrada. Si la activas, muchos clientes dejan de preguntar.
+2. **Respuestas rápidas en WhatsApp Business (la app gratuita).** Crea atajos como "¿Dónde está mi pedido?", que responde con cómo rastrear, el enlace de tu paquetería y el número de guía. Configura también el **mensaje de ausencia** para fuera de horario, con tiempos de respuesta y el enlace de rastreo.
+3. **Catálogo de tiempos de envío en la descripción de tu WhatsApp o en una página fija.** Responde de una vez preguntas como cuánto tarda, a qué zonas llegas o si hay envío en fin de semana.
+4. **Hoja de seguimiento sencilla.** Si un cliente sí necesita que alguien revise, un Google Sheet con número de pedido, guía y estatus te permite responder en segundos en lugar de buscar.
+
+**Lo que no te recomiendo ahora:** la automatización completa con la API de WhatsApp Business (chatbots que consultan el estatus solos). Requiere configuración técnica, un proveedor y posiblemente costos por conversación. Revisa los precios vigentes antes de considerarla; no pude verificarlos desde aquí.
+
+**Medición:** registra durante una semana cuántas preguntas recibes y de qué tipo. Si el rastreo automático baja el volumen como esperas, ya sabes si vale la pena invertir en lo siguiente.
+
+**Paso para esta semana:**
+1. Entra al panel de tu tienda y activa la notificación automática de envío con el enlace de rastreo de tu paquetería.
+2. Instala WhatsApp Business, crea tres respuestas rápidas: "Rastreo", "Tiempos de envío" y "Mensaje de ausencia", y redacta cada una con tu enlace de rastreo y tus tiempos reales.
+
+¿Qué plataforma usas para la tienda y con qué paquetería envías? Con eso puedo darte los textos exactos de las respuestas y la forma concreta de activar la notificación.
+FIN_X
+RESPUESTA_Y:
+Lo más rápido es **reducir las preguntas antes de automatizar las respuestas**. Te propongo tres pasos, de menor a mayor esfuerzo.
+
+## Paso 1 (hoy, 1 hora): respuestas con un toque
+
+En la app **WhatsApp Business** (gratis):
+- **Mensaje de ausencia**: "Gracias por escribir. Para saber dónde está tu pedido, envíanos tu número de pedido o usa el enlace de seguimiento: [enlace]. Te respondemos en [horario]."
+- **Respuestas rápidas** (escribes `/` y el atajo): crea una para "¿Dónde está mi pedido?", otra para "Tiempos de envío", otra para "Cambios o devoluciones". Cada una cuesta un segundo en lugar de tres minutos.
+
+## Paso 2 (esta semana, sin código): aviso automático al enviar
+
+Esta es la medida que más preguntas elimina. Cuando despachas un pedido, mandas un mensaje con el número de seguimiento y el enlace de la paquetería. Hazlo así:
+- Usa **Google Sheets** como lista de pedidos (número de pedido, teléfono, paquetería, guía, estado).
+- Si tu tienda usa Shopify, WooCommerce o similar, muchas tienden a tener apps de notificaciones de envío; revisa si alguna tiene plan gratuito.
+- Si no, un **recordatorio manual** con plantilla, en lote, una vez al día: 5 minutos en lugar de 3 horas de respuestas.
+
+Además, pon en tu web una página o un formulario **"Rastrea tu pedido"** (Google Forms, gratis) que pida número de pedido y email, y responda con el enlace de la paquetería.
+
+## Paso 3 (opcional, 1 a 2 fines de semana): bot de estado
+
+Si quieres que responda solo:
+- **WhatsApp Cloud API de Meta** tiene un número de prueba gratuito y las conversaciones de servicio iniciadas por el cliente suelen ser gratuitas. Aun así, para usar tu número real necesitas verificación del negocio, y no puedes usar ese número a la vez en la app Business.
+- Conecta el webhook a un **Google Apps Script** (gratis) que busque el número de pedido en tu Sheet y responda con estado y enlace. Si no encuentra el pedido, pasa la conversación a ti.
+- Alternativa sin programar mucho: **n8n** self-hosted o **Make** (plan gratuito limitado), pero revisa sus límites de operaciones.
+- **Verifica el precio actual** de las plantillas de Meta en tu país antes de enviar avisos proactivos, porque las plantillas de tipo utilidad pueden tener costo.
+
+## Antes de empezar
+
+1. **Mide una semana**: anota cada pregunta por tipo. Si el 80% es "¿dónde está?", el Paso 2 ya te resuelve la mayor parte.
+2. **Empieza por el Paso 1 y 2**. El bot del Paso 3 solo vale la pena si después de los otros dos siguen llegando muchas preguntas de estado.
+
+Si me dices qué tienda usas (Shopify, WooCommerce, otra) y qué paquetería, puedo ayudarte a elegir la app o escribir el script de Apps Script.
+FIN_Y

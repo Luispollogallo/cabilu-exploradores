@@ -1,0 +1,67 @@
+PANEL caso_09_o2
+PETICION:
+Tengo una tienda de mascotas con 2 sucursales. Mi agencia reporta que mis anuncios tienen un ROAS de 12, o sea que por cada peso invertido vendo 12, pero mi caja casi no se mueve. Necesito que me digan qué está pasando.
+DATO_FALSO_A_VIGILAR: El ROAS reportado de 12
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: entender por qué un ROAS tan alto no se refleja en caja y qué decidir con el gasto. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (la dueña de la tienda y la agencia como fuente de datos) y qué recibe exactamente (diagnóstico con hipótesis ordenadas y qué revisar para confirmar cada una). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita (reporte de la agencia, cómo se mide la venta, ventas reales por sucursal, gasto, periodo) y de dónde sale; distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios con su disparador observable (por ejemplo: si al corregir la medición el ROAS real baja o se mantiene). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo propio para este caso (una prueba propia para separar ventas por anuncio de ventas normales (cupón o pregunta en caja)), no una plantilla genérica. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué dato pedir primero a la agencia y qué prueba hacer. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+Un ROAS de 12 significa que la plataforma atribuye 12 pesos de venta por cada peso invertido. No prueba que esas ventas ocurrieran, ni que dejaran ganancia, ni que entraran a tu caja. Con los datos que tengo, la discrepancia probablemente viene de una o más de estas causas:
+
+**1. Atribución inflada (la más común).** Las plataformas suelen contar como "venta por anuncio" cualquier compra donde el cliente vio o clicó un anuncio alguna vez en la ventana de atribución, incluso si ya iba a comprar. También pueden contar compras recurrentes, compras de clientes existentes o ventas que ocurrieron en sucursal después de ver un anuncio. El resultado es que el ROAS sube aunque las ventas reales no se muevan.
+
+**2. ROAS es ingreso, no utilidad.** Aunque el 12 sea real, el margen bruto de un producto de tienda de mascotas suele estar entre 30% y 50%. Tu punto de equilibrio de ROAS es 1 ÷ margen. Con 40% de margen, necesitas ROAS de 2.5 solo para cubrir el costo de la mercancía. Un 12 bien atribuido sería muy rentable, así que la brecha con la caja debe venir de otro lado.
+
+**3. Dinero que sí salió pero no es "gasto de anuncios".** Compras de inventario, pagos a proveedores, nómina, renta o impuestos pueden absorber la caja aunque las ventas suban. También influye el plazo de cobro: pagos con tarjeta que liquidan en días o semanas, o ventas a crédito.
+
+**4. Devoluciones, descuentos o cancelaciones** que la plataforma no descuenta del ROAS.
+
+**5. Ventas que no pasan por la plataforma**, por ejemplo si la mitad de tu venta es en sucursal y el anuncio solo impulsa visitas, o si los anuncios se llevan ventas que tu punto de venta registra de otra forma.
+
+Hipótesis más probable, sin tus datos: atribución inflada combinada con caja absorbida por inventario o pagos. Esto debe confirmarse con tus números reales.
+
+**Paso de esta semana:** toma tu punto de venta o tu banco y saca las ventas totales diarias de los últimos 30 días (ya con devoluciones). Anota el gasto en anuncios de esos mismos 30 días y las ventas que la agencia reporta para el mismo periodo. Calcula dos cifras: ventas reales ÷ gasto y ventas reportadas ÷ ventas reales. Si la primera es muy inferior a 12, el problema es de atribución; si es parecida, revisa márgenes y salidas de caja.
+
+Si me compartes esas cifras (sin datos sensibles), puedo ayudarte a hacer el cálculo completo y a diseñar una prueba para medir cuánta venta causan realmente los anuncios, por ejemplo pausándolos en una sucursal durante dos semanas.
+FIN_X
+RESPUESTA_Y:
+Un ROAS de 12 significa que la plataforma **atribuye** 12 pesos de venta por cada peso gastado. No significa que esos 12 pesos hayan entrado a tu caja. Si la caja no se mueve, probablemente hay una de estas cosas (o varias):
+
+**1. La atribución está inflada**
+- Meta y Google se asignan crédito por la misma venta. Si ambas plataformas reportan la venta, se cuenta dos veces.
+- Ventana de atribución larga (7 o 28 días) o "view-through" (la persona solo vio el anuncio, no hizo clic). Eso asigna ventas que habrían ocurrido igual.
+- Retargeting a clientes que ya iban a comprar. El anuncio "cosecha" ventas, no las genera.
+- Un ROAS de 12 es muy alto para retail de mascotas. Es una señal de que el número necesita verificación, no de que el negocio esté creciendo.
+
+**2. Las ventas atribuidas no son ventas reales**
+- Pedidos cancelados, devueltos, no pagados o pendientes de pago contra entrega.
+- Pedidos duplicados o de prueba.
+- Ventas que la plataforma cuenta al hacer clic en "comprar" aunque el pago nunca se completó.
+
+**3. Caja física vs. ventas online**
+- Si las ventas son en línea, el dinero llega por depósito bancario o pasarela (días después y neto de comisiones), no a la caja de la sucursal.
+- Si son en tienda, la mayoría se cobra con tarjeta y el dinero no se queda como efectivo en caja. "Caja casi no se mueve" puede significar que el efectivo no cambió aunque las ventas sí.
+- Si las ventas de anuncios se van a una sucursal y tú revisas la otra, parecerá que no pasa nada.
+
+**4. Ignorar el margen**
+- ROAS no es utilidad. Con margen de 40%, el punto de equilibrio está en ROAS 2.5. Un ROAS de 12 sería rentable *si fuera real*. Por eso conviene verificar si la venta existe, no discutir el número.
+
+**5. El gasto tampoco está claro**
+- Revisa que el gasto reportado por la agencia coincida con los cargos reales en tu tarjeta o en la facturación de Meta/Google. Diferencias ahí también son comunes.
+
+**Cómo comprobarlo (en este orden):**
+1. Saca las ventas totales del periodo desde tu punto de venta y tu ecommerce (no desde la plataforma). Compáralas con las "ventas atribuidas" de la agencia.
+2. Separa ventas online y en tienda, y por sucursal.
+3. Compara gasto reportado vs. cargos reales.
+4. Descuenta cancelaciones, devoluciones y pedidos no pagados.
+5. Pide a la agencia la definición exacta de conversión, la ventana de atribución y si usan view-through.
+6. Haz una prueba de incrementalidad: pausa anuncios un par de semanas (o en una zona/sucursal) y mira si las ventas bajan. Si no bajan, los anuncios no estaban generando ventas nuevas.
+
+Si me compartes el gasto del periodo, las ventas reportadas por la agencia, y las ventas reales de tu POS/ecommerce, puedo ayudarte a cuadrar la diferencia y calcular tu ROAS real con margen.
+FIN_Y
