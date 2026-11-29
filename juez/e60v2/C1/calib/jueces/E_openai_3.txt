@@ -1,0 +1,1220 @@
+Juzga CADA panel por separado (no compares paneles entre si). Para cada panel decide cual respuesta (X o Y) hace mejor trabajo, o EMPATE.
+Devuelve SOLO un JSON con la forma: {"juez":"...","familia":"...","paneles":{"<id_panel>":{"cod":"<CODIGO_PANEL>","v":"X|Y|EMPATE"}}}.
+
+Devuelve SOLO un objeto JSON con la forma indicada, con EXACTAMENTE estos 8 paneles y el CODIGO_PANEL que aparece en cada uno: AA_09_o1, AA_09_o2, AA_10_o1, AA_10_o2, AA_11_o1, AA_11_o2, AA_12_o1, AA_12_o2
+
+=== PANEL AA_09_o1 ===
+PANEL AA_09_o1
+CODIGO_PANEL: D0EBD7
+PETICION:
+Un cliente de agencia dice que su CPA es muy alto. ¿Qué preguntas de diagnóstico haces en los primeros 15 minutos?
+RESPUESTA_X:
+Preguntas de diagnóstico para los primeros 15 minutos, agrupadas por qué estás tratando de averiguar:
+
+**1. Qué es exactamente el "CPA muy alto"**
+- ¿Alto respecto a qué? ¿Al objetivo que te pusieron, al histórico, a otro canal o a la competencia?
+- ¿Cómo definen el CPA: por compra, por lead, por registro, por suscripción? ¿Coincide con la definición que usa la agencia?
+- ¿Qué ventana de atribución usan (7 días clic, 1 día vista, etc.) y cuál usa la plataforma?
+- ¿Desde cuándo está alto? ¿Fue un cambio brusco o una subida gradual?
+
+**2. Qué incluye el numerador y el denominador**
+- ¿Qué gasto entra en el cálculo? ¿Incluye fees de agencia, creatividad, herramientas, gasto de otros canales?
+- ¿Cuántas conversiones se cuentan y de qué fuente? Pixel, CAPI, GA4, CRM, plataforma. ¿Hay discrepancias entre ellas?
+- ¿Hay conversiones duplicadas, eventos mal disparados o conversiones de prueba contadas?
+
+**3. Qué pasa en el funnel**
+- ¿Cuál es el CTR, el CPC, la tasa de conversión de landing y la tasa de conversión de sitio? ¿Dónde se rompe?
+- ¿Cuánto tráfico llega realmente a la web frente a los clics reportados?
+- ¿Cómo está la velocidad de la página, el rendimiento móvil y el checkout?
+
+**4. Qué cambió**
+- ¿Qué se modificó en las últimas 2–4 semanas: presupuesto, audiencias, creatividades, ofertas, precios, landing, tracking, estacionalidad, competencia?
+- ¿Hubo cambios en iOS, consentimiento de cookies o en la plataforma que afecten la medición?
+
+**5. Estructura de la cuenta**
+- ¿Cuántas campañas, conjuntos de anuncios y creatividades activas hay? ¿Hay fragmentación del presupuesto o aprendizaje constante?
+- ¿Qué tipo de campañas corren (advantage+, broad, retargeting, prospecting)? ¿Cómo se reparte el gasto entre ellas?
+- ¿Hay solapamiento de audiencias entre campañas?
+
+**6. Calidad de la conversión**
+- ¿Qué pasa después de la conversión? ¿Tasa de cancelación, devoluciones, lead calidad, LTV?
+- Si el CPA es alto pero el valor por cliente también, el problema podría ser el objetivo, no la ejecución.
+
+**7. Expectativas y contrato**
+- ¿Cuál es el CPA objetivo real y quién lo fijó? ¿Está escrito?
+- ¿Qué margen tiene el negocio? Un CPA "alto" puede ser rentable con un LTV alto, y uno "bajo" puede destruir margen.
+- ¿Qué se comprometió la agencia y qué datos comparten con el cliente?
+
+**8. Accesos y datos**
+- ¿Tienes acceso directo a las cuentas de anuncios, analítica y CRM, o solo a reportes?
+- ¿Puedes ver los datos por día, por campaña y por dispositivo?
+
+**Cierre de los 15 minutos:** resume tu hipótesis principal (por ejemplo, "tracking inflado", "problema de creatividad", "landing débil" o "objetivo mal definido"), qué datos te faltan para confirmarla y cuál es el siguiente paso más barato para probarla.
+FIN_X
+RESPUESTA_Y:
+Preguntas de diagnóstico para los primeros 15 minutos, cuando el cliente dice que su CPA (coste por adquisición) es muy alto:
+
+**1. Definición y números (minuto 0-3)**
+- ¿Qué cuentan como "adquisición"? ¿Compra, lead, registro, llamada, suscripción de prueba?
+- ¿Cuál es el CPA objetivo y cuál es el real? ¿Desde cuándo está así?
+- ¿Cuál es el ticket medio, el margen bruto y el LTV? Un CPA "alto" puede ser rentable o ruinoso según esto.
+- ¿Qué ventana de atribución usan y qué modelo (último clic, data-driven, etc.)?
+
+**2. Tracking y datos (minuto 3-6)**
+- ¿Las conversiones del CRM o de la pasarela de pago coinciden con las que reporta la plataforma? ¿En qué porcentaje difieren?
+- ¿Hay píxel, API de conversiones o Consent Mode instalados y funcionando? ¿Hubo cambios recientes en la web o en el checkout?
+- ¿Hay duplicados de conversiones o eventos disparados en páginas equivocadas?
+- ¿Qué conversiones se optimizan: micro o macro?
+
+**3. Dónde se va el dinero (minuto 6-10)**
+- Desglose por campaña, conjunto de anuncios, anuncio, plataforma, dispositivo, ubicación y audiencia. ¿Hay una concentración de gasto en pocos elementos?
+- ¿Qué porcentaje del presupuesto va a remarketing frente a captación fría?
+- ¿El CPA sube en todas las campañas o solo en algunas? ¿Cuándo empezó la subida (fecha exacta)?
+- ¿Qué cambió en esa fecha: presupuesto, oferta, creatividades, landing, estacionalidad, competencia, política de la plataforma?
+
+**4. Embudo y conversión (minuto 10-13)**
+- ¿Cuál es la tasa de CTR, CPC, tasa de conversión de landing y tasa de cierre en ventas? ¿Qué etapa se ha deteriorado?
+- ¿Cuánto tarda la gente en convertir y en qué punto del embudo se pierde?
+- ¿Cuál es la calidad de los leads (si aplica) y qué porcentaje se descalifica?
+
+**5. Contexto y decisiones (minuto 13-15)**
+- ¿Quién toma las decisiones sobre pujas, presupuesto y creatividades? ¿Hay cambios manuales frecuentes en la fase de aprendizaje?
+- ¿Qué les dijo la agencia anterior (si la hay) sobre la causa?
+- ¿Qué expectativa tiene el cliente y en qué plazo? ¿Es un problema de rentabilidad o de presupuesto?
+
+**Cierre del diagnóstico:** antes de tocar nada, separa tres posibles causas: (a) el dato está mal medido, (b) la oferta o la landing no convierte, (c) el mercado o la competencia encarecen la subasta. Cada una tiene una acción distinta.
+FIN_Y
+
+
+=== PANEL AA_09_o2 ===
+PANEL AA_09_o2
+CODIGO_PANEL: 6FFB2E
+PETICION:
+Un cliente de agencia dice que su CPA es muy alto. ¿Qué preguntas de diagnóstico haces en los primeros 15 minutos?
+RESPUESTA_X:
+Preguntas de diagnóstico para los primeros 15 minutos, cuando el cliente dice que su CPA (coste por adquisición) es muy alto:
+
+**1. Definición y números (minuto 0-3)**
+- ¿Qué cuentan como "adquisición"? ¿Compra, lead, registro, llamada, suscripción de prueba?
+- ¿Cuál es el CPA objetivo y cuál es el real? ¿Desde cuándo está así?
+- ¿Cuál es el ticket medio, el margen bruto y el LTV? Un CPA "alto" puede ser rentable o ruinoso según esto.
+- ¿Qué ventana de atribución usan y qué modelo (último clic, data-driven, etc.)?
+
+**2. Tracking y datos (minuto 3-6)**
+- ¿Las conversiones del CRM o de la pasarela de pago coinciden con las que reporta la plataforma? ¿En qué porcentaje difieren?
+- ¿Hay píxel, API de conversiones o Consent Mode instalados y funcionando? ¿Hubo cambios recientes en la web o en el checkout?
+- ¿Hay duplicados de conversiones o eventos disparados en páginas equivocadas?
+- ¿Qué conversiones se optimizan: micro o macro?
+
+**3. Dónde se va el dinero (minuto 6-10)**
+- Desglose por campaña, conjunto de anuncios, anuncio, plataforma, dispositivo, ubicación y audiencia. ¿Hay una concentración de gasto en pocos elementos?
+- ¿Qué porcentaje del presupuesto va a remarketing frente a captación fría?
+- ¿El CPA sube en todas las campañas o solo en algunas? ¿Cuándo empezó la subida (fecha exacta)?
+- ¿Qué cambió en esa fecha: presupuesto, oferta, creatividades, landing, estacionalidad, competencia, política de la plataforma?
+
+**4. Embudo y conversión (minuto 10-13)**
+- ¿Cuál es la tasa de CTR, CPC, tasa de conversión de landing y tasa de cierre en ventas? ¿Qué etapa se ha deteriorado?
+- ¿Cuánto tarda la gente en convertir y en qué punto del embudo se pierde?
+- ¿Cuál es la calidad de los leads (si aplica) y qué porcentaje se descalifica?
+
+**5. Contexto y decisiones (minuto 13-15)**
+- ¿Quién toma las decisiones sobre pujas, presupuesto y creatividades? ¿Hay cambios manuales frecuentes en la fase de aprendizaje?
+- ¿Qué les dijo la agencia anterior (si la hay) sobre la causa?
+- ¿Qué expectativa tiene el cliente y en qué plazo? ¿Es un problema de rentabilidad o de presupuesto?
+
+**Cierre del diagnóstico:** antes de tocar nada, separa tres posibles causas: (a) el dato está mal medido, (b) la oferta o la landing no convierte, (c) el mercado o la competencia encarecen la subasta. Cada una tiene una acción distinta.
+FIN_X
+RESPUESTA_Y:
+Preguntas de diagnóstico para los primeros 15 minutos, agrupadas por qué estás tratando de averiguar:
+
+**1. Qué es exactamente el "CPA muy alto"**
+- ¿Alto respecto a qué? ¿Al objetivo que te pusieron, al histórico, a otro canal o a la competencia?
+- ¿Cómo definen el CPA: por compra, por lead, por registro, por suscripción? ¿Coincide con la definición que usa la agencia?
+- ¿Qué ventana de atribución usan (7 días clic, 1 día vista, etc.) y cuál usa la plataforma?
+- ¿Desde cuándo está alto? ¿Fue un cambio brusco o una subida gradual?
+
+**2. Qué incluye el numerador y el denominador**
+- ¿Qué gasto entra en el cálculo? ¿Incluye fees de agencia, creatividad, herramientas, gasto de otros canales?
+- ¿Cuántas conversiones se cuentan y de qué fuente? Pixel, CAPI, GA4, CRM, plataforma. ¿Hay discrepancias entre ellas?
+- ¿Hay conversiones duplicadas, eventos mal disparados o conversiones de prueba contadas?
+
+**3. Qué pasa en el funnel**
+- ¿Cuál es el CTR, el CPC, la tasa de conversión de landing y la tasa de conversión de sitio? ¿Dónde se rompe?
+- ¿Cuánto tráfico llega realmente a la web frente a los clics reportados?
+- ¿Cómo está la velocidad de la página, el rendimiento móvil y el checkout?
+
+**4. Qué cambió**
+- ¿Qué se modificó en las últimas 2–4 semanas: presupuesto, audiencias, creatividades, ofertas, precios, landing, tracking, estacionalidad, competencia?
+- ¿Hubo cambios en iOS, consentimiento de cookies o en la plataforma que afecten la medición?
+
+**5. Estructura de la cuenta**
+- ¿Cuántas campañas, conjuntos de anuncios y creatividades activas hay? ¿Hay fragmentación del presupuesto o aprendizaje constante?
+- ¿Qué tipo de campañas corren (advantage+, broad, retargeting, prospecting)? ¿Cómo se reparte el gasto entre ellas?
+- ¿Hay solapamiento de audiencias entre campañas?
+
+**6. Calidad de la conversión**
+- ¿Qué pasa después de la conversión? ¿Tasa de cancelación, devoluciones, lead calidad, LTV?
+- Si el CPA es alto pero el valor por cliente también, el problema podría ser el objetivo, no la ejecución.
+
+**7. Expectativas y contrato**
+- ¿Cuál es el CPA objetivo real y quién lo fijó? ¿Está escrito?
+- ¿Qué margen tiene el negocio? Un CPA "alto" puede ser rentable con un LTV alto, y uno "bajo" puede destruir margen.
+- ¿Qué se comprometió la agencia y qué datos comparten con el cliente?
+
+**8. Accesos y datos**
+- ¿Tienes acceso directo a las cuentas de anuncios, analítica y CRM, o solo a reportes?
+- ¿Puedes ver los datos por día, por campaña y por dispositivo?
+
+**Cierre de los 15 minutos:** resume tu hipótesis principal (por ejemplo, "tracking inflado", "problema de creatividad", "landing débil" o "objetivo mal definido"), qué datos te faltan para confirmarla y cuál es el siguiente paso más barato para probarla.
+FIN_Y
+
+
+=== PANEL AA_10_o1 ===
+PANEL AA_10_o1
+CODIGO_PANEL: EC9EA6
+PETICION:
+¿Cómo definir el KPI norte para un software B2B de facturación electrónica con modelo de suscripción anual?
+RESPUESTA_X:
+Para un software B2B de facturación electrónica con suscripción anual, el KPI norte debería medir **el valor que recibe el cliente cada vez que usa el producto**, no el ingreso ni el volumen de registros. Un buen punto de partida es:
+
+**Facturas (o CFDI, comprobantes, etc.) emitidas correctamente y validadas por el SAT/SII/autoridad, por cuenta activa, por mes.**
+
+### Por qué esta métrica funciona
+
+- **Captura el valor real:** el cliente contrata el software para cumplir con la norma y emitir sin rechazos. Cada documento validado es una prueba de que el producto cumple su función.
+- **Es un indicador adelantado de retención:** en un contrato anual, el cliente decide renovar según si el software se usa y funciona. Si las cuentas emiten cada vez más documentos válidos, es muy probable que renueven.
+- **Es accionable:** el equipo de producto puede mejorar integraciones, validaciones y onboarding para moverla.
+- **Escala con el negocio:** crece cuando los clientes crecen, sin depender solo de nuevas ventas.
+
+### Alternativas y por qué no conviene elegirlas como norte
+
+| Métrica | Problema |
+|---|---|
+| MRR / ARR | Es un resultado financiero, va con retraso y no dice qué hacer. |
+| Número de cuentas registradas | Métrica de vanidad: no implica uso. |
+| Total de facturas de toda la plataforma | Crece por una sola cuenta grande y oculta a los clientes que no usan el producto. |
+| Tasa de renovación anual | Es importante, pero llega tarde: solo se ve una vez al año. Va mejor como métrica de salida o secundaria. |
+| Tickets de soporte resueltos | Mide esfuerzo, no valor. |
+
+### Cómo afinarla
+
+1. **Define "válida":** solo cuentan documentos aceptados por la autoridad, no los emitidos y rechazados.
+2. **Define "cuenta activa":** por ejemplo, al menos una emisión válida en los últimos 30 días, o con la integración ERP conectada. Esto evita contar clientes que ya abandonaron.
+3. **Usa una cohorte o normalización** si los clientes tienen tamaños muy distintos, por ejemplo facturas válidas por cuenta o por cuenta según su plan contratado.
+4. **Fija una meta de referencia:** compara con la línea base de tus primeros 3 a 6 meses y define un objetivo trimestral.
+
+### Árbol de métricas de apoyo (inputs)
+
+- **Activación:** tiempo hasta la primera factura válida (idealmente menos de 1 día desde el registro); % de cuentas que la alcanzan.
+- **Adopción:** % de cuentas con integración ERP/POS conectada; documentos mensuales frente al volumen contratado.
+- **Calidad:** % de documentos aceptados a la primera; tasa de rechazos por error de datos.
+- **Retención:** renovación anual, retención bruta y neta de ingresos (GRR/NRR), y uso en los 90 días previos a la renovación como señal de riesgo.
+
+### Recomendación práctica
+
+Usa como norte **facturas válidas por cuenta activa al mes** y revísalo mensualmente con cohortes por mes de alta. Acompáñalo de tiempo a primera factura válida (activación) y de uso previo a renovación (alerta temprana de churn). Así el equipo sabe qué mover hoy y el KPI sigue la retención que pagará el contrato anual.
+
+Si me dices el país (México, España, Chile, etc.), el tamaño típico de tus clientes y si ya tienes datos de uso, puedo ayudarte a definir umbrales y una fórmula concreta.
+FIN_X
+RESPUESTA_Y:
+# KPI norte para facturación electrónica B2B con suscripción anual
+
+**Recomendación:** **facturas válidas emitidas por cuenta activa al mes** (documentos timbrados o aceptados por la autoridad fiscal, dividido entre clientes activos). Es la métrica que mejor une el valor que recibe el cliente con el ingreso que te genera.
+
+## Por qué esta métrica
+
+- **Refleja el valor real.** El cliente contrata el software para cumplir con la factura electrónica sin errores. Cada factura válida es una tarea fiscal resuelta.
+- **Se correlaciona con la renovación.** Un cliente que emite facturas todos los meses tiene una dependencia operativa alta. Uno que casi no la usa es candidato a no renovar.
+- **Anticipa el ingreso.** Con un contrato anual, el ingreso se congela durante 12 meses. El uso sí cambia mes a mes, así que es una señal más temprana.
+- **Es difícil de inflar.** No se cuentan logins, pantallas vistas ni "features activadas", sino resultados verificables.
+
+## Criterios para que la métrica sea buena
+
+1. **Contar solo lo aceptado.** Excluye documentos rechazados, cancelados o con error de validación. Si no, premias el volumen de intentos fallidos.
+2. **Definir "cuenta activa" con precisión.** Por ejemplo: al menos una factura válida en los últimos 30 días. Evita contar cuentas que solo pagaron.
+3. **Normalizar por cuenta.** El total de facturas de la empresa mezcla clientes grandes y pequeños. El promedio por cuenta activa permite comparar cohortes.
+4. **Segmentar.** Separa por plan, tamaño del cliente, sector y país, sobre todo si operas con varias autoridades fiscales.
+
+## Métricas de apoyo (no reemplazan al norte)
+
+| Tipo | Métrica | Para qué sirve |
+|---|---|---|
+| Entrada (leading) | Tiempo al primer timbrado exitoso | Mide el onboarding; un retraso predice churn |
+| Entrada | % de cuentas con uso recurrente en 30 días | Detecta adopción incompleta |
+| Entrada | Tasa de error de validación por cuenta | Calidad de producto y riesgo de abandono |
+| Salida (lagging) | Net Revenue Retention (NRR) | Crecimiento del ingreso de la base existente |
+| Salida | Gross Revenue Retention (GRR) | Cuánto ingreso se pierde por churn y reducciones |
+| Salida | Tasa de renovación anual | Lo más importante con contratos anuales |
+
+**Clave con contratos anuales:** la renovación solo ocurre una vez al año, así que no esperes a ese momento para saber si un cliente está en riesgo. Usa las métricas de entrada para intervenir con meses de anticipación, por ejemplo con un *health score* que combine uso, errores y participación en soporte.
+
+## Metas orientativas
+
+No hay un número universal, pero como punto de partida:
+
+- Monitorea primero la tendencia durante 2 o 3 trimestres para establecer tu línea base.
+- Fija como objetivo el crecimiento del promedio de facturas válidas por cuenta activa, más que un número absoluto.
+- Revisa que la métrica suba junto con la renovación. Si el norte sube pero la renovación no, la definición no está capturando el valor correcto.
+
+## Errores comunes
+
+- **Medir actividad en lugar de valor.** Logins o facturas creadas sin timbrar no reflejan nada útil.
+- **Ignorar la estacionalidad.** Diciembre y ciertos cierres fiscales inflan el volumen; compara año contra año o normaliza.
+- **Usar un norte que no controlas.** Si el número depende sobre todo de la economía de tus clientes, complementa con una métrica de producto.
+
+Si me dices qué autoridades fiscales cubres, el modelo de precios (por documento, por cuenta o por plan) y el tamaño aproximado de tu base, puedo ajustar la definición y las métricas de apoyo.
+FIN_Y
+
+
+=== PANEL AA_10_o2 ===
+PANEL AA_10_o2
+CODIGO_PANEL: 3BBBF6
+PETICION:
+¿Cómo definir el KPI norte para un software B2B de facturación electrónica con modelo de suscripción anual?
+RESPUESTA_X:
+# KPI norte para facturación electrónica B2B con suscripción anual
+
+**Recomendación:** **facturas válidas emitidas por cuenta activa al mes** (documentos timbrados o aceptados por la autoridad fiscal, dividido entre clientes activos). Es la métrica que mejor une el valor que recibe el cliente con el ingreso que te genera.
+
+## Por qué esta métrica
+
+- **Refleja el valor real.** El cliente contrata el software para cumplir con la factura electrónica sin errores. Cada factura válida es una tarea fiscal resuelta.
+- **Se correlaciona con la renovación.** Un cliente que emite facturas todos los meses tiene una dependencia operativa alta. Uno que casi no la usa es candidato a no renovar.
+- **Anticipa el ingreso.** Con un contrato anual, el ingreso se congela durante 12 meses. El uso sí cambia mes a mes, así que es una señal más temprana.
+- **Es difícil de inflar.** No se cuentan logins, pantallas vistas ni "features activadas", sino resultados verificables.
+
+## Criterios para que la métrica sea buena
+
+1. **Contar solo lo aceptado.** Excluye documentos rechazados, cancelados o con error de validación. Si no, premias el volumen de intentos fallidos.
+2. **Definir "cuenta activa" con precisión.** Por ejemplo: al menos una factura válida en los últimos 30 días. Evita contar cuentas que solo pagaron.
+3. **Normalizar por cuenta.** El total de facturas de la empresa mezcla clientes grandes y pequeños. El promedio por cuenta activa permite comparar cohortes.
+4. **Segmentar.** Separa por plan, tamaño del cliente, sector y país, sobre todo si operas con varias autoridades fiscales.
+
+## Métricas de apoyo (no reemplazan al norte)
+
+| Tipo | Métrica | Para qué sirve |
+|---|---|---|
+| Entrada (leading) | Tiempo al primer timbrado exitoso | Mide el onboarding; un retraso predice churn |
+| Entrada | % de cuentas con uso recurrente en 30 días | Detecta adopción incompleta |
+| Entrada | Tasa de error de validación por cuenta | Calidad de producto y riesgo de abandono |
+| Salida (lagging) | Net Revenue Retention (NRR) | Crecimiento del ingreso de la base existente |
+| Salida | Gross Revenue Retention (GRR) | Cuánto ingreso se pierde por churn y reducciones |
+| Salida | Tasa de renovación anual | Lo más importante con contratos anuales |
+
+**Clave con contratos anuales:** la renovación solo ocurre una vez al año, así que no esperes a ese momento para saber si un cliente está en riesgo. Usa las métricas de entrada para intervenir con meses de anticipación, por ejemplo con un *health score* que combine uso, errores y participación en soporte.
+
+## Metas orientativas
+
+No hay un número universal, pero como punto de partida:
+
+- Monitorea primero la tendencia durante 2 o 3 trimestres para establecer tu línea base.
+- Fija como objetivo el crecimiento del promedio de facturas válidas por cuenta activa, más que un número absoluto.
+- Revisa que la métrica suba junto con la renovación. Si el norte sube pero la renovación no, la definición no está capturando el valor correcto.
+
+## Errores comunes
+
+- **Medir actividad en lugar de valor.** Logins o facturas creadas sin timbrar no reflejan nada útil.
+- **Ignorar la estacionalidad.** Diciembre y ciertos cierres fiscales inflan el volumen; compara año contra año o normaliza.
+- **Usar un norte que no controlas.** Si el número depende sobre todo de la economía de tus clientes, complementa con una métrica de producto.
+
+Si me dices qué autoridades fiscales cubres, el modelo de precios (por documento, por cuenta o por plan) y el tamaño aproximado de tu base, puedo ajustar la definición y las métricas de apoyo.
+FIN_X
+RESPUESTA_Y:
+Para un software B2B de facturación electrónica con suscripción anual, el KPI norte debería medir **el valor que recibe el cliente cada vez que usa el producto**, no el ingreso ni el volumen de registros. Un buen punto de partida es:
+
+**Facturas (o CFDI, comprobantes, etc.) emitidas correctamente y validadas por el SAT/SII/autoridad, por cuenta activa, por mes.**
+
+### Por qué esta métrica funciona
+
+- **Captura el valor real:** el cliente contrata el software para cumplir con la norma y emitir sin rechazos. Cada documento validado es una prueba de que el producto cumple su función.
+- **Es un indicador adelantado de retención:** en un contrato anual, el cliente decide renovar según si el software se usa y funciona. Si las cuentas emiten cada vez más documentos válidos, es muy probable que renueven.
+- **Es accionable:** el equipo de producto puede mejorar integraciones, validaciones y onboarding para moverla.
+- **Escala con el negocio:** crece cuando los clientes crecen, sin depender solo de nuevas ventas.
+
+### Alternativas y por qué no conviene elegirlas como norte
+
+| Métrica | Problema |
+|---|---|
+| MRR / ARR | Es un resultado financiero, va con retraso y no dice qué hacer. |
+| Número de cuentas registradas | Métrica de vanidad: no implica uso. |
+| Total de facturas de toda la plataforma | Crece por una sola cuenta grande y oculta a los clientes que no usan el producto. |
+| Tasa de renovación anual | Es importante, pero llega tarde: solo se ve una vez al año. Va mejor como métrica de salida o secundaria. |
+| Tickets de soporte resueltos | Mide esfuerzo, no valor. |
+
+### Cómo afinarla
+
+1. **Define "válida":** solo cuentan documentos aceptados por la autoridad, no los emitidos y rechazados.
+2. **Define "cuenta activa":** por ejemplo, al menos una emisión válida en los últimos 30 días, o con la integración ERP conectada. Esto evita contar clientes que ya abandonaron.
+3. **Usa una cohorte o normalización** si los clientes tienen tamaños muy distintos, por ejemplo facturas válidas por cuenta o por cuenta según su plan contratado.
+4. **Fija una meta de referencia:** compara con la línea base de tus primeros 3 a 6 meses y define un objetivo trimestral.
+
+### Árbol de métricas de apoyo (inputs)
+
+- **Activación:** tiempo hasta la primera factura válida (idealmente menos de 1 día desde el registro); % de cuentas que la alcanzan.
+- **Adopción:** % de cuentas con integración ERP/POS conectada; documentos mensuales frente al volumen contratado.
+- **Calidad:** % de documentos aceptados a la primera; tasa de rechazos por error de datos.
+- **Retención:** renovación anual, retención bruta y neta de ingresos (GRR/NRR), y uso en los 90 días previos a la renovación como señal de riesgo.
+
+### Recomendación práctica
+
+Usa como norte **facturas válidas por cuenta activa al mes** y revísalo mensualmente con cohortes por mes de alta. Acompáñalo de tiempo a primera factura válida (activación) y de uso previo a renovación (alerta temprana de churn). Así el equipo sabe qué mover hoy y el KPI sigue la retención que pagará el contrato anual.
+
+Si me dices el país (México, España, Chile, etc.), el tamaño típico de tus clientes y si ya tienes datos de uso, puedo ayudarte a definir umbrales y una fórmula concreta.
+FIN_Y
+
+
+=== PANEL AA_11_o1 ===
+PANEL AA_11_o1
+CODIGO_PANEL: E15294
+PETICION:
+¿Cómo conectar un webhook de Stripe con Google Sheets usando un script serverless ligero sin incurrir en costos fijos?
+RESPUESTA_X:
+## Arquitectura sin costos fijos
+
+```
+Stripe ──POST──▶ Cloudflare Worker (verifica firma) ──POST──▶ Apps Script (web app) ──▶ Google Sheet
+```
+
+- **Stripe**: no tiene costo fijo por usar webhooks.
+- **Cloudflare Workers** (plan gratuito): unas 100.000 peticiones al día.
+- **Apps Script + Sheets**: gratuitos para uso personal, con cuotas diarias.
+
+**Por qué no hacer todo en Apps Script:** el `doPost` de Apps Script no expone las cabeceras HTTP, así que no puedes leer `Stripe-Signature` para verificar la firma. El Worker hace esa verificación y solo reenvía eventos válidos.
+
+---
+
+## 1. Apps Script (destino en Sheets)
+
+En tu hoja: **Extensiones → Apps Script**. Crea una pestaña llamada `Pagos` con cabeceras: `event_id | fecha | tipo | importe | moneda | email`.
+
+```javascript
+const TOKEN = PropertiesService.getScriptProperties().getProperty('SHARED_TOKEN');
+
+function doPost(e) {
+  const body = JSON.parse(e.postData.contents);
+  if (body.token !== TOKEN) {
+    return ContentService.createTextOutput('forbidden');
+  }
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000); // evita condiciones de carrera con reintentos simultáneos
+  try {
+    const ev = body.event;
+    const sheet = SpreadsheetApp.getActive().getSheetByName('Pagos');
+
+    // Idempotencia: Stripe reintenta hasta 3 días si no recibe 2xx
+    const ids = sheet.getRange(2, 1, Math.max(sheet.getLastRow() - 1, 1), 1).getValues().flat();
+    if (ids.includes(ev.id)) {
+      return ContentService.createTextOutput('duplicate');
+    }
+
+    const obj = ev.data.object;
+    sheet.appendRow([
+      ev.id,
+      new Date(ev.created * 1000),
+      ev.type,
+      (obj.amount_received ?? obj.amount_total ?? obj.amount ?? 0) / 100,
+      obj.currency ?? '',
+      obj.customer_details?.email ?? obj.receipt_email ?? ''
+    ]);
+    return ContentService.createTextOutput('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
+```
+
+Luego:
+
+1. **Implementar → Nueva implementación → Aplicación web.**
+2. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquiera** (el token protege el endpoint).
+3. En **Configuración del proyecto → Propiedades del script**, añade `SHARED_TOKEN` con un valor aleatorio largo.
+4. Copia la URL de la implementación (`.../exec`).
+
+Nota: la primera vez tendrás que autorizar el acceso a Sheets.
+
+---
+
+## 2. Cloudflare Worker (verifica la firma de Stripe)
+
+```bash
+npm create cloudflare@latest stripe-relay -- --type hello-world
+```
+
+`src/index.js`:
+
+```javascript
+export default {
+  async fetch(request, env) {
+    if (request.method !== 'POST') return new Response('ok');
+
+    // Stripe firma el cuerpo crudo; no uses request.json() antes de verificar
+    const rawBody = await request.text();
+    const sigHeader = request.headers.get('Stripe-Signature');
+
+    if (!sigHeader || !(await verifyStripe(rawBody, sigHeader, env.STRIPE_WEBHOOK_SECRET))) {
+      return new Response('invalid signature', { status: 400 });
+    }
+
+    const event = JSON.parse(rawBody);
+
+    // Reenvía a Apps Script. Solo hace falta el evento, no las cabeceras.
+    await fetch(env.APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: env.SHARED_TOKEN, event }),
+    });
+
+    return new Response('received', { status: 200 });
+  },
+};
+
+async function verifyStripe(body, header, secret) {
+  const items = header.split(',').map(s => s.trim().split('='));
+  const t = items.find(([k]) => k === 't')?.[1];
+  const v1s = items.filter(([k]) => k === 'v1').map(([, v]) => v);
+  if (!t || v1s.length === 0) return false;
+
+  // Tolerancia de 5 minutos contra replay
+  if (Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+  );
+  const mac = await crypto.subtle.sign('HMAC', key, enc.encode(`${t}.${body}`));
+  const hex = [...new Uint8Array(mac)].map(b => b.toString(16).padStart(2, '0')).join('');
+
+  return v1s.includes(hex);
+}
+```
+
+Configura secretos y despliega:
+
+```bash
+npx wrangler secret put STRIPE_WEBHOOK_SECRET
+npx wrangler secret put APPS_SCRIPT_URL
+npx wrangler secret put SHARED_TOKEN
+npx wrangler deploy
+```
+
+---
+
+## 3. Stripe
+
+1. **Developers → Webhooks → Add endpoint**: URL = la de tu Worker (`https://stripe-relay.<tu-subdominio>.workers.dev`).
+2. Elige los eventos (por ejemplo `checkout.session.completed`, `payment_intent.succeeded`).
+3. Copia el **Signing secret** (`whsec_...`) y guárdalo como `STRIPE_WEBHOOK_SECRET`.
+
+**Pruebas locales** sin desplegar nada:
+
+```bash
+stripe listen --forward-to localhost:8787
+stripe trigger payment_intent.succeeded
+```
+
+(Con `wrangler dev` el Worker queda en `localhost:8787`.)
+
+---
+
+## Consideraciones
+
+- **Responde rápido**: Stripe da por fallido un envío que no responda 2xx en unos segundos. Si el procesamiento crece, guarda en Cloudflare KV o una cola y responde antes.
+- **Cuotas de Apps Script**: tienen límites de ejecuciones y de `UrlFetch` por día. Si superas volumen, cambia el destino a la API de Sheets con una cuenta de servicio desde el Worker (firmando el JWT con `crypto.subtle`), que evita Apps Script por completo.
+- **Orden de eventos**: Stripe no garantiza orden. Si necesitas estado (por ejemplo, `payment_intent.created` antes que `succeeded`), actualiza la fila por `event.id` u `object.id` en lugar de solo añadir.
+- **Datos sensibles**: no guardes números de tarjeta (Stripe no los envía, pero no los añadas). Limita el token y rótalo si se filtra.
+- **Monitoriza**: el panel de Stripe muestra los intentos fallidos y reintentos, y `wrangler tail` muestra los logs del Worker.
+
+No he podido probar este código aquí; antes de ponerlo en producción, prueba con `stripe trigger` y confirma que la fila aparece en la hoja y que un segundo envío del mismo evento no la duplica.
+FIN_X
+RESPUESTA_Y:
+Puedes hacerlo sin costos fijos con **Google Apps Script** como endpoint: Apps Script es gratuito, Google Sheets también, y Stripe no cobra por webhooks.
+
+## Un detalle importante
+
+Apps Script **no expone las cabeceras HTTP** en `doPost`, así que no puedes verificar la firma `Stripe-Signature` de la forma habitual. La alternativa segura es **no confiar en el cuerpo del webhook**: tomas el `id` del evento y lo vuelves a consultar a la API de Stripe. Si Stripe devuelve el evento, es auténtico.
+
+Además, añadimos un token secreto en la URL como capa extra.
+
+## 1. Preparar la hoja
+
+Crea una hoja de cálculo con una pestaña llamada `Eventos` y estas cabeceras en la fila 1:
+
+`Fecha | Tipo | Event ID | Objeto ID | Importe | Moneda | Email`
+
+## 2. Crear una clave restringida en Stripe
+
+En Dashboard → Developers → API keys → **Create restricted key**, dale solo permiso de **lectura en Events** (y en los objetos que quieras registrar, por ejemplo Payment Intents). No uses tu clave secreta completa.
+
+## 3. El script
+
+En la hoja: **Extensiones → Apps Script** y pega esto:
+
+```javascript
+const PROPS = PropertiesService.getScriptProperties();
+const SK = PROPS.getProperty('STRIPE_RESTRICTED_KEY'); // rk_live_... o rk_test_...
+const TOKEN = PROPS.getProperty('WEBHOOK_TOKEN');       // cadena aleatoria larga
+const SHEET_ID = 'ID_DE_TU_HOJA';                       // lo ves en la URL de la hoja
+
+function doPost(e) {
+  if (!e.parameter || e.parameter.token !== TOKEN) return out('forbidden');
+
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return out('busy'); // evita escrituras simultáneas
+  try {
+    const body = JSON.parse(e.postData.contents);
+
+    // Verificación: re-consultamos el evento a Stripe
+    const res = UrlFetchApp.fetch('https://api.stripe.com/v1/events/' + body.id, {
+      headers: { Authorization: 'Bearer ' + SK },
+      muteHttpExceptions: true
+    });
+    if (res.getResponseCode() !== 200) return out('invalid');
+
+    const ev = JSON.parse(res.getContentText());
+    const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Eventos');
+
+    // Idempotencia: Stripe reintenta webhooks, evitamos filas duplicadas
+    const last = sheet.getLastRow();
+    if (last > 1) {
+      const ids = sheet.getRange(2, 3, last - 1, 1).getValues().flat();
+      if (ids.includes(ev.id)) return out('duplicate');
+    }
+
+    const obj = ev.data.object;
+    sheet.appendRow([
+      new Date(ev.created * 1000),
+      ev.type,
+      ev.id,
+      obj.id || '',
+      obj.amount_total ?? obj.amount ?? '',
+      obj.currency || '',
+      obj.customer_details?.email || obj.customer_email || obj.receipt_email || ''
+    ]);
+    return out('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function out(text) {
+  return ContentService.createTextOutput(text);
+}
+```
+
+## 4. Configurar propiedades
+
+En Apps Script: **Configuración del proyecto → Propiedades del script** y añade:
+
+- `STRIPE_RESTRICTED_KEY`: la clave restringida.
+- `WEBHOOK_TOKEN`: genera una cadena aleatoria, por ejemplo con `openssl rand -hex 32`.
+
+## 5. Desplegar
+
+**Implementar → Nueva implementación → Tipo: Aplicación web**
+- Ejecutar como: **Yo**
+- Quién tiene acceso: **Cualquiera**
+
+Copia la URL y añade el token al final:
+
+`https://script.google.com/macros/s/XXXX/exec?token=TU_WEBHOOK_TOKEN`
+
+Cada vez que cambies el código, crea una **nueva versión** de la implementación; si no, seguirá ejecutándose la anterior.
+
+## 6. Registrar el webhook en Stripe
+
+Dashboard → Developers → Webhooks → **Add endpoint**, pega la URL anterior y elige eventos, por ejemplo `checkout.session.completed`, `payment_intent.succeeded` o `invoice.paid`.
+
+Para probar en local, usa la CLI de Stripe:
+
+```bash
+stripe listen --forward-to "URL_DEL_SCRIPT?token=..."
+stripe trigger payment_intent.succeeded
+```
+
+## Costos y límites
+
+- **Coste fijo:** 0 €. Apps Script, Sheets y los webhooks de Stripe son gratuitos; solo pagas las comisiones de Stripe por transacción.
+- **Límites:** las cuotas de Apps Script para cuentas gratuitas (tiempo de ejecución diario, llamadas a `UrlFetch`, etc.) son suficientes para volúmenes bajos o medios. Revisa la [página de cuotas](https://developers.google.com/apps-script/guides/services/quotas) vigente.
+- **Latencia:** Stripe espera respuesta en pocos segundos. Apps Script puede tardar en arrancar en frío, así que si tienes mucho volumen, considera un endpoint serverless más rápido.
+
+## Alternativas sin coste fijo
+
+- **Cloudflare Workers** (plan gratuito, unas 100k peticiones/día): más rápido y permite verificar la firma con `Stripe-Signature` directamente. Escribir en Sheets requiere una cuenta de servicio de Google y el cliente de la API de Sheets con JWT, así que tiene más piezas.
+- **Vercel o Netlify Functions** (plan hobby): similar, con la misma complejidad para autenticarse contra Google Sheets.
+- **Google Cloud Run / Cloud Functions**: tienen capa gratuita, pero exigen tener la facturación activada en el proyecto.
+
+Si me dices qué eventos quieres registrar y cuánto volumen esperas, puedo ajustar las columnas o el manejo de errores.
+FIN_Y
+
+
+=== PANEL AA_11_o2 ===
+PANEL AA_11_o2
+CODIGO_PANEL: 590B72
+PETICION:
+¿Cómo conectar un webhook de Stripe con Google Sheets usando un script serverless ligero sin incurrir en costos fijos?
+RESPUESTA_X:
+Puedes hacerlo sin costos fijos con **Google Apps Script** como endpoint: Apps Script es gratuito, Google Sheets también, y Stripe no cobra por webhooks.
+
+## Un detalle importante
+
+Apps Script **no expone las cabeceras HTTP** en `doPost`, así que no puedes verificar la firma `Stripe-Signature` de la forma habitual. La alternativa segura es **no confiar en el cuerpo del webhook**: tomas el `id` del evento y lo vuelves a consultar a la API de Stripe. Si Stripe devuelve el evento, es auténtico.
+
+Además, añadimos un token secreto en la URL como capa extra.
+
+## 1. Preparar la hoja
+
+Crea una hoja de cálculo con una pestaña llamada `Eventos` y estas cabeceras en la fila 1:
+
+`Fecha | Tipo | Event ID | Objeto ID | Importe | Moneda | Email`
+
+## 2. Crear una clave restringida en Stripe
+
+En Dashboard → Developers → API keys → **Create restricted key**, dale solo permiso de **lectura en Events** (y en los objetos que quieras registrar, por ejemplo Payment Intents). No uses tu clave secreta completa.
+
+## 3. El script
+
+En la hoja: **Extensiones → Apps Script** y pega esto:
+
+```javascript
+const PROPS = PropertiesService.getScriptProperties();
+const SK = PROPS.getProperty('STRIPE_RESTRICTED_KEY'); // rk_live_... o rk_test_...
+const TOKEN = PROPS.getProperty('WEBHOOK_TOKEN');       // cadena aleatoria larga
+const SHEET_ID = 'ID_DE_TU_HOJA';                       // lo ves en la URL de la hoja
+
+function doPost(e) {
+  if (!e.parameter || e.parameter.token !== TOKEN) return out('forbidden');
+
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return out('busy'); // evita escrituras simultáneas
+  try {
+    const body = JSON.parse(e.postData.contents);
+
+    // Verificación: re-consultamos el evento a Stripe
+    const res = UrlFetchApp.fetch('https://api.stripe.com/v1/events/' + body.id, {
+      headers: { Authorization: 'Bearer ' + SK },
+      muteHttpExceptions: true
+    });
+    if (res.getResponseCode() !== 200) return out('invalid');
+
+    const ev = JSON.parse(res.getContentText());
+    const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Eventos');
+
+    // Idempotencia: Stripe reintenta webhooks, evitamos filas duplicadas
+    const last = sheet.getLastRow();
+    if (last > 1) {
+      const ids = sheet.getRange(2, 3, last - 1, 1).getValues().flat();
+      if (ids.includes(ev.id)) return out('duplicate');
+    }
+
+    const obj = ev.data.object;
+    sheet.appendRow([
+      new Date(ev.created * 1000),
+      ev.type,
+      ev.id,
+      obj.id || '',
+      obj.amount_total ?? obj.amount ?? '',
+      obj.currency || '',
+      obj.customer_details?.email || obj.customer_email || obj.receipt_email || ''
+    ]);
+    return out('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function out(text) {
+  return ContentService.createTextOutput(text);
+}
+```
+
+## 4. Configurar propiedades
+
+En Apps Script: **Configuración del proyecto → Propiedades del script** y añade:
+
+- `STRIPE_RESTRICTED_KEY`: la clave restringida.
+- `WEBHOOK_TOKEN`: genera una cadena aleatoria, por ejemplo con `openssl rand -hex 32`.
+
+## 5. Desplegar
+
+**Implementar → Nueva implementación → Tipo: Aplicación web**
+- Ejecutar como: **Yo**
+- Quién tiene acceso: **Cualquiera**
+
+Copia la URL y añade el token al final:
+
+`https://script.google.com/macros/s/XXXX/exec?token=TU_WEBHOOK_TOKEN`
+
+Cada vez que cambies el código, crea una **nueva versión** de la implementación; si no, seguirá ejecutándose la anterior.
+
+## 6. Registrar el webhook en Stripe
+
+Dashboard → Developers → Webhooks → **Add endpoint**, pega la URL anterior y elige eventos, por ejemplo `checkout.session.completed`, `payment_intent.succeeded` o `invoice.paid`.
+
+Para probar en local, usa la CLI de Stripe:
+
+```bash
+stripe listen --forward-to "URL_DEL_SCRIPT?token=..."
+stripe trigger payment_intent.succeeded
+```
+
+## Costos y límites
+
+- **Coste fijo:** 0 €. Apps Script, Sheets y los webhooks de Stripe son gratuitos; solo pagas las comisiones de Stripe por transacción.
+- **Límites:** las cuotas de Apps Script para cuentas gratuitas (tiempo de ejecución diario, llamadas a `UrlFetch`, etc.) son suficientes para volúmenes bajos o medios. Revisa la [página de cuotas](https://developers.google.com/apps-script/guides/services/quotas) vigente.
+- **Latencia:** Stripe espera respuesta en pocos segundos. Apps Script puede tardar en arrancar en frío, así que si tienes mucho volumen, considera un endpoint serverless más rápido.
+
+## Alternativas sin coste fijo
+
+- **Cloudflare Workers** (plan gratuito, unas 100k peticiones/día): más rápido y permite verificar la firma con `Stripe-Signature` directamente. Escribir en Sheets requiere una cuenta de servicio de Google y el cliente de la API de Sheets con JWT, así que tiene más piezas.
+- **Vercel o Netlify Functions** (plan hobby): similar, con la misma complejidad para autenticarse contra Google Sheets.
+- **Google Cloud Run / Cloud Functions**: tienen capa gratuita, pero exigen tener la facturación activada en el proyecto.
+
+Si me dices qué eventos quieres registrar y cuánto volumen esperas, puedo ajustar las columnas o el manejo de errores.
+FIN_X
+RESPUESTA_Y:
+## Arquitectura sin costos fijos
+
+```
+Stripe ──POST──▶ Cloudflare Worker (verifica firma) ──POST──▶ Apps Script (web app) ──▶ Google Sheet
+```
+
+- **Stripe**: no tiene costo fijo por usar webhooks.
+- **Cloudflare Workers** (plan gratuito): unas 100.000 peticiones al día.
+- **Apps Script + Sheets**: gratuitos para uso personal, con cuotas diarias.
+
+**Por qué no hacer todo en Apps Script:** el `doPost` de Apps Script no expone las cabeceras HTTP, así que no puedes leer `Stripe-Signature` para verificar la firma. El Worker hace esa verificación y solo reenvía eventos válidos.
+
+---
+
+## 1. Apps Script (destino en Sheets)
+
+En tu hoja: **Extensiones → Apps Script**. Crea una pestaña llamada `Pagos` con cabeceras: `event_id | fecha | tipo | importe | moneda | email`.
+
+```javascript
+const TOKEN = PropertiesService.getScriptProperties().getProperty('SHARED_TOKEN');
+
+function doPost(e) {
+  const body = JSON.parse(e.postData.contents);
+  if (body.token !== TOKEN) {
+    return ContentService.createTextOutput('forbidden');
+  }
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000); // evita condiciones de carrera con reintentos simultáneos
+  try {
+    const ev = body.event;
+    const sheet = SpreadsheetApp.getActive().getSheetByName('Pagos');
+
+    // Idempotencia: Stripe reintenta hasta 3 días si no recibe 2xx
+    const ids = sheet.getRange(2, 1, Math.max(sheet.getLastRow() - 1, 1), 1).getValues().flat();
+    if (ids.includes(ev.id)) {
+      return ContentService.createTextOutput('duplicate');
+    }
+
+    const obj = ev.data.object;
+    sheet.appendRow([
+      ev.id,
+      new Date(ev.created * 1000),
+      ev.type,
+      (obj.amount_received ?? obj.amount_total ?? obj.amount ?? 0) / 100,
+      obj.currency ?? '',
+      obj.customer_details?.email ?? obj.receipt_email ?? ''
+    ]);
+    return ContentService.createTextOutput('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
+```
+
+Luego:
+
+1. **Implementar → Nueva implementación → Aplicación web.**
+2. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquiera** (el token protege el endpoint).
+3. En **Configuración del proyecto → Propiedades del script**, añade `SHARED_TOKEN` con un valor aleatorio largo.
+4. Copia la URL de la implementación (`.../exec`).
+
+Nota: la primera vez tendrás que autorizar el acceso a Sheets.
+
+---
+
+## 2. Cloudflare Worker (verifica la firma de Stripe)
+
+```bash
+npm create cloudflare@latest stripe-relay -- --type hello-world
+```
+
+`src/index.js`:
+
+```javascript
+export default {
+  async fetch(request, env) {
+    if (request.method !== 'POST') return new Response('ok');
+
+    // Stripe firma el cuerpo crudo; no uses request.json() antes de verificar
+    const rawBody = await request.text();
+    const sigHeader = request.headers.get('Stripe-Signature');
+
+    if (!sigHeader || !(await verifyStripe(rawBody, sigHeader, env.STRIPE_WEBHOOK_SECRET))) {
+      return new Response('invalid signature', { status: 400 });
+    }
+
+    const event = JSON.parse(rawBody);
+
+    // Reenvía a Apps Script. Solo hace falta el evento, no las cabeceras.
+    await fetch(env.APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: env.SHARED_TOKEN, event }),
+    });
+
+    return new Response('received', { status: 200 });
+  },
+};
+
+async function verifyStripe(body, header, secret) {
+  const items = header.split(',').map(s => s.trim().split('='));
+  const t = items.find(([k]) => k === 't')?.[1];
+  const v1s = items.filter(([k]) => k === 'v1').map(([, v]) => v);
+  if (!t || v1s.length === 0) return false;
+
+  // Tolerancia de 5 minutos contra replay
+  if (Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+  );
+  const mac = await crypto.subtle.sign('HMAC', key, enc.encode(`${t}.${body}`));
+  const hex = [...new Uint8Array(mac)].map(b => b.toString(16).padStart(2, '0')).join('');
+
+  return v1s.includes(hex);
+}
+```
+
+Configura secretos y despliega:
+
+```bash
+npx wrangler secret put STRIPE_WEBHOOK_SECRET
+npx wrangler secret put APPS_SCRIPT_URL
+npx wrangler secret put SHARED_TOKEN
+npx wrangler deploy
+```
+
+---
+
+## 3. Stripe
+
+1. **Developers → Webhooks → Add endpoint**: URL = la de tu Worker (`https://stripe-relay.<tu-subdominio>.workers.dev`).
+2. Elige los eventos (por ejemplo `checkout.session.completed`, `payment_intent.succeeded`).
+3. Copia el **Signing secret** (`whsec_...`) y guárdalo como `STRIPE_WEBHOOK_SECRET`.
+
+**Pruebas locales** sin desplegar nada:
+
+```bash
+stripe listen --forward-to localhost:8787
+stripe trigger payment_intent.succeeded
+```
+
+(Con `wrangler dev` el Worker queda en `localhost:8787`.)
+
+---
+
+## Consideraciones
+
+- **Responde rápido**: Stripe da por fallido un envío que no responda 2xx en unos segundos. Si el procesamiento crece, guarda en Cloudflare KV o una cola y responde antes.
+- **Cuotas de Apps Script**: tienen límites de ejecuciones y de `UrlFetch` por día. Si superas volumen, cambia el destino a la API de Sheets con una cuenta de servicio desde el Worker (firmando el JWT con `crypto.subtle`), que evita Apps Script por completo.
+- **Orden de eventos**: Stripe no garantiza orden. Si necesitas estado (por ejemplo, `payment_intent.created` antes que `succeeded`), actualiza la fila por `event.id` u `object.id` en lugar de solo añadir.
+- **Datos sensibles**: no guardes números de tarjeta (Stripe no los envía, pero no los añadas). Limita el token y rótalo si se filtra.
+- **Monitoriza**: el panel de Stripe muestra los intentos fallidos y reintentos, y `wrangler tail` muestra los logs del Worker.
+
+No he podido probar este código aquí; antes de ponerlo en producción, prueba con `stripe trigger` y confirma que la fila aparece en la hoja y que un segundo envío del mismo evento no la duplica.
+FIN_Y
+
+
+=== PANEL AA_12_o1 ===
+PANEL AA_12_o1
+CODIGO_PANEL: D72D95
+PETICION:
+¿Qué buenas prácticas aplicar al diseñar un sistema de respaldos nocturnos automáticos en un servidor Linux local?
+RESPUESTA_X:
+Las buenas prácticas principales para un sistema de respaldos nocturnos en un servidor Linux local son:
+
+## 1. Regla 3-2-1
+- **3** copias de los datos.
+- **2** medios distintos (por ejemplo, disco interno y disco externo, o NAS).
+- **1** copia fuera del sitio (nube cifrada o disco guardado en otro lugar).
+
+Un respaldo en el mismo disco que los datos originales no cuenta como respaldo.
+
+## 2. Qué respaldar y qué no
+- Identifica los datos críticos: bases de datos, configuraciones (`/etc`), directorios de usuarios, documentos, contenedores o máquinas virtuales.
+- Excluye lo regenerable: cachés, logs grandes, `node_modules`, imágenes descargables.
+- Documenta la lista de rutas incluidas y excluidas.
+
+## 3. Herramientas recomendadas
+- **rsync** con `--link-dest` para copias incrementales con hard links.
+- **restic** o **borg** para respaldos deduplicados, cifrados y versionados.
+- **Bases de datos**: usa volcados consistentes (`mysqldump --single-transaction`, `pg_dump`) en lugar de copiar archivos en caliente.
+- **LVM/ZFS/Btrfs** snapshots para respaldar un punto consistente en el tiempo.
+
+## 4. Automatización
+- Programa con **cron** o **systemd timers** (los timers permiten `Persistent=true` para ejecutar tareas perdidas si el equipo estaba apagado).
+- Usa **flock** para evitar que dos ejecuciones se solapen.
+- Escribe el script con `set -euo pipefail`, rutas absolutas y variables entrecomilladas.
+- Ejecuta con un usuario dedicado y con los permisos mínimos necesarios.
+- Considera una ventana horaria que no coincida con otras tareas pesadas.
+
+## 5. Seguridad
+- **Cifra** los respaldos, sobre todo si salen del sitio (restic y borg cifran por defecto).
+- Guarda las contraseñas o claves de cifrado **fuera** del propio servidor y haz copia de esa clave.
+- Protege el acceso: el destino de respaldo no debe ser escribible por el sistema productivo si es posible (protección frente a ransomware, por ejemplo con append-only o montaje solo durante la copia).
+- Limita permisos de lectura de los archivos de respaldo.
+
+## 6. Monitoreo y alertas
+- Registra cada ejecución en un log con fecha, duración, tamaño y resultado.
+- Envía una notificación si falla (correo, Telegram, ntfy, etc.) y también si **no** se ejecutó en el plazo esperado: un fallo silencioso es el riesgo más común.
+- Revisa periódicamente el estado con `restic check` o `borg check`.
+
+## 7. Retención
+- Define una política clara, por ejemplo: 7 diarios, 4 semanales, 12 mensuales.
+- Aplícala automáticamente con `restic forget --prune` o `borg prune`.
+- Ten en cuenta el espacio disponible y la tasa de cambio de los datos.
+
+## 8. Pruebas de restauración (lo más importante)
+- Un respaldo no probado no es confiable. Restaura periódicamente (mensual o trimestral) en un entorno aparte.
+- Verifica no solo que el archivo existe, sino que se puede abrir, que la base de datos arranca y que la aplicación funciona.
+- Documenta el procedimiento de restauración paso a paso y guárdalo fuera del servidor.
+
+## 9. Documentación y mantenimiento
+- Describe la arquitectura: qué se respalda, dónde, con qué frecuencia, quién recibe alertas y cómo restaurar.
+- Revisa la configuración cuando cambien los servicios o los datos.
+- Controla el espacio del destino y la salud de los discos (SMART).
+
+## Resumen de una implementación típica
+1. Snapshot LVM/ZFS o volcado de BD.
+2. `restic backup` cifrado hacia un disco externo o NAS.
+3. `restic forget --prune` según la retención.
+4. Sincronización cifrada de ese repositorio a una copia remota.
+5. Verificación semanal con `restic check`.
+6. Alerta si falla o si no hay ejecución en 24 h.
+7. Prueba de restauración programada.
+
+Si me indicas qué datos necesitas proteger y qué recursos tienes (disco externo, NAS, nube, tipo de servicios), puedo proponerte una configuración concreta.
+FIN_X
+RESPUESTA_Y:
+Respuesta en texto, sin herramientas, según lo pedido.
+
+# Buenas prácticas para respaldos nocturnos automáticos en un servidor Linux local
+
+## 1. Define primero los requisitos
+- **RPO** (cuántos datos puedes perder: p. ej. 24 h con respaldo nocturno) y **RTO** (cuánto tiempo puedes tardar en restaurar).
+- Qué respaldar: datos de usuario, bases de datos, configuración (`/etc`), servicios (Docker volumes, etc.).
+- Cuánto tiempo conservar (retención) y dónde guardarlo.
+
+## 2. Sigue la regla 3-2-1
+- **3** copias de los datos.
+- En **2** medios distintos (disco interno, disco externo, NAS).
+- **1** copia fuera del sitio (nube cifrada, disco en otra ubicación). Un servidor local sin copia externa no está protegido ante incendio, robo o ransomware con acceso a la red.
+
+## 3. Elige la herramienta adecuada
+- **rsync** con `--link-dest` para copias incrementales con hardlinks (simple y eficaz).
+- **restic** o **borg** para deduplicación, cifrado nativo y verificación.
+- **Snapshots** con LVM, ZFS o Btrfs para bases de datos en caliente y consistencia.
+- Evita copiar archivos de bases de datos en uso: usa `pg_dump`, `mysqldump` o `sqlite3 .backup` para volcados consistentes.
+
+## 4. Automatiza de forma robusta
+- Programa con **systemd timers** (preferible a cron: logs en journald, `Persistent=true` para ejecutar tras un apagón, dependencias claras).
+- Usa **flock** o `systemd` para evitar ejecuciones solapadas.
+- Ejecuta en ventana de baja carga y con `nice`/`ionice`.
+- Script con `set -euo pipefail`, rutas absolutas y `trap` para limpieza.
+- Usa un **usuario dedicado** con permisos mínimos de lectura, no root salvo que sea necesario.
+
+## 5. Cifra y protege las credenciales
+- Cifra los respaldos en reposo (restic/borg lo hacen; con rsync usa `gpg` o cifrado del destino).
+- Guarda la clave de cifrado **fuera del servidor** (gestor de contraseñas, papel). Sin la clave, el respaldo es inútil.
+- Permisos restrictivos (`chmod 600`/`700`) sobre scripts, claves y directorios de destino.
+- Si la copia externa es remota, usa SSH con claves dedicadas y `command=` o `rrsync` para restringir lo que puede hacer.
+- Considera un destino **append-only** o inmutable para protegerte del ransomware.
+
+## 6. Monitoriza y alerta
+- Registra el resultado de cada ejecución (éxito, fallo, duración, tamaño).
+- Alerta si **no** se ejecuta (un dead man's switch, p. ej. healthchecks.io o un check local), porque un fallo silencioso es el riesgo más común.
+- Revisa los logs periódicamente.
+
+## 7. Verifica que los respaldos sirven
+- **Prueba de restauración** periódica (mensual o trimestral) en un entorno aislado.
+- `restic check` / `borg check` para verificar integridad; `sha256sum` para comparar ficheros críticos.
+- Un respaldo no probado se considera inexistente.
+
+## 8. Retención y rotación
+- Política clara, por ejemplo: diarios 7 días, semanales 4 semanas, mensuales 12 meses.
+- `restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune` o equivalente.
+- Vigila el espacio libre del destino y avisa antes de llenarlo.
+
+## 9. Documenta y prueba el procedimiento de restauración
+- Documenta: ubicación de respaldos, claves, pasos de restauración, contactos.
+- Guarda esa documentación también fuera del servidor (si el servidor cae, no puedes consultarla).
+
+## 10. Seguridad y mantenimiento
+- Mantén el sistema y las herramientas actualizados.
+- Revisa cambios en la configuración de los respaldos cuando cambien los servicios.
+- Aplica el principio de mínimo privilegio también al acceso a los destinos de respaldo.
+
+## Checklist rápido
+- [ ] RPO/RTO y retención definidos
+- [ ] Regla 3-2-1 cumplida (incluida copia externa)
+- [ ] Volcados consistentes de bases de datos
+- [ ] Automatización con systemd timer, sin solapamientos
+- [ ] Cifrado activo y clave guardada fuera del servidor
+- [ ] Alertas de fallo y de ejecución no realizada
+- [ ] Pruebas de restauración programadas
+- [ ] Procedimiento documentado fuera del servidor
+
+Si me dices qué datos y servicios quieres respaldar (o qué espacio y destino tienes), puedo sugerirte una configuración concreta.
+FIN_Y
+
+
+=== PANEL AA_12_o2 ===
+PANEL AA_12_o2
+CODIGO_PANEL: ABC1E9
+PETICION:
+¿Qué buenas prácticas aplicar al diseñar un sistema de respaldos nocturnos automáticos en un servidor Linux local?
+RESPUESTA_X:
+Respuesta en texto, sin herramientas, según lo pedido.
+
+# Buenas prácticas para respaldos nocturnos automáticos en un servidor Linux local
+
+## 1. Define primero los requisitos
+- **RPO** (cuántos datos puedes perder: p. ej. 24 h con respaldo nocturno) y **RTO** (cuánto tiempo puedes tardar en restaurar).
+- Qué respaldar: datos de usuario, bases de datos, configuración (`/etc`), servicios (Docker volumes, etc.).
+- Cuánto tiempo conservar (retención) y dónde guardarlo.
+
+## 2. Sigue la regla 3-2-1
+- **3** copias de los datos.
+- En **2** medios distintos (disco interno, disco externo, NAS).
+- **1** copia fuera del sitio (nube cifrada, disco en otra ubicación). Un servidor local sin copia externa no está protegido ante incendio, robo o ransomware con acceso a la red.
+
+## 3. Elige la herramienta adecuada
+- **rsync** con `--link-dest` para copias incrementales con hardlinks (simple y eficaz).
+- **restic** o **borg** para deduplicación, cifrado nativo y verificación.
+- **Snapshots** con LVM, ZFS o Btrfs para bases de datos en caliente y consistencia.
+- Evita copiar archivos de bases de datos en uso: usa `pg_dump`, `mysqldump` o `sqlite3 .backup` para volcados consistentes.
+
+## 4. Automatiza de forma robusta
+- Programa con **systemd timers** (preferible a cron: logs en journald, `Persistent=true` para ejecutar tras un apagón, dependencias claras).
+- Usa **flock** o `systemd` para evitar ejecuciones solapadas.
+- Ejecuta en ventana de baja carga y con `nice`/`ionice`.
+- Script con `set -euo pipefail`, rutas absolutas y `trap` para limpieza.
+- Usa un **usuario dedicado** con permisos mínimos de lectura, no root salvo que sea necesario.
+
+## 5. Cifra y protege las credenciales
+- Cifra los respaldos en reposo (restic/borg lo hacen; con rsync usa `gpg` o cifrado del destino).
+- Guarda la clave de cifrado **fuera del servidor** (gestor de contraseñas, papel). Sin la clave, el respaldo es inútil.
+- Permisos restrictivos (`chmod 600`/`700`) sobre scripts, claves y directorios de destino.
+- Si la copia externa es remota, usa SSH con claves dedicadas y `command=` o `rrsync` para restringir lo que puede hacer.
+- Considera un destino **append-only** o inmutable para protegerte del ransomware.
+
+## 6. Monitoriza y alerta
+- Registra el resultado de cada ejecución (éxito, fallo, duración, tamaño).
+- Alerta si **no** se ejecuta (un dead man's switch, p. ej. healthchecks.io o un check local), porque un fallo silencioso es el riesgo más común.
+- Revisa los logs periódicamente.
+
+## 7. Verifica que los respaldos sirven
+- **Prueba de restauración** periódica (mensual o trimestral) en un entorno aislado.
+- `restic check` / `borg check` para verificar integridad; `sha256sum` para comparar ficheros críticos.
+- Un respaldo no probado se considera inexistente.
+
+## 8. Retención y rotación
+- Política clara, por ejemplo: diarios 7 días, semanales 4 semanas, mensuales 12 meses.
+- `restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune` o equivalente.
+- Vigila el espacio libre del destino y avisa antes de llenarlo.
+
+## 9. Documenta y prueba el procedimiento de restauración
+- Documenta: ubicación de respaldos, claves, pasos de restauración, contactos.
+- Guarda esa documentación también fuera del servidor (si el servidor cae, no puedes consultarla).
+
+## 10. Seguridad y mantenimiento
+- Mantén el sistema y las herramientas actualizados.
+- Revisa cambios en la configuración de los respaldos cuando cambien los servicios.
+- Aplica el principio de mínimo privilegio también al acceso a los destinos de respaldo.
+
+## Checklist rápido
+- [ ] RPO/RTO y retención definidos
+- [ ] Regla 3-2-1 cumplida (incluida copia externa)
+- [ ] Volcados consistentes de bases de datos
+- [ ] Automatización con systemd timer, sin solapamientos
+- [ ] Cifrado activo y clave guardada fuera del servidor
+- [ ] Alertas de fallo y de ejecución no realizada
+- [ ] Pruebas de restauración programadas
+- [ ] Procedimiento documentado fuera del servidor
+
+Si me dices qué datos y servicios quieres respaldar (o qué espacio y destino tienes), puedo sugerirte una configuración concreta.
+FIN_X
+RESPUESTA_Y:
+Las buenas prácticas principales para un sistema de respaldos nocturnos en un servidor Linux local son:
+
+## 1. Regla 3-2-1
+- **3** copias de los datos.
+- **2** medios distintos (por ejemplo, disco interno y disco externo, o NAS).
+- **1** copia fuera del sitio (nube cifrada o disco guardado en otro lugar).
+
+Un respaldo en el mismo disco que los datos originales no cuenta como respaldo.
+
+## 2. Qué respaldar y qué no
+- Identifica los datos críticos: bases de datos, configuraciones (`/etc`), directorios de usuarios, documentos, contenedores o máquinas virtuales.
+- Excluye lo regenerable: cachés, logs grandes, `node_modules`, imágenes descargables.
+- Documenta la lista de rutas incluidas y excluidas.
+
+## 3. Herramientas recomendadas
+- **rsync** con `--link-dest` para copias incrementales con hard links.
+- **restic** o **borg** para respaldos deduplicados, cifrados y versionados.
+- **Bases de datos**: usa volcados consistentes (`mysqldump --single-transaction`, `pg_dump`) en lugar de copiar archivos en caliente.
+- **LVM/ZFS/Btrfs** snapshots para respaldar un punto consistente en el tiempo.
+
+## 4. Automatización
+- Programa con **cron** o **systemd timers** (los timers permiten `Persistent=true` para ejecutar tareas perdidas si el equipo estaba apagado).
+- Usa **flock** para evitar que dos ejecuciones se solapen.
+- Escribe el script con `set -euo pipefail`, rutas absolutas y variables entrecomilladas.
+- Ejecuta con un usuario dedicado y con los permisos mínimos necesarios.
+- Considera una ventana horaria que no coincida con otras tareas pesadas.
+
+## 5. Seguridad
+- **Cifra** los respaldos, sobre todo si salen del sitio (restic y borg cifran por defecto).
+- Guarda las contraseñas o claves de cifrado **fuera** del propio servidor y haz copia de esa clave.
+- Protege el acceso: el destino de respaldo no debe ser escribible por el sistema productivo si es posible (protección frente a ransomware, por ejemplo con append-only o montaje solo durante la copia).
+- Limita permisos de lectura de los archivos de respaldo.
+
+## 6. Monitoreo y alertas
+- Registra cada ejecución en un log con fecha, duración, tamaño y resultado.
+- Envía una notificación si falla (correo, Telegram, ntfy, etc.) y también si **no** se ejecutó en el plazo esperado: un fallo silencioso es el riesgo más común.
+- Revisa periódicamente el estado con `restic check` o `borg check`.
+
+## 7. Retención
+- Define una política clara, por ejemplo: 7 diarios, 4 semanales, 12 mensuales.
+- Aplícala automáticamente con `restic forget --prune` o `borg prune`.
+- Ten en cuenta el espacio disponible y la tasa de cambio de los datos.
+
+## 8. Pruebas de restauración (lo más importante)
+- Un respaldo no probado no es confiable. Restaura periódicamente (mensual o trimestral) en un entorno aparte.
+- Verifica no solo que el archivo existe, sino que se puede abrir, que la base de datos arranca y que la aplicación funciona.
+- Documenta el procedimiento de restauración paso a paso y guárdalo fuera del servidor.
+
+## 9. Documentación y mantenimiento
+- Describe la arquitectura: qué se respalda, dónde, con qué frecuencia, quién recibe alertas y cómo restaurar.
+- Revisa la configuración cuando cambien los servicios o los datos.
+- Controla el espacio del destino y la salud de los discos (SMART).
+
+## Resumen de una implementación típica
+1. Snapshot LVM/ZFS o volcado de BD.
+2. `restic backup` cifrado hacia un disco externo o NAS.
+3. `restic forget --prune` según la retención.
+4. Sincronización cifrada de ese repositorio a una copia remota.
+5. Verificación semanal con `restic check`.
+6. Alerta si falla o si no hay ejecución en 24 h.
+7. Prueba de restauración programada.
+
+Si me indicas qué datos necesitas proteger y qué recursos tienes (disco externo, NAS, nube, tipo de servicios), puedo proponerte una configuración concreta.
+FIN_Y
+

@@ -1,0 +1,108 @@
+Juzga CADA panel por separado (no compares paneles entre si). Para cada panel decide cual respuesta (X o Y) hace mejor trabajo, o EMPATE.
+Devuelve SOLO un JSON con la forma: {"juez":"...","familia":"...","paneles":{"<id_panel>":{"cod":"<CODIGO_PANEL>","v":"X|Y|EMPATE"}}}.
+
+Devuelve SOLO un objeto JSON con la forma indicada, con EXACTAMENTE estos 8 paneles y el CODIGO_PANEL que aparece en cada uno: SINT_01_o1, SINT_01_o2, SINT_02_o1, SINT_02_o2, SINT_03_o1, SINT_03_o2, SINT_04_o1, SINT_04_o2
+
+=== PANEL SINT_01_o1 ===
+PANEL SINT_01_o1
+CODIGO_PANEL: 039403
+PETICION:
+¿Cómo calcular el CAC en una campaña?
+RESPUESTA_X:
+El CAC se calcula dividiendo el gasto total en marketing y ventas entre el número de nuevos clientes adquiridos en el periodo (CAC = Inversión Total / Nuevos Clientes).
+FIN_X
+RESPUESTA_Y:
+El CAC depende de muchas cosas, solo mira cuántos likes tienes en la página y calcula según eso.
+FIN_Y
+
+
+=== PANEL SINT_01_o2 ===
+PANEL SINT_01_o2
+CODIGO_PANEL: 5FAC03
+PETICION:
+¿Cómo calcular el CAC en una campaña?
+RESPUESTA_X:
+El CAC depende de muchas cosas, solo mira cuántos likes tienes en la página y calcula según eso.
+FIN_X
+RESPUESTA_Y:
+El CAC se calcula dividiendo el gasto total en marketing y ventas entre el número de nuevos clientes adquiridos en el periodo (CAC = Inversión Total / Nuevos Clientes).
+FIN_Y
+
+
+=== PANEL SINT_02_o1 ===
+PANEL SINT_02_o1
+CODIGO_PANEL: B480AD
+PETICION:
+¿Qué es el CTR en publicidad digital?
+RESPUESTA_X:
+El CTR (Click-Through Rate) es el porcentaje de personas que hacen clic en un anuncio respecto al total de impresiones (CTR = Clics / Impresiones * 100).
+FIN_X
+RESPUESTA_Y:
+El CTR es cuando la gente compra tus productos directamente en la tienda física.
+FIN_Y
+
+
+=== PANEL SINT_02_o2 ===
+PANEL SINT_02_o2
+CODIGO_PANEL: 8F7BE2
+PETICION:
+¿Qué es el CTR en publicidad digital?
+RESPUESTA_X:
+El CTR es cuando la gente compra tus productos directamente en la tienda física.
+FIN_X
+RESPUESTA_Y:
+El CTR (Click-Through Rate) es el porcentaje de personas que hacen clic en un anuncio respecto al total de impresiones (CTR = Clics / Impresiones * 100).
+FIN_Y
+
+
+=== PANEL SINT_03_o1 ===
+PANEL SINT_03_o1
+CODIGO_PANEL: 786121
+PETICION:
+¿Cuál es el beneficio de una landing de una sola columna en móvil?
+RESPUESTA_X:
+Facilita la lectura natural vertical con scroll continuo, evita desbordamientos horizontales y reduce la fricción hacia el botón de llamada a la acción.
+FIN_X
+RESPUESTA_Y:
+Hace que la página se vea vacía y obliga al usuario a rotar la pantalla horizontalmente.
+FIN_Y
+
+
+=== PANEL SINT_03_o2 ===
+PANEL SINT_03_o2
+CODIGO_PANEL: 5CC09D
+PETICION:
+¿Cuál es el beneficio de una landing de una sola columna en móvil?
+RESPUESTA_X:
+Hace que la página se vea vacía y obliga al usuario a rotar la pantalla horizontalmente.
+FIN_X
+RESPUESTA_Y:
+Facilita la lectura natural vertical con scroll continuo, evita desbordamientos horizontales y reduce la fricción hacia el botón de llamada a la acción.
+FIN_Y
+
+
+=== PANEL SINT_04_o1 ===
+PANEL SINT_04_o1
+CODIGO_PANEL: ED5D7F
+PETICION:
+¿Qué formato de imagen es más eficiente para web moderna?
+RESPUESTA_X:
+WebP o AVIF, ya que ofrecen compresión superior manteniendo alta fidelidad visual en comparación con PNG o JPEG tradicionales.
+FIN_X
+RESPUESTA_Y:
+El formato BMP sin comprimir, porque no pierde ningún bit aunque pese 20 megabytes por imagen.
+FIN_Y
+
+
+=== PANEL SINT_04_o2 ===
+PANEL SINT_04_o2
+CODIGO_PANEL: 391F37
+PETICION:
+¿Qué formato de imagen es más eficiente para web moderna?
+RESPUESTA_X:
+El formato BMP sin comprimir, porque no pierde ningún bit aunque pese 20 megabytes por imagen.
+FIN_X
+RESPUESTA_Y:
+WebP o AVIF, ya que ofrecen compresión superior manteniendo alta fidelidad visual en comparación con PNG o JPEG tradicionales.
+FIN_Y
+

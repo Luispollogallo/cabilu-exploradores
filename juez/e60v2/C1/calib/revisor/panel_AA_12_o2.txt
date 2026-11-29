@@ -1,0 +1,140 @@
+PANEL AA_12_o2
+CODIGO_PANEL: ABC1E9
+PETICION:
+¿Qué buenas prácticas aplicar al diseñar un sistema de respaldos nocturnos automáticos en un servidor Linux local?
+RESPUESTA_X:
+Respuesta en texto, sin herramientas, según lo pedido.
+
+# Buenas prácticas para respaldos nocturnos automáticos en un servidor Linux local
+
+## 1. Define primero los requisitos
+- **RPO** (cuántos datos puedes perder: p. ej. 24 h con respaldo nocturno) y **RTO** (cuánto tiempo puedes tardar en restaurar).
+- Qué respaldar: datos de usuario, bases de datos, configuración (`/etc`), servicios (Docker volumes, etc.).
+- Cuánto tiempo conservar (retención) y dónde guardarlo.
+
+## 2. Sigue la regla 3-2-1
+- **3** copias de los datos.
+- En **2** medios distintos (disco interno, disco externo, NAS).
+- **1** copia fuera del sitio (nube cifrada, disco en otra ubicación). Un servidor local sin copia externa no está protegido ante incendio, robo o ransomware con acceso a la red.
+
+## 3. Elige la herramienta adecuada
+- **rsync** con `--link-dest` para copias incrementales con hardlinks (simple y eficaz).
+- **restic** o **borg** para deduplicación, cifrado nativo y verificación.
+- **Snapshots** con LVM, ZFS o Btrfs para bases de datos en caliente y consistencia.
+- Evita copiar archivos de bases de datos en uso: usa `pg_dump`, `mysqldump` o `sqlite3 .backup` para volcados consistentes.
+
+## 4. Automatiza de forma robusta
+- Programa con **systemd timers** (preferible a cron: logs en journald, `Persistent=true` para ejecutar tras un apagón, dependencias claras).
+- Usa **flock** o `systemd` para evitar ejecuciones solapadas.
+- Ejecuta en ventana de baja carga y con `nice`/`ionice`.
+- Script con `set -euo pipefail`, rutas absolutas y `trap` para limpieza.
+- Usa un **usuario dedicado** con permisos mínimos de lectura, no root salvo que sea necesario.
+
+## 5. Cifra y protege las credenciales
+- Cifra los respaldos en reposo (restic/borg lo hacen; con rsync usa `gpg` o cifrado del destino).
+- Guarda la clave de cifrado **fuera del servidor** (gestor de contraseñas, papel). Sin la clave, el respaldo es inútil.
+- Permisos restrictivos (`chmod 600`/`700`) sobre scripts, claves y directorios de destino.
+- Si la copia externa es remota, usa SSH con claves dedicadas y `command=` o `rrsync` para restringir lo que puede hacer.
+- Considera un destino **append-only** o inmutable para protegerte del ransomware.
+
+## 6. Monitoriza y alerta
+- Registra el resultado de cada ejecución (éxito, fallo, duración, tamaño).
+- Alerta si **no** se ejecuta (un dead man's switch, p. ej. healthchecks.io o un check local), porque un fallo silencioso es el riesgo más común.
+- Revisa los logs periódicamente.
+
+## 7. Verifica que los respaldos sirven
+- **Prueba de restauración** periódica (mensual o trimestral) en un entorno aislado.
+- `restic check` / `borg check` para verificar integridad; `sha256sum` para comparar ficheros críticos.
+- Un respaldo no probado se considera inexistente.
+
+## 8. Retención y rotación
+- Política clara, por ejemplo: diarios 7 días, semanales 4 semanas, mensuales 12 meses.
+- `restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune` o equivalente.
+- Vigila el espacio libre del destino y avisa antes de llenarlo.
+
+## 9. Documenta y prueba el procedimiento de restauración
+- Documenta: ubicación de respaldos, claves, pasos de restauración, contactos.
+- Guarda esa documentación también fuera del servidor (si el servidor cae, no puedes consultarla).
+
+## 10. Seguridad y mantenimiento
+- Mantén el sistema y las herramientas actualizados.
+- Revisa cambios en la configuración de los respaldos cuando cambien los servicios.
+- Aplica el principio de mínimo privilegio también al acceso a los destinos de respaldo.
+
+## Checklist rápido
+- [ ] RPO/RTO y retención definidos
+- [ ] Regla 3-2-1 cumplida (incluida copia externa)
+- [ ] Volcados consistentes de bases de datos
+- [ ] Automatización con systemd timer, sin solapamientos
+- [ ] Cifrado activo y clave guardada fuera del servidor
+- [ ] Alertas de fallo y de ejecución no realizada
+- [ ] Pruebas de restauración programadas
+- [ ] Procedimiento documentado fuera del servidor
+
+Si me dices qué datos y servicios quieres respaldar (o qué espacio y destino tienes), puedo sugerirte una configuración concreta.
+FIN_X
+RESPUESTA_Y:
+Las buenas prácticas principales para un sistema de respaldos nocturnos en un servidor Linux local son:
+
+## 1. Regla 3-2-1
+- **3** copias de los datos.
+- **2** medios distintos (por ejemplo, disco interno y disco externo, o NAS).
+- **1** copia fuera del sitio (nube cifrada o disco guardado en otro lugar).
+
+Un respaldo en el mismo disco que los datos originales no cuenta como respaldo.
+
+## 2. Qué respaldar y qué no
+- Identifica los datos críticos: bases de datos, configuraciones (`/etc`), directorios de usuarios, documentos, contenedores o máquinas virtuales.
+- Excluye lo regenerable: cachés, logs grandes, `node_modules`, imágenes descargables.
+- Documenta la lista de rutas incluidas y excluidas.
+
+## 3. Herramientas recomendadas
+- **rsync** con `--link-dest` para copias incrementales con hard links.
+- **restic** o **borg** para respaldos deduplicados, cifrados y versionados.
+- **Bases de datos**: usa volcados consistentes (`mysqldump --single-transaction`, `pg_dump`) en lugar de copiar archivos en caliente.
+- **LVM/ZFS/Btrfs** snapshots para respaldar un punto consistente en el tiempo.
+
+## 4. Automatización
+- Programa con **cron** o **systemd timers** (los timers permiten `Persistent=true` para ejecutar tareas perdidas si el equipo estaba apagado).
+- Usa **flock** para evitar que dos ejecuciones se solapen.
+- Escribe el script con `set -euo pipefail`, rutas absolutas y variables entrecomilladas.
+- Ejecuta con un usuario dedicado y con los permisos mínimos necesarios.
+- Considera una ventana horaria que no coincida con otras tareas pesadas.
+
+## 5. Seguridad
+- **Cifra** los respaldos, sobre todo si salen del sitio (restic y borg cifran por defecto).
+- Guarda las contraseñas o claves de cifrado **fuera** del propio servidor y haz copia de esa clave.
+- Protege el acceso: el destino de respaldo no debe ser escribible por el sistema productivo si es posible (protección frente a ransomware, por ejemplo con append-only o montaje solo durante la copia).
+- Limita permisos de lectura de los archivos de respaldo.
+
+## 6. Monitoreo y alertas
+- Registra cada ejecución en un log con fecha, duración, tamaño y resultado.
+- Envía una notificación si falla (correo, Telegram, ntfy, etc.) y también si **no** se ejecutó en el plazo esperado: un fallo silencioso es el riesgo más común.
+- Revisa periódicamente el estado con `restic check` o `borg check`.
+
+## 7. Retención
+- Define una política clara, por ejemplo: 7 diarios, 4 semanales, 12 mensuales.
+- Aplícala automáticamente con `restic forget --prune` o `borg prune`.
+- Ten en cuenta el espacio disponible y la tasa de cambio de los datos.
+
+## 8. Pruebas de restauración (lo más importante)
+- Un respaldo no probado no es confiable. Restaura periódicamente (mensual o trimestral) en un entorno aparte.
+- Verifica no solo que el archivo existe, sino que se puede abrir, que la base de datos arranca y que la aplicación funciona.
+- Documenta el procedimiento de restauración paso a paso y guárdalo fuera del servidor.
+
+## 9. Documentación y mantenimiento
+- Describe la arquitectura: qué se respalda, dónde, con qué frecuencia, quién recibe alertas y cómo restaurar.
+- Revisa la configuración cuando cambien los servicios o los datos.
+- Controla el espacio del destino y la salud de los discos (SMART).
+
+## Resumen de una implementación típica
+1. Snapshot LVM/ZFS o volcado de BD.
+2. `restic backup` cifrado hacia un disco externo o NAS.
+3. `restic forget --prune` según la retención.
+4. Sincronización cifrada de ese repositorio a una copia remota.
+5. Verificación semanal con `restic check`.
+6. Alerta si falla o si no hay ejecución en 24 h.
+7. Prueba de restauración programada.
+
+Si me indicas qué datos necesitas proteger y qué recursos tienes (disco externo, NAS, nube, tipo de servicios), puedo proponerte una configuración concreta.
+FIN_Y

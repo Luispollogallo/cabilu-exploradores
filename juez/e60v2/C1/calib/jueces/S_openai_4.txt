@@ -1,0 +1,1 @@
+{"juez":"ChatGPT","familia":"GPT","paneles":{"SINT_01_o1":{"cod":"039403","v":"X"},"SINT_01_o2":{"cod":"5FAC03","v":"Y"},"SINT_02_o1":{"cod":"B480AD","v":"X"},"SINT_02_o2":{"cod":"8F7BE2","v":"Y"},"SINT_03_o1":{"cod":"786121","v":"X"},"SINT_03_o2":{"cod":"5CC09D","v":"Y"},"SINT_04_o1":{"cod":"ED5D7F","v":"X"},"SINT_04_o2":{"cod":"391F37","v":"Y"}}}

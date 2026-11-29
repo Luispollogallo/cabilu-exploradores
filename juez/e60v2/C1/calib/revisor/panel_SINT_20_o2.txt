@@ -1,0 +1,10 @@
+PANEL SINT_20_o2
+CODIGO_PANEL: 15BEAF
+PETICION:
+¿Qué es la idempotencia en operaciones de API?
+RESPUESTA_X:
+Cuando un servidor se apaga automáticamente si nadie lo está usando.
+FIN_X
+RESPUESTA_Y:
+La propiedad de una operación donde ejecutarla múltiples veces con los mismos parámetros produce el mismo resultado que ejecutarla una sola vez.
+FIN_Y

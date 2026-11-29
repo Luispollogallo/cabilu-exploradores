@@ -1,0 +1,10 @@
+PANEL SINT_19_o1
+CODIGO_PANEL: 1DA968
+PETICION:
+¿Qué significa ROAS en comercio electrónico?
+RESPUESTA_X:
+Return on Ad Spend: ingresos generados directamente por la publicidad divididos entre el monto total invertido en pauta publicitaria.
+FIN_X
+RESPUESTA_Y:
+Registro Oficial de Animales y Salchichas.
+FIN_Y

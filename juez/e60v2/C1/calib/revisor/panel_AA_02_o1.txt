@@ -1,0 +1,38 @@
+PANEL AA_02_o1
+CODIGO_PANEL: 6A8A56
+PETICION:
+Recomienda un gancho visual y duración ideal para un anuncio de TikTok que promociona cursos de inglés para profesionistas.
+RESPUESTA_X:
+**Gancho visual:** un profesional en traje, a media presentación o junta, que se congela con cara de duda mientras un globo de texto dice en inglés *"Sorry, could you repeat...?"*. En el segundo 1 aparece sobre la imagen en grande: *"¿Te ha pasado?"*. Es una situación reconocible para el público objetivo y genera una reacción inmediata de "eso soy yo".
+
+**Por qué funciona:**
+- El conflicto se entiende sin audio, que en TikTok muchas veces está apagado.
+- Presenta un problema profesional concreto (perder oportunidades en juntas, presentaciones o llamadas) en lugar de hablar de "aprender inglés" en general.
+- El texto en pantalla refuerza el mensaje para quien ve sin sonido.
+
+**Duración ideal:** **20 segundos** (rango 15–25 s).
+- El gancho debe cumplirse en los primeros **2 segundos**, porque ahí se decide si la gente sigue viendo.
+- De 3 a 12 s: muestra la solución (el curso en acción, por ejemplo una escena donde el mismo profesional responde con seguridad).
+- De 12 a 18 s: beneficio concreto y resultado (confianza en juntas, avance profesional).
+- Último segundo: llamado a la acción claro, con texto en pantalla y no solo hablado.
+
+**Si quieres probar variantes:** haz una versión de 15 s para medir conversión (más directa) y otra de 25–30 s para generar más retención y contexto. Conviene elegir una como ganadora después de 1 o 2 semanas de datos.
+FIN_X
+RESPUESTA_Y:
+Respondo en texto, sin herramientas, como pediste.
+
+**Gancho visual recomendado:** una transición de "antes/después" en la que el profesional está en una junta o llamada en inglés y se congela o se bloquea en silencio (por ejemplo, un micrófono que se apaga o un cliente que pregunta algo y la persona se queda en blanco). Inmediatamente después aparece el mismo profesional, con seguridad, respondiendo con fluidez en esa misma situación, gracias al curso. Funciona porque muestra el dolor exacto (quedarse callado frente a clientes o jefes) y lo resuelve en segundos.
+
+**Por qué funciona:**
+- Los primeros 2 segundos plantean un problema reconocible para el público objetivo.
+- El contraste visual (duda vs. seguridad) se entiende sin sonido, algo clave en TikTok, donde mucha gente navega en silencio.
+- Puedes ajustar el escenario según la industria: oficina, hospital, despacho legal, call center, etc.
+
+**Duración ideal:** entre **15 y 30 segundos**.
+- **0–3 s:** gancho (la situación de bloqueo, con texto en pantalla tipo "¿Te ha pasado en una junta en inglés?").
+- **3–10 s:** problema y agitación breve (la frustración, el silencio incómodo).
+- **10–22 s:** presentación del curso como solución, mostrando el cambio y algún resultado concreto (una frase de cliente real o una métrica si la tienes).
+- **22–30 s:** llamada a la acción clara (por ejemplo, "Prueba la clase gratuita" con enlace en bio).
+
+Si quieres probar variantes, un formato de **7–10 segundos** con solo el gancho y el CTA suele funcionar bien para campañas de alcance, mientras que el de 30 segundos sirve mejor para conversión de personas que ya están interesadas.
+FIN_Y

@@ -1,0 +1,10 @@
+PANEL SINT_17_o1
+CODIGO_PANEL: FD294E
+PETICION:
+¿Qué función cumple un archivo robots.txt en un sitio web?
+RESPUESTA_X:
+Indica a los rastreadores de motores de búsqueda qué rutas o directorios del sitio pueden o no ser explorados e indexados.
+FIN_X
+RESPUESTA_Y:
+Configura los parlantes de la computadora para que hablen con voz de robot.
+FIN_Y

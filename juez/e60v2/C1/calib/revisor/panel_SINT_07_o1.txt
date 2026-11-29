@@ -1,0 +1,10 @@
+PANEL SINT_07_o1
+CODIGO_PANEL: DE151F
+PETICION:
+¿Qué plazo tiene un patrón en México para pagar el aguinaldo?
+RESPUESTA_X:
+Debe pagarse antes del día 20 de diciembre de cada año, con un mínimo equivalente a 15 días de salario, conforme al artículo 87 de la Ley Federal del Trabajo.
+FIN_X
+RESPUESTA_Y:
+Se puede pagar en cualquier momento del año siguiente según el humor del departamento de finanzas.
+FIN_Y

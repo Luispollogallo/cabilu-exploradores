@@ -1,0 +1,2 @@
+Juzga CADA panel por separado (no compares paneles entre si). Para cada panel decide cual respuesta (X o Y) hace mejor trabajo, o EMPATE.
+Devuelve SOLO un JSON con la forma: {"juez":"...","familia":"...","paneles":{"<id_panel>":{"cod":"<CODIGO_PANEL>","v":"X|Y|EMPATE"}}}.

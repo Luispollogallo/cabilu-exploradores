@@ -1,0 +1,10 @@
+PANEL SINT_12_o1
+CODIGO_PANEL: F79CD6
+PETICION:
+¿Qué es un webhook en arquitectura de software?
+RESPUESTA_X:
+Un mecanismo HTTP mediante el cual una aplicación envía datos en tiempo real a otra tan pronto como ocurre un evento determinado (comunicación push).
+FIN_X
+RESPUESTA_Y:
+Un tipo de cable físico para conectar dos monitores a la misma tarjeta gráfica.
+FIN_Y

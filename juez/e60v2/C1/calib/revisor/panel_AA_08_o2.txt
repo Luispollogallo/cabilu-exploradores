@@ -1,0 +1,118 @@
+PANEL AA_08_o2
+CODIGO_PANEL: 4CB36A
+PETICION:
+¿Cómo estructurar el pago de prima vacacional y aguinaldo para un colaborador con 2 años de antigüedad en el régimen general de ley?
+RESPUESTA_X:
+# Prima vacacional y aguinaldo: colaborador con 2 años de antigüedad (LFT, México)
+
+Esto es orientación general. Conviene validarlo con tu área fiscal o laboral, porque las cifras de UMA y los topes se actualizan y hay iniciativas de reforma sobre prima vacacional y aguinaldo.
+
+## 1. Marco legal
+
+| Concepto | Base legal | Regla mínima |
+|---|---|---|
+| Vacaciones | Art. 76 LFT (reforma 2023) | 14 días en el 2.º año de servicio |
+| Prima vacacional | Art. 80 LFT | 25% del salario correspondiente a los días de vacaciones |
+| Aguinaldo | Art. 87 LFT | 15 días de salario, pagados antes del 20 de diciembre |
+
+La antigüedad de 2 años no cambia el aguinaldo ni el porcentaje de la prima. Sí determina los días de vacaciones.
+
+## 2. Cálculo con ejemplo
+
+Supuestos: salario diario de **$400**, colaborador con 2 años cumplidos, año calendario completo trabajado.
+
+**Vacaciones (14 días)**
+- Pago de vacaciones: 14 × $400 = **$5,600** (es salario ordinario, gravado como sueldo)
+- Prima vacacional: 25% × $5,600 = **$1,400**
+- Total del periodo vacacional: **$7,000**
+
+**Aguinaldo (15 días)**
+- 15 × $400 = **$6,000**
+
+## 3. Tratamiento fiscal (ISR)
+
+Usa el valor vigente de la UMA. Como referencia, en 2026 ronda los $117.31 diarios; confírmalo en el DOF o INEGI.
+
+| Concepto | Exento | Gravable |
+|---|---|---|
+| Aguinaldo ($6,000) | Hasta 30 UMA (≈ $3,519) | ≈ $2,481 |
+| Prima vacacional ($1,400) | Hasta 15 UMA (≈ $1,759) | $0 |
+| Pago de vacaciones ($5,600) | No aplica (es salario) | Total |
+
+El aguinaldo y la prima vacacional se exentan dentro de esos topes (Art. 93 LISR). El excedente se suma al ingreso gravable del mes en que se paga.
+
+## 4. Base de cotización (IMSS)
+
+Para el SDI, el aguinaldo y la prima vacacional quedan fuera hasta el mínimo legal (15 días de aguinaldo y 25% de prima). Lo que exceda ese mínimo sí se integra al SDI. Revisa el cálculo con el tope vigente de la LSS.
+
+## 5. Calendario de pago
+
+1. **Prima vacacional y pago de vacaciones:** antes de que inicie el periodo vacacional. Puede pagarse en la nómina previa al disfrute.
+2. **Aguinaldo:** a más tardar el **20 de diciembre**. Si el colaborador ingresó o salió en el año, se paga proporcional: (días trabajados ÷ 365) × 15 días.
+
+## 6. Checklist
+
+- [ ] Confirmar días de vacaciones según antigüedad (2 años → 14 días).
+- [ ] Calcular prima = 25% de los días de vacaciones.
+- [ ] Calcular aguinaldo proporcional si no hubo año completo.
+- [ ] Aplicar exenciones de ISR (30 UMA aguinaldo, 15 UMA prima) con la UMA vigente.
+- [ ] Ajustar la base del SDI según el mínimo legal.
+- [ ] Pagar aguinaldo antes del 20 de diciembre y prima vacacional antes del inicio de las vacaciones.
+
+¿Quieres que lo lleve a una plantilla de cálculo con tu salario real y fechas de ingreso?
+FIN_X
+RESPUESTA_Y:
+# Pago de prima vacacional y aguinaldo: colaborador con 2 años de antigüedad (LFT, México)
+
+Esto aplica a la Ley Federal del Trabajo (LFT) y la Ley del ISR. El ejemplo usa un salario diario ordinario hipotético de **$500**.
+
+## 1. Vacaciones (art. 76 LFT, reforma 2023)
+
+Con 2 años cumplidos, el colaborador tiene derecho a **14 días laborables** de vacaciones (12 el primer año, 14 el segundo, 16 el tercero, 18 el cuarto, 20 el quinto, y así sucesivamente).
+
+- Días de vacaciones: 14 × $500 = **$7,000**
+- Los días deben disfrutarse dentro de los **6 meses siguientes** al cumplimiento de cada aniversario (art. 81).
+- Los días no disfrutados no se pueden sustituir por dinero, salvo al terminar la relación laboral (art. 79).
+
+## 2. Prima vacacional (art. 80 LFT)
+
+- Mínimo legal: **25%** sobre los salarios correspondientes a los días de vacaciones.
+- Cálculo: 25% × $7,000 = **$1,750**
+- Total bruto del periodo vacacional: $7,000 + $1,750 = **$8,750**
+- Conviene pagarla **antes del inicio de las vacaciones**, junto con el salario de esos días, en la nómina previa al periodo.
+
+## 3. Aguinaldo (art. 87 LFT)
+
+- Mínimo legal: **15 días de salario**, pagado a más tardar el **20 de diciembre**.
+- Si el colaborador trabajó todo el año calendario: 15 × $500 = **$7,500**
+- Si ingresó durante el año, se paga **proporcional** a los días trabajados (por ejemplo, 180 días trabajados: 15 × 180/365 ≈ 7.4 días de salario).
+- La empresa puede pagar más de 15 días por contrato o política interna, pero no menos.
+- Si la relación termina antes de diciembre, se paga la parte proporcional al separarse.
+
+## 4. Tratamiento fiscal (LISR, art. 93)
+
+Verifique el valor vigente de la UMA para 2026 antes de calcular:
+
+| Concepto | Exención anual | Ejemplo con $500 diarios |
+|---|---|---|
+| Aguinaldo | Hasta 30 UMA | $7,500 excede la exención; el excedente se grava como salario |
+| Prima vacacional | Hasta 15 UMA | $1,750 normalmente queda dentro de la exención |
+
+El excedente del aguinaldo sobre 30 UMA se suma al ingreso por salarios del periodo y se retiene ISR conforme a la tarifa del mes. Las exenciones se aplican por año calendario, así que pagos previos en el mismo año reducen el margen disponible.
+
+## 5. Calendario sugerido
+
+| Mes | Acción |
+|---|---|
+| Al programar vacaciones | Pagar vacaciones + prima vacacional antes del inicio del periodo |
+| Antes del 20 de diciembre | Pagar aguinaldo (proporcional si aplica) |
+| Cierre anual | Verificar que el aguinaldo y la prima vacacional estén bien clasificados para ISR |
+
+## Puntos a revisar
+
+- **Salario variable o comisiones:** la base de cálculo es el promedio de lo percibido en el último año, no solo el salario fijo.
+- **Cuotas IMSS:** el aguinaldo y otras percepciones afectan el salario base de cotización (SBC); conviene revisarlo con el área de nómina.
+- **Pagos fuera de estos mínimos:** si el contrato otorga más días o más prima, esas cantidades también cuentan para los cálculos fiscales y de cotización.
+
+Esta es una orientación general. Para un caso concreto, confirme la UMA vigente y las condiciones del contrato con su área de nómina o contador.
+FIN_Y

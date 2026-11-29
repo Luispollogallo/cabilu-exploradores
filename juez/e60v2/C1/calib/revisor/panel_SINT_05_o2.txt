@@ -1,0 +1,10 @@
+PANEL SINT_05_o2
+CODIGO_PANEL: 5C40C3
+PETICION:
+¿Cómo medir el costo de merma en un restaurante?
+RESPUESTA_X:
+No se puede medir la merma, solo se calcula sumando todos los ingresos de la caja.
+FIN_X
+RESPUESTA_Y:
+Se multiplica la cantidad de insumo desperdiciado o no vendido por su costo unitario de adquisición neto (Merma = Kilos o Unidades descartadas * Costo unitario).
+FIN_Y

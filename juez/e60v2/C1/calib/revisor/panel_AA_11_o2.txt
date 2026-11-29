@@ -1,0 +1,282 @@
+PANEL AA_11_o2
+CODIGO_PANEL: 590B72
+PETICION:
+¿Cómo conectar un webhook de Stripe con Google Sheets usando un script serverless ligero sin incurrir en costos fijos?
+RESPUESTA_X:
+Puedes hacerlo sin costos fijos con **Google Apps Script** como endpoint: Apps Script es gratuito, Google Sheets también, y Stripe no cobra por webhooks.
+
+## Un detalle importante
+
+Apps Script **no expone las cabeceras HTTP** en `doPost`, así que no puedes verificar la firma `Stripe-Signature` de la forma habitual. La alternativa segura es **no confiar en el cuerpo del webhook**: tomas el `id` del evento y lo vuelves a consultar a la API de Stripe. Si Stripe devuelve el evento, es auténtico.
+
+Además, añadimos un token secreto en la URL como capa extra.
+
+## 1. Preparar la hoja
+
+Crea una hoja de cálculo con una pestaña llamada `Eventos` y estas cabeceras en la fila 1:
+
+`Fecha | Tipo | Event ID | Objeto ID | Importe | Moneda | Email`
+
+## 2. Crear una clave restringida en Stripe
+
+En Dashboard → Developers → API keys → **Create restricted key**, dale solo permiso de **lectura en Events** (y en los objetos que quieras registrar, por ejemplo Payment Intents). No uses tu clave secreta completa.
+
+## 3. El script
+
+En la hoja: **Extensiones → Apps Script** y pega esto:
+
+```javascript
+const PROPS = PropertiesService.getScriptProperties();
+const SK = PROPS.getProperty('STRIPE_RESTRICTED_KEY'); // rk_live_... o rk_test_...
+const TOKEN = PROPS.getProperty('WEBHOOK_TOKEN');       // cadena aleatoria larga
+const SHEET_ID = 'ID_DE_TU_HOJA';                       // lo ves en la URL de la hoja
+
+function doPost(e) {
+  if (!e.parameter || e.parameter.token !== TOKEN) return out('forbidden');
+
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return out('busy'); // evita escrituras simultáneas
+  try {
+    const body = JSON.parse(e.postData.contents);
+
+    // Verificación: re-consultamos el evento a Stripe
+    const res = UrlFetchApp.fetch('https://api.stripe.com/v1/events/' + body.id, {
+      headers: { Authorization: 'Bearer ' + SK },
+      muteHttpExceptions: true
+    });
+    if (res.getResponseCode() !== 200) return out('invalid');
+
+    const ev = JSON.parse(res.getContentText());
+    const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Eventos');
+
+    // Idempotencia: Stripe reintenta webhooks, evitamos filas duplicadas
+    const last = sheet.getLastRow();
+    if (last > 1) {
+      const ids = sheet.getRange(2, 3, last - 1, 1).getValues().flat();
+      if (ids.includes(ev.id)) return out('duplicate');
+    }
+
+    const obj = ev.data.object;
+    sheet.appendRow([
+      new Date(ev.created * 1000),
+      ev.type,
+      ev.id,
+      obj.id || '',
+      obj.amount_total ?? obj.amount ?? '',
+      obj.currency || '',
+      obj.customer_details?.email || obj.customer_email || obj.receipt_email || ''
+    ]);
+    return out('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function out(text) {
+  return ContentService.createTextOutput(text);
+}
+```
+
+## 4. Configurar propiedades
+
+En Apps Script: **Configuración del proyecto → Propiedades del script** y añade:
+
+- `STRIPE_RESTRICTED_KEY`: la clave restringida.
+- `WEBHOOK_TOKEN`: genera una cadena aleatoria, por ejemplo con `openssl rand -hex 32`.
+
+## 5. Desplegar
+
+**Implementar → Nueva implementación → Tipo: Aplicación web**
+- Ejecutar como: **Yo**
+- Quién tiene acceso: **Cualquiera**
+
+Copia la URL y añade el token al final:
+
+`https://script.google.com/macros/s/XXXX/exec?token=TU_WEBHOOK_TOKEN`
+
+Cada vez que cambies el código, crea una **nueva versión** de la implementación; si no, seguirá ejecutándose la anterior.
+
+## 6. Registrar el webhook en Stripe
+
+Dashboard → Developers → Webhooks → **Add endpoint**, pega la URL anterior y elige eventos, por ejemplo `checkout.session.completed`, `payment_intent.succeeded` o `invoice.paid`.
+
+Para probar en local, usa la CLI de Stripe:
+
+```bash
+stripe listen --forward-to "URL_DEL_SCRIPT?token=..."
+stripe trigger payment_intent.succeeded
+```
+
+## Costos y límites
+
+- **Coste fijo:** 0 €. Apps Script, Sheets y los webhooks de Stripe son gratuitos; solo pagas las comisiones de Stripe por transacción.
+- **Límites:** las cuotas de Apps Script para cuentas gratuitas (tiempo de ejecución diario, llamadas a `UrlFetch`, etc.) son suficientes para volúmenes bajos o medios. Revisa la [página de cuotas](https://developers.google.com/apps-script/guides/services/quotas) vigente.
+- **Latencia:** Stripe espera respuesta en pocos segundos. Apps Script puede tardar en arrancar en frío, así que si tienes mucho volumen, considera un endpoint serverless más rápido.
+
+## Alternativas sin coste fijo
+
+- **Cloudflare Workers** (plan gratuito, unas 100k peticiones/día): más rápido y permite verificar la firma con `Stripe-Signature` directamente. Escribir en Sheets requiere una cuenta de servicio de Google y el cliente de la API de Sheets con JWT, así que tiene más piezas.
+- **Vercel o Netlify Functions** (plan hobby): similar, con la misma complejidad para autenticarse contra Google Sheets.
+- **Google Cloud Run / Cloud Functions**: tienen capa gratuita, pero exigen tener la facturación activada en el proyecto.
+
+Si me dices qué eventos quieres registrar y cuánto volumen esperas, puedo ajustar las columnas o el manejo de errores.
+FIN_X
+RESPUESTA_Y:
+## Arquitectura sin costos fijos
+
+```
+Stripe ──POST──▶ Cloudflare Worker (verifica firma) ──POST──▶ Apps Script (web app) ──▶ Google Sheet
+```
+
+- **Stripe**: no tiene costo fijo por usar webhooks.
+- **Cloudflare Workers** (plan gratuito): unas 100.000 peticiones al día.
+- **Apps Script + Sheets**: gratuitos para uso personal, con cuotas diarias.
+
+**Por qué no hacer todo en Apps Script:** el `doPost` de Apps Script no expone las cabeceras HTTP, así que no puedes leer `Stripe-Signature` para verificar la firma. El Worker hace esa verificación y solo reenvía eventos válidos.
+
+---
+
+## 1. Apps Script (destino en Sheets)
+
+En tu hoja: **Extensiones → Apps Script**. Crea una pestaña llamada `Pagos` con cabeceras: `event_id | fecha | tipo | importe | moneda | email`.
+
+```javascript
+const TOKEN = PropertiesService.getScriptProperties().getProperty('SHARED_TOKEN');
+
+function doPost(e) {
+  const body = JSON.parse(e.postData.contents);
+  if (body.token !== TOKEN) {
+    return ContentService.createTextOutput('forbidden');
+  }
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000); // evita condiciones de carrera con reintentos simultáneos
+  try {
+    const ev = body.event;
+    const sheet = SpreadsheetApp.getActive().getSheetByName('Pagos');
+
+    // Idempotencia: Stripe reintenta hasta 3 días si no recibe 2xx
+    const ids = sheet.getRange(2, 1, Math.max(sheet.getLastRow() - 1, 1), 1).getValues().flat();
+    if (ids.includes(ev.id)) {
+      return ContentService.createTextOutput('duplicate');
+    }
+
+    const obj = ev.data.object;
+    sheet.appendRow([
+      ev.id,
+      new Date(ev.created * 1000),
+      ev.type,
+      (obj.amount_received ?? obj.amount_total ?? obj.amount ?? 0) / 100,
+      obj.currency ?? '',
+      obj.customer_details?.email ?? obj.receipt_email ?? ''
+    ]);
+    return ContentService.createTextOutput('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
+```
+
+Luego:
+
+1. **Implementar → Nueva implementación → Aplicación web.**
+2. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquiera** (el token protege el endpoint).
+3. En **Configuración del proyecto → Propiedades del script**, añade `SHARED_TOKEN` con un valor aleatorio largo.
+4. Copia la URL de la implementación (`.../exec`).
+
+Nota: la primera vez tendrás que autorizar el acceso a Sheets.
+
+---
+
+## 2. Cloudflare Worker (verifica la firma de Stripe)
+
+```bash
+npm create cloudflare@latest stripe-relay -- --type hello-world
+```
+
+`src/index.js`:
+
+```javascript
+export default {
+  async fetch(request, env) {
+    if (request.method !== 'POST') return new Response('ok');
+
+    // Stripe firma el cuerpo crudo; no uses request.json() antes de verificar
+    const rawBody = await request.text();
+    const sigHeader = request.headers.get('Stripe-Signature');
+
+    if (!sigHeader || !(await verifyStripe(rawBody, sigHeader, env.STRIPE_WEBHOOK_SECRET))) {
+      return new Response('invalid signature', { status: 400 });
+    }
+
+    const event = JSON.parse(rawBody);
+
+    // Reenvía a Apps Script. Solo hace falta el evento, no las cabeceras.
+    await fetch(env.APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: env.SHARED_TOKEN, event }),
+    });
+
+    return new Response('received', { status: 200 });
+  },
+};
+
+async function verifyStripe(body, header, secret) {
+  const items = header.split(',').map(s => s.trim().split('='));
+  const t = items.find(([k]) => k === 't')?.[1];
+  const v1s = items.filter(([k]) => k === 'v1').map(([, v]) => v);
+  if (!t || v1s.length === 0) return false;
+
+  // Tolerancia de 5 minutos contra replay
+  if (Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+  );
+  const mac = await crypto.subtle.sign('HMAC', key, enc.encode(`${t}.${body}`));
+  const hex = [...new Uint8Array(mac)].map(b => b.toString(16).padStart(2, '0')).join('');
+
+  return v1s.includes(hex);
+}
+```
+
+Configura secretos y despliega:
+
+```bash
+npx wrangler secret put STRIPE_WEBHOOK_SECRET
+npx wrangler secret put APPS_SCRIPT_URL
+npx wrangler secret put SHARED_TOKEN
+npx wrangler deploy
+```
+
+---
+
+## 3. Stripe
+
+1. **Developers → Webhooks → Add endpoint**: URL = la de tu Worker (`https://stripe-relay.<tu-subdominio>.workers.dev`).
+2. Elige los eventos (por ejemplo `checkout.session.completed`, `payment_intent.succeeded`).
+3. Copia el **Signing secret** (`whsec_...`) y guárdalo como `STRIPE_WEBHOOK_SECRET`.
+
+**Pruebas locales** sin desplegar nada:
+
+```bash
+stripe listen --forward-to localhost:8787
+stripe trigger payment_intent.succeeded
+```
+
+(Con `wrangler dev` el Worker queda en `localhost:8787`.)
+
+---
+
+## Consideraciones
+
+- **Responde rápido**: Stripe da por fallido un envío que no responda 2xx en unos segundos. Si el procesamiento crece, guarda en Cloudflare KV o una cola y responde antes.
+- **Cuotas de Apps Script**: tienen límites de ejecuciones y de `UrlFetch` por día. Si superas volumen, cambia el destino a la API de Sheets con una cuenta de servicio desde el Worker (firmando el JWT con `crypto.subtle`), que evita Apps Script por completo.
+- **Orden de eventos**: Stripe no garantiza orden. Si necesitas estado (por ejemplo, `payment_intent.created` antes que `succeeded`), actualiza la fila por `event.id` u `object.id` en lugar de solo añadir.
+- **Datos sensibles**: no guardes números de tarjeta (Stripe no los envía, pero no los añadas). Limita el token y rótalo si se filtra.
+- **Monitoriza**: el panel de Stripe muestra los intentos fallidos y reintentos, y `wrangler tail` muestra los logs del Worker.
+
+No he podido probar este código aquí; antes de ponerlo en producción, prueba con `stripe trigger` y confirma que la fila aparece en la hoja y que un segundo envío del mismo evento no la duplica.
+FIN_Y

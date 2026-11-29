@@ -1,0 +1,10 @@
+PANEL SINT_03_o2
+CODIGO_PANEL: 5CC09D
+PETICION:
+¿Cuál es el beneficio de una landing de una sola columna en móvil?
+RESPUESTA_X:
+Hace que la página se vea vacía y obliga al usuario a rotar la pantalla horizontalmente.
+FIN_X
+RESPUESTA_Y:
+Facilita la lectura natural vertical con scroll continuo, evita desbordamientos horizontales y reduce la fricción hacia el botón de llamada a la acción.
+FIN_Y

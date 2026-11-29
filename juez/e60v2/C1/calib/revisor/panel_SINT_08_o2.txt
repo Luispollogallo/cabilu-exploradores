@@ -1,0 +1,10 @@
+PANEL SINT_08_o2
+CODIGO_PANEL: 309F7F
+PETICION:
+¿En qué consiste la regla de validación de CFDI 4.0 del SAT?
+RESPUESTA_X:
+Permite inventar el nombre del cliente siempre que la factura tenga un número consecutivo par.
+FIN_X
+RESPUESTA_Y:
+Exige que el RFC, nombre o razón social, código postal fiscal y régimen fiscal del receptor coincidan exactamente con la constancia de situación fiscal.
+FIN_Y

@@ -1,0 +1,10 @@
+PANEL SINT_18_o1
+CODIGO_PANEL: AC83BB
+PETICION:
+¿Por qué se utiliza HTTPS en lugar de HTTP?
+RESPUESTA_X:
+Porque cifra la comunicación entre el navegador y el servidor mediante TLS, protegiendo la confidencialidad e integridad de los datos transmitidos.
+FIN_X
+RESPUESTA_Y:
+Porque HTTPS hace que las páginas tengan colores más brillantes en la pantalla.
+FIN_Y

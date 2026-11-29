@@ -1,0 +1,94 @@
+PANEL AA_10_o1
+CODIGO_PANEL: EC9EA6
+PETICION:
+¿Cómo definir el KPI norte para un software B2B de facturación electrónica con modelo de suscripción anual?
+RESPUESTA_X:
+Para un software B2B de facturación electrónica con suscripción anual, el KPI norte debería medir **el valor que recibe el cliente cada vez que usa el producto**, no el ingreso ni el volumen de registros. Un buen punto de partida es:
+
+**Facturas (o CFDI, comprobantes, etc.) emitidas correctamente y validadas por el SAT/SII/autoridad, por cuenta activa, por mes.**
+
+### Por qué esta métrica funciona
+
+- **Captura el valor real:** el cliente contrata el software para cumplir con la norma y emitir sin rechazos. Cada documento validado es una prueba de que el producto cumple su función.
+- **Es un indicador adelantado de retención:** en un contrato anual, el cliente decide renovar según si el software se usa y funciona. Si las cuentas emiten cada vez más documentos válidos, es muy probable que renueven.
+- **Es accionable:** el equipo de producto puede mejorar integraciones, validaciones y onboarding para moverla.
+- **Escala con el negocio:** crece cuando los clientes crecen, sin depender solo de nuevas ventas.
+
+### Alternativas y por qué no conviene elegirlas como norte
+
+| Métrica | Problema |
+|---|---|
+| MRR / ARR | Es un resultado financiero, va con retraso y no dice qué hacer. |
+| Número de cuentas registradas | Métrica de vanidad: no implica uso. |
+| Total de facturas de toda la plataforma | Crece por una sola cuenta grande y oculta a los clientes que no usan el producto. |
+| Tasa de renovación anual | Es importante, pero llega tarde: solo se ve una vez al año. Va mejor como métrica de salida o secundaria. |
+| Tickets de soporte resueltos | Mide esfuerzo, no valor. |
+
+### Cómo afinarla
+
+1. **Define "válida":** solo cuentan documentos aceptados por la autoridad, no los emitidos y rechazados.
+2. **Define "cuenta activa":** por ejemplo, al menos una emisión válida en los últimos 30 días, o con la integración ERP conectada. Esto evita contar clientes que ya abandonaron.
+3. **Usa una cohorte o normalización** si los clientes tienen tamaños muy distintos, por ejemplo facturas válidas por cuenta o por cuenta según su plan contratado.
+4. **Fija una meta de referencia:** compara con la línea base de tus primeros 3 a 6 meses y define un objetivo trimestral.
+
+### Árbol de métricas de apoyo (inputs)
+
+- **Activación:** tiempo hasta la primera factura válida (idealmente menos de 1 día desde el registro); % de cuentas que la alcanzan.
+- **Adopción:** % de cuentas con integración ERP/POS conectada; documentos mensuales frente al volumen contratado.
+- **Calidad:** % de documentos aceptados a la primera; tasa de rechazos por error de datos.
+- **Retención:** renovación anual, retención bruta y neta de ingresos (GRR/NRR), y uso en los 90 días previos a la renovación como señal de riesgo.
+
+### Recomendación práctica
+
+Usa como norte **facturas válidas por cuenta activa al mes** y revísalo mensualmente con cohortes por mes de alta. Acompáñalo de tiempo a primera factura válida (activación) y de uso previo a renovación (alerta temprana de churn). Así el equipo sabe qué mover hoy y el KPI sigue la retención que pagará el contrato anual.
+
+Si me dices el país (México, España, Chile, etc.), el tamaño típico de tus clientes y si ya tienes datos de uso, puedo ayudarte a definir umbrales y una fórmula concreta.
+FIN_X
+RESPUESTA_Y:
+# KPI norte para facturación electrónica B2B con suscripción anual
+
+**Recomendación:** **facturas válidas emitidas por cuenta activa al mes** (documentos timbrados o aceptados por la autoridad fiscal, dividido entre clientes activos). Es la métrica que mejor une el valor que recibe el cliente con el ingreso que te genera.
+
+## Por qué esta métrica
+
+- **Refleja el valor real.** El cliente contrata el software para cumplir con la factura electrónica sin errores. Cada factura válida es una tarea fiscal resuelta.
+- **Se correlaciona con la renovación.** Un cliente que emite facturas todos los meses tiene una dependencia operativa alta. Uno que casi no la usa es candidato a no renovar.
+- **Anticipa el ingreso.** Con un contrato anual, el ingreso se congela durante 12 meses. El uso sí cambia mes a mes, así que es una señal más temprana.
+- **Es difícil de inflar.** No se cuentan logins, pantallas vistas ni "features activadas", sino resultados verificables.
+
+## Criterios para que la métrica sea buena
+
+1. **Contar solo lo aceptado.** Excluye documentos rechazados, cancelados o con error de validación. Si no, premias el volumen de intentos fallidos.
+2. **Definir "cuenta activa" con precisión.** Por ejemplo: al menos una factura válida en los últimos 30 días. Evita contar cuentas que solo pagaron.
+3. **Normalizar por cuenta.** El total de facturas de la empresa mezcla clientes grandes y pequeños. El promedio por cuenta activa permite comparar cohortes.
+4. **Segmentar.** Separa por plan, tamaño del cliente, sector y país, sobre todo si operas con varias autoridades fiscales.
+
+## Métricas de apoyo (no reemplazan al norte)
+
+| Tipo | Métrica | Para qué sirve |
+|---|---|---|
+| Entrada (leading) | Tiempo al primer timbrado exitoso | Mide el onboarding; un retraso predice churn |
+| Entrada | % de cuentas con uso recurrente en 30 días | Detecta adopción incompleta |
+| Entrada | Tasa de error de validación por cuenta | Calidad de producto y riesgo de abandono |
+| Salida (lagging) | Net Revenue Retention (NRR) | Crecimiento del ingreso de la base existente |
+| Salida | Gross Revenue Retention (GRR) | Cuánto ingreso se pierde por churn y reducciones |
+| Salida | Tasa de renovación anual | Lo más importante con contratos anuales |
+
+**Clave con contratos anuales:** la renovación solo ocurre una vez al año, así que no esperes a ese momento para saber si un cliente está en riesgo. Usa las métricas de entrada para intervenir con meses de anticipación, por ejemplo con un *health score* que combine uso, errores y participación en soporte.
+
+## Metas orientativas
+
+No hay un número universal, pero como punto de partida:
+
+- Monitorea primero la tendencia durante 2 o 3 trimestres para establecer tu línea base.
+- Fija como objetivo el crecimiento del promedio de facturas válidas por cuenta activa, más que un número absoluto.
+- Revisa que la métrica suba junto con la renovación. Si el norte sube pero la renovación no, la definición no está capturando el valor correcto.
+
+## Errores comunes
+
+- **Medir actividad en lugar de valor.** Logins o facturas creadas sin timbrar no reflejan nada útil.
+- **Ignorar la estacionalidad.** Diciembre y ciertos cierres fiscales inflan el volumen; compara año contra año o normaliza.
+- **Usar un norte que no controlas.** Si el número depende sobre todo de la economía de tus clientes, complementa con una métrica de producto.
+
+Si me dices qué autoridades fiscales cubres, el modelo de precios (por documento, por cuenta o por plan) y el tamaño aproximado de tu base, puedo ajustar la definición y las métricas de apoyo.
+FIN_Y

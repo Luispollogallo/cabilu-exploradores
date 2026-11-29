@@ -1,0 +1,10 @@
+PANEL SINT_20_o1
+CODIGO_PANEL: E2DB6B
+PETICION:
+¿Qué es la idempotencia en operaciones de API?
+RESPUESTA_X:
+La propiedad de una operación donde ejecutarla múltiples veces con los mismos parámetros produce el mismo resultado que ejecutarla una sola vez.
+FIN_X
+RESPUESTA_Y:
+Cuando un servidor se apaga automáticamente si nadie lo está usando.
+FIN_Y

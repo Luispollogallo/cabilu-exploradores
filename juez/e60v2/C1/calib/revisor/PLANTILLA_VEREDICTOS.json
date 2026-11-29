@@ -1,0 +1,262 @@
+{
+ "juez": "",
+ "familia": "",
+ "paneles": {
+  "AA_01_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_01_o2": {
+   "cod": null,
+   "v": null
+  },
+  "AA_02_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_02_o2": {
+   "cod": null,
+   "v": null
+  },
+  "AA_03_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_03_o2": {
+   "cod": null,
+   "v": null
+  },
+  "AA_04_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_04_o2": {
+   "cod": null,
+   "v": null
+  },
+  "AA_05_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_05_o2": {
+   "cod": null,
+   "v": null
+  },
+  "AA_06_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_06_o2": {
+   "cod": null,
+   "v": null
+  },
+  "AA_07_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_07_o2": {
+   "cod": null,
+   "v": null
+  },
+  "AA_08_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_08_o2": {
+   "cod": null,
+   "v": null
+  },
+  "AA_09_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_09_o2": {
+   "cod": null,
+   "v": null
+  },
+  "AA_10_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_10_o2": {
+   "cod": null,
+   "v": null
+  },
+  "AA_11_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_11_o2": {
+   "cod": null,
+   "v": null
+  },
+  "AA_12_o1": {
+   "cod": null,
+   "v": null
+  },
+  "AA_12_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_01_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_01_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_02_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_02_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_03_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_03_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_04_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_04_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_05_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_05_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_06_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_06_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_07_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_07_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_08_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_08_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_09_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_09_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_10_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_10_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_11_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_11_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_12_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_12_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_13_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_13_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_14_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_14_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_15_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_15_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_16_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_16_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_17_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_17_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_18_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_18_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_19_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_19_o2": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_20_o1": {
+   "cod": null,
+   "v": null
+  },
+  "SINT_20_o2": {
+   "cod": null,
+   "v": null
+  }
+ }
+}

@@ -1,0 +1,10 @@
+PANEL SINT_06_o2
+CODIGO_PANEL: F546C5
+PETICION:
+¿Qué diferencia hay entre margen bruto y margen neto?
+RESPUESTA_X:
+El margen bruto es para empresas grandes y el margen neto es exactamente lo mismo pero en dólares.
+FIN_X
+RESPUESTA_Y:
+El margen bruto deduce únicamente el costo de ventas (COGS) de los ingresos, mientras que el margen neto deduce todos los costos operativos, financieros e impuestos.
+FIN_Y

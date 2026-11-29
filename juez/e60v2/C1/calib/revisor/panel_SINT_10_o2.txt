@@ -1,0 +1,10 @@
+PANEL SINT_10_o2
+CODIGO_PANEL: E87ED9
+PETICION:
+¿Qué es el payback period de un cliente?
+RESPUESTA_X:
+Es cuando le devuelves el dinero al cliente si el producto no le gustó.
+FIN_X
+RESPUESTA_Y:
+Es el tiempo que tarda un cliente en generar suficiente margen bruto para recuperar el costo de adquisición (CAC) invertido en conseguirlo.
+FIN_Y

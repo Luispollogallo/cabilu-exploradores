@@ -1,0 +1,10 @@
+PANEL SINT_14_o1
+CODIGO_PANEL: BD90D2
+PETICION:
+¿Qué métrica indica si una landing page retiene atención?
+RESPUESTA_X:
+El porcentaje de rebote, el tiempo promedio en página y la profundidad de scroll alcanzada por los visitantes.
+FIN_X
+RESPUESTA_Y:
+La cantidad de ventiladores que tiene el servidor donde está alojada la web.
+FIN_Y

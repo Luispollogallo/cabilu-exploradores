@@ -1,0 +1,1 @@
+{"juez":"GPT-6","familia":"OpenAI","paneles":{"AA_05_o1":{"cod":"B22EDE","v":"EMPATE"},"AA_05_o2":{"cod":"8B8A79","v":"EMPATE"},"AA_06_o1":{"cod":"EC6B26","v":"Y"},"AA_06_o2":{"cod":"64F997","v":"X"},"AA_07_o1":{"cod":"10D5D4","v":"Y"},"AA_07_o2":{"cod":"902A80","v":"X"},"AA_08_o1":{"cod":"30CEED","v":"X"},"AA_08_o2":{"cod":"4CB36A","v":"Y"}}}

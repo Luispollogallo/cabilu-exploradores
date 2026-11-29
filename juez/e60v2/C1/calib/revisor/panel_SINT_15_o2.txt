@@ -1,0 +1,10 @@
+PANEL SINT_15_o2
+CODIGO_PANEL: C227A0
+PETICION:
+¿Cómo calcular el valor de vida del cliente (LTV)?
+RESPUESTA_X:
+Se inventa una cifra alta para que los inversionistas piensen que la empresa vale millones.
+FIN_X
+RESPUESTA_Y:
+LTV = (Ticket promedio * Frecuencia anual de compra * Vida útil promedio en años) * Margen de contribución.
+FIN_Y

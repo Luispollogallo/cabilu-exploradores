@@ -1,0 +1,10 @@
+PANEL SINT_11_o2
+CODIGO_PANEL: 30639F
+PETICION:
+¿Qué ventaja tiene usar cron para tareas periódicas en Unix?
+RESPUESTA_X:
+Permite que la computadora funcione sin procesador ni memoria RAM conectada.
+FIN_X
+RESPUESTA_Y:
+Permite programación determinista de procesos en segundo plano con intervalos definidos sin necesidad de mantener interfaces gráficas abiertas.
+FIN_Y

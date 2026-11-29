@@ -1,0 +1,10 @@
+PANEL SINT_13_o2
+CODIGO_PANEL: FB9340
+PETICION:
+¿Cómo estructurar un gancho en un video de pauta de 30 segundos?
+RESPUESTA_X:
+Poner 15 segundos de pantalla negra con música clásica antes de empezar el video.
+FIN_X
+RESPUESTA_Y:
+Presentar en los primeros 3 segundos el problema crítico o dolor principal del avatar objetivo para detener el scroll y plantear la promesa de solución.
+FIN_Y

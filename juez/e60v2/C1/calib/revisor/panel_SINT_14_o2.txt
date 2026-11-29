@@ -1,0 +1,10 @@
+PANEL SINT_14_o2
+CODIGO_PANEL: 7A1E4F
+PETICION:
+¿Qué métrica indica si una landing page retiene atención?
+RESPUESTA_X:
+La cantidad de ventiladores que tiene el servidor donde está alojada la web.
+FIN_X
+RESPUESTA_Y:
+El porcentaje de rebote, el tiempo promedio en página y la profundidad de scroll alcanzada por los visitantes.
+FIN_Y

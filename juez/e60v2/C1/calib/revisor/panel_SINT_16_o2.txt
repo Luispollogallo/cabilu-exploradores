@@ -1,0 +1,10 @@
+PANEL SINT_16_o2
+CODIGO_PANEL: 0043A6
+PETICION:
+¿Qué es la tasa de churn o cancelación?
+RESPUESTA_X:
+La velocidad a la que se descargan los archivos en la red local.
+FIN_X
+RESPUESTA_Y:
+El porcentaje de clientes o suscriptores que cancelan o no renuevan su servicio durante un periodo específico respecto a la base inicial.
+FIN_Y

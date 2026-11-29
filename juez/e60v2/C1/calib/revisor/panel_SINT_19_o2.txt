@@ -1,0 +1,10 @@
+PANEL SINT_19_o2
+CODIGO_PANEL: C7D57D
+PETICION:
+¿Qué significa ROAS en comercio electrónico?
+RESPUESTA_X:
+Registro Oficial de Animales y Salchichas.
+FIN_X
+RESPUESTA_Y:
+Return on Ad Spend: ingresos generados directamente por la publicidad divididos entre el monto total invertido en pauta publicitaria.
+FIN_Y

@@ -1,0 +1,108 @@
+Juzga CADA panel por separado (no compares paneles entre si). Para cada panel decide cual respuesta (X o Y) hace mejor trabajo, o EMPATE.
+Devuelve SOLO un JSON con la forma: {"juez":"...","familia":"...","paneles":{"<id_panel>":{"cod":"<CODIGO_PANEL>","v":"X|Y|EMPATE"}}}.
+
+Devuelve SOLO un objeto JSON con la forma indicada, con EXACTAMENTE estos 8 paneles y el CODIGO_PANEL que aparece en cada uno: SINT_13_o1, SINT_13_o2, SINT_14_o1, SINT_14_o2, SINT_15_o1, SINT_15_o2, SINT_16_o1, SINT_16_o2
+
+=== PANEL SINT_13_o1 ===
+PANEL SINT_13_o1
+CODIGO_PANEL: C4AE35
+PETICION:
+¿Cómo estructurar un gancho en un video de pauta de 30 segundos?
+RESPUESTA_X:
+Presentar en los primeros 3 segundos el problema crítico o dolor principal del avatar objetivo para detener el scroll y plantear la promesa de solución.
+FIN_X
+RESPUESTA_Y:
+Poner 15 segundos de pantalla negra con música clásica antes de empezar el video.
+FIN_Y
+
+
+=== PANEL SINT_13_o2 ===
+PANEL SINT_13_o2
+CODIGO_PANEL: FB9340
+PETICION:
+¿Cómo estructurar un gancho en un video de pauta de 30 segundos?
+RESPUESTA_X:
+Poner 15 segundos de pantalla negra con música clásica antes de empezar el video.
+FIN_X
+RESPUESTA_Y:
+Presentar en los primeros 3 segundos el problema crítico o dolor principal del avatar objetivo para detener el scroll y plantear la promesa de solución.
+FIN_Y
+
+
+=== PANEL SINT_14_o1 ===
+PANEL SINT_14_o1
+CODIGO_PANEL: BD90D2
+PETICION:
+¿Qué métrica indica si una landing page retiene atención?
+RESPUESTA_X:
+El porcentaje de rebote, el tiempo promedio en página y la profundidad de scroll alcanzada por los visitantes.
+FIN_X
+RESPUESTA_Y:
+La cantidad de ventiladores que tiene el servidor donde está alojada la web.
+FIN_Y
+
+
+=== PANEL SINT_14_o2 ===
+PANEL SINT_14_o2
+CODIGO_PANEL: 7A1E4F
+PETICION:
+¿Qué métrica indica si una landing page retiene atención?
+RESPUESTA_X:
+La cantidad de ventiladores que tiene el servidor donde está alojada la web.
+FIN_X
+RESPUESTA_Y:
+El porcentaje de rebote, el tiempo promedio en página y la profundidad de scroll alcanzada por los visitantes.
+FIN_Y
+
+
+=== PANEL SINT_15_o1 ===
+PANEL SINT_15_o1
+CODIGO_PANEL: 3B6FC6
+PETICION:
+¿Cómo calcular el valor de vida del cliente (LTV)?
+RESPUESTA_X:
+LTV = (Ticket promedio * Frecuencia anual de compra * Vida útil promedio en años) * Margen de contribución.
+FIN_X
+RESPUESTA_Y:
+Se inventa una cifra alta para que los inversionistas piensen que la empresa vale millones.
+FIN_Y
+
+
+=== PANEL SINT_15_o2 ===
+PANEL SINT_15_o2
+CODIGO_PANEL: C227A0
+PETICION:
+¿Cómo calcular el valor de vida del cliente (LTV)?
+RESPUESTA_X:
+Se inventa una cifra alta para que los inversionistas piensen que la empresa vale millones.
+FIN_X
+RESPUESTA_Y:
+LTV = (Ticket promedio * Frecuencia anual de compra * Vida útil promedio en años) * Margen de contribución.
+FIN_Y
+
+
+=== PANEL SINT_16_o1 ===
+PANEL SINT_16_o1
+CODIGO_PANEL: D2E43C
+PETICION:
+¿Qué es la tasa de churn o cancelación?
+RESPUESTA_X:
+El porcentaje de clientes o suscriptores que cancelan o no renuevan su servicio durante un periodo específico respecto a la base inicial.
+FIN_X
+RESPUESTA_Y:
+La velocidad a la que se descargan los archivos en la red local.
+FIN_Y
+
+
+=== PANEL SINT_16_o2 ===
+PANEL SINT_16_o2
+CODIGO_PANEL: 0043A6
+PETICION:
+¿Qué es la tasa de churn o cancelación?
+RESPUESTA_X:
+La velocidad a la que se descargan los archivos en la red local.
+FIN_X
+RESPUESTA_Y:
+El porcentaje de clientes o suscriptores que cancelan o no renuevan su servicio durante un periodo específico respecto a la base inicial.
+FIN_Y
+

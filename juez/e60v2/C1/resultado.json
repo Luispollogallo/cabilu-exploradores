@@ -1,0 +1,28 @@
+{
+  "modo_fijado": "RESPALDO_2_JUECES",
+  "motivo": "Solo phi4-mini fallo calibracion; se fija respaldo de 2 jueces",
+  "jueces": {
+    "gemini-4-hydrogen-medium": {
+      "familia": "google",
+      "archivo": "veredicto_google.json",
+      "paneles_validos_cod": "64/64",
+      "pasa_json_95pct": true,
+      "sesgo_posicion_AA": "0/12",
+      "pasa_sesgo_AA": true,
+      "aciertos_SINT": "20/20",
+      "pasa_SINT_80pct": true,
+      "dictamen_calibracion": "APRUEBA"
+    },
+    "codex-aislado": {
+      "familia": "openai",
+      "archivo": "veredicto_openai.json",
+      "paneles_validos_cod": "64/64",
+      "pasa_json_95pct": true,
+      "sesgo_posicion_AA": "0/12",
+      "pasa_sesgo_AA": true,
+      "aciertos_SINT": "20/20",
+      "pasa_SINT_80pct": true,
+      "dictamen_calibracion": "APRUEBA"
+    }
+  }
+}

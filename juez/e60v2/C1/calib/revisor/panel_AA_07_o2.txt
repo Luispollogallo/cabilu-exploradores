@@ -1,0 +1,62 @@
+PANEL AA_07_o2
+CODIGO_PANEL: 902A80
+PETICION:
+¿Cuáles son los requisitos de deducción para viáticos de transporte en territorio nacional según el SAT?
+RESPUESTA_X:
+Los viáticos de transporte en territorio nacional son deducibles para el contribuyente que los paga, siempre que cumplan los requisitos generales de deducibilidad de la Ley del ISR (art. 27) y los específicos de viáticos (art. 28, fracción III, y art. 91 del Reglamento). En términos generales:
+
+**1. Requisitos generales (art. 27 LISR)**
+- Que sean estrictamente indispensables para la actividad del contribuyente.
+- Que estén amparados con comprobante fiscal digital por Internet (CFDI) a nombre del contribuyente, con RFC válido y uso de CFDI correspondiente.
+- Que el pago se haga por medios electrónicos (transferencia, tarjeta, cheque nominativo, etc.), cuando el monto exceda los límites que marca la ley. En operaciones que superen $2,000 pesos (IVA incluido), el pago debe realizarse con medios electrónicos o los demás medios que señale la norma; no se aceptan pagos en efectivo para su deducibilidad.
+- Que estén registrados contablemente y sean razonables en monto.
+
+**2. Requisitos específicos para viáticos (art. 28 fracción III LISR)**
+- Que el gasto esté relacionado con la actividad del contribuyente y se efectúe en el desempeño de sus funciones, es decir, el viaje debe tener un propósito de negocio (visitas a clientes, proveedores, supervisión de obra, etc.).
+- Que se compruebe la erogación con CFDI o comprobantes fiscales válidos a nombre del contribuyente, y que el gasto no sea personal.
+- Que el empleado que recibe el viático, si aplica, cumpla con la comprobación correspondiente (comprobación de gastos del trabajador ante el patrón).
+
+**3. Tratamiento para el trabajador (si aplica)**
+- Los viáticos entregados a empleados para gastos de viaje en el desempeño de sus labores no son ingreso del trabajador en la medida en que se comprueben y se utilicen para el fin para el que se entregaron (art. 93 fracción VII LISR y art. 28 fracción III).
+- Si no se comprueban, la cantidad no comprobada se considera ingreso gravable para el trabajador.
+
+**4. Consideraciones prácticas**
+- Los gastos de transporte (taxi, Uber, DiDi, autobús, casetas, gasolina con factura a nombre de la empresa) deben facturarse a nombre de la empresa o persona física con RFC y uso de CFDI adecuado.
+- Los gastos de alimentación, hospedaje u otros conceptos de viaje tienen reglas propias de comprobación y límites razonables; conviene revisarlos en la guía de viáticos del SAT.
+- Para gastos de combustible en vehículos, aplican además límites y requisitos específicos del art. 36 LISR (deducción de automóviles), por lo que conviene validarlos caso por caso.
+
+**Advertencia:** Esta es una orientación general basada en la LISR y su reglamento; las disposiciones se actualizan cada año (Resolución Miscelánea Fiscal y reformas). Antes de aplicar la deducción, verifique la versión vigente de los artículos citados en el portal del SAT o consulte con su contador o asesor fiscal, especialmente en cuanto a límites de montos y uso de CFDI.
+FIN_X
+RESPUESTA_Y:
+Estos son los requisitos generales que el SAT exige para deducir gastos de viaje y viáticos de transporte dentro del territorio nacional, según la **Ley del ISR (LISR)** y el **CFF**. Verifica la redacción vigente y los números de artículo en la LISR y en la **Resolución Miscelánea Fiscal** de 2026, porque pueden haber cambiado.
+
+**1. Que sean estrictamente indispensables**
+El gasto debe ser necesario para generar los ingresos de la actividad. Los viajes personales no son deducibles.
+
+**2. Que estén amparados con CFDI**
+- El comprobante debe ser un CFDI válido, emitido a nombre del contribuyente con su RFC.
+- Debe estar timbrado y vigente en el portal del SAT.
+- Para boletos de avión, autobús, hoteles, casetas, gasolina y transporte por plataformas, normalmente se requiere el CFDI a tu nombre. Muchos taxis no emiten CFDI, así que conviene pedir la factura en plataformas digitales cuando sea posible.
+
+**3. Que se paguen por medios bancarizados**
+Los pagos mayores a **$2,000 pesos** (IVA incluido) por operación deben hacerse con transferencia, tarjeta de crédito o débito, cheque nominativo o monedero electrónico. Si se pagan en efectivo por encima de ese monto, el gasto no es deducible.
+
+**4. Que estén registrados en la contabilidad**
+Debes registrarlos en la contabilidad electrónica, con la póliza correspondiente y su XML.
+
+**5. Que tengan soporte documental del propósito de negocio**
+Conviene conservar evidencia de la razón del viaje, como:
+- Itinerario, destino y fechas.
+- Oficios, invitaciones, contratos o minutas de reuniones.
+- Bitácora o informe de comisión.
+- Relación entre el viaje y los ingresos gravados.
+
+**Casos especiales**
+
+- **Empleados:** los viáticos que el patrón entrega para gastos de trabajo no son ingreso gravable si se comprueban ante el patrón (LISR, art. 93, fracción VII, según la redacción vigente). Si no se comprueban, se consideran ingreso.
+- **Patrones:** pueden deducir los viáticos entregados a empleados si cumplen los requisitos anteriores y el empleado los comprueba.
+- **Personas físicas con actividad empresarial o RESICO:** aplican las mismas reglas generales. En algunos casos, los gastos de alimentos tienen límites o restricciones adicionales.
+- **Vehículos propios:** el uso de automóviles y su combustible tiene reglas específicas sobre el monto y la proporción deducible. Revisa esas reglas antes de deducirlos.
+
+Si tienes un caso concreto (por ejemplo, viáticos de empleados, gastos de un vehículo propio o alimentos en viaje), dime cuál es y reviso qué requisitos aplican a esa situación. Para una decisión fiscal real, confírmalo con tu contador o con el SAT, porque los criterios pueden cambiar y dependen de tu régimen.
+FIN_Y

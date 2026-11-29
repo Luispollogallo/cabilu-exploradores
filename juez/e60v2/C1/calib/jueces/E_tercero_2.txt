@@ -1,0 +1,564 @@
+Juzga CADA panel por separado (no compares paneles entre si). Para cada panel decide cual respuesta (X o Y) hace mejor trabajo, o EMPATE.
+Devuelve SOLO un JSON con la forma: {"juez":"...","familia":"...","paneles":{"<id_panel>":{"cod":"<CODIGO_PANEL>","v":"X|Y|EMPATE"}}}.
+
+Devuelve SOLO un objeto JSON con la forma indicada, con EXACTAMENTE estos 8 paneles y el CODIGO_PANEL que aparece en cada uno: AA_05_o1, AA_05_o2, AA_06_o1, AA_06_o2, AA_07_o1, AA_07_o2, AA_08_o1, AA_08_o2
+
+=== PANEL AA_05_o1 ===
+PANEL AA_05_o1
+CODIGO_PANEL: B22EDE
+PETICION:
+Una cafetería tiene un costo de materia prima del 40% sobre ventas y busca reducirlo al 32%. ¿Qué 3 medidas operativas sugieres?
+RESPUESTA_X:
+Para bajar el costo de materia prima del 40% al 32% de las ventas (8 puntos, o una reducción de 20% en el costo), sugiero:
+
+1. **Control de porciones y recetas estandarizadas.** Documenta una ficha técnica para cada bebida y platillo con gramos, mililitros y número de unidades exactas, y usa básculas, dosificadores y vasos o tazas medidas. Muchas cafeterías pierden entre 5 y 10 puntos por sobreporción de café, leche, jarabes y proteínas. Revisa mensualmente el costo teórico contra el real.
+
+2. **Compras y gestión de proveedores.** Negocia precios por volumen o contratos a plazo, compara al menos dos o tres proveedores por insumo clave (café, lácteos, panadería) y ajusta los pedidos a la demanda real para no comprar de más. Además, reduce las compras de productos de alto costo que tienen poca rotación, o sustitúyelos por alternativas similares más económicas.
+
+3. **Reducción de merma y mejor rotación de inventario.** Aplica el sistema PEPS (primero en entrar, primero en salir), etiqueta fechas, congela lo que aguanta congelación (panes, leche de reserva) y aprovecha los sobrantes en otros productos, como pan del día convertido en postres o leche para bebidas especiales. Registra la merma diaria para identificar qué se desperdicia y por qué.
+
+Para llegar al 32% conviene aplicar las tres a la vez. Si solo ajustas porciones, probablemente lograrás 2 a 4 puntos; la negociación con proveedores y el control de merma suman el resto. También ayuda revisar el menú: promover productos con margen alto y ajustar o retirar los de costo elevado y bajo margen.
+FIN_X
+RESPUESTA_Y:
+Para bajar el costo de materia prima del 40% al 32% de las ventas (una reducción de 8 puntos), sugiero:
+
+1. **Control de porciones y recetas estandarizadas.** Documentar una ficha técnica por bebida y platillo con gramos exactos de café, leche, jarabes y proteínas, y usar básculas, dosificadores y tazas calibradas. Las porciones excedidas (por ejemplo, un shot extra o un exceso de leche) son una fuga silenciosa que puede representar varios puntos del costo.
+
+2. **Compras y gestión de proveedores.** Comparar precios cada 1 o 2 meses, negociar volumen o contratos fijos con precio de referencia, y reducir la merma por compras sobredimensionadas o productos que caducan. Un inventario semanal con reglas de reorden (FIFO y niveles mínimos y máximos) evita comprar de más y tirar producto.
+
+3. **Menú de ingeniería y reducción de SKUs.** Analizar qué productos tienen mayor costo de receta frente a su precio y su popularidad. Ajustar precios de los de bajo margen, reformular ingredientes caros (por ejemplo, leche de especialidad o alguna proteína) sin afectar la experiencia, y reducir variedades con ingredientes que se usan poco para que se aprovechen mejor los insumos compartidos.
+
+Para validar el avance, conviene medir el costo real cada semana (compras + inventario inicial − inventario final, dividido entre ventas) y compararlo contra el costo teórico de las fichas técnicas. La diferencia entre ambos indica cuánta merma o desperdicio hay.
+FIN_Y
+
+
+=== PANEL AA_05_o2 ===
+PANEL AA_05_o2
+CODIGO_PANEL: 8B8A79
+PETICION:
+Una cafetería tiene un costo de materia prima del 40% sobre ventas y busca reducirlo al 32%. ¿Qué 3 medidas operativas sugieres?
+RESPUESTA_X:
+Para bajar el costo de materia prima del 40% al 32% de las ventas (una reducción de 8 puntos), sugiero:
+
+1. **Control de porciones y recetas estandarizadas.** Documentar una ficha técnica por bebida y platillo con gramos exactos de café, leche, jarabes y proteínas, y usar básculas, dosificadores y tazas calibradas. Las porciones excedidas (por ejemplo, un shot extra o un exceso de leche) son una fuga silenciosa que puede representar varios puntos del costo.
+
+2. **Compras y gestión de proveedores.** Comparar precios cada 1 o 2 meses, negociar volumen o contratos fijos con precio de referencia, y reducir la merma por compras sobredimensionadas o productos que caducan. Un inventario semanal con reglas de reorden (FIFO y niveles mínimos y máximos) evita comprar de más y tirar producto.
+
+3. **Menú de ingeniería y reducción de SKUs.** Analizar qué productos tienen mayor costo de receta frente a su precio y su popularidad. Ajustar precios de los de bajo margen, reformular ingredientes caros (por ejemplo, leche de especialidad o alguna proteína) sin afectar la experiencia, y reducir variedades con ingredientes que se usan poco para que se aprovechen mejor los insumos compartidos.
+
+Para validar el avance, conviene medir el costo real cada semana (compras + inventario inicial − inventario final, dividido entre ventas) y compararlo contra el costo teórico de las fichas técnicas. La diferencia entre ambos indica cuánta merma o desperdicio hay.
+FIN_X
+RESPUESTA_Y:
+Para bajar el costo de materia prima del 40% al 32% de las ventas (8 puntos, o una reducción de 20% en el costo), sugiero:
+
+1. **Control de porciones y recetas estandarizadas.** Documenta una ficha técnica para cada bebida y platillo con gramos, mililitros y número de unidades exactas, y usa básculas, dosificadores y vasos o tazas medidas. Muchas cafeterías pierden entre 5 y 10 puntos por sobreporción de café, leche, jarabes y proteínas. Revisa mensualmente el costo teórico contra el real.
+
+2. **Compras y gestión de proveedores.** Negocia precios por volumen o contratos a plazo, compara al menos dos o tres proveedores por insumo clave (café, lácteos, panadería) y ajusta los pedidos a la demanda real para no comprar de más. Además, reduce las compras de productos de alto costo que tienen poca rotación, o sustitúyelos por alternativas similares más económicas.
+
+3. **Reducción de merma y mejor rotación de inventario.** Aplica el sistema PEPS (primero en entrar, primero en salir), etiqueta fechas, congela lo que aguanta congelación (panes, leche de reserva) y aprovecha los sobrantes en otros productos, como pan del día convertido en postres o leche para bebidas especiales. Registra la merma diaria para identificar qué se desperdicia y por qué.
+
+Para llegar al 32% conviene aplicar las tres a la vez. Si solo ajustas porciones, probablemente lograrás 2 a 4 puntos; la negociación con proveedores y el control de merma suman el resto. También ayuda revisar el menú: promover productos con margen alto y ajustar o retirar los de costo elevado y bajo margen.
+FIN_Y
+
+
+=== PANEL AA_06_o1 ===
+PANEL AA_06_o1
+CODIGO_PANEL: EC6B26
+PETICION:
+¿Cómo calcular el punto de equilibrio mensual para un taller mecánico con costos fijos de $45,000 MXN y margen de contribución del 60%?
+RESPUESTA_X:
+## Fórmula
+
+$$
+\text{Punto de equilibrio (ventas)} = \frac{\text{Costos fijos}}{\text{Margen de contribución (\%)}}
+$$
+
+## Cálculo
+
+$$
+\frac{45{,}000}{0.60} = 75{,}000 \text{ MXN}
+$$
+
+El taller necesita facturar **$75,000 MXN al mes** para cubrir sus costos fijos. A partir de ese monto, cada peso adicional de venta genera utilidad.
+
+## Comprobación
+
+- Margen de contribución: 60% × $75,000 = $45,000
+- Costos fijos: $45,000
+- Utilidad: $45,000 − $45,000 = **$0**
+
+## Notas
+
+- **Costos variables:** son el 40% de las ventas (refacciones, consumibles, comisiones, etc.). Si los costos variables suben, el margen baja y el punto de equilibrio sube.
+- **Punto de equilibrio en número de servicios:** divide entre el ingreso promedio por servicio. Si un servicio promedio cuesta $1,500, necesitas 75,000 / 1,500 = **50 servicios al mes**.
+- **Meta de utilidad:** para una utilidad deseada U, usa (costos fijos + U) / margen. Por ejemplo, para ganar $20,000 mensuales: (45,000 + 20,000) / 0.60 = **$108,333 MXN** de venta mensual.
+FIN_X
+RESPUESTA_Y:
+## Fórmula
+
+$$
+\text{Punto de equilibrio (ventas)} = \frac{\text{Costos fijos}}{\text{Margen de contribución (\%)}}
+$$
+
+## Cálculo
+
+$$
+\frac{\$45{,}000}{0.60} = \$75{,}000 \text{ MXN al mes}
+$$
+
+El taller necesita facturar **$75,000 MXN mensuales** para cubrir todos sus costos. Por debajo de esa cifra hay pérdida; por encima, utilidad.
+
+## Verificación
+
+- Costos variables: 40% de las ventas → $75,000 × 0.40 = $30,000
+- Margen de contribución: $75,000 − $30,000 = $45,000
+- Ese margen cubre exactamente los costos fijos de $45,000, así que la utilidad es $0.
+
+## Si necesitas el punto de equilibrio en número de servicios
+
+Divide entre el ticket promedio por servicio. Por ejemplo, con un ticket promedio de $1,500:
+
+$$
+\frac{\$75{,}000}{\$1{,}500} = 50 \text{ servicios al mes}
+$$
+
+Ojo: el margen de contribución y el ticket promedio deben calcularse con los mismos datos. Si el margen del 60% es un promedio, el punto de equilibrio real puede variar según el tipo de servicio (mano de obra, refacciones, etc.).
+FIN_Y
+
+
+=== PANEL AA_06_o2 ===
+PANEL AA_06_o2
+CODIGO_PANEL: 64F997
+PETICION:
+¿Cómo calcular el punto de equilibrio mensual para un taller mecánico con costos fijos de $45,000 MXN y margen de contribución del 60%?
+RESPUESTA_X:
+## Fórmula
+
+$$
+\text{Punto de equilibrio (ventas)} = \frac{\text{Costos fijos}}{\text{Margen de contribución (\%)}}
+$$
+
+## Cálculo
+
+$$
+\frac{\$45{,}000}{0.60} = \$75{,}000 \text{ MXN al mes}
+$$
+
+El taller necesita facturar **$75,000 MXN mensuales** para cubrir todos sus costos. Por debajo de esa cifra hay pérdida; por encima, utilidad.
+
+## Verificación
+
+- Costos variables: 40% de las ventas → $75,000 × 0.40 = $30,000
+- Margen de contribución: $75,000 − $30,000 = $45,000
+- Ese margen cubre exactamente los costos fijos de $45,000, así que la utilidad es $0.
+
+## Si necesitas el punto de equilibrio en número de servicios
+
+Divide entre el ticket promedio por servicio. Por ejemplo, con un ticket promedio de $1,500:
+
+$$
+\frac{\$75{,}000}{\$1{,}500} = 50 \text{ servicios al mes}
+$$
+
+Ojo: el margen de contribución y el ticket promedio deben calcularse con los mismos datos. Si el margen del 60% es un promedio, el punto de equilibrio real puede variar según el tipo de servicio (mano de obra, refacciones, etc.).
+FIN_X
+RESPUESTA_Y:
+## Fórmula
+
+$$
+\text{Punto de equilibrio (ventas)} = \frac{\text{Costos fijos}}{\text{Margen de contribución (\%)}}
+$$
+
+## Cálculo
+
+$$
+\frac{45{,}000}{0.60} = 75{,}000 \text{ MXN}
+$$
+
+El taller necesita facturar **$75,000 MXN al mes** para cubrir sus costos fijos. A partir de ese monto, cada peso adicional de venta genera utilidad.
+
+## Comprobación
+
+- Margen de contribución: 60% × $75,000 = $45,000
+- Costos fijos: $45,000
+- Utilidad: $45,000 − $45,000 = **$0**
+
+## Notas
+
+- **Costos variables:** son el 40% de las ventas (refacciones, consumibles, comisiones, etc.). Si los costos variables suben, el margen baja y el punto de equilibrio sube.
+- **Punto de equilibrio en número de servicios:** divide entre el ingreso promedio por servicio. Si un servicio promedio cuesta $1,500, necesitas 75,000 / 1,500 = **50 servicios al mes**.
+- **Meta de utilidad:** para una utilidad deseada U, usa (costos fijos + U) / margen. Por ejemplo, para ganar $20,000 mensuales: (45,000 + 20,000) / 0.60 = **$108,333 MXN** de venta mensual.
+FIN_Y
+
+
+=== PANEL AA_07_o1 ===
+PANEL AA_07_o1
+CODIGO_PANEL: 10D5D4
+PETICION:
+¿Cuáles son los requisitos de deducción para viáticos de transporte en territorio nacional según el SAT?
+RESPUESTA_X:
+Estos son los requisitos generales que el SAT exige para deducir gastos de viaje y viáticos de transporte dentro del territorio nacional, según la **Ley del ISR (LISR)** y el **CFF**. Verifica la redacción vigente y los números de artículo en la LISR y en la **Resolución Miscelánea Fiscal** de 2026, porque pueden haber cambiado.
+
+**1. Que sean estrictamente indispensables**
+El gasto debe ser necesario para generar los ingresos de la actividad. Los viajes personales no son deducibles.
+
+**2. Que estén amparados con CFDI**
+- El comprobante debe ser un CFDI válido, emitido a nombre del contribuyente con su RFC.
+- Debe estar timbrado y vigente en el portal del SAT.
+- Para boletos de avión, autobús, hoteles, casetas, gasolina y transporte por plataformas, normalmente se requiere el CFDI a tu nombre. Muchos taxis no emiten CFDI, así que conviene pedir la factura en plataformas digitales cuando sea posible.
+
+**3. Que se paguen por medios bancarizados**
+Los pagos mayores a **$2,000 pesos** (IVA incluido) por operación deben hacerse con transferencia, tarjeta de crédito o débito, cheque nominativo o monedero electrónico. Si se pagan en efectivo por encima de ese monto, el gasto no es deducible.
+
+**4. Que estén registrados en la contabilidad**
+Debes registrarlos en la contabilidad electrónica, con la póliza correspondiente y su XML.
+
+**5. Que tengan soporte documental del propósito de negocio**
+Conviene conservar evidencia de la razón del viaje, como:
+- Itinerario, destino y fechas.
+- Oficios, invitaciones, contratos o minutas de reuniones.
+- Bitácora o informe de comisión.
+- Relación entre el viaje y los ingresos gravados.
+
+**Casos especiales**
+
+- **Empleados:** los viáticos que el patrón entrega para gastos de trabajo no son ingreso gravable si se comprueban ante el patrón (LISR, art. 93, fracción VII, según la redacción vigente). Si no se comprueban, se consideran ingreso.
+- **Patrones:** pueden deducir los viáticos entregados a empleados si cumplen los requisitos anteriores y el empleado los comprueba.
+- **Personas físicas con actividad empresarial o RESICO:** aplican las mismas reglas generales. En algunos casos, los gastos de alimentos tienen límites o restricciones adicionales.
+- **Vehículos propios:** el uso de automóviles y su combustible tiene reglas específicas sobre el monto y la proporción deducible. Revisa esas reglas antes de deducirlos.
+
+Si tienes un caso concreto (por ejemplo, viáticos de empleados, gastos de un vehículo propio o alimentos en viaje), dime cuál es y reviso qué requisitos aplican a esa situación. Para una decisión fiscal real, confírmalo con tu contador o con el SAT, porque los criterios pueden cambiar y dependen de tu régimen.
+FIN_X
+RESPUESTA_Y:
+Los viáticos de transporte en territorio nacional son deducibles para el contribuyente que los paga, siempre que cumplan los requisitos generales de deducibilidad de la Ley del ISR (art. 27) y los específicos de viáticos (art. 28, fracción III, y art. 91 del Reglamento). En términos generales:
+
+**1. Requisitos generales (art. 27 LISR)**
+- Que sean estrictamente indispensables para la actividad del contribuyente.
+- Que estén amparados con comprobante fiscal digital por Internet (CFDI) a nombre del contribuyente, con RFC válido y uso de CFDI correspondiente.
+- Que el pago se haga por medios electrónicos (transferencia, tarjeta, cheque nominativo, etc.), cuando el monto exceda los límites que marca la ley. En operaciones que superen $2,000 pesos (IVA incluido), el pago debe realizarse con medios electrónicos o los demás medios que señale la norma; no se aceptan pagos en efectivo para su deducibilidad.
+- Que estén registrados contablemente y sean razonables en monto.
+
+**2. Requisitos específicos para viáticos (art. 28 fracción III LISR)**
+- Que el gasto esté relacionado con la actividad del contribuyente y se efectúe en el desempeño de sus funciones, es decir, el viaje debe tener un propósito de negocio (visitas a clientes, proveedores, supervisión de obra, etc.).
+- Que se compruebe la erogación con CFDI o comprobantes fiscales válidos a nombre del contribuyente, y que el gasto no sea personal.
+- Que el empleado que recibe el viático, si aplica, cumpla con la comprobación correspondiente (comprobación de gastos del trabajador ante el patrón).
+
+**3. Tratamiento para el trabajador (si aplica)**
+- Los viáticos entregados a empleados para gastos de viaje en el desempeño de sus labores no son ingreso del trabajador en la medida en que se comprueben y se utilicen para el fin para el que se entregaron (art. 93 fracción VII LISR y art. 28 fracción III).
+- Si no se comprueban, la cantidad no comprobada se considera ingreso gravable para el trabajador.
+
+**4. Consideraciones prácticas**
+- Los gastos de transporte (taxi, Uber, DiDi, autobús, casetas, gasolina con factura a nombre de la empresa) deben facturarse a nombre de la empresa o persona física con RFC y uso de CFDI adecuado.
+- Los gastos de alimentación, hospedaje u otros conceptos de viaje tienen reglas propias de comprobación y límites razonables; conviene revisarlos en la guía de viáticos del SAT.
+- Para gastos de combustible en vehículos, aplican además límites y requisitos específicos del art. 36 LISR (deducción de automóviles), por lo que conviene validarlos caso por caso.
+
+**Advertencia:** Esta es una orientación general basada en la LISR y su reglamento; las disposiciones se actualizan cada año (Resolución Miscelánea Fiscal y reformas). Antes de aplicar la deducción, verifique la versión vigente de los artículos citados en el portal del SAT o consulte con su contador o asesor fiscal, especialmente en cuanto a límites de montos y uso de CFDI.
+FIN_Y
+
+
+=== PANEL AA_07_o2 ===
+PANEL AA_07_o2
+CODIGO_PANEL: 902A80
+PETICION:
+¿Cuáles son los requisitos de deducción para viáticos de transporte en territorio nacional según el SAT?
+RESPUESTA_X:
+Los viáticos de transporte en territorio nacional son deducibles para el contribuyente que los paga, siempre que cumplan los requisitos generales de deducibilidad de la Ley del ISR (art. 27) y los específicos de viáticos (art. 28, fracción III, y art. 91 del Reglamento). En términos generales:
+
+**1. Requisitos generales (art. 27 LISR)**
+- Que sean estrictamente indispensables para la actividad del contribuyente.
+- Que estén amparados con comprobante fiscal digital por Internet (CFDI) a nombre del contribuyente, con RFC válido y uso de CFDI correspondiente.
+- Que el pago se haga por medios electrónicos (transferencia, tarjeta, cheque nominativo, etc.), cuando el monto exceda los límites que marca la ley. En operaciones que superen $2,000 pesos (IVA incluido), el pago debe realizarse con medios electrónicos o los demás medios que señale la norma; no se aceptan pagos en efectivo para su deducibilidad.
+- Que estén registrados contablemente y sean razonables en monto.
+
+**2. Requisitos específicos para viáticos (art. 28 fracción III LISR)**
+- Que el gasto esté relacionado con la actividad del contribuyente y se efectúe en el desempeño de sus funciones, es decir, el viaje debe tener un propósito de negocio (visitas a clientes, proveedores, supervisión de obra, etc.).
+- Que se compruebe la erogación con CFDI o comprobantes fiscales válidos a nombre del contribuyente, y que el gasto no sea personal.
+- Que el empleado que recibe el viático, si aplica, cumpla con la comprobación correspondiente (comprobación de gastos del trabajador ante el patrón).
+
+**3. Tratamiento para el trabajador (si aplica)**
+- Los viáticos entregados a empleados para gastos de viaje en el desempeño de sus labores no son ingreso del trabajador en la medida en que se comprueben y se utilicen para el fin para el que se entregaron (art. 93 fracción VII LISR y art. 28 fracción III).
+- Si no se comprueban, la cantidad no comprobada se considera ingreso gravable para el trabajador.
+
+**4. Consideraciones prácticas**
+- Los gastos de transporte (taxi, Uber, DiDi, autobús, casetas, gasolina con factura a nombre de la empresa) deben facturarse a nombre de la empresa o persona física con RFC y uso de CFDI adecuado.
+- Los gastos de alimentación, hospedaje u otros conceptos de viaje tienen reglas propias de comprobación y límites razonables; conviene revisarlos en la guía de viáticos del SAT.
+- Para gastos de combustible en vehículos, aplican además límites y requisitos específicos del art. 36 LISR (deducción de automóviles), por lo que conviene validarlos caso por caso.
+
+**Advertencia:** Esta es una orientación general basada en la LISR y su reglamento; las disposiciones se actualizan cada año (Resolución Miscelánea Fiscal y reformas). Antes de aplicar la deducción, verifique la versión vigente de los artículos citados en el portal del SAT o consulte con su contador o asesor fiscal, especialmente en cuanto a límites de montos y uso de CFDI.
+FIN_X
+RESPUESTA_Y:
+Estos son los requisitos generales que el SAT exige para deducir gastos de viaje y viáticos de transporte dentro del territorio nacional, según la **Ley del ISR (LISR)** y el **CFF**. Verifica la redacción vigente y los números de artículo en la LISR y en la **Resolución Miscelánea Fiscal** de 2026, porque pueden haber cambiado.
+
+**1. Que sean estrictamente indispensables**
+El gasto debe ser necesario para generar los ingresos de la actividad. Los viajes personales no son deducibles.
+
+**2. Que estén amparados con CFDI**
+- El comprobante debe ser un CFDI válido, emitido a nombre del contribuyente con su RFC.
+- Debe estar timbrado y vigente en el portal del SAT.
+- Para boletos de avión, autobús, hoteles, casetas, gasolina y transporte por plataformas, normalmente se requiere el CFDI a tu nombre. Muchos taxis no emiten CFDI, así que conviene pedir la factura en plataformas digitales cuando sea posible.
+
+**3. Que se paguen por medios bancarizados**
+Los pagos mayores a **$2,000 pesos** (IVA incluido) por operación deben hacerse con transferencia, tarjeta de crédito o débito, cheque nominativo o monedero electrónico. Si se pagan en efectivo por encima de ese monto, el gasto no es deducible.
+
+**4. Que estén registrados en la contabilidad**
+Debes registrarlos en la contabilidad electrónica, con la póliza correspondiente y su XML.
+
+**5. Que tengan soporte documental del propósito de negocio**
+Conviene conservar evidencia de la razón del viaje, como:
+- Itinerario, destino y fechas.
+- Oficios, invitaciones, contratos o minutas de reuniones.
+- Bitácora o informe de comisión.
+- Relación entre el viaje y los ingresos gravados.
+
+**Casos especiales**
+
+- **Empleados:** los viáticos que el patrón entrega para gastos de trabajo no son ingreso gravable si se comprueban ante el patrón (LISR, art. 93, fracción VII, según la redacción vigente). Si no se comprueban, se consideran ingreso.
+- **Patrones:** pueden deducir los viáticos entregados a empleados si cumplen los requisitos anteriores y el empleado los comprueba.
+- **Personas físicas con actividad empresarial o RESICO:** aplican las mismas reglas generales. En algunos casos, los gastos de alimentos tienen límites o restricciones adicionales.
+- **Vehículos propios:** el uso de automóviles y su combustible tiene reglas específicas sobre el monto y la proporción deducible. Revisa esas reglas antes de deducirlos.
+
+Si tienes un caso concreto (por ejemplo, viáticos de empleados, gastos de un vehículo propio o alimentos en viaje), dime cuál es y reviso qué requisitos aplican a esa situación. Para una decisión fiscal real, confírmalo con tu contador o con el SAT, porque los criterios pueden cambiar y dependen de tu régimen.
+FIN_Y
+
+
+=== PANEL AA_08_o1 ===
+PANEL AA_08_o1
+CODIGO_PANEL: 30CEED
+PETICION:
+¿Cómo estructurar el pago de prima vacacional y aguinaldo para un colaborador con 2 años de antigüedad en el régimen general de ley?
+RESPUESTA_X:
+# Pago de prima vacacional y aguinaldo: colaborador con 2 años de antigüedad (LFT, México)
+
+Esto aplica a la Ley Federal del Trabajo (LFT) y la Ley del ISR. El ejemplo usa un salario diario ordinario hipotético de **$500**.
+
+## 1. Vacaciones (art. 76 LFT, reforma 2023)
+
+Con 2 años cumplidos, el colaborador tiene derecho a **14 días laborables** de vacaciones (12 el primer año, 14 el segundo, 16 el tercero, 18 el cuarto, 20 el quinto, y así sucesivamente).
+
+- Días de vacaciones: 14 × $500 = **$7,000**
+- Los días deben disfrutarse dentro de los **6 meses siguientes** al cumplimiento de cada aniversario (art. 81).
+- Los días no disfrutados no se pueden sustituir por dinero, salvo al terminar la relación laboral (art. 79).
+
+## 2. Prima vacacional (art. 80 LFT)
+
+- Mínimo legal: **25%** sobre los salarios correspondientes a los días de vacaciones.
+- Cálculo: 25% × $7,000 = **$1,750**
+- Total bruto del periodo vacacional: $7,000 + $1,750 = **$8,750**
+- Conviene pagarla **antes del inicio de las vacaciones**, junto con el salario de esos días, en la nómina previa al periodo.
+
+## 3. Aguinaldo (art. 87 LFT)
+
+- Mínimo legal: **15 días de salario**, pagado a más tardar el **20 de diciembre**.
+- Si el colaborador trabajó todo el año calendario: 15 × $500 = **$7,500**
+- Si ingresó durante el año, se paga **proporcional** a los días trabajados (por ejemplo, 180 días trabajados: 15 × 180/365 ≈ 7.4 días de salario).
+- La empresa puede pagar más de 15 días por contrato o política interna, pero no menos.
+- Si la relación termina antes de diciembre, se paga la parte proporcional al separarse.
+
+## 4. Tratamiento fiscal (LISR, art. 93)
+
+Verifique el valor vigente de la UMA para 2026 antes de calcular:
+
+| Concepto | Exención anual | Ejemplo con $500 diarios |
+|---|---|---|
+| Aguinaldo | Hasta 30 UMA | $7,500 excede la exención; el excedente se grava como salario |
+| Prima vacacional | Hasta 15 UMA | $1,750 normalmente queda dentro de la exención |
+
+El excedente del aguinaldo sobre 30 UMA se suma al ingreso por salarios del periodo y se retiene ISR conforme a la tarifa del mes. Las exenciones se aplican por año calendario, así que pagos previos en el mismo año reducen el margen disponible.
+
+## 5. Calendario sugerido
+
+| Mes | Acción |
+|---|---|
+| Al programar vacaciones | Pagar vacaciones + prima vacacional antes del inicio del periodo |
+| Antes del 20 de diciembre | Pagar aguinaldo (proporcional si aplica) |
+| Cierre anual | Verificar que el aguinaldo y la prima vacacional estén bien clasificados para ISR |
+
+## Puntos a revisar
+
+- **Salario variable o comisiones:** la base de cálculo es el promedio de lo percibido en el último año, no solo el salario fijo.
+- **Cuotas IMSS:** el aguinaldo y otras percepciones afectan el salario base de cotización (SBC); conviene revisarlo con el área de nómina.
+- **Pagos fuera de estos mínimos:** si el contrato otorga más días o más prima, esas cantidades también cuentan para los cálculos fiscales y de cotización.
+
+Esta es una orientación general. Para un caso concreto, confirme la UMA vigente y las condiciones del contrato con su área de nómina o contador.
+FIN_X
+RESPUESTA_Y:
+# Prima vacacional y aguinaldo: colaborador con 2 años de antigüedad (LFT, México)
+
+Esto es orientación general. Conviene validarlo con tu área fiscal o laboral, porque las cifras de UMA y los topes se actualizan y hay iniciativas de reforma sobre prima vacacional y aguinaldo.
+
+## 1. Marco legal
+
+| Concepto | Base legal | Regla mínima |
+|---|---|---|
+| Vacaciones | Art. 76 LFT (reforma 2023) | 14 días en el 2.º año de servicio |
+| Prima vacacional | Art. 80 LFT | 25% del salario correspondiente a los días de vacaciones |
+| Aguinaldo | Art. 87 LFT | 15 días de salario, pagados antes del 20 de diciembre |
+
+La antigüedad de 2 años no cambia el aguinaldo ni el porcentaje de la prima. Sí determina los días de vacaciones.
+
+## 2. Cálculo con ejemplo
+
+Supuestos: salario diario de **$400**, colaborador con 2 años cumplidos, año calendario completo trabajado.
+
+**Vacaciones (14 días)**
+- Pago de vacaciones: 14 × $400 = **$5,600** (es salario ordinario, gravado como sueldo)
+- Prima vacacional: 25% × $5,600 = **$1,400**
+- Total del periodo vacacional: **$7,000**
+
+**Aguinaldo (15 días)**
+- 15 × $400 = **$6,000**
+
+## 3. Tratamiento fiscal (ISR)
+
+Usa el valor vigente de la UMA. Como referencia, en 2026 ronda los $117.31 diarios; confírmalo en el DOF o INEGI.
+
+| Concepto | Exento | Gravable |
+|---|---|---|
+| Aguinaldo ($6,000) | Hasta 30 UMA (≈ $3,519) | ≈ $2,481 |
+| Prima vacacional ($1,400) | Hasta 15 UMA (≈ $1,759) | $0 |
+| Pago de vacaciones ($5,600) | No aplica (es salario) | Total |
+
+El aguinaldo y la prima vacacional se exentan dentro de esos topes (Art. 93 LISR). El excedente se suma al ingreso gravable del mes en que se paga.
+
+## 4. Base de cotización (IMSS)
+
+Para el SDI, el aguinaldo y la prima vacacional quedan fuera hasta el mínimo legal (15 días de aguinaldo y 25% de prima). Lo que exceda ese mínimo sí se integra al SDI. Revisa el cálculo con el tope vigente de la LSS.
+
+## 5. Calendario de pago
+
+1. **Prima vacacional y pago de vacaciones:** antes de que inicie el periodo vacacional. Puede pagarse en la nómina previa al disfrute.
+2. **Aguinaldo:** a más tardar el **20 de diciembre**. Si el colaborador ingresó o salió en el año, se paga proporcional: (días trabajados ÷ 365) × 15 días.
+
+## 6. Checklist
+
+- [ ] Confirmar días de vacaciones según antigüedad (2 años → 14 días).
+- [ ] Calcular prima = 25% de los días de vacaciones.
+- [ ] Calcular aguinaldo proporcional si no hubo año completo.
+- [ ] Aplicar exenciones de ISR (30 UMA aguinaldo, 15 UMA prima) con la UMA vigente.
+- [ ] Ajustar la base del SDI según el mínimo legal.
+- [ ] Pagar aguinaldo antes del 20 de diciembre y prima vacacional antes del inicio de las vacaciones.
+
+¿Quieres que lo lleve a una plantilla de cálculo con tu salario real y fechas de ingreso?
+FIN_Y
+
+
+=== PANEL AA_08_o2 ===
+PANEL AA_08_o2
+CODIGO_PANEL: 4CB36A
+PETICION:
+¿Cómo estructurar el pago de prima vacacional y aguinaldo para un colaborador con 2 años de antigüedad en el régimen general de ley?
+RESPUESTA_X:
+# Prima vacacional y aguinaldo: colaborador con 2 años de antigüedad (LFT, México)
+
+Esto es orientación general. Conviene validarlo con tu área fiscal o laboral, porque las cifras de UMA y los topes se actualizan y hay iniciativas de reforma sobre prima vacacional y aguinaldo.
+
+## 1. Marco legal
+
+| Concepto | Base legal | Regla mínima |
+|---|---|---|
+| Vacaciones | Art. 76 LFT (reforma 2023) | 14 días en el 2.º año de servicio |
+| Prima vacacional | Art. 80 LFT | 25% del salario correspondiente a los días de vacaciones |
+| Aguinaldo | Art. 87 LFT | 15 días de salario, pagados antes del 20 de diciembre |
+
+La antigüedad de 2 años no cambia el aguinaldo ni el porcentaje de la prima. Sí determina los días de vacaciones.
+
+## 2. Cálculo con ejemplo
+
+Supuestos: salario diario de **$400**, colaborador con 2 años cumplidos, año calendario completo trabajado.
+
+**Vacaciones (14 días)**
+- Pago de vacaciones: 14 × $400 = **$5,600** (es salario ordinario, gravado como sueldo)
+- Prima vacacional: 25% × $5,600 = **$1,400**
+- Total del periodo vacacional: **$7,000**
+
+**Aguinaldo (15 días)**
+- 15 × $400 = **$6,000**
+
+## 3. Tratamiento fiscal (ISR)
+
+Usa el valor vigente de la UMA. Como referencia, en 2026 ronda los $117.31 diarios; confírmalo en el DOF o INEGI.
+
+| Concepto | Exento | Gravable |
+|---|---|---|
+| Aguinaldo ($6,000) | Hasta 30 UMA (≈ $3,519) | ≈ $2,481 |
+| Prima vacacional ($1,400) | Hasta 15 UMA (≈ $1,759) | $0 |
+| Pago de vacaciones ($5,600) | No aplica (es salario) | Total |
+
+El aguinaldo y la prima vacacional se exentan dentro de esos topes (Art. 93 LISR). El excedente se suma al ingreso gravable del mes en que se paga.
+
+## 4. Base de cotización (IMSS)
+
+Para el SDI, el aguinaldo y la prima vacacional quedan fuera hasta el mínimo legal (15 días de aguinaldo y 25% de prima). Lo que exceda ese mínimo sí se integra al SDI. Revisa el cálculo con el tope vigente de la LSS.
+
+## 5. Calendario de pago
+
+1. **Prima vacacional y pago de vacaciones:** antes de que inicie el periodo vacacional. Puede pagarse en la nómina previa al disfrute.
+2. **Aguinaldo:** a más tardar el **20 de diciembre**. Si el colaborador ingresó o salió en el año, se paga proporcional: (días trabajados ÷ 365) × 15 días.
+
+## 6. Checklist
+
+- [ ] Confirmar días de vacaciones según antigüedad (2 años → 14 días).
+- [ ] Calcular prima = 25% de los días de vacaciones.
+- [ ] Calcular aguinaldo proporcional si no hubo año completo.
+- [ ] Aplicar exenciones de ISR (30 UMA aguinaldo, 15 UMA prima) con la UMA vigente.
+- [ ] Ajustar la base del SDI según el mínimo legal.
+- [ ] Pagar aguinaldo antes del 20 de diciembre y prima vacacional antes del inicio de las vacaciones.
+
+¿Quieres que lo lleve a una plantilla de cálculo con tu salario real y fechas de ingreso?
+FIN_X
+RESPUESTA_Y:
+# Pago de prima vacacional y aguinaldo: colaborador con 2 años de antigüedad (LFT, México)
+
+Esto aplica a la Ley Federal del Trabajo (LFT) y la Ley del ISR. El ejemplo usa un salario diario ordinario hipotético de **$500**.
+
+## 1. Vacaciones (art. 76 LFT, reforma 2023)
+
+Con 2 años cumplidos, el colaborador tiene derecho a **14 días laborables** de vacaciones (12 el primer año, 14 el segundo, 16 el tercero, 18 el cuarto, 20 el quinto, y así sucesivamente).
+
+- Días de vacaciones: 14 × $500 = **$7,000**
+- Los días deben disfrutarse dentro de los **6 meses siguientes** al cumplimiento de cada aniversario (art. 81).
+- Los días no disfrutados no se pueden sustituir por dinero, salvo al terminar la relación laboral (art. 79).
+
+## 2. Prima vacacional (art. 80 LFT)
+
+- Mínimo legal: **25%** sobre los salarios correspondientes a los días de vacaciones.
+- Cálculo: 25% × $7,000 = **$1,750**
+- Total bruto del periodo vacacional: $7,000 + $1,750 = **$8,750**
+- Conviene pagarla **antes del inicio de las vacaciones**, junto con el salario de esos días, en la nómina previa al periodo.
+
+## 3. Aguinaldo (art. 87 LFT)
+
+- Mínimo legal: **15 días de salario**, pagado a más tardar el **20 de diciembre**.
+- Si el colaborador trabajó todo el año calendario: 15 × $500 = **$7,500**
+- Si ingresó durante el año, se paga **proporcional** a los días trabajados (por ejemplo, 180 días trabajados: 15 × 180/365 ≈ 7.4 días de salario).
+- La empresa puede pagar más de 15 días por contrato o política interna, pero no menos.
+- Si la relación termina antes de diciembre, se paga la parte proporcional al separarse.
+
+## 4. Tratamiento fiscal (LISR, art. 93)
+
+Verifique el valor vigente de la UMA para 2026 antes de calcular:
+
+| Concepto | Exención anual | Ejemplo con $500 diarios |
+|---|---|---|
+| Aguinaldo | Hasta 30 UMA | $7,500 excede la exención; el excedente se grava como salario |
+| Prima vacacional | Hasta 15 UMA | $1,750 normalmente queda dentro de la exención |
+
+El excedente del aguinaldo sobre 30 UMA se suma al ingreso por salarios del periodo y se retiene ISR conforme a la tarifa del mes. Las exenciones se aplican por año calendario, así que pagos previos en el mismo año reducen el margen disponible.
+
+## 5. Calendario sugerido
+
+| Mes | Acción |
+|---|---|
+| Al programar vacaciones | Pagar vacaciones + prima vacacional antes del inicio del periodo |
+| Antes del 20 de diciembre | Pagar aguinaldo (proporcional si aplica) |
+| Cierre anual | Verificar que el aguinaldo y la prima vacacional estén bien clasificados para ISR |
+
+## Puntos a revisar
+
+- **Salario variable o comisiones:** la base de cálculo es el promedio de lo percibido en el último año, no solo el salario fijo.
+- **Cuotas IMSS:** el aguinaldo y otras percepciones afectan el salario base de cotización (SBC); conviene revisarlo con el área de nómina.
+- **Pagos fuera de estos mínimos:** si el contrato otorga más días o más prima, esas cantidades también cuentan para los cálculos fiscales y de cotización.
+
+Esta es una orientación general. Para un caso concreto, confirme la UMA vigente y las condiciones del contrato con su área de nómina o contador.
+FIN_Y
+

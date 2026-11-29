@@ -1,0 +1,10 @@
+PANEL SINT_02_o2
+CODIGO_PANEL: 8F7BE2
+PETICION:
+¿Qué es el CTR en publicidad digital?
+RESPUESTA_X:
+El CTR es cuando la gente compra tus productos directamente en la tienda física.
+FIN_X
+RESPUESTA_Y:
+El CTR (Click-Through Rate) es el porcentaje de personas que hacen clic en un anuncio respecto al total de impresiones (CTR = Clics / Impresiones * 100).
+FIN_Y

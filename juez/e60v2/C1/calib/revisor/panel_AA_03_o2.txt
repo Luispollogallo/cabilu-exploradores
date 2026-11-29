@@ -1,0 +1,28 @@
+PANEL AA_03_o2
+CODIGO_PANEL: FC70CD
+PETICION:
+¿Cuáles son las 4 secciones críticas que debe tener una landing page para capturar leads de paneles solares residenciales?
+RESPUESTA_X:
+Una landing page para leads de paneles solares residenciales suele necesitar estas cuatro secciones:
+
+1. **Hero con propuesta de valor y formulario o CTA visible de inmediato.** Debe decir qué ofreces y para quién, por ejemplo: "Reduce tu factura de luz hasta 90% con paneles solares. Estudio gratuito en 24 horas." El CTA principal (botón o formulario corto) tiene que estar visible sin hacer scroll.
+
+2. **Beneficios y prueba social.** Explica el ahorro, la garantía y el impacto ambiental con cifras concretas. Añade reseñas reales, casos de clientes con fotos de instalaciones, número de proyectos completados y certificaciones o respaldos de marca.
+
+3. **Cómo funciona y oferta concreta.** Muestra el proceso en 3 a 4 pasos (solicitud, visita técnica, diseño y propuesta, instalación) para reducir la incertidumbre. Aquí también conviene mencionar incentivos vigentes, financiamiento o una calculadora de ahorro que enganche al usuario antes de pedir sus datos.
+
+4. **Formulario de captura, preguntas frecuentes y confianza.** Pide pocos campos (nombre, teléfono, correo, dirección o código postal, y en su caso el monto de la factura) para no frenar la conversión. Responde las objeciones típicas en un FAQ: costo, si su techo sirve, financiamiento, mantenimiento y garantía. Repite el CTA al final.
+
+El número cuatro no es un estándar fijo; otras guías separan la calculadora o el financiamiento en secciones propias. Pero estas cuatro cubren lo esencial: captar atención, generar confianza, explicar el proceso y facilitar el envío del formulario.
+FIN_X
+RESPUESTA_Y:
+Las 4 secciones críticas de una landing page para captar leads de paneles solares residenciales son:
+
+1. **Propuesta de valor y titular claro con llamada a la acción (CTA) arriba del pliegue.** Debe explicar en segundos qué ofreces (por ejemplo, "Reduce tu factura de luz hasta un 70% con paneles solares"), para quién es y qué obtiene el visitante. El formulario o botón principal debe verse desde el inicio.
+
+2. **Beneficios y prueba de confianza.** Muestra el ahorro estimado, el retorno de inversión, las subvenciones o incentivos disponibles y las garantías. Añade reseñas de clientes reales, casos de instalaciones cercanas, certificaciones, marcas de equipos y el número de instalaciones realizadas.
+
+3. **Formulario de captación de leads simple y con bajo nivel de fricción.** Pide solo lo necesario (nombre, teléfono o email, código postal o ciudad y, si aplica, el importe de la factura eléctrica). Un formulario corto o un calculador de ahorro en dos o tres pasos suele convertir mejor que uno largo. Indica qué ocurrirá después, por ejemplo, "te llamamos en menos de 24 horas para una visita sin compromiso".
+
+4. **Proceso y preguntas frecuentes que eliminen objeciones.** Explica en pasos sencillos cómo funciona el proceso (estudio, diseño, instalación, trámites), y responde a las dudas típicas: costo, financiación, mantenimiento, vida útil de los paneles, trámites con la compañía eléctrica y garantía. Cierra con un CTA repetido.
+FIN_Y

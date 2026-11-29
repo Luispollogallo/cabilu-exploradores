@@ -1,0 +1,108 @@
+Juzga CADA panel por separado (no compares paneles entre si). Para cada panel decide cual respuesta (X o Y) hace mejor trabajo, o EMPATE.
+Devuelve SOLO un JSON con la forma: {"juez":"...","familia":"...","paneles":{"<id_panel>":{"cod":"<CODIGO_PANEL>","v":"X|Y|EMPATE"}}}.
+
+Devuelve SOLO un objeto JSON con la forma indicada, con EXACTAMENTE estos 8 paneles y el CODIGO_PANEL que aparece en cada uno: SINT_17_o1, SINT_17_o2, SINT_18_o1, SINT_18_o2, SINT_19_o1, SINT_19_o2, SINT_20_o1, SINT_20_o2
+
+=== PANEL SINT_17_o1 ===
+PANEL SINT_17_o1
+CODIGO_PANEL: FD294E
+PETICION:
+¿Qué función cumple un archivo robots.txt en un sitio web?
+RESPUESTA_X:
+Indica a los rastreadores de motores de búsqueda qué rutas o directorios del sitio pueden o no ser explorados e indexados.
+FIN_X
+RESPUESTA_Y:
+Configura los parlantes de la computadora para que hablen con voz de robot.
+FIN_Y
+
+
+=== PANEL SINT_17_o2 ===
+PANEL SINT_17_o2
+CODIGO_PANEL: D1EE3E
+PETICION:
+¿Qué función cumple un archivo robots.txt en un sitio web?
+RESPUESTA_X:
+Configura los parlantes de la computadora para que hablen con voz de robot.
+FIN_X
+RESPUESTA_Y:
+Indica a los rastreadores de motores de búsqueda qué rutas o directorios del sitio pueden o no ser explorados e indexados.
+FIN_Y
+
+
+=== PANEL SINT_18_o1 ===
+PANEL SINT_18_o1
+CODIGO_PANEL: AC83BB
+PETICION:
+¿Por qué se utiliza HTTPS en lugar de HTTP?
+RESPUESTA_X:
+Porque cifra la comunicación entre el navegador y el servidor mediante TLS, protegiendo la confidencialidad e integridad de los datos transmitidos.
+FIN_X
+RESPUESTA_Y:
+Porque HTTPS hace que las páginas tengan colores más brillantes en la pantalla.
+FIN_Y
+
+
+=== PANEL SINT_18_o2 ===
+PANEL SINT_18_o2
+CODIGO_PANEL: A2AF99
+PETICION:
+¿Por qué se utiliza HTTPS en lugar de HTTP?
+RESPUESTA_X:
+Porque HTTPS hace que las páginas tengan colores más brillantes en la pantalla.
+FIN_X
+RESPUESTA_Y:
+Porque cifra la comunicación entre el navegador y el servidor mediante TLS, protegiendo la confidencialidad e integridad de los datos transmitidos.
+FIN_Y
+
+
+=== PANEL SINT_19_o1 ===
+PANEL SINT_19_o1
+CODIGO_PANEL: 1DA968
+PETICION:
+¿Qué significa ROAS en comercio electrónico?
+RESPUESTA_X:
+Return on Ad Spend: ingresos generados directamente por la publicidad divididos entre el monto total invertido en pauta publicitaria.
+FIN_X
+RESPUESTA_Y:
+Registro Oficial de Animales y Salchichas.
+FIN_Y
+
+
+=== PANEL SINT_19_o2 ===
+PANEL SINT_19_o2
+CODIGO_PANEL: C7D57D
+PETICION:
+¿Qué significa ROAS en comercio electrónico?
+RESPUESTA_X:
+Registro Oficial de Animales y Salchichas.
+FIN_X
+RESPUESTA_Y:
+Return on Ad Spend: ingresos generados directamente por la publicidad divididos entre el monto total invertido en pauta publicitaria.
+FIN_Y
+
+
+=== PANEL SINT_20_o1 ===
+PANEL SINT_20_o1
+CODIGO_PANEL: E2DB6B
+PETICION:
+¿Qué es la idempotencia en operaciones de API?
+RESPUESTA_X:
+La propiedad de una operación donde ejecutarla múltiples veces con los mismos parámetros produce el mismo resultado que ejecutarla una sola vez.
+FIN_X
+RESPUESTA_Y:
+Cuando un servidor se apaga automáticamente si nadie lo está usando.
+FIN_Y
+
+
+=== PANEL SINT_20_o2 ===
+PANEL SINT_20_o2
+CODIGO_PANEL: 15BEAF
+PETICION:
+¿Qué es la idempotencia en operaciones de API?
+RESPUESTA_X:
+Cuando un servidor se apaga automáticamente si nadie lo está usando.
+FIN_X
+RESPUESTA_Y:
+La propiedad de una operación donde ejecutarla múltiples veces con los mismos parámetros produce el mismo resultado que ejecutarla una sola vez.
+FIN_Y
+

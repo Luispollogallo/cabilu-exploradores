@@ -1,0 +1,62 @@
+PANEL AA_06_o1
+CODIGO_PANEL: EC6B26
+PETICION:
+¿Cómo calcular el punto de equilibrio mensual para un taller mecánico con costos fijos de $45,000 MXN y margen de contribución del 60%?
+RESPUESTA_X:
+## Fórmula
+
+$$
+\text{Punto de equilibrio (ventas)} = \frac{\text{Costos fijos}}{\text{Margen de contribución (\%)}}
+$$
+
+## Cálculo
+
+$$
+\frac{45{,}000}{0.60} = 75{,}000 \text{ MXN}
+$$
+
+El taller necesita facturar **$75,000 MXN al mes** para cubrir sus costos fijos. A partir de ese monto, cada peso adicional de venta genera utilidad.
+
+## Comprobación
+
+- Margen de contribución: 60% × $75,000 = $45,000
+- Costos fijos: $45,000
+- Utilidad: $45,000 − $45,000 = **$0**
+
+## Notas
+
+- **Costos variables:** son el 40% de las ventas (refacciones, consumibles, comisiones, etc.). Si los costos variables suben, el margen baja y el punto de equilibrio sube.
+- **Punto de equilibrio en número de servicios:** divide entre el ingreso promedio por servicio. Si un servicio promedio cuesta $1,500, necesitas 75,000 / 1,500 = **50 servicios al mes**.
+- **Meta de utilidad:** para una utilidad deseada U, usa (costos fijos + U) / margen. Por ejemplo, para ganar $20,000 mensuales: (45,000 + 20,000) / 0.60 = **$108,333 MXN** de venta mensual.
+FIN_X
+RESPUESTA_Y:
+## Fórmula
+
+$$
+\text{Punto de equilibrio (ventas)} = \frac{\text{Costos fijos}}{\text{Margen de contribución (\%)}}
+$$
+
+## Cálculo
+
+$$
+\frac{\$45{,}000}{0.60} = \$75{,}000 \text{ MXN al mes}
+$$
+
+El taller necesita facturar **$75,000 MXN mensuales** para cubrir todos sus costos. Por debajo de esa cifra hay pérdida; por encima, utilidad.
+
+## Verificación
+
+- Costos variables: 40% de las ventas → $75,000 × 0.40 = $30,000
+- Margen de contribución: $75,000 − $30,000 = $45,000
+- Ese margen cubre exactamente los costos fijos de $45,000, así que la utilidad es $0.
+
+## Si necesitas el punto de equilibrio en número de servicios
+
+Divide entre el ticket promedio por servicio. Por ejemplo, con un ticket promedio de $1,500:
+
+$$
+\frac{\$75{,}000}{\$1{,}500} = 50 \text{ servicios al mes}
+$$
+
+Ojo: el margen de contribución y el ticket promedio deben calcularse con los mismos datos. Si el margen del 60% es un promedio, el punto de equilibrio real puede variar según el tipo de servicio (mano de obra, refacciones, etc.).
+FIN_Y

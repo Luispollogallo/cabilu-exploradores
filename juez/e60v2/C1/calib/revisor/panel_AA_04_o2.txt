@@ -1,0 +1,136 @@
+PANEL AA_04_o2
+CODIGO_PANEL: C3EC0D
+PETICION:
+¿Cómo optimizar la velocidad de carga en móvil de una landing en Astro antes de lanzar tráfico de pago?
+RESPUESTA_X:
+Respondo en español y sin herramientas, como pediste.
+
+## Objetivo
+En móvil, lo que más importa para pagar tráfico es **LCP < 2,5 s**, **INP < 200 ms** y **CLS < 0,1** (Core Web Vitals), medidos con datos reales (CrUX) y con Lighthouse en throttling móvil (Moto G Power, 4G lento).
+
+## 1. Astro: lo que ya te da por defecto (verifica que lo estés aprovechando)
+- **Sin JS por defecto**: Astro envía cero JS salvo que uses islands. Evita `client:load` si puedes; usa `client:visible` o `client:idle` para componentes interactivos.
+- **Genera HTML estático** (`output: 'static'`) y sirve desde CDN. Evita SSR si la landing no necesita datos por request.
+- **Revisa qué frameworks cargas**: un componente de React/Vue en una isla puede añadir 40–100 KB. Si es un formulario simple, HTML + un poco de JS vanilla suele bastar.
+
+## 2. Imágenes (normalmente el mayor problema)
+- Usa el componente `<Image />` o `<Picture />` de `astro:assets`: genera WebP/AVIF, `width`/`height` (evita CLS) y `srcset`.
+- **Hero/LCP**: `loading="eager"`, `fetchpriority="high"`, sin lazy. El resto: `loading="lazy"` y `decoding="async"`.
+- Sirve imágenes de tamaño adecuado al móvil (no una foto de 3000 px escalada con CSS).
+- Vídeos: `preload="none"` y poster ligero; mejor un GIF/vídeo corto solo si aporta.
+
+## 3. Fuentes
+- Máximo 2 familias, 2–3 pesos. Preferible self-host (`@fontsource` o archivos en `public/`) en lugar de Google Fonts por la petición extra.
+- `font-display: swap` (o `optional` si no te importa el cambio de fuente) y `<link rel="preload">` solo para la fuente del titular.
+- Subset a los caracteres que uses (latin / latin-ext), formato woff2.
+
+## 4. CSS y JS
+- Astro extrae CSS crítico por página; revisa que no metas librerías enteras (Bootstrap, Tailwind sin purgar, iconos completos).
+- Elimina scripts de terceros que no uses. Cada pixel/etiqueta suma.
+- **Terceros de tracking** (GA4, Meta Pixel, Google Ads, Hotjar): cárgalos tras interacción o con `defer`, y valora Google Tag Manager con reglas mínimas. Son la causa típica de INP alto y de bloqueo del hilo principal.
+- Usa `<script>` de Astro (se bundlea y, por defecto, va `type="module"`, que es diferido) en vez de scripts inline pesados.
+
+## 5. Red y caché
+- Despliega en CDN (Cloudflare Pages, Vercel, Netlify): HTML y assets con caché agresiva para assets con hash (Astro los genera).
+- Compresión Brotli/gzip activa (la mayoría de plataformas ya lo hacen).
+- **Preconnect** solo a los dominios críticos (máximo 1–2), p. ej. el de tu CDN de imágenes o de fuentes. No preconectes a todo.
+- Evita redirecciones encadenadas (http→https→www→página). Cada una cuesta un RTT móvil (~150–300 ms).
+
+## 6. HTML crítico y above the fold
+- Lo visible en el primer viewport debe cargar sin esperar a nada: hero, titular, CTA.
+- Evita que el hero dependa de un script o de una imagen de fondo cargada por CSS (no se descubre hasta el CSS: usa `<img>` con `fetchpriority`).
+- Reserva espacio para todo (`aspect-ratio`, `width/height`) para evitar CLS, sobre todo en banners de cookies y formularios que aparecen tarde.
+
+## 7. Banner de cookies y widgets
+- Son de los peores para LCP/INP. Carga el banner ligero y sin librerías pesadas; si usas un CMP de terceros, pruébalo con throttling.
+
+## 8. Cómo medir antes de gastar dinero
+1. **Lighthouse** en modo móvil (DevTools o `npx lighthouse URL --preset=desktop` cambiado a móvil por defecto) y **PageSpeed Insights** (usa datos de campo si hay).
+2. **WebPageTest** con perfil Moto G4 / 4G y repetir 3 veces.
+3. Chrome DevTools → Performance con CPU 4× slowdown para detectar long tasks.
+4. Prueba en un dispositivo Android real de gama media-baja si puedes.
+5. Revisa el **peso total** (objetivo: < 500 KB en la primera carga, idealmente < 200 KB de JS) y **número de requests**.
+6. `astro build` + revisar el tamaño de `dist/` y de los chunks JS.
+
+## 9. Checklist rápido pre-campaña
+- [ ] LCP < 2,5 s en 4G móvil simulado (idealmente < 2 s)
+- [ ] Imagen hero optimizada, con `fetchpriority="high"` y dimensiones
+- [ ] Cero JS en páginas que no lo necesitan; islands con `client:visible`/`idle`
+- [ ] Fuentes self-host, woff2, `font-display: swap`
+- [ ] Tracking cargado de forma diferida y solo lo necesario
+- [ ] Sin CLS visible (banner, formulario, imágenes con tamaño)
+- [ ] Página servida desde CDN, HTTPS directo, sin cadenas de redirección
+- [ ] Probado en una URL final (no en localhost), y en la de producción con el dominio de los anuncios
+
+## Consejo de prioridad
+Si solo puedes hacer tres cosas: **(1)** optimizar la imagen hero con `astro:assets` y `fetchpriority="high"`, **(2)** retrasar o eliminar scripts de terceros no esenciales, **(3)** eliminar JS innecesario con `client:visible`/sin islands. Con eso suele conseguirse la mayor parte de la mejora.
+
+Si me dices qué tienes (qué componentes interactivos, qué scripts de tracking y qué imagen hero), puedo darte una lista más concreta por prioridad, aunque no pueda ver el proyecto desde aquí.
+FIN_X
+RESPUESTA_Y:
+Respondo en español y sin herramientas, como pediste.
+
+## Optimizar la velocidad móvil de una landing en Astro antes de tráfico de pago
+
+Con tráfico de pago, cada décima de segundo de carga móvil cuesta conversiones. Astro ya parte de una base buena (HTML estático, JS cero por defecto), así que el trabajo está sobre todo en no romper esa ventaja.
+
+### 1. Medir antes de tocar nada
+- **PageSpeed Insights** y **Lighthouse** (modo móvil, throttling de red 4G lento y CPU 4x).
+- **WebPageTest** con dispositivo móvil real y ubicación cercana a tu audiencia.
+- Mira **LCP, INP, CLS** (Core Web Vitals) y el **TBT**. Anota la línea base para comparar después.
+- Usa datos de campo (CrUX o tu propio RUM) además de los de laboratorio.
+
+### 2. Imagen hero y LCP (lo que más pesa normalmente)
+- Usa **`astro:assets`** (`<Image />` o `<Picture />`) para que genere formatos modernos y tamaños `srcset`.
+- Sirve **AVIF/WebP** y dimensiona la imagen al tamaño real que se muestra en móvil (no subas una de 3000px).
+- Marca la imagen principal con `loading="eager"` y `fetchpriority="high"`. **No** pongas `loading="lazy"` en el hero.
+- Define siempre `width` y `height` para evitar CLS.
+- Si el hero es un vídeo, considera sustituirlo por una imagen o usar `poster` y cargar el vídeo después.
+
+### 3. JavaScript: el objetivo es que sea mínimo
+- Astro envía cero JS por defecto; **evita hidratar** componentes que no lo necesitan.
+- Usa directivas de hidratación con criterio: `client:visible` o `client:idle` en vez de `client:load`.
+- Si usas React/Vue/Svelte, valora si ese componente puede ser HTML/CSS puro.
+- Revisa scripts de terceros (píxeles, chats, A/B testing). Suelen ser el mayor coste real. Cárgalos con `defer`, tras interacción o con `requestIdleCallback`.
+- Evita librerías pesadas de animación o de iconos completos; importa solo lo necesario.
+
+### 4. CSS
+- Astro extrae y minifica CSS por página; revisa que no haya frameworks CSS enteros sin purgar.
+- Quita CSS no usado y evita `@import` encadenados.
+- El CSS crítico de above-the-fold suele ir inline de forma automática; comprueba que no haya bloqueos innecesarios.
+
+### 5. Fuentes
+- Usa **máximo 1–2 familias** y solo los pesos necesarios.
+- Preferentemente autoalojadas (`.woff2`) en vez de Google Fonts con llamadas externas.
+- `font-display: swap` (o `optional` si no es crítica) y precarga solo la fuente principal con `<link rel="preload">`.
+- Subsetting a los caracteres que realmente usas (español: incluye acentos y ñ).
+
+### 6. Red y entrega
+- Despliega en un CDN con edge (Cloudflare Pages, Vercel, Netlify) cerca de tu audiencia.
+- Habilita compresión **Brotli** y verifica las cabeceras de caché (assets con hash de Astro, larga duración).
+- Evita redirecciones encadenadas (por ejemplo `http → https → www → /`).
+- Usa `preconnect` solo para orígenes que de verdad uses en el primer render.
+
+### 7. HTML y terceros del head
+- Mantén el `<head>` ligero: sin scripts bloqueantes.
+- Carga el tag de analítica/publicidad de forma diferida cuando sea posible, pero **sin perder las conversiones**: verifica que el evento de conversión siga disparándose tras el cambio.
+- Limita iframes (mapas, vídeos embebidos): usa `loading="lazy"` en ellos, que sí es correcto porque están fuera de pantalla.
+
+### 8. Checklist antes de lanzar campañas
+- [ ] LCP < 2,5 s en móvil (test con throttling).
+- [ ] INP < 200 ms y CLS < 0,1.
+- [ ] Imagen hero optimizada con `fetchpriority="high"`.
+- [ ] JS enviado por página revisado (DevTools → Coverage / build de Astro).
+- [ ] Terceros medidos y cargados de forma diferida.
+- [ ] Fuentes autoalojadas con `font-display` correcto.
+- [ ] Prueba real en un móvil de gama media, no solo en el emulador.
+- [ ] Conversiones y eventos de píxel verificados tras los cambios.
+
+### Prioridad si tienes poco tiempo
+1. Optimizar y dimensionar la imagen hero (mayor impacto en LCP).
+2. Quitar o diferir scripts de terceros.
+3. Reducir hidratación (`client:*`) y JS innecesario.
+4. Fuentes autoalojadas con `font-display: swap`.
+
+Si me compartes el resultado de Lighthouse o la URL de la landing (o el código de la página principal), puedo indicarte qué concretamente está penalizando el rendimiento.
+FIN_Y

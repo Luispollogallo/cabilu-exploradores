@@ -1,0 +1,10 @@
+PANEL SINT_09_o2
+CODIGO_PANEL: 68D6EA
+PETICION:
+¿Por qué no se debe optimizar una campaña de pauta únicamente por clics?
+RESPUESTA_X:
+Porque los clics no existen en internet y solo importan los comentarios en publicaciones.
+FIN_X
+RESPUESTA_Y:
+Porque los clics baratos no garantizan intención de compra ni clientes calificados; optimizar por evento de conversión final asegura retorno de inversión real.
+FIN_Y

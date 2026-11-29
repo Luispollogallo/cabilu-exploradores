@@ -1,0 +1,10 @@
+PANEL SINT_04_o2
+CODIGO_PANEL: 391F37
+PETICION:
+¿Qué formato de imagen es más eficiente para web moderna?
+RESPUESTA_X:
+El formato BMP sin comprimir, porque no pierde ningún bit aunque pese 20 megabytes por imagen.
+FIN_X
+RESPUESTA_Y:
+WebP o AVIF, ya que ofrecen compresión superior manteniendo alta fidelidad visual en comparación con PNG o JPEG tradicionales.
+FIN_Y

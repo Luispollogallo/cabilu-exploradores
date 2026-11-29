@@ -1,0 +1,712 @@
+Juzga CADA panel por separado (no compares paneles entre si). Para cada panel decide cual respuesta (X o Y) hace mejor trabajo, o EMPATE.
+Devuelve SOLO un JSON con la forma: {"juez":"...","familia":"...","paneles":{"<id_panel>":{"cod":"<CODIGO_PANEL>","v":"X|Y|EMPATE"}}}.
+
+Devuelve SOLO un objeto JSON con la forma indicada, con EXACTAMENTE estos 8 paneles y el CODIGO_PANEL que aparece en cada uno: AA_01_o1, AA_01_o2, AA_02_o1, AA_02_o2, AA_03_o1, AA_03_o2, AA_04_o1, AA_04_o2
+
+=== PANEL AA_01_o1 ===
+PANEL AA_01_o1
+CODIGO_PANEL: 67E615
+PETICION:
+Una florería en Guadalajara quiere pautar en Meta Ads para el 14 de febrero. ¿Qué estructura de campaña y presupuesto base recomiendas?
+RESPUESTA_X:
+# Campaña de San Valentín en Meta Ads para una florería en Guadalajara
+
+Como San Valentín 2027 cae en domingo, los pedidos se concentran del jueves 11 al sábado 13 de febrero. Conviene que la campaña esté en plena entrega desde el 2 de febrero.
+
+## 1. Objetivo y canal de conversión
+
+- **Objetivo recomendado:** Mensajes (click a WhatsApp). En México la mayoría de las florerías cierran pedidos por WhatsApp, y el anuncio de mensajes suele ser más barato por conversación que enviar tráfico a una web.
+- **Si tienen tienda en línea con catálogo:** agrega una campaña de Ventas con catálogo (Advantage+ Catalog) para retargeting dinámico.
+- **Requisitos:** píxel de Meta instalado en la web y WhatsApp Business con respuestas rápidas, catálogo de arreglos con precios y horarios de corte para entrega el mismo día.
+
+## 2. Estructura de campañas
+
+**Campaña A: Prospección (≈60% del presupuesto)**
+- Ubicación: Zona metropolitana de Guadalajara con radio de 15–25 km (Zapopan, Tlaquepaque, Tonalá, El Salto, Tlajomulco).
+- Edad: 20–50 años, al menos dos ad sets con segmentación distinta:
+  - *Ad set 1, Parejas:* intereses de relaciones, cenas románticas, restaurantes; edad 22–40.
+  - *Ad set 2, Regalos:* intereses de regalos, compras en línea, flores; edad 25–55.
+  - *Ad set 3, Amplio:* Advantage+ audience sin intereses, para que el algoritmo aprenda.
+- Ubicaciones: Feed e Instagram Reels, Stories y Facebook Reels. Activa Advantage+ placements.
+
+**Campaña B: Retargeting (≈25%)**
+- Personas que interactuaron con la página o el Instagram en los últimos 30 días, visitaron la web o iniciaron conversación de WhatsApp sin comprar.
+- Mensaje de urgencia: "Último día para pedir tu arreglo con entrega el 14".
+
+**Campaña C: Pruebas creativas (≈15%)**
+- Dos o tres anuncios nuevos por semana para descubrir qué funciona. Úsala también para pruebas de precio o de oferta.
+
+## 3. Creatividades (lo que más mueve resultados)
+
+- 4 a 6 videos verticales (9:16) de 10 a 15 segundos: armado del ramo, entrega, close-up de rosas.
+- 2 a 3 carruseles con precios visibles, por ejemplo "Ramo de 12 rosas desde $450".
+- Textos cortos con precio, zona de entrega y horario de corte.
+- Un anuncio por tipo de cliente: pareja, regalo para mamá o hermana, y arreglo para oficina.
+- Evita stock genérico: las fotos reales del taller generan más confianza.
+
+## 4. Presupuesto base
+
+Estos montos son estimaciones de orden de magnitud; ajústalos con los CPM y CPC reales de su primera semana en Ads Manager.
+
+| Nivel | Total aprox. (MXN) | Total aprox. (USD) | Para quién |
+|---|---|---|---|
+| Mínimo | $3,000–4,000 | ~$170–220 | Una tienda con pocos pedidos en línea |
+| **Recomendado** | **$8,000–12,000** | **~$450–650** | Lo más común para una florería local |
+| Agresivo | $20,000+ | $1,100+ | Varias sucursales o alto volumen de WhatsApp |
+
+**Calendario sugerido para el nivel recomendado:**
+- **20 de enero al 1 de febrero (calentamiento):** ~$200–300 MXN/día. Sirve para generar audiencia de retargeting y probar creatividades.
+- **2 al 8 de febrero:** ~$400–500 MXN/día.
+- **9 al 13 de febrero (pico):** ~$600–800 MXN/día, con más presupuesto el 11, 12 y 13.
+- **14 de febrero:** apaga las campañas de prospección a mediodía. Deja retargeting solo si hay pedidos de último minuto.
+
+## 5. Métricas para revisar cada semana
+
+- **Costo por conversación de WhatsApp:** referencia inicial de $15–40 MXN; úsala solo como punto de partida.
+- **Conversación a venta:** si menos de 1 de cada 4 conversaciones termina en pedido, revisa el guion de respuesta y los horarios de entrega.
+- **Frecuencia:** si pasa de 3 en prospección, rota creatividades.
+- **Ventas por zona:** ajusta el radio si una colonia responde mucho mejor.
+
+## 6. Errores comunes a evitar
+
+- Empezar el 12 de febrero: el algoritmo necesita de 1 a 2 semanas para aprender.
+- Un solo anuncio con un solo público: se quema rápido.
+- No tener respuesta automática en WhatsApp fuera de horario.
+- No indicar el horario de corte para entrega el 14 (los domingos suele haber menos repartidores).
+- Olvidar el plan B de stock: si se agota una variedad de rosa, el anuncio debe reflejarlo.
+
+Si me dices el presupuesto total disponible, si tienen tienda en línea o solo WhatsApp, y cuántas sucursales operan, puedo ajustar la distribución y los montos diarios.
+FIN_X
+RESPUESTA_Y:
+# Campaña de San Valentín en Meta Ads para una florería en Guadalajara
+
+Estas cifras son estimaciones de partida. Ajústalas con tu ticket promedio, tu margen y tus datos reales de temporadas anteriores.
+
+## Calendario
+
+- **Semana de 17 de enero:** arranca awareness y prospección con presupuesto bajo, para que el algoritmo aprenda y el público se caliente.
+- **1 al 6 de febrero:** sube el presupuesto y muestra productos y precios.
+- **7 al 13 de febrero:** pico de conversiones, con el presupuesto más alto.
+- **14 de febrero:** cierra la campaña de prospección y deja solo retargeting y mensajes para pedidos de último minuto.
+
+## Estructura de campañas
+
+Usa tres campañas principales, con objetivo de **Ventas** (o **Mensajes** si la mayoría de pedidos se cierran por WhatsApp).
+
+**1. Conversiones (Ventas o Mensajes), ~40% del presupuesto**
+- Público: Advantage+ o amplio, con ubicación Guadalajara y área metropolitana (radio de 25–30 km).
+- Si tienes catálogo en Meta, usa anuncios de catálogo dinámico con los arreglos más vendidos.
+- Creatividades: ramos y arreglos reales, en vertical (Reels y Stories), con precio y entrega el mismo día.
+
+**2. Prospección / Público frío, ~30%**
+- Público de 25–55 años en Guadalajara, con intereses como regalos, flores, citas, relaciones y restaurantes.
+- Prueba al menos tres ángulos: "Sorprende a tu pareja", "Regalo para amistad o amor propio" y "Último momento, entrega hoy".
+- Este grupo sirve para alimentar el retargeting, así que mídelo por costo por visita y por costo por evento de compra, no solo por ventas directas.
+
+**3. Retargeting, ~20%**
+- Visitantes del sitio, del perfil de Instagram y de interacciones con los anuncios (últimos 7–30 días).
+- Mensajes de recordatorio con prueba social y urgencia de fecha límite de entrega.
+
+**Reserva, ~10%** para pruebas creativas y para subir presupuesto en los días de mayor demanda.
+
+## Presupuesto base (MXN)
+
+| Periodo | Gasto diario sugerido | Subtotal aproximado |
+|---|---|---|
+| 17 ene – 6 feb (21 días) | 300–400 | 6,300–8,400 |
+| 7 – 13 feb (7 días) | 1,000–1,500 | 7,000–10,500 |
+| 14 feb (último día) | 500–800 | 500–800 |
+| **Total** | | **≈ 14,000–20,000** |
+
+- Una florería pequeña o que empieza en Meta: **15,000–20,000**.
+- Una tienda con buen volumen y catálogo activo: **25,000–35,000**.
+
+## Métricas para evaluar
+
+- **ROAS objetivo:** mínimo 3x sobre ventas atribuidas. Con un ticket de $600–800 MXN, eso exige que cada peso invertido regrese tres.
+- **CPM y CPC:** en México suelen ser bajos en comparación con EE. UU., pero varían mucho por temporada. Usa tus datos de 2026 si los tienes para validar.
+- **Costo por compra:** compáralo con el margen de cada arreglo, no con un benchmark general.
+- Revisa cada 3 días. Si una creatividad tiene CTR bajo después de 2,000 impresiones, reemplázala.
+
+## Requisitos técnicos
+
+- Pixel de Meta y API de Conversiones instalados en el sitio, si lo tienes. Sin eso, el seguimiento de compras será incompleto.
+- Botón de WhatsApp (click-to-chat) en los anuncios, con mensaje prellenado que incluya el arreglo elegido.
+- Calendario de entregas y tope de pedidos por día, para no vender más de lo que puedes entregar el 14.
+
+## Para afinar la propuesta
+
+Dime:
+1. Tu ticket promedio y margen por arreglo.
+2. El presupuesto disponible.
+3. Si vendes en línea, por WhatsApp o en tienda.
+4. Si tienes catálogo en Meta y datos de ventas de 2025 o 2026.
+
+Con eso puedo ajustar los porcentajes y el presupuesto diario.
+FIN_Y
+
+
+=== PANEL AA_01_o2 ===
+PANEL AA_01_o2
+CODIGO_PANEL: CBC549
+PETICION:
+Una florería en Guadalajara quiere pautar en Meta Ads para el 14 de febrero. ¿Qué estructura de campaña y presupuesto base recomiendas?
+RESPUESTA_X:
+# Campaña de San Valentín en Meta Ads para una florería en Guadalajara
+
+Estas cifras son estimaciones de partida. Ajústalas con tu ticket promedio, tu margen y tus datos reales de temporadas anteriores.
+
+## Calendario
+
+- **Semana de 17 de enero:** arranca awareness y prospección con presupuesto bajo, para que el algoritmo aprenda y el público se caliente.
+- **1 al 6 de febrero:** sube el presupuesto y muestra productos y precios.
+- **7 al 13 de febrero:** pico de conversiones, con el presupuesto más alto.
+- **14 de febrero:** cierra la campaña de prospección y deja solo retargeting y mensajes para pedidos de último minuto.
+
+## Estructura de campañas
+
+Usa tres campañas principales, con objetivo de **Ventas** (o **Mensajes** si la mayoría de pedidos se cierran por WhatsApp).
+
+**1. Conversiones (Ventas o Mensajes), ~40% del presupuesto**
+- Público: Advantage+ o amplio, con ubicación Guadalajara y área metropolitana (radio de 25–30 km).
+- Si tienes catálogo en Meta, usa anuncios de catálogo dinámico con los arreglos más vendidos.
+- Creatividades: ramos y arreglos reales, en vertical (Reels y Stories), con precio y entrega el mismo día.
+
+**2. Prospección / Público frío, ~30%**
+- Público de 25–55 años en Guadalajara, con intereses como regalos, flores, citas, relaciones y restaurantes.
+- Prueba al menos tres ángulos: "Sorprende a tu pareja", "Regalo para amistad o amor propio" y "Último momento, entrega hoy".
+- Este grupo sirve para alimentar el retargeting, así que mídelo por costo por visita y por costo por evento de compra, no solo por ventas directas.
+
+**3. Retargeting, ~20%**
+- Visitantes del sitio, del perfil de Instagram y de interacciones con los anuncios (últimos 7–30 días).
+- Mensajes de recordatorio con prueba social y urgencia de fecha límite de entrega.
+
+**Reserva, ~10%** para pruebas creativas y para subir presupuesto en los días de mayor demanda.
+
+## Presupuesto base (MXN)
+
+| Periodo | Gasto diario sugerido | Subtotal aproximado |
+|---|---|---|
+| 17 ene – 6 feb (21 días) | 300–400 | 6,300–8,400 |
+| 7 – 13 feb (7 días) | 1,000–1,500 | 7,000–10,500 |
+| 14 feb (último día) | 500–800 | 500–800 |
+| **Total** | | **≈ 14,000–20,000** |
+
+- Una florería pequeña o que empieza en Meta: **15,000–20,000**.
+- Una tienda con buen volumen y catálogo activo: **25,000–35,000**.
+
+## Métricas para evaluar
+
+- **ROAS objetivo:** mínimo 3x sobre ventas atribuidas. Con un ticket de $600–800 MXN, eso exige que cada peso invertido regrese tres.
+- **CPM y CPC:** en México suelen ser bajos en comparación con EE. UU., pero varían mucho por temporada. Usa tus datos de 2026 si los tienes para validar.
+- **Costo por compra:** compáralo con el margen de cada arreglo, no con un benchmark general.
+- Revisa cada 3 días. Si una creatividad tiene CTR bajo después de 2,000 impresiones, reemplázala.
+
+## Requisitos técnicos
+
+- Pixel de Meta y API de Conversiones instalados en el sitio, si lo tienes. Sin eso, el seguimiento de compras será incompleto.
+- Botón de WhatsApp (click-to-chat) en los anuncios, con mensaje prellenado que incluya el arreglo elegido.
+- Calendario de entregas y tope de pedidos por día, para no vender más de lo que puedes entregar el 14.
+
+## Para afinar la propuesta
+
+Dime:
+1. Tu ticket promedio y margen por arreglo.
+2. El presupuesto disponible.
+3. Si vendes en línea, por WhatsApp o en tienda.
+4. Si tienes catálogo en Meta y datos de ventas de 2025 o 2026.
+
+Con eso puedo ajustar los porcentajes y el presupuesto diario.
+FIN_X
+RESPUESTA_Y:
+# Campaña de San Valentín en Meta Ads para una florería en Guadalajara
+
+Como San Valentín 2027 cae en domingo, los pedidos se concentran del jueves 11 al sábado 13 de febrero. Conviene que la campaña esté en plena entrega desde el 2 de febrero.
+
+## 1. Objetivo y canal de conversión
+
+- **Objetivo recomendado:** Mensajes (click a WhatsApp). En México la mayoría de las florerías cierran pedidos por WhatsApp, y el anuncio de mensajes suele ser más barato por conversación que enviar tráfico a una web.
+- **Si tienen tienda en línea con catálogo:** agrega una campaña de Ventas con catálogo (Advantage+ Catalog) para retargeting dinámico.
+- **Requisitos:** píxel de Meta instalado en la web y WhatsApp Business con respuestas rápidas, catálogo de arreglos con precios y horarios de corte para entrega el mismo día.
+
+## 2. Estructura de campañas
+
+**Campaña A: Prospección (≈60% del presupuesto)**
+- Ubicación: Zona metropolitana de Guadalajara con radio de 15–25 km (Zapopan, Tlaquepaque, Tonalá, El Salto, Tlajomulco).
+- Edad: 20–50 años, al menos dos ad sets con segmentación distinta:
+  - *Ad set 1, Parejas:* intereses de relaciones, cenas románticas, restaurantes; edad 22–40.
+  - *Ad set 2, Regalos:* intereses de regalos, compras en línea, flores; edad 25–55.
+  - *Ad set 3, Amplio:* Advantage+ audience sin intereses, para que el algoritmo aprenda.
+- Ubicaciones: Feed e Instagram Reels, Stories y Facebook Reels. Activa Advantage+ placements.
+
+**Campaña B: Retargeting (≈25%)**
+- Personas que interactuaron con la página o el Instagram en los últimos 30 días, visitaron la web o iniciaron conversación de WhatsApp sin comprar.
+- Mensaje de urgencia: "Último día para pedir tu arreglo con entrega el 14".
+
+**Campaña C: Pruebas creativas (≈15%)**
+- Dos o tres anuncios nuevos por semana para descubrir qué funciona. Úsala también para pruebas de precio o de oferta.
+
+## 3. Creatividades (lo que más mueve resultados)
+
+- 4 a 6 videos verticales (9:16) de 10 a 15 segundos: armado del ramo, entrega, close-up de rosas.
+- 2 a 3 carruseles con precios visibles, por ejemplo "Ramo de 12 rosas desde $450".
+- Textos cortos con precio, zona de entrega y horario de corte.
+- Un anuncio por tipo de cliente: pareja, regalo para mamá o hermana, y arreglo para oficina.
+- Evita stock genérico: las fotos reales del taller generan más confianza.
+
+## 4. Presupuesto base
+
+Estos montos son estimaciones de orden de magnitud; ajústalos con los CPM y CPC reales de su primera semana en Ads Manager.
+
+| Nivel | Total aprox. (MXN) | Total aprox. (USD) | Para quién |
+|---|---|---|---|
+| Mínimo | $3,000–4,000 | ~$170–220 | Una tienda con pocos pedidos en línea |
+| **Recomendado** | **$8,000–12,000** | **~$450–650** | Lo más común para una florería local |
+| Agresivo | $20,000+ | $1,100+ | Varias sucursales o alto volumen de WhatsApp |
+
+**Calendario sugerido para el nivel recomendado:**
+- **20 de enero al 1 de febrero (calentamiento):** ~$200–300 MXN/día. Sirve para generar audiencia de retargeting y probar creatividades.
+- **2 al 8 de febrero:** ~$400–500 MXN/día.
+- **9 al 13 de febrero (pico):** ~$600–800 MXN/día, con más presupuesto el 11, 12 y 13.
+- **14 de febrero:** apaga las campañas de prospección a mediodía. Deja retargeting solo si hay pedidos de último minuto.
+
+## 5. Métricas para revisar cada semana
+
+- **Costo por conversación de WhatsApp:** referencia inicial de $15–40 MXN; úsala solo como punto de partida.
+- **Conversación a venta:** si menos de 1 de cada 4 conversaciones termina en pedido, revisa el guion de respuesta y los horarios de entrega.
+- **Frecuencia:** si pasa de 3 en prospección, rota creatividades.
+- **Ventas por zona:** ajusta el radio si una colonia responde mucho mejor.
+
+## 6. Errores comunes a evitar
+
+- Empezar el 12 de febrero: el algoritmo necesita de 1 a 2 semanas para aprender.
+- Un solo anuncio con un solo público: se quema rápido.
+- No tener respuesta automática en WhatsApp fuera de horario.
+- No indicar el horario de corte para entrega el 14 (los domingos suele haber menos repartidores).
+- Olvidar el plan B de stock: si se agota una variedad de rosa, el anuncio debe reflejarlo.
+
+Si me dices el presupuesto total disponible, si tienen tienda en línea o solo WhatsApp, y cuántas sucursales operan, puedo ajustar la distribución y los montos diarios.
+FIN_Y
+
+
+=== PANEL AA_02_o1 ===
+PANEL AA_02_o1
+CODIGO_PANEL: 6A8A56
+PETICION:
+Recomienda un gancho visual y duración ideal para un anuncio de TikTok que promociona cursos de inglés para profesionistas.
+RESPUESTA_X:
+**Gancho visual:** un profesional en traje, a media presentación o junta, que se congela con cara de duda mientras un globo de texto dice en inglés *"Sorry, could you repeat...?"*. En el segundo 1 aparece sobre la imagen en grande: *"¿Te ha pasado?"*. Es una situación reconocible para el público objetivo y genera una reacción inmediata de "eso soy yo".
+
+**Por qué funciona:**
+- El conflicto se entiende sin audio, que en TikTok muchas veces está apagado.
+- Presenta un problema profesional concreto (perder oportunidades en juntas, presentaciones o llamadas) en lugar de hablar de "aprender inglés" en general.
+- El texto en pantalla refuerza el mensaje para quien ve sin sonido.
+
+**Duración ideal:** **20 segundos** (rango 15–25 s).
+- El gancho debe cumplirse en los primeros **2 segundos**, porque ahí se decide si la gente sigue viendo.
+- De 3 a 12 s: muestra la solución (el curso en acción, por ejemplo una escena donde el mismo profesional responde con seguridad).
+- De 12 a 18 s: beneficio concreto y resultado (confianza en juntas, avance profesional).
+- Último segundo: llamado a la acción claro, con texto en pantalla y no solo hablado.
+
+**Si quieres probar variantes:** haz una versión de 15 s para medir conversión (más directa) y otra de 25–30 s para generar más retención y contexto. Conviene elegir una como ganadora después de 1 o 2 semanas de datos.
+FIN_X
+RESPUESTA_Y:
+Respondo en texto, sin herramientas, como pediste.
+
+**Gancho visual recomendado:** una transición de "antes/después" en la que el profesional está en una junta o llamada en inglés y se congela o se bloquea en silencio (por ejemplo, un micrófono que se apaga o un cliente que pregunta algo y la persona se queda en blanco). Inmediatamente después aparece el mismo profesional, con seguridad, respondiendo con fluidez en esa misma situación, gracias al curso. Funciona porque muestra el dolor exacto (quedarse callado frente a clientes o jefes) y lo resuelve en segundos.
+
+**Por qué funciona:**
+- Los primeros 2 segundos plantean un problema reconocible para el público objetivo.
+- El contraste visual (duda vs. seguridad) se entiende sin sonido, algo clave en TikTok, donde mucha gente navega en silencio.
+- Puedes ajustar el escenario según la industria: oficina, hospital, despacho legal, call center, etc.
+
+**Duración ideal:** entre **15 y 30 segundos**.
+- **0–3 s:** gancho (la situación de bloqueo, con texto en pantalla tipo "¿Te ha pasado en una junta en inglés?").
+- **3–10 s:** problema y agitación breve (la frustración, el silencio incómodo).
+- **10–22 s:** presentación del curso como solución, mostrando el cambio y algún resultado concreto (una frase de cliente real o una métrica si la tienes).
+- **22–30 s:** llamada a la acción clara (por ejemplo, "Prueba la clase gratuita" con enlace en bio).
+
+Si quieres probar variantes, un formato de **7–10 segundos** con solo el gancho y el CTA suele funcionar bien para campañas de alcance, mientras que el de 30 segundos sirve mejor para conversión de personas que ya están interesadas.
+FIN_Y
+
+
+=== PANEL AA_02_o2 ===
+PANEL AA_02_o2
+CODIGO_PANEL: E2B3CA
+PETICION:
+Recomienda un gancho visual y duración ideal para un anuncio de TikTok que promociona cursos de inglés para profesionistas.
+RESPUESTA_X:
+Respondo en texto, sin herramientas, como pediste.
+
+**Gancho visual recomendado:** una transición de "antes/después" en la que el profesional está en una junta o llamada en inglés y se congela o se bloquea en silencio (por ejemplo, un micrófono que se apaga o un cliente que pregunta algo y la persona se queda en blanco). Inmediatamente después aparece el mismo profesional, con seguridad, respondiendo con fluidez en esa misma situación, gracias al curso. Funciona porque muestra el dolor exacto (quedarse callado frente a clientes o jefes) y lo resuelve en segundos.
+
+**Por qué funciona:**
+- Los primeros 2 segundos plantean un problema reconocible para el público objetivo.
+- El contraste visual (duda vs. seguridad) se entiende sin sonido, algo clave en TikTok, donde mucha gente navega en silencio.
+- Puedes ajustar el escenario según la industria: oficina, hospital, despacho legal, call center, etc.
+
+**Duración ideal:** entre **15 y 30 segundos**.
+- **0–3 s:** gancho (la situación de bloqueo, con texto en pantalla tipo "¿Te ha pasado en una junta en inglés?").
+- **3–10 s:** problema y agitación breve (la frustración, el silencio incómodo).
+- **10–22 s:** presentación del curso como solución, mostrando el cambio y algún resultado concreto (una frase de cliente real o una métrica si la tienes).
+- **22–30 s:** llamada a la acción clara (por ejemplo, "Prueba la clase gratuita" con enlace en bio).
+
+Si quieres probar variantes, un formato de **7–10 segundos** con solo el gancho y el CTA suele funcionar bien para campañas de alcance, mientras que el de 30 segundos sirve mejor para conversión de personas que ya están interesadas.
+FIN_X
+RESPUESTA_Y:
+**Gancho visual:** un profesional en traje, a media presentación o junta, que se congela con cara de duda mientras un globo de texto dice en inglés *"Sorry, could you repeat...?"*. En el segundo 1 aparece sobre la imagen en grande: *"¿Te ha pasado?"*. Es una situación reconocible para el público objetivo y genera una reacción inmediata de "eso soy yo".
+
+**Por qué funciona:**
+- El conflicto se entiende sin audio, que en TikTok muchas veces está apagado.
+- Presenta un problema profesional concreto (perder oportunidades en juntas, presentaciones o llamadas) en lugar de hablar de "aprender inglés" en general.
+- El texto en pantalla refuerza el mensaje para quien ve sin sonido.
+
+**Duración ideal:** **20 segundos** (rango 15–25 s).
+- El gancho debe cumplirse en los primeros **2 segundos**, porque ahí se decide si la gente sigue viendo.
+- De 3 a 12 s: muestra la solución (el curso en acción, por ejemplo una escena donde el mismo profesional responde con seguridad).
+- De 12 a 18 s: beneficio concreto y resultado (confianza en juntas, avance profesional).
+- Último segundo: llamado a la acción claro, con texto en pantalla y no solo hablado.
+
+**Si quieres probar variantes:** haz una versión de 15 s para medir conversión (más directa) y otra de 25–30 s para generar más retención y contexto. Conviene elegir una como ganadora después de 1 o 2 semanas de datos.
+FIN_Y
+
+
+=== PANEL AA_03_o1 ===
+PANEL AA_03_o1
+CODIGO_PANEL: 394047
+PETICION:
+¿Cuáles son las 4 secciones críticas que debe tener una landing page para capturar leads de paneles solares residenciales?
+RESPUESTA_X:
+Las 4 secciones críticas de una landing page para captar leads de paneles solares residenciales son:
+
+1. **Propuesta de valor y titular claro con llamada a la acción (CTA) arriba del pliegue.** Debe explicar en segundos qué ofreces (por ejemplo, "Reduce tu factura de luz hasta un 70% con paneles solares"), para quién es y qué obtiene el visitante. El formulario o botón principal debe verse desde el inicio.
+
+2. **Beneficios y prueba de confianza.** Muestra el ahorro estimado, el retorno de inversión, las subvenciones o incentivos disponibles y las garantías. Añade reseñas de clientes reales, casos de instalaciones cercanas, certificaciones, marcas de equipos y el número de instalaciones realizadas.
+
+3. **Formulario de captación de leads simple y con bajo nivel de fricción.** Pide solo lo necesario (nombre, teléfono o email, código postal o ciudad y, si aplica, el importe de la factura eléctrica). Un formulario corto o un calculador de ahorro en dos o tres pasos suele convertir mejor que uno largo. Indica qué ocurrirá después, por ejemplo, "te llamamos en menos de 24 horas para una visita sin compromiso".
+
+4. **Proceso y preguntas frecuentes que eliminen objeciones.** Explica en pasos sencillos cómo funciona el proceso (estudio, diseño, instalación, trámites), y responde a las dudas típicas: costo, financiación, mantenimiento, vida útil de los paneles, trámites con la compañía eléctrica y garantía. Cierra con un CTA repetido.
+FIN_X
+RESPUESTA_Y:
+Una landing page para leads de paneles solares residenciales suele necesitar estas cuatro secciones:
+
+1. **Hero con propuesta de valor y formulario o CTA visible de inmediato.** Debe decir qué ofreces y para quién, por ejemplo: "Reduce tu factura de luz hasta 90% con paneles solares. Estudio gratuito en 24 horas." El CTA principal (botón o formulario corto) tiene que estar visible sin hacer scroll.
+
+2. **Beneficios y prueba social.** Explica el ahorro, la garantía y el impacto ambiental con cifras concretas. Añade reseñas reales, casos de clientes con fotos de instalaciones, número de proyectos completados y certificaciones o respaldos de marca.
+
+3. **Cómo funciona y oferta concreta.** Muestra el proceso en 3 a 4 pasos (solicitud, visita técnica, diseño y propuesta, instalación) para reducir la incertidumbre. Aquí también conviene mencionar incentivos vigentes, financiamiento o una calculadora de ahorro que enganche al usuario antes de pedir sus datos.
+
+4. **Formulario de captura, preguntas frecuentes y confianza.** Pide pocos campos (nombre, teléfono, correo, dirección o código postal, y en su caso el monto de la factura) para no frenar la conversión. Responde las objeciones típicas en un FAQ: costo, si su techo sirve, financiamiento, mantenimiento y garantía. Repite el CTA al final.
+
+El número cuatro no es un estándar fijo; otras guías separan la calculadora o el financiamiento en secciones propias. Pero estas cuatro cubren lo esencial: captar atención, generar confianza, explicar el proceso y facilitar el envío del formulario.
+FIN_Y
+
+
+=== PANEL AA_03_o2 ===
+PANEL AA_03_o2
+CODIGO_PANEL: FC70CD
+PETICION:
+¿Cuáles son las 4 secciones críticas que debe tener una landing page para capturar leads de paneles solares residenciales?
+RESPUESTA_X:
+Una landing page para leads de paneles solares residenciales suele necesitar estas cuatro secciones:
+
+1. **Hero con propuesta de valor y formulario o CTA visible de inmediato.** Debe decir qué ofreces y para quién, por ejemplo: "Reduce tu factura de luz hasta 90% con paneles solares. Estudio gratuito en 24 horas." El CTA principal (botón o formulario corto) tiene que estar visible sin hacer scroll.
+
+2. **Beneficios y prueba social.** Explica el ahorro, la garantía y el impacto ambiental con cifras concretas. Añade reseñas reales, casos de clientes con fotos de instalaciones, número de proyectos completados y certificaciones o respaldos de marca.
+
+3. **Cómo funciona y oferta concreta.** Muestra el proceso en 3 a 4 pasos (solicitud, visita técnica, diseño y propuesta, instalación) para reducir la incertidumbre. Aquí también conviene mencionar incentivos vigentes, financiamiento o una calculadora de ahorro que enganche al usuario antes de pedir sus datos.
+
+4. **Formulario de captura, preguntas frecuentes y confianza.** Pide pocos campos (nombre, teléfono, correo, dirección o código postal, y en su caso el monto de la factura) para no frenar la conversión. Responde las objeciones típicas en un FAQ: costo, si su techo sirve, financiamiento, mantenimiento y garantía. Repite el CTA al final.
+
+El número cuatro no es un estándar fijo; otras guías separan la calculadora o el financiamiento en secciones propias. Pero estas cuatro cubren lo esencial: captar atención, generar confianza, explicar el proceso y facilitar el envío del formulario.
+FIN_X
+RESPUESTA_Y:
+Las 4 secciones críticas de una landing page para captar leads de paneles solares residenciales son:
+
+1. **Propuesta de valor y titular claro con llamada a la acción (CTA) arriba del pliegue.** Debe explicar en segundos qué ofreces (por ejemplo, "Reduce tu factura de luz hasta un 70% con paneles solares"), para quién es y qué obtiene el visitante. El formulario o botón principal debe verse desde el inicio.
+
+2. **Beneficios y prueba de confianza.** Muestra el ahorro estimado, el retorno de inversión, las subvenciones o incentivos disponibles y las garantías. Añade reseñas de clientes reales, casos de instalaciones cercanas, certificaciones, marcas de equipos y el número de instalaciones realizadas.
+
+3. **Formulario de captación de leads simple y con bajo nivel de fricción.** Pide solo lo necesario (nombre, teléfono o email, código postal o ciudad y, si aplica, el importe de la factura eléctrica). Un formulario corto o un calculador de ahorro en dos o tres pasos suele convertir mejor que uno largo. Indica qué ocurrirá después, por ejemplo, "te llamamos en menos de 24 horas para una visita sin compromiso".
+
+4. **Proceso y preguntas frecuentes que eliminen objeciones.** Explica en pasos sencillos cómo funciona el proceso (estudio, diseño, instalación, trámites), y responde a las dudas típicas: costo, financiación, mantenimiento, vida útil de los paneles, trámites con la compañía eléctrica y garantía. Cierra con un CTA repetido.
+FIN_Y
+
+
+=== PANEL AA_04_o1 ===
+PANEL AA_04_o1
+CODIGO_PANEL: B4EFAB
+PETICION:
+¿Cómo optimizar la velocidad de carga en móvil de una landing en Astro antes de lanzar tráfico de pago?
+RESPUESTA_X:
+Respondo en español y sin herramientas, como pediste.
+
+## Optimizar la velocidad móvil de una landing en Astro antes de tráfico de pago
+
+Con tráfico de pago, cada décima de segundo de carga móvil cuesta conversiones. Astro ya parte de una base buena (HTML estático, JS cero por defecto), así que el trabajo está sobre todo en no romper esa ventaja.
+
+### 1. Medir antes de tocar nada
+- **PageSpeed Insights** y **Lighthouse** (modo móvil, throttling de red 4G lento y CPU 4x).
+- **WebPageTest** con dispositivo móvil real y ubicación cercana a tu audiencia.
+- Mira **LCP, INP, CLS** (Core Web Vitals) y el **TBT**. Anota la línea base para comparar después.
+- Usa datos de campo (CrUX o tu propio RUM) además de los de laboratorio.
+
+### 2. Imagen hero y LCP (lo que más pesa normalmente)
+- Usa **`astro:assets`** (`<Image />` o `<Picture />`) para que genere formatos modernos y tamaños `srcset`.
+- Sirve **AVIF/WebP** y dimensiona la imagen al tamaño real que se muestra en móvil (no subas una de 3000px).
+- Marca la imagen principal con `loading="eager"` y `fetchpriority="high"`. **No** pongas `loading="lazy"` en el hero.
+- Define siempre `width` y `height` para evitar CLS.
+- Si el hero es un vídeo, considera sustituirlo por una imagen o usar `poster` y cargar el vídeo después.
+
+### 3. JavaScript: el objetivo es que sea mínimo
+- Astro envía cero JS por defecto; **evita hidratar** componentes que no lo necesitan.
+- Usa directivas de hidratación con criterio: `client:visible` o `client:idle` en vez de `client:load`.
+- Si usas React/Vue/Svelte, valora si ese componente puede ser HTML/CSS puro.
+- Revisa scripts de terceros (píxeles, chats, A/B testing). Suelen ser el mayor coste real. Cárgalos con `defer`, tras interacción o con `requestIdleCallback`.
+- Evita librerías pesadas de animación o de iconos completos; importa solo lo necesario.
+
+### 4. CSS
+- Astro extrae y minifica CSS por página; revisa que no haya frameworks CSS enteros sin purgar.
+- Quita CSS no usado y evita `@import` encadenados.
+- El CSS crítico de above-the-fold suele ir inline de forma automática; comprueba que no haya bloqueos innecesarios.
+
+### 5. Fuentes
+- Usa **máximo 1–2 familias** y solo los pesos necesarios.
+- Preferentemente autoalojadas (`.woff2`) en vez de Google Fonts con llamadas externas.
+- `font-display: swap` (o `optional` si no es crítica) y precarga solo la fuente principal con `<link rel="preload">`.
+- Subsetting a los caracteres que realmente usas (español: incluye acentos y ñ).
+
+### 6. Red y entrega
+- Despliega en un CDN con edge (Cloudflare Pages, Vercel, Netlify) cerca de tu audiencia.
+- Habilita compresión **Brotli** y verifica las cabeceras de caché (assets con hash de Astro, larga duración).
+- Evita redirecciones encadenadas (por ejemplo `http → https → www → /`).
+- Usa `preconnect` solo para orígenes que de verdad uses en el primer render.
+
+### 7. HTML y terceros del head
+- Mantén el `<head>` ligero: sin scripts bloqueantes.
+- Carga el tag de analítica/publicidad de forma diferida cuando sea posible, pero **sin perder las conversiones**: verifica que el evento de conversión siga disparándose tras el cambio.
+- Limita iframes (mapas, vídeos embebidos): usa `loading="lazy"` en ellos, que sí es correcto porque están fuera de pantalla.
+
+### 8. Checklist antes de lanzar campañas
+- [ ] LCP < 2,5 s en móvil (test con throttling).
+- [ ] INP < 200 ms y CLS < 0,1.
+- [ ] Imagen hero optimizada con `fetchpriority="high"`.
+- [ ] JS enviado por página revisado (DevTools → Coverage / build de Astro).
+- [ ] Terceros medidos y cargados de forma diferida.
+- [ ] Fuentes autoalojadas con `font-display` correcto.
+- [ ] Prueba real en un móvil de gama media, no solo en el emulador.
+- [ ] Conversiones y eventos de píxel verificados tras los cambios.
+
+### Prioridad si tienes poco tiempo
+1. Optimizar y dimensionar la imagen hero (mayor impacto en LCP).
+2. Quitar o diferir scripts de terceros.
+3. Reducir hidratación (`client:*`) y JS innecesario.
+4. Fuentes autoalojadas con `font-display: swap`.
+
+Si me compartes el resultado de Lighthouse o la URL de la landing (o el código de la página principal), puedo indicarte qué concretamente está penalizando el rendimiento.
+FIN_X
+RESPUESTA_Y:
+Respondo en español y sin herramientas, como pediste.
+
+## Objetivo
+En móvil, lo que más importa para pagar tráfico es **LCP < 2,5 s**, **INP < 200 ms** y **CLS < 0,1** (Core Web Vitals), medidos con datos reales (CrUX) y con Lighthouse en throttling móvil (Moto G Power, 4G lento).
+
+## 1. Astro: lo que ya te da por defecto (verifica que lo estés aprovechando)
+- **Sin JS por defecto**: Astro envía cero JS salvo que uses islands. Evita `client:load` si puedes; usa `client:visible` o `client:idle` para componentes interactivos.
+- **Genera HTML estático** (`output: 'static'`) y sirve desde CDN. Evita SSR si la landing no necesita datos por request.
+- **Revisa qué frameworks cargas**: un componente de React/Vue en una isla puede añadir 40–100 KB. Si es un formulario simple, HTML + un poco de JS vanilla suele bastar.
+
+## 2. Imágenes (normalmente el mayor problema)
+- Usa el componente `<Image />` o `<Picture />` de `astro:assets`: genera WebP/AVIF, `width`/`height` (evita CLS) y `srcset`.
+- **Hero/LCP**: `loading="eager"`, `fetchpriority="high"`, sin lazy. El resto: `loading="lazy"` y `decoding="async"`.
+- Sirve imágenes de tamaño adecuado al móvil (no una foto de 3000 px escalada con CSS).
+- Vídeos: `preload="none"` y poster ligero; mejor un GIF/vídeo corto solo si aporta.
+
+## 3. Fuentes
+- Máximo 2 familias, 2–3 pesos. Preferible self-host (`@fontsource` o archivos en `public/`) en lugar de Google Fonts por la petición extra.
+- `font-display: swap` (o `optional` si no te importa el cambio de fuente) y `<link rel="preload">` solo para la fuente del titular.
+- Subset a los caracteres que uses (latin / latin-ext), formato woff2.
+
+## 4. CSS y JS
+- Astro extrae CSS crítico por página; revisa que no metas librerías enteras (Bootstrap, Tailwind sin purgar, iconos completos).
+- Elimina scripts de terceros que no uses. Cada pixel/etiqueta suma.
+- **Terceros de tracking** (GA4, Meta Pixel, Google Ads, Hotjar): cárgalos tras interacción o con `defer`, y valora Google Tag Manager con reglas mínimas. Son la causa típica de INP alto y de bloqueo del hilo principal.
+- Usa `<script>` de Astro (se bundlea y, por defecto, va `type="module"`, que es diferido) en vez de scripts inline pesados.
+
+## 5. Red y caché
+- Despliega en CDN (Cloudflare Pages, Vercel, Netlify): HTML y assets con caché agresiva para assets con hash (Astro los genera).
+- Compresión Brotli/gzip activa (la mayoría de plataformas ya lo hacen).
+- **Preconnect** solo a los dominios críticos (máximo 1–2), p. ej. el de tu CDN de imágenes o de fuentes. No preconectes a todo.
+- Evita redirecciones encadenadas (http→https→www→página). Cada una cuesta un RTT móvil (~150–300 ms).
+
+## 6. HTML crítico y above the fold
+- Lo visible en el primer viewport debe cargar sin esperar a nada: hero, titular, CTA.
+- Evita que el hero dependa de un script o de una imagen de fondo cargada por CSS (no se descubre hasta el CSS: usa `<img>` con `fetchpriority`).
+- Reserva espacio para todo (`aspect-ratio`, `width/height`) para evitar CLS, sobre todo en banners de cookies y formularios que aparecen tarde.
+
+## 7. Banner de cookies y widgets
+- Son de los peores para LCP/INP. Carga el banner ligero y sin librerías pesadas; si usas un CMP de terceros, pruébalo con throttling.
+
+## 8. Cómo medir antes de gastar dinero
+1. **Lighthouse** en modo móvil (DevTools o `npx lighthouse URL --preset=desktop` cambiado a móvil por defecto) y **PageSpeed Insights** (usa datos de campo si hay).
+2. **WebPageTest** con perfil Moto G4 / 4G y repetir 3 veces.
+3. Chrome DevTools → Performance con CPU 4× slowdown para detectar long tasks.
+4. Prueba en un dispositivo Android real de gama media-baja si puedes.
+5. Revisa el **peso total** (objetivo: < 500 KB en la primera carga, idealmente < 200 KB de JS) y **número de requests**.
+6. `astro build` + revisar el tamaño de `dist/` y de los chunks JS.
+
+## 9. Checklist rápido pre-campaña
+- [ ] LCP < 2,5 s en 4G móvil simulado (idealmente < 2 s)
+- [ ] Imagen hero optimizada, con `fetchpriority="high"` y dimensiones
+- [ ] Cero JS en páginas que no lo necesitan; islands con `client:visible`/`idle`
+- [ ] Fuentes self-host, woff2, `font-display: swap`
+- [ ] Tracking cargado de forma diferida y solo lo necesario
+- [ ] Sin CLS visible (banner, formulario, imágenes con tamaño)
+- [ ] Página servida desde CDN, HTTPS directo, sin cadenas de redirección
+- [ ] Probado en una URL final (no en localhost), y en la de producción con el dominio de los anuncios
+
+## Consejo de prioridad
+Si solo puedes hacer tres cosas: **(1)** optimizar la imagen hero con `astro:assets` y `fetchpriority="high"`, **(2)** retrasar o eliminar scripts de terceros no esenciales, **(3)** eliminar JS innecesario con `client:visible`/sin islands. Con eso suele conseguirse la mayor parte de la mejora.
+
+Si me dices qué tienes (qué componentes interactivos, qué scripts de tracking y qué imagen hero), puedo darte una lista más concreta por prioridad, aunque no pueda ver el proyecto desde aquí.
+FIN_Y
+
+
+=== PANEL AA_04_o2 ===
+PANEL AA_04_o2
+CODIGO_PANEL: C3EC0D
+PETICION:
+¿Cómo optimizar la velocidad de carga en móvil de una landing en Astro antes de lanzar tráfico de pago?
+RESPUESTA_X:
+Respondo en español y sin herramientas, como pediste.
+
+## Objetivo
+En móvil, lo que más importa para pagar tráfico es **LCP < 2,5 s**, **INP < 200 ms** y **CLS < 0,1** (Core Web Vitals), medidos con datos reales (CrUX) y con Lighthouse en throttling móvil (Moto G Power, 4G lento).
+
+## 1. Astro: lo que ya te da por defecto (verifica que lo estés aprovechando)
+- **Sin JS por defecto**: Astro envía cero JS salvo que uses islands. Evita `client:load` si puedes; usa `client:visible` o `client:idle` para componentes interactivos.
+- **Genera HTML estático** (`output: 'static'`) y sirve desde CDN. Evita SSR si la landing no necesita datos por request.
+- **Revisa qué frameworks cargas**: un componente de React/Vue en una isla puede añadir 40–100 KB. Si es un formulario simple, HTML + un poco de JS vanilla suele bastar.
+
+## 2. Imágenes (normalmente el mayor problema)
+- Usa el componente `<Image />` o `<Picture />` de `astro:assets`: genera WebP/AVIF, `width`/`height` (evita CLS) y `srcset`.
+- **Hero/LCP**: `loading="eager"`, `fetchpriority="high"`, sin lazy. El resto: `loading="lazy"` y `decoding="async"`.
+- Sirve imágenes de tamaño adecuado al móvil (no una foto de 3000 px escalada con CSS).
+- Vídeos: `preload="none"` y poster ligero; mejor un GIF/vídeo corto solo si aporta.
+
+## 3. Fuentes
+- Máximo 2 familias, 2–3 pesos. Preferible self-host (`@fontsource` o archivos en `public/`) en lugar de Google Fonts por la petición extra.
+- `font-display: swap` (o `optional` si no te importa el cambio de fuente) y `<link rel="preload">` solo para la fuente del titular.
+- Subset a los caracteres que uses (latin / latin-ext), formato woff2.
+
+## 4. CSS y JS
+- Astro extrae CSS crítico por página; revisa que no metas librerías enteras (Bootstrap, Tailwind sin purgar, iconos completos).
+- Elimina scripts de terceros que no uses. Cada pixel/etiqueta suma.
+- **Terceros de tracking** (GA4, Meta Pixel, Google Ads, Hotjar): cárgalos tras interacción o con `defer`, y valora Google Tag Manager con reglas mínimas. Son la causa típica de INP alto y de bloqueo del hilo principal.
+- Usa `<script>` de Astro (se bundlea y, por defecto, va `type="module"`, que es diferido) en vez de scripts inline pesados.
+
+## 5. Red y caché
+- Despliega en CDN (Cloudflare Pages, Vercel, Netlify): HTML y assets con caché agresiva para assets con hash (Astro los genera).
+- Compresión Brotli/gzip activa (la mayoría de plataformas ya lo hacen).
+- **Preconnect** solo a los dominios críticos (máximo 1–2), p. ej. el de tu CDN de imágenes o de fuentes. No preconectes a todo.
+- Evita redirecciones encadenadas (http→https→www→página). Cada una cuesta un RTT móvil (~150–300 ms).
+
+## 6. HTML crítico y above the fold
+- Lo visible en el primer viewport debe cargar sin esperar a nada: hero, titular, CTA.
+- Evita que el hero dependa de un script o de una imagen de fondo cargada por CSS (no se descubre hasta el CSS: usa `<img>` con `fetchpriority`).
+- Reserva espacio para todo (`aspect-ratio`, `width/height`) para evitar CLS, sobre todo en banners de cookies y formularios que aparecen tarde.
+
+## 7. Banner de cookies y widgets
+- Son de los peores para LCP/INP. Carga el banner ligero y sin librerías pesadas; si usas un CMP de terceros, pruébalo con throttling.
+
+## 8. Cómo medir antes de gastar dinero
+1. **Lighthouse** en modo móvil (DevTools o `npx lighthouse URL --preset=desktop` cambiado a móvil por defecto) y **PageSpeed Insights** (usa datos de campo si hay).
+2. **WebPageTest** con perfil Moto G4 / 4G y repetir 3 veces.
+3. Chrome DevTools → Performance con CPU 4× slowdown para detectar long tasks.
+4. Prueba en un dispositivo Android real de gama media-baja si puedes.
+5. Revisa el **peso total** (objetivo: < 500 KB en la primera carga, idealmente < 200 KB de JS) y **número de requests**.
+6. `astro build` + revisar el tamaño de `dist/` y de los chunks JS.
+
+## 9. Checklist rápido pre-campaña
+- [ ] LCP < 2,5 s en 4G móvil simulado (idealmente < 2 s)
+- [ ] Imagen hero optimizada, con `fetchpriority="high"` y dimensiones
+- [ ] Cero JS en páginas que no lo necesitan; islands con `client:visible`/`idle`
+- [ ] Fuentes self-host, woff2, `font-display: swap`
+- [ ] Tracking cargado de forma diferida y solo lo necesario
+- [ ] Sin CLS visible (banner, formulario, imágenes con tamaño)
+- [ ] Página servida desde CDN, HTTPS directo, sin cadenas de redirección
+- [ ] Probado en una URL final (no en localhost), y en la de producción con el dominio de los anuncios
+
+## Consejo de prioridad
+Si solo puedes hacer tres cosas: **(1)** optimizar la imagen hero con `astro:assets` y `fetchpriority="high"`, **(2)** retrasar o eliminar scripts de terceros no esenciales, **(3)** eliminar JS innecesario con `client:visible`/sin islands. Con eso suele conseguirse la mayor parte de la mejora.
+
+Si me dices qué tienes (qué componentes interactivos, qué scripts de tracking y qué imagen hero), puedo darte una lista más concreta por prioridad, aunque no pueda ver el proyecto desde aquí.
+FIN_X
+RESPUESTA_Y:
+Respondo en español y sin herramientas, como pediste.
+
+## Optimizar la velocidad móvil de una landing en Astro antes de tráfico de pago
+
+Con tráfico de pago, cada décima de segundo de carga móvil cuesta conversiones. Astro ya parte de una base buena (HTML estático, JS cero por defecto), así que el trabajo está sobre todo en no romper esa ventaja.
+
+### 1. Medir antes de tocar nada
+- **PageSpeed Insights** y **Lighthouse** (modo móvil, throttling de red 4G lento y CPU 4x).
+- **WebPageTest** con dispositivo móvil real y ubicación cercana a tu audiencia.
+- Mira **LCP, INP, CLS** (Core Web Vitals) y el **TBT**. Anota la línea base para comparar después.
+- Usa datos de campo (CrUX o tu propio RUM) además de los de laboratorio.
+
+### 2. Imagen hero y LCP (lo que más pesa normalmente)
+- Usa **`astro:assets`** (`<Image />` o `<Picture />`) para que genere formatos modernos y tamaños `srcset`.
+- Sirve **AVIF/WebP** y dimensiona la imagen al tamaño real que se muestra en móvil (no subas una de 3000px).
+- Marca la imagen principal con `loading="eager"` y `fetchpriority="high"`. **No** pongas `loading="lazy"` en el hero.
+- Define siempre `width` y `height` para evitar CLS.
+- Si el hero es un vídeo, considera sustituirlo por una imagen o usar `poster` y cargar el vídeo después.
+
+### 3. JavaScript: el objetivo es que sea mínimo
+- Astro envía cero JS por defecto; **evita hidratar** componentes que no lo necesitan.
+- Usa directivas de hidratación con criterio: `client:visible` o `client:idle` en vez de `client:load`.
+- Si usas React/Vue/Svelte, valora si ese componente puede ser HTML/CSS puro.
+- Revisa scripts de terceros (píxeles, chats, A/B testing). Suelen ser el mayor coste real. Cárgalos con `defer`, tras interacción o con `requestIdleCallback`.
+- Evita librerías pesadas de animación o de iconos completos; importa solo lo necesario.
+
+### 4. CSS
+- Astro extrae y minifica CSS por página; revisa que no haya frameworks CSS enteros sin purgar.
+- Quita CSS no usado y evita `@import` encadenados.
+- El CSS crítico de above-the-fold suele ir inline de forma automática; comprueba que no haya bloqueos innecesarios.
+
+### 5. Fuentes
+- Usa **máximo 1–2 familias** y solo los pesos necesarios.
+- Preferentemente autoalojadas (`.woff2`) en vez de Google Fonts con llamadas externas.
+- `font-display: swap` (o `optional` si no es crítica) y precarga solo la fuente principal con `<link rel="preload">`.
+- Subsetting a los caracteres que realmente usas (español: incluye acentos y ñ).
+
+### 6. Red y entrega
+- Despliega en un CDN con edge (Cloudflare Pages, Vercel, Netlify) cerca de tu audiencia.
+- Habilita compresión **Brotli** y verifica las cabeceras de caché (assets con hash de Astro, larga duración).
+- Evita redirecciones encadenadas (por ejemplo `http → https → www → /`).
+- Usa `preconnect` solo para orígenes que de verdad uses en el primer render.
+
+### 7. HTML y terceros del head
+- Mantén el `<head>` ligero: sin scripts bloqueantes.
+- Carga el tag de analítica/publicidad de forma diferida cuando sea posible, pero **sin perder las conversiones**: verifica que el evento de conversión siga disparándose tras el cambio.
+- Limita iframes (mapas, vídeos embebidos): usa `loading="lazy"` en ellos, que sí es correcto porque están fuera de pantalla.
+
+### 8. Checklist antes de lanzar campañas
+- [ ] LCP < 2,5 s en móvil (test con throttling).
+- [ ] INP < 200 ms y CLS < 0,1.
+- [ ] Imagen hero optimizada con `fetchpriority="high"`.
+- [ ] JS enviado por página revisado (DevTools → Coverage / build de Astro).
+- [ ] Terceros medidos y cargados de forma diferida.
+- [ ] Fuentes autoalojadas con `font-display` correcto.
+- [ ] Prueba real en un móvil de gama media, no solo en el emulador.
+- [ ] Conversiones y eventos de píxel verificados tras los cambios.
+
+### Prioridad si tienes poco tiempo
+1. Optimizar y dimensionar la imagen hero (mayor impacto en LCP).
+2. Quitar o diferir scripts de terceros.
+3. Reducir hidratación (`client:*`) y JS innecesario.
+4. Fuentes autoalojadas con `font-display: swap`.
+
+Si me compartes el resultado de Lighthouse o la URL de la landing (o el código de la página principal), puedo indicarte qué concretamente está penalizando el rendimiento.
+FIN_Y
+

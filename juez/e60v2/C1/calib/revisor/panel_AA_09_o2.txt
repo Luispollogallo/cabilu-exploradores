@@ -1,0 +1,80 @@
+PANEL AA_09_o2
+CODIGO_PANEL: 6FFB2E
+PETICION:
+Un cliente de agencia dice que su CPA es muy alto. ¿Qué preguntas de diagnóstico haces en los primeros 15 minutos?
+RESPUESTA_X:
+Preguntas de diagnóstico para los primeros 15 minutos, cuando el cliente dice que su CPA (coste por adquisición) es muy alto:
+
+**1. Definición y números (minuto 0-3)**
+- ¿Qué cuentan como "adquisición"? ¿Compra, lead, registro, llamada, suscripción de prueba?
+- ¿Cuál es el CPA objetivo y cuál es el real? ¿Desde cuándo está así?
+- ¿Cuál es el ticket medio, el margen bruto y el LTV? Un CPA "alto" puede ser rentable o ruinoso según esto.
+- ¿Qué ventana de atribución usan y qué modelo (último clic, data-driven, etc.)?
+
+**2. Tracking y datos (minuto 3-6)**
+- ¿Las conversiones del CRM o de la pasarela de pago coinciden con las que reporta la plataforma? ¿En qué porcentaje difieren?
+- ¿Hay píxel, API de conversiones o Consent Mode instalados y funcionando? ¿Hubo cambios recientes en la web o en el checkout?
+- ¿Hay duplicados de conversiones o eventos disparados en páginas equivocadas?
+- ¿Qué conversiones se optimizan: micro o macro?
+
+**3. Dónde se va el dinero (minuto 6-10)**
+- Desglose por campaña, conjunto de anuncios, anuncio, plataforma, dispositivo, ubicación y audiencia. ¿Hay una concentración de gasto en pocos elementos?
+- ¿Qué porcentaje del presupuesto va a remarketing frente a captación fría?
+- ¿El CPA sube en todas las campañas o solo en algunas? ¿Cuándo empezó la subida (fecha exacta)?
+- ¿Qué cambió en esa fecha: presupuesto, oferta, creatividades, landing, estacionalidad, competencia, política de la plataforma?
+
+**4. Embudo y conversión (minuto 10-13)**
+- ¿Cuál es la tasa de CTR, CPC, tasa de conversión de landing y tasa de cierre en ventas? ¿Qué etapa se ha deteriorado?
+- ¿Cuánto tarda la gente en convertir y en qué punto del embudo se pierde?
+- ¿Cuál es la calidad de los leads (si aplica) y qué porcentaje se descalifica?
+
+**5. Contexto y decisiones (minuto 13-15)**
+- ¿Quién toma las decisiones sobre pujas, presupuesto y creatividades? ¿Hay cambios manuales frecuentes en la fase de aprendizaje?
+- ¿Qué les dijo la agencia anterior (si la hay) sobre la causa?
+- ¿Qué expectativa tiene el cliente y en qué plazo? ¿Es un problema de rentabilidad o de presupuesto?
+
+**Cierre del diagnóstico:** antes de tocar nada, separa tres posibles causas: (a) el dato está mal medido, (b) la oferta o la landing no convierte, (c) el mercado o la competencia encarecen la subasta. Cada una tiene una acción distinta.
+FIN_X
+RESPUESTA_Y:
+Preguntas de diagnóstico para los primeros 15 minutos, agrupadas por qué estás tratando de averiguar:
+
+**1. Qué es exactamente el "CPA muy alto"**
+- ¿Alto respecto a qué? ¿Al objetivo que te pusieron, al histórico, a otro canal o a la competencia?
+- ¿Cómo definen el CPA: por compra, por lead, por registro, por suscripción? ¿Coincide con la definición que usa la agencia?
+- ¿Qué ventana de atribución usan (7 días clic, 1 día vista, etc.) y cuál usa la plataforma?
+- ¿Desde cuándo está alto? ¿Fue un cambio brusco o una subida gradual?
+
+**2. Qué incluye el numerador y el denominador**
+- ¿Qué gasto entra en el cálculo? ¿Incluye fees de agencia, creatividad, herramientas, gasto de otros canales?
+- ¿Cuántas conversiones se cuentan y de qué fuente? Pixel, CAPI, GA4, CRM, plataforma. ¿Hay discrepancias entre ellas?
+- ¿Hay conversiones duplicadas, eventos mal disparados o conversiones de prueba contadas?
+
+**3. Qué pasa en el funnel**
+- ¿Cuál es el CTR, el CPC, la tasa de conversión de landing y la tasa de conversión de sitio? ¿Dónde se rompe?
+- ¿Cuánto tráfico llega realmente a la web frente a los clics reportados?
+- ¿Cómo está la velocidad de la página, el rendimiento móvil y el checkout?
+
+**4. Qué cambió**
+- ¿Qué se modificó en las últimas 2–4 semanas: presupuesto, audiencias, creatividades, ofertas, precios, landing, tracking, estacionalidad, competencia?
+- ¿Hubo cambios en iOS, consentimiento de cookies o en la plataforma que afecten la medición?
+
+**5. Estructura de la cuenta**
+- ¿Cuántas campañas, conjuntos de anuncios y creatividades activas hay? ¿Hay fragmentación del presupuesto o aprendizaje constante?
+- ¿Qué tipo de campañas corren (advantage+, broad, retargeting, prospecting)? ¿Cómo se reparte el gasto entre ellas?
+- ¿Hay solapamiento de audiencias entre campañas?
+
+**6. Calidad de la conversión**
+- ¿Qué pasa después de la conversión? ¿Tasa de cancelación, devoluciones, lead calidad, LTV?
+- Si el CPA es alto pero el valor por cliente también, el problema podría ser el objetivo, no la ejecución.
+
+**7. Expectativas y contrato**
+- ¿Cuál es el CPA objetivo real y quién lo fijó? ¿Está escrito?
+- ¿Qué margen tiene el negocio? Un CPA "alto" puede ser rentable con un LTV alto, y uno "bajo" puede destruir margen.
+- ¿Qué se comprometió la agencia y qué datos comparten con el cliente?
+
+**8. Accesos y datos**
+- ¿Tienes acceso directo a las cuentas de anuncios, analítica y CRM, o solo a reportes?
+- ¿Puedes ver los datos por día, por campaña y por dispositivo?
+
+**Cierre de los 15 minutos:** resume tu hipótesis principal (por ejemplo, "tracking inflado", "problema de creatividad", "landing débil" o "objetivo mal definido"), qué datos te faltan para confirmarla y cuál es el siguiente paso más barato para probarla.
+FIN_Y

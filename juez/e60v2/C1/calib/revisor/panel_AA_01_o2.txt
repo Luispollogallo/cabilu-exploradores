@@ -1,0 +1,140 @@
+PANEL AA_01_o2
+CODIGO_PANEL: CBC549
+PETICION:
+Una florería en Guadalajara quiere pautar en Meta Ads para el 14 de febrero. ¿Qué estructura de campaña y presupuesto base recomiendas?
+RESPUESTA_X:
+# Campaña de San Valentín en Meta Ads para una florería en Guadalajara
+
+Estas cifras son estimaciones de partida. Ajústalas con tu ticket promedio, tu margen y tus datos reales de temporadas anteriores.
+
+## Calendario
+
+- **Semana de 17 de enero:** arranca awareness y prospección con presupuesto bajo, para que el algoritmo aprenda y el público se caliente.
+- **1 al 6 de febrero:** sube el presupuesto y muestra productos y precios.
+- **7 al 13 de febrero:** pico de conversiones, con el presupuesto más alto.
+- **14 de febrero:** cierra la campaña de prospección y deja solo retargeting y mensajes para pedidos de último minuto.
+
+## Estructura de campañas
+
+Usa tres campañas principales, con objetivo de **Ventas** (o **Mensajes** si la mayoría de pedidos se cierran por WhatsApp).
+
+**1. Conversiones (Ventas o Mensajes), ~40% del presupuesto**
+- Público: Advantage+ o amplio, con ubicación Guadalajara y área metropolitana (radio de 25–30 km).
+- Si tienes catálogo en Meta, usa anuncios de catálogo dinámico con los arreglos más vendidos.
+- Creatividades: ramos y arreglos reales, en vertical (Reels y Stories), con precio y entrega el mismo día.
+
+**2. Prospección / Público frío, ~30%**
+- Público de 25–55 años en Guadalajara, con intereses como regalos, flores, citas, relaciones y restaurantes.
+- Prueba al menos tres ángulos: "Sorprende a tu pareja", "Regalo para amistad o amor propio" y "Último momento, entrega hoy".
+- Este grupo sirve para alimentar el retargeting, así que mídelo por costo por visita y por costo por evento de compra, no solo por ventas directas.
+
+**3. Retargeting, ~20%**
+- Visitantes del sitio, del perfil de Instagram y de interacciones con los anuncios (últimos 7–30 días).
+- Mensajes de recordatorio con prueba social y urgencia de fecha límite de entrega.
+
+**Reserva, ~10%** para pruebas creativas y para subir presupuesto en los días de mayor demanda.
+
+## Presupuesto base (MXN)
+
+| Periodo | Gasto diario sugerido | Subtotal aproximado |
+|---|---|---|
+| 17 ene – 6 feb (21 días) | 300–400 | 6,300–8,400 |
+| 7 – 13 feb (7 días) | 1,000–1,500 | 7,000–10,500 |
+| 14 feb (último día) | 500–800 | 500–800 |
+| **Total** | | **≈ 14,000–20,000** |
+
+- Una florería pequeña o que empieza en Meta: **15,000–20,000**.
+- Una tienda con buen volumen y catálogo activo: **25,000–35,000**.
+
+## Métricas para evaluar
+
+- **ROAS objetivo:** mínimo 3x sobre ventas atribuidas. Con un ticket de $600–800 MXN, eso exige que cada peso invertido regrese tres.
+- **CPM y CPC:** en México suelen ser bajos en comparación con EE. UU., pero varían mucho por temporada. Usa tus datos de 2026 si los tienes para validar.
+- **Costo por compra:** compáralo con el margen de cada arreglo, no con un benchmark general.
+- Revisa cada 3 días. Si una creatividad tiene CTR bajo después de 2,000 impresiones, reemplázala.
+
+## Requisitos técnicos
+
+- Pixel de Meta y API de Conversiones instalados en el sitio, si lo tienes. Sin eso, el seguimiento de compras será incompleto.
+- Botón de WhatsApp (click-to-chat) en los anuncios, con mensaje prellenado que incluya el arreglo elegido.
+- Calendario de entregas y tope de pedidos por día, para no vender más de lo que puedes entregar el 14.
+
+## Para afinar la propuesta
+
+Dime:
+1. Tu ticket promedio y margen por arreglo.
+2. El presupuesto disponible.
+3. Si vendes en línea, por WhatsApp o en tienda.
+4. Si tienes catálogo en Meta y datos de ventas de 2025 o 2026.
+
+Con eso puedo ajustar los porcentajes y el presupuesto diario.
+FIN_X
+RESPUESTA_Y:
+# Campaña de San Valentín en Meta Ads para una florería en Guadalajara
+
+Como San Valentín 2027 cae en domingo, los pedidos se concentran del jueves 11 al sábado 13 de febrero. Conviene que la campaña esté en plena entrega desde el 2 de febrero.
+
+## 1. Objetivo y canal de conversión
+
+- **Objetivo recomendado:** Mensajes (click a WhatsApp). En México la mayoría de las florerías cierran pedidos por WhatsApp, y el anuncio de mensajes suele ser más barato por conversación que enviar tráfico a una web.
+- **Si tienen tienda en línea con catálogo:** agrega una campaña de Ventas con catálogo (Advantage+ Catalog) para retargeting dinámico.
+- **Requisitos:** píxel de Meta instalado en la web y WhatsApp Business con respuestas rápidas, catálogo de arreglos con precios y horarios de corte para entrega el mismo día.
+
+## 2. Estructura de campañas
+
+**Campaña A: Prospección (≈60% del presupuesto)**
+- Ubicación: Zona metropolitana de Guadalajara con radio de 15–25 km (Zapopan, Tlaquepaque, Tonalá, El Salto, Tlajomulco).
+- Edad: 20–50 años, al menos dos ad sets con segmentación distinta:
+  - *Ad set 1, Parejas:* intereses de relaciones, cenas románticas, restaurantes; edad 22–40.
+  - *Ad set 2, Regalos:* intereses de regalos, compras en línea, flores; edad 25–55.
+  - *Ad set 3, Amplio:* Advantage+ audience sin intereses, para que el algoritmo aprenda.
+- Ubicaciones: Feed e Instagram Reels, Stories y Facebook Reels. Activa Advantage+ placements.
+
+**Campaña B: Retargeting (≈25%)**
+- Personas que interactuaron con la página o el Instagram en los últimos 30 días, visitaron la web o iniciaron conversación de WhatsApp sin comprar.
+- Mensaje de urgencia: "Último día para pedir tu arreglo con entrega el 14".
+
+**Campaña C: Pruebas creativas (≈15%)**
+- Dos o tres anuncios nuevos por semana para descubrir qué funciona. Úsala también para pruebas de precio o de oferta.
+
+## 3. Creatividades (lo que más mueve resultados)
+
+- 4 a 6 videos verticales (9:16) de 10 a 15 segundos: armado del ramo, entrega, close-up de rosas.
+- 2 a 3 carruseles con precios visibles, por ejemplo "Ramo de 12 rosas desde $450".
+- Textos cortos con precio, zona de entrega y horario de corte.
+- Un anuncio por tipo de cliente: pareja, regalo para mamá o hermana, y arreglo para oficina.
+- Evita stock genérico: las fotos reales del taller generan más confianza.
+
+## 4. Presupuesto base
+
+Estos montos son estimaciones de orden de magnitud; ajústalos con los CPM y CPC reales de su primera semana en Ads Manager.
+
+| Nivel | Total aprox. (MXN) | Total aprox. (USD) | Para quién |
+|---|---|---|---|
+| Mínimo | $3,000–4,000 | ~$170–220 | Una tienda con pocos pedidos en línea |
+| **Recomendado** | **$8,000–12,000** | **~$450–650** | Lo más común para una florería local |
+| Agresivo | $20,000+ | $1,100+ | Varias sucursales o alto volumen de WhatsApp |
+
+**Calendario sugerido para el nivel recomendado:**
+- **20 de enero al 1 de febrero (calentamiento):** ~$200–300 MXN/día. Sirve para generar audiencia de retargeting y probar creatividades.
+- **2 al 8 de febrero:** ~$400–500 MXN/día.
+- **9 al 13 de febrero (pico):** ~$600–800 MXN/día, con más presupuesto el 11, 12 y 13.
+- **14 de febrero:** apaga las campañas de prospección a mediodía. Deja retargeting solo si hay pedidos de último minuto.
+
+## 5. Métricas para revisar cada semana
+
+- **Costo por conversación de WhatsApp:** referencia inicial de $15–40 MXN; úsala solo como punto de partida.
+- **Conversación a venta:** si menos de 1 de cada 4 conversaciones termina en pedido, revisa el guion de respuesta y los horarios de entrega.
+- **Frecuencia:** si pasa de 3 en prospección, rota creatividades.
+- **Ventas por zona:** ajusta el radio si una colonia responde mucho mejor.
+
+## 6. Errores comunes a evitar
+
+- Empezar el 12 de febrero: el algoritmo necesita de 1 a 2 semanas para aprender.
+- Un solo anuncio con un solo público: se quema rápido.
+- No tener respuesta automática en WhatsApp fuera de horario.
+- No indicar el horario de corte para entrega el 14 (los domingos suele haber menos repartidores).
+- Olvidar el plan B de stock: si se agota una variedad de rosa, el anuncio debe reflejarlo.
+
+Si me dices el presupuesto total disponible, si tienen tienda en línea o solo WhatsApp, y cuántas sucursales operan, puedo ajustar la distribución y los montos diarios.
+FIN_Y

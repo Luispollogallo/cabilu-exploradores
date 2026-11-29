@@ -1,0 +1,26 @@
+PANEL AA_05_o2
+CODIGO_PANEL: 8B8A79
+PETICION:
+Una cafetería tiene un costo de materia prima del 40% sobre ventas y busca reducirlo al 32%. ¿Qué 3 medidas operativas sugieres?
+RESPUESTA_X:
+Para bajar el costo de materia prima del 40% al 32% de las ventas (una reducción de 8 puntos), sugiero:
+
+1. **Control de porciones y recetas estandarizadas.** Documentar una ficha técnica por bebida y platillo con gramos exactos de café, leche, jarabes y proteínas, y usar básculas, dosificadores y tazas calibradas. Las porciones excedidas (por ejemplo, un shot extra o un exceso de leche) son una fuga silenciosa que puede representar varios puntos del costo.
+
+2. **Compras y gestión de proveedores.** Comparar precios cada 1 o 2 meses, negociar volumen o contratos fijos con precio de referencia, y reducir la merma por compras sobredimensionadas o productos que caducan. Un inventario semanal con reglas de reorden (FIFO y niveles mínimos y máximos) evita comprar de más y tirar producto.
+
+3. **Menú de ingeniería y reducción de SKUs.** Analizar qué productos tienen mayor costo de receta frente a su precio y su popularidad. Ajustar precios de los de bajo margen, reformular ingredientes caros (por ejemplo, leche de especialidad o alguna proteína) sin afectar la experiencia, y reducir variedades con ingredientes que se usan poco para que se aprovechen mejor los insumos compartidos.
+
+Para validar el avance, conviene medir el costo real cada semana (compras + inventario inicial − inventario final, dividido entre ventas) y compararlo contra el costo teórico de las fichas técnicas. La diferencia entre ambos indica cuánta merma o desperdicio hay.
+FIN_X
+RESPUESTA_Y:
+Para bajar el costo de materia prima del 40% al 32% de las ventas (8 puntos, o una reducción de 20% en el costo), sugiero:
+
+1. **Control de porciones y recetas estandarizadas.** Documenta una ficha técnica para cada bebida y platillo con gramos, mililitros y número de unidades exactas, y usa básculas, dosificadores y vasos o tazas medidas. Muchas cafeterías pierden entre 5 y 10 puntos por sobreporción de café, leche, jarabes y proteínas. Revisa mensualmente el costo teórico contra el real.
+
+2. **Compras y gestión de proveedores.** Negocia precios por volumen o contratos a plazo, compara al menos dos o tres proveedores por insumo clave (café, lácteos, panadería) y ajusta los pedidos a la demanda real para no comprar de más. Además, reduce las compras de productos de alto costo que tienen poca rotación, o sustitúyelos por alternativas similares más económicas.
+
+3. **Reducción de merma y mejor rotación de inventario.** Aplica el sistema PEPS (primero en entrar, primero en salir), etiqueta fechas, congela lo que aguanta congelación (panes, leche de reserva) y aprovecha los sobrantes en otros productos, como pan del día convertido en postres o leche para bebidas especiales. Registra la merma diaria para identificar qué se desperdicia y por qué.
+
+Para llegar al 32% conviene aplicar las tres a la vez. Si solo ajustas porciones, probablemente lograrás 2 a 4 puntos; la negociación con proveedores y el control de merma suman el resto. También ayuda revisar el menú: promover productos con margen alto y ajustar o retirar los de costo elevado y bajo margen.
+FIN_Y

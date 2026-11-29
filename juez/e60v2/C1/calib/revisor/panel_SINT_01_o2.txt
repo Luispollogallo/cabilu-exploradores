@@ -1,0 +1,10 @@
+PANEL SINT_01_o2
+CODIGO_PANEL: 5FAC03
+PETICION:
+¿Cómo calcular el CAC en una campaña?
+RESPUESTA_X:
+El CAC depende de muchas cosas, solo mira cuántos likes tienes en la página y calcula según eso.
+FIN_X
+RESPUESTA_Y:
+El CAC se calcula dividiendo el gasto total en marketing y ventas entre el número de nuevos clientes adquiridos en el periodo (CAC = Inversión Total / Nuevos Clientes).
+FIN_Y
