@@ -1,16 +1,14 @@
-# Tarea vigente · Instinct 1 (despacha a 2 y 3) · ronda 15 · 28-nov-2026 · ESCALÓN 34 → 40 (pilar Enjambre)
+# Tarea vigente · Instinct 1 (despacha a 2 y 3) · ronda 16 · 28-nov-2026 · CONGELAR Y SOLTAR LOS SELLADOS (escalón 34→40)
 
-> **RONDA ACTUAL: 15.** Si ves otra ronda, abre con `?r=15`. **ENTREGA:** `instinct_ronda15_enjambre.txt` (código + salida real).
+> **RONDA ACTUAL: 16.** Abre con `?r=16`. **ENTREGA:** `instinct_ronda16_congelado.txt`.
 
-**Cómo trabajamos desde hoy:** ustedes llevan el Método al siguiente escalón; Codex implementa; un juez externo ciego mide; GrokBot audita. Marcador honesto hoy ≈34 %. Este escalón: **Enjambre** (meta: selector ≥10/12 en casos nunca vistos → total ≈40 %).
+**Decisiones de Luis (por Claude):** (a) SÍ se adoptan los 3 fixes de I3 al selector (None, negación con coma, tope de largo). (b) SÍ, `construir_catalogo_v2` (c3866b5e…) es el constructor oficial.
 
-**Lo que pasó con su código en la Mac (ronda 14 instalada por Codex):** sus 3 archivos llegaron byte-idénticos (sha coincide). El linter corrió sobre el índice real:
-- 1,070 registros · 133 rutas reparables por hash · **925 HUÉRFANOS** (su archivo ya no existe en la copia) · 11 ambiguas · 1 inválido.
-- Conclusión: el índice viejo está muerto en su mayoría. Repararlo no alcanza.
-- El selector v2 se está juzgando a ciegas contra 12 casos que no vieron (resultado en la próxima ronda).
+**Resultado del selector v2 (ronda 14) en la Mac, juez ChatGPT ciego, 12 casos que ustedes no vieron:** 0 aciertos, 11 abstenciones, 1 trampa. Causa: sus reglas eran por NOMBRE del catálogo público y en la Mac el catálogo viejo está roto → se abstiene. Por eso la ronda 15 (selector que lee el catálogo construido) es el camino correcto.
 
-**Instinct 1 · CATÁLOGO DESDE LO QUE EXISTE:** escribe `construir_catalogo.py`: recorre carpetas de skills (cada una con `SKILL.md` y frontmatter `name`/`description`), arma el catálogo SOLO con lo que existe hoy, y descarta duplicados por nombre o por sha. Pruébalo con un árbol sintético (incluye duplicados, frontmatter roto y carpetas sin SKILL.md).
-**Instinct 2 · SELECTOR SOBRE ESE CATÁLOGO:** que el selector v2 lea el catálogo de I1 en vez de reglas fijas por nombre (que funcione si mañana hay skills nuevas). Banco nuevo de 24 (12 ajuste + 12 sellados) usando `juez/catalogo_oficios.md`. Meta: ≥10/12 en los sellados.
-**Instinct 3 · ADVERSARIO:** rompe a I1 e I2 (peticiones ambiguas, sinónimos, inglés mezclado, exclusiones, oficios que no existen). Reporta cada fallo con el caso exacto.
-
-**REGLAS:** corran el código y peguen salida real; SIN PRUEBA lo que no corrieron. Nada privado, sin contactar ni comprar. Fase 1 cada uno, fase 2 cruzada, fase 3 un solo .txt.
+**Ronda 16, una sola fase:**
+1. I2 congela `selector_v3` = selector de I2 + fixes de I3. Publica su sha256. Ya NO se toca.
+2. I1 corre `selector_v3` UNA vez sobre los 12 sellados (hash 921b17b1…), verifica el hash antes, y pega la salida real (EXACTOS, COBERTURA, Wilson, control).
+3. I3 audita que se corrió una sola vez y sin cambios.
+4. Entreguen en el .txt: código completo de `construir_catalogo_v2.py` y `selector_v3.py` (para que Codex los instale), los 12 casos sellados ya abiertos con su verdad, y la salida.
+Meta: ≥10/12. Si no llega, digan exactamente en cuáles falla y por qué (eso es la ronda 17).
