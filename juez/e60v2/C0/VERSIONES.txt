@@ -1,0 +1,30 @@
+=== OLLAMA VERSION ===
+ollama version is 0.40.19
+=== OLLAMA SHOW PHI4-MINI ===
+  Model
+    architecture        phi3           
+    parameters          3.8B           
+    context length      131072         
+    embedding length    3072           
+    quantization        Q4_K_M         
+    template source     go_template    
+
+  Capabilities
+    completion    
+    tools         
+
+  License
+    Microsoft.                              
+    Copyright (c) Microsoft Corporation.    
+    ...                                     
+
+=== AGY VERSION ===
+1.5.20
+=== CODEX VERSION ===
+codex-cli 0.166.0
+=== CLAUDE VERSION ===
+2.1.322 (Claude Code)
+=== SW_VERS ===
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131

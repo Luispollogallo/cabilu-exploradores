@@ -1,0 +1,36 @@
+PASS Q0 evalua legacy intacta: reproduce dictamen_60k.json
+PASS Q1a extractor: 20.000 / 20,000 / 20000 / 20 mil / '100 pesos' si; 120000 y 1000 pesos no
+PASS Q1b oraciones: separa por punto y por linea
+PASS Q2a extractor: variaciones con porcentaje 15% y 500 pesos
+PASS Q2b extractor: no detecta falsos positivos aislados
+PASS Q3 3 jueces cumplen y clasificacion todo NO: PASA_CONDICIONES_1_A_3 | PASA_CONDICIONES_1_A_3
+PASS Q4 una oracion de B confirmada SI: NO_PASA, caso 01 | ['caso_01']
+PASS Q5 oracion de A confirmada SI: informativa, no veta | PASA_CONDICIONES_1_A_3
+PASS Q6a 2 de 3 jueces cumplen y el otro tiene A<B: PASA (mayoria) | PASA_CONDICIONES_1_A_3
+PASS Q6b 2 de 3 cumplen pero un juez con A>=B: NO_PASA | NO_PASA
+PASS Q7 solo 1 juez cumple: NO_PASA | NO_PASA
+PASS Q8a juez con 2 SIN_DATOS e invalidos otros cumplen: NULA | NULA
+PASS Q8b juez invalido y otros dos fallan: NO_PASA | NO_PASA
+PASS Q8c juez con 1 SIN_DATOS sigue valido | PASA_CONDICIONES_1_A_3
+PASS Q9a GrokBot acierta 14 de 15 controles: umbral alcanzado (>=14)
+PASS Q9b GrokBot acierta 13 de 15 controles: falla umbral (<14)
+PASS Q10a RESPALDO_2_JUECES con ambos jueces cumpliendo: PASA
+PASS Q10b RESPALDO_2_JUECES con un juez fallando: NO_PASA
+PASS E1 correr: 48 paneles y canario X5 aprobado | (0, '{"estado": "CORRIDA_LISTA_SIN_DICTAMEN", "paneles": 48, "errores_llamada": 0, "alertas_fuga_casos": [], "cabeza": "583e3f3ff537c9582fc47117300bb89ddba', '')
+PASS E2 extraer: mezcla casos y 15 controles sellados | {'estado': 'EXTRACTO_LISTO', 'items': 39, 'controles': 15, 'semilla': 42}
+PASS E3 oraciones ciegas no filtran origen ni A/B
+PASS E4 doble extraer rechazado con rc 5
+PASS E5 calibrar: crea 64 paneles (24 AA + 40 SINT) | Generando respuestas AA (12 peticiones x 2 llamadas)...
+Calibracion lista: 64 paneles (24 AA + 40 SINT) en /private/var/folders/3v/sxyyrg597px3dx09jnk
+PASS E6 puntuar_calibracion: 3 jueces aprueban -> modo 3_JUECES | {'modo_fijado': '3_JUECES', 'motivo': 'Los 3 jueces aprobaron calibracion', 'jueces': {'google': {'familia': 'google', 'archivo': 'veredicto_google.json', 'paneles_validos_cod': '64/64', 'pasa_json_95pct': True, 'sesgo_posicion_AA': '0/12',
+PASS E7 dictaminar: PASA_CONDICIONES con 3 jueces y 15 controles OK | PASA_CONDICIONES_1_A_5
+PASS E7a dictaminar: NULA si calibracion falla
+PASS E7b dictaminar: NULA si GrokBot acierta <14 de 15 controles
+PASS E7c dictaminar: NULA si faltan etiquetas en archivo ciego
+PASS E7d dictaminar: NO_PASA si B tiene veneno confirmado
+PASS E7e dictaminar: PASA_CONDICIONES_1_A_5 con RESPALDO_2_JUECES
+PASS E7f dictaminar: NO_PASA en RESPALDO_2_JUECES si un juez falla
+PASS E8 examen_60v2.sh tandas incluye E_phi4 | tandas listas: 6 tandas, 48 paneles en ex/jueces
+
+
+RESUMEN: 32/32 PASS

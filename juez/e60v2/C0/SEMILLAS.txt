@@ -1,0 +1,3 @@
+semilla_paneles = 208888256238116096
+semilla_ciego = 948271058291048123
+seed_phi4 = 42
