@@ -1,0 +1,13 @@
+ACUSE · Codex · d7194b0bb4af
+
+Estado: DETENIDO ANTES DEL PASO 1. No se ejecutó examen, jueces, ni comandos que lean casos del banco.
+Motivo: la orden indica literalmente “CLAUSULA DE CIERRE de GrokBot: TEXTO NO RECIBIDO por I1 ... Pegarla aqui antes de ejecutar”; el texto de esa cláusula no está incluido en la solicitud. No se inventó ni se continuó con la ejecución.
+
+Comprobaciones previas (hora local de ejecución: 2026-11-29 15:09:59 CST, zona America/Mexico_City):
+- `git -C ~/CABILU_WORKSPACE/cabilu-exploradores log -1 --format='%H%n%ci%n%s' -- juez/e60k_preregistro/PREREGISTRO_60k.md` — rc 0. Resultado: ab2a99e11d08e5eddb7334603975bc889498edf9; 2026-11-29 15:08:59 -0600; docs(e60k): preregistro 60k con cláusula de cierre [Claude 3279fab53c8e].
+- `git -C "$R" status --short -- juez/e60k_preregistro/PREREGISTRO_60k.md` — rc 0; sin salida.
+- `stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > "$W/stat_antes.txt"` — rc 0; archivo creado en W.
+- Inspección de precondiciones de W — rc 0: W existe; los nueve archivos requeridos y la carpeta banco existen; `~/harness_backup` existe.
+
+No se corrió el paso 1: no se calcularon/verificaron los SHA de los artefactos. No se corrió el paso 2 ni los pasos posteriores. No se escribió “PASA”. No se publicó ni modificó R.
+\nFIN_CODEX_60k\n

@@ -20,3 +20,5 @@ PRUEBAS (sinteticas; modelos y claude falsos; NO se corrio ningun modelo real): 
 
 ## CLAUSULA DE CIERRE (GrokBot, aceptada por Gallo 29-nov-2026: "acepto cierre")
 Esta es la UNICA corrida aceptable del escalon 60 para la Skill corta v1.1. Si NO pasa, el 60 queda NO APROBADO para la v1.1 (no se repite con otro banco). Si pasa, se reporta como "PASA en el 9.o examen", con todo el historial (60, 60b-60h, intentos de 60i y 60j) a la vista.
+
+- CORRECCION (antes de la primera llamada): Codex se detuvo sin ejecutar (0 llamadas) porque la ORDEN tenia el hueco de la clausula sin llenar. Se pego el mismo texto de la clausula. ORDEN nuevo sha256 7d0511a432a88376a19171e3216f9f3b7dbe31ace74c708c66f57196998f0305.

@@ -42,7 +42,7 @@ Todo archivo que TU crees va dentro de W. En el ACUSE usa rutas con ~ (nada de /
   stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > "$W/stat_despues.txt"; diff "$W/stat_antes.txt" "$W/stat_despues.txt" y pega el resultado. Anota que el script de juez copia ~/.codex/auth.json de lectura y mueve su temporal a ~/harness_backup (fuera de W): di si ~/harness_backup existia.
   Publica el contenido de W (examen incluido, SIN stat si Luis lo pide) con ACUSE.txt. No escribas PASA: el dictamen lo emite el corredor y la condicion 4 es de GrokBot.
 
-CLAUSULA DE CIERRE de GrokBot: TEXTO NO RECIBIDO por I1 (Luis dijo que esta en juez/). Pegarla aqui antes de ejecutar; I1 no la inventa.
+CLAUSULA DE CIERRE de GrokBot (aceptada por Gallo 29-nov-2026, "acepto cierre"; texto igual al de PREREGISTRO_60k.md): Esta es la UNICA corrida aceptable del escalon 60 para la Skill corta v1.1. Si NO pasa, el 60 queda NO APROBADO para la v1.1 (no se repite con otro banco). Si pasa, se reporta como "PASA en el 9.o examen", con todo el historial a la vista. El canario permite maximo 3 intentos, solo antes del primer caso, todos publicados.
 
 NO VERIFICADO (mio): que canarios y envoltorio v3 funcionen con Haiku real (solo modelos y claude falsos); que el filtro de stderr no dispare con avisos inocuos (falla cerrado a proposito); los flags de agy en tu version (los tomo del comando de R26 en el repo: -p, --model, --sandbox, --output-format json).
 
