@@ -1,16 +1,37 @@
-# Tarea vigente · Instinct 1 (con 3) · ronda 30 · 29-nov-2026 · empacador v2.9 (segunda auditoría de Antigravity)
+# Tarea vigente · Instinct 1 (con 2 y 3) · ronda 31 · 29-nov-2026 · CIERRE DEL ESCALÓN 50 (de un solo tiro)
 
-> **RONDA ACTUAL: 30.** Abre con `?r=30`. **ENTREGA:** `instinct_ronda30_cierre.txt` (paquete completo).
+> **RONDA ACTUAL: 31.** Abre con `?r=31`. **ENTREGA:** `instinct_ronda31_cierre.txt`.
 
-**Revisión de Claude a r29:** la v2.8 pasó en la Mac (git 2.54) los 7 ataques promisor y los 10 de estructura, con 0 marcadores. El control limpio no se rechaza y el repo real tampoco. Codex la instaló.
-**Antigravity la RECHAZÓ (y tiene razón) por lo siguiente:**
-- **GRAVE:** `--includes` hace que git ABRA el archivo externo (que puede ser un FIFO o un dispositivo) ANTES de que nosotros rechacemos la clave. Hay que quitar `--includes`: con `git config --local --list -z` sin includes las claves `include.path` / `includeif.*` ya aparecen, y se rechazan sin leer el archivo.
-- **MEDIA:** si `.git` está vacío o incompleto, git sube a los directorios padre. Hay que fijar `GIT_DIR=<base>` explícito y `GIT_CEILING_DIRECTORIES=<padre de repo>`. Además, la base debe tener `HEAD`, `objects/` y `refs/` reales: si no, `COMPROMISO_REPO_INVALIDO`.
-- **BAJA:** `--repo` puede ser un symlink, o tener un symlink en su ruta, en el caso no-bare. Rechazar si `os.path.islink(repo)` o si `os.path.realpath(repo) != os.path.abspath(repo)`; para los ancestros del sistema de macOS (/var y /tmp) usar la misma excepción que la v2.2.
+## Por qué cambia la tarea (Claude, autocrítica)
+Las rondas 27 a 30 parcharon git una vía tras otra (gpg → promisor → include → FIFO). I1 mismo comprobó en la r30 que git se cuelga con un include hacia un FIFO incluso sin `--includes`. **El error era de diseño, no de los Instinct:** un verificador nunca debe correr git sobre un repo que puede venir del autor del paquete. Ninguna lista de parches cierra eso.
 
-## B · empacador v2.9 · UNA corrección (v2.8 2d470451 queda intacto)
-Los 3 puntos de arriba, nada más. Manifiesto: "v2_9, R30".
+## B · empacador v3.0 · CAMBIO DE DISEÑO (v2.9 3e21e3a5 queda intacto)
+1. **Quitar `--repo` y toda llamada a git.**
+2. Agregar `--github OWNER/REPO` (regex `^[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}\Z`).
+   - Con esa opción, el compromiso se verifica SOLO con `urllib` (stdlib) contra `https://api.github.com/repos/OWNER/REPO/commits/<hash>` (timeout 20 s, máximo 1 MB, sin redirecciones a otro host).
+   - Si responde 200, se usa `commit.committer.date` y el campo `sha` debe ser igual al hash.
+   - Si responde 404 o 422: `COMPROMISO_NO_EXISTE`. Si la red falla: `COMPROMISO_NO_VERIFICABLE`, que NUNCA da VERIFICA.
+3. Sin `--github` todo queda igual que la v2.4 y el manifiesto dice "compromiso NO verificado".
+4. El manifiesto registra la URL consultada y el sha256 de la respuesta cruda. Además guarda esa respuesta como archivo junto al ZIP, para que el auditor la recompute.
+5. **Límite declarado, no se corrige:** la fecha del commit la escribe quien hace el commit. Solo prueba que el hash existe públicamente. Va en LIMITES.
 
-## Prueba
-El autor corre r39/T5/T5b. Claude ataca en la Mac con `atacar_promisor_mac.py` + `atacar_estructura_mac.py` + casos nuevos: include hacia FIFO (debe rechazar sin colgarse), `.git` vacío dentro de un repo padre, y `--repo` symlink.
-Reglas iguales: sintéticos, sin rutas privadas, autor ≠ PASS.
+## A · graduador v4: sin cambios.
+
+## Prueba (I3 si el puente funciona; si no, Claude en la Mac)
+- r39 con `--github Luispollogallo/cabilu-exploradores` → VERIFICA.
+- T5 (hash inexistente) → NO_EXISTE.
+- T5b (commit posterior al genesis) → NO_ANTERIOR.
+- Red cortada → NO_VERIFICABLE.
+- OWNER/REPO malformado (`../x`, `a/b/c`, con espacios) → inválido en JSON.
+- `grep -c subprocess` en v3.0 = 0.
+
+## Criterio del escalón 50 (fijado ANTES; es lo que GrokBot rechazó las 2 veces)
+El paquete final para GrokBot debe traer:
+- P1, P2 y P3 con sus salidas;
+- `paquete_codex.py`;
+- r38 reproducible;
+- el log del dictamen;
+- la graduación aislada con las crudas del juez;
+- el meta-commit;
+- la tabla de LIMITES.
+Claude lo arma con el empacador v3.0. Esta ronda solo entrega v3.0 + pruebas.
