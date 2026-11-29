@@ -1,0 +1,2 @@
+3b5aec4bc71b595197849de2b2240337a3a90832f691164bfe6783ec48f08d4f
+log_escalon60.jsonl se retiene: contiene texto crudo del canario con frases de la Skill Cero (propiedad de Gallo). Su sha va arriba; disponible para auditoría privada.
