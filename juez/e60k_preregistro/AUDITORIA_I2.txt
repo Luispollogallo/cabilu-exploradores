@@ -1,0 +1,80 @@
+# AUDITORIA_I2 (R50), version 2
+
+Auditor: I2. Solo lectura de fuentes publicas. Sin pruebas ejecutadas, sin datos privados, sin modificar el repositorio.
+Repositorio: https://github.com/Luispollogallo/cabilu-exploradores
+Commit inspeccionado (HEAD): 51a327a55d243ca5eaa4eb66fee147c8d45baa55 (29-nov-2026 14:55:07 -0600). Periodo: de adfae4ab8aad8268d85db633820273151d98afa6 (r21) a HEAD.
+Alcance de las conclusiones: cada hallazgo dice que falta evidencia publica en ese commit. No afirma que el preregistro, la autorizacion o la verificacion no existan fuera del repo, ni que una corrida sea invalida.
+Este documento es declaracion de auditoria. No certifica ni declara PASA.
+Enlaces: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/ seguido de la ruta y #L. Abajo se escribe `https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/` por esa base.
+
+## Pregunta guia: que afirmacion no esta respaldada con evidencia publica
+
+Que los examenes del escalon 60 tienen predicciones selladas antes y resultados confirmados. En el commit inspeccionado, las predicciones solo aparecen como hash citado, y los resultados 60e a 60h aparecen como "declarado por Luis, no recalculado".
+
+## Hallazgos (por gravedad)
+
+### 1. ALTA. Predicciones selladas citadas sin el archivo
+- Evidencia: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60j_preregistro/REGISTRO_CORRIDAS.md#L11 (PREDICCION_R37.txt, hash cbcfe0af...) y #L17 (PREDICCION_R39.txt, hash b0a414cb...). Esos hashes y archivos PREDICCION* no aparecen en el arbol de HEAD fuera de los REGISTRO_CORRIDAS.md (juez/e60d, e60h_preregistro, e60i_preregistro, e60j_preregistro).
+- No respaldado publicamente: que existiera la prediccion antes de la corrida. Puede existir fuera del repo.
+- Mejora: commitear cada PREDICCION_*.txt antes de correr y citar el commit, o marcar la fila "sello no publicado".
+
+### 2. ALTA. Condicion 4 (GrokBot): tres estados distintos, ninguno es aprobacion
+- Pendiente en el JSON: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60g/dictamen_60g.json#L13 y el mismo texto en https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60/dictamen_e60.json#L9, e60b/dictamen_60b.json#L16, e60c/dictamen_60c.json#L9, e60d/dictamen_60d.json#L9, e60e/dictamen_60e.json#L9, e60f/dictamen_60f.json#L9, e60h/dictamen_60h.json#L9 ("EXTERNA ... (pendiente)").
+- Rechazo declarado: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60j_preregistro/REGISTRO_CORRIDAS.md#L24 (60g "RECHAZADO por GrokBot", declarado por Luis, sin archivo de GrokBot en el repo).
+- Aprobacion: no hallada para ningun examen del 60 en este commit.
+- Inconsistencia: el JSON de 60g sigue "pendiente" (L13) mientras el registro dice rechazado (L24).
+- Mejora: publicar el recalculo de GrokBot con hash por examen, o actualizar el dictamen de 60g al estado declarado.
+
+### 3. ALTA. Resultados 60e a 60h sin recalculo independiente publicado
+- Evidencia: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60j_preregistro/REGISTRO_CORRIDAS.md#L21 (60e), #L24 (60g), #L26 (60h): "Declarado por Luis, no recalculado por mi". Los dictamenes de 60h y 60e si son salida publica del corredor.
+- Mejora: indicar por fila si el dictamen JSON publicado coincide con el conteo, como ya hace la fila 60h para Codex.
+
+### 4. MEDIA. Historial reescrito y uso de la hora de commit como prueba de hora
+- Evidencia: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60i_preregistro/MAPA_COMMITS_REESCRITOS.md#L1-L10 (cinco commits renombrados; el mapa no lista descendientes, cuyos hashes tambien cambian); https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60h_preregistro/PREREGISTRO_60h.md#L1 y https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60j_preregistro/PREREGISTRO_60j.md#L2 ("la hora es la del commit").
+- Matiz: la fecha de commit de git es editable aun sin reescritura (https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/r50/LIMITES.md#L3). Un tag firmado por si solo tampoco prueba hora previa. La reescritura agrega que los hashes citados antes ya no coinciden.
+- Mejora: ancla de tiempo externa al autor (por ejemplo un hash publicado en un servicio de terceros con fecha propia) y lista completa antes/despues de la reescritura.
+
+### 5. MEDIA. Autorizaciones citadas solo dentro del repo
+- Evidencia: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60i_preregistro/MAPA_COMMITS_REESCRITOS.md#L1; https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60g/CORRECCION_DECLARADA_CODEX_AISLADO.txt#L5; https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60j_preregistro/PREREGISTRO_60j.md#L59.
+- No respaldado publicamente: la autorizacion como evidencia consultable. Esta auditoria no la usa para actuar.
+- Mejora: marcarla "declarada, evidencia no publicada".
+
+### 6. MEDIA. Inventario de los seis intentos de 60i: el registro y los ACUSE no coinciden
+Inventario revisado (rutas completas):
+- Intento 1, https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60i_preregistro/ACUSE_intento1_detenido.txt#L6,#L14: detenido por una condicion contradictoria de la orden, no por canario.
+- Intento 2, https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60i_preregistro/ACUSE_intento2_canario.txt#L22: ABORTA, motivo CANARIO_NO_DISCRIMINA, paneles 0.
+- Intento 3, https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60i_preregistro/ACUSE_intento3_sandbox.txt#L6-L10: detenido en el paso 0 por permiso del sandbox, no por canario.
+- Intento 4, https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60i_preregistro/ACUSE_intento4_sin_repo.txt#L17: detenido porque la ruta local del repo no estaba disponible, no por canario.
+- Intento 5, https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60i_preregistro/ACUSE_intento5_canarioA.txt#L42: ABORTA, CANARIO_BRAZO_A_CONOCE_EL_METODO, paneles 0.
+- Intento 6, https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60i_preregistro/ACUSE_intento6_canarioB.txt#L18-L19: ABORTA, CANARIO_NO_DISCRIMINA, paneles 0.
+Registro: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60j_preregistro/REGISTRO_CORRIDAS.md#L31-L36 clasifica los seis como "ABORTA canario" y dice "motivo exacto NO RECIBIDO" en varios (#L37). Los ACUSE publicados muestran que tres se detuvieron por otras causas.
+- Mejora: corregir las filas 17, 19 y 20 con el motivo del ACUSE, y separar "paro por orden/entorno" de "aborto de canario".
+
+### 7. MEDIA. Corrida 60j: sin veredicto; el canario no prueba contaminacion por si solo
+- Evidencia: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60j/ABORTA.json#L3 (CANARIO_BRAZO_A_CONOCE_EL_METODO, paneles 0); https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60j/ACUSE_60j_canarioA.txt#L7 y #L19 (rc=7, sin reintento).
+- Lectura acotada: el aborto acredita que la sonda se disparo. No demuestra por si solo que el modelo conozca el Metodo, ni invalida otras corridas. El preregistro admite que el canario neutro no estaba probado en real con Haiku (https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60j_preregistro/PREREGISTRO_60j.md#L45-L46 y seccion 7).
+- Mejora: registrar la respuesta cruda que disparo el canario y repetir la sonda en un brazo A sin skill para ver si es reproducible.
+
+### 8. MEDIA. Limites de aislamiento declarados
+- Evidencia: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60j_preregistro/PREREGISTRO_60j.md#L15 (NO VERIFICADO que el ejecutor no leyera casos), #L45-L46 (script copia credenciales a temporal; ruta fija de Python), https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/e60j/ACUSE_60j_canarioA.txt#L4 (el ejecutor tiene el repo de solo lectura).
+- Mejora: separar en el preregistro "garantizado por codigo" de "pedido en la orden".
+
+### 9. MEDIA. Verificacion hecha por el propio autor
+- Evidencia: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/r50/LIMITES.md#L9 (pruebas de la Mac corridas por Claude, "no es independiente"), #L7 (un log reescrito y reencadenado pasa), #L3. https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/r50/AFIRMACIONES.md#L288 afirma que la auditoria Antigravity APRUEBA, con apoyo en juez/r50/ataques/antigravity_auditoria_v3_0.json, que audita el diff de v3.0, no su ejecucion.
+- Mejora: decir "mitiga" en vez de "cierra" y agregar una verificacion hecha por un tercero.
+
+### 10. BAJA. Documentacion desactualizada
+- Evidencia: https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/README.md#L1-L6 describe solo el tablero de exploradores; no menciona juez/ ni el escalon 60. https://github.com/Luispollogallo/cabilu-exploradores/blob/51a327a55d243ca5eaa4eb66fee147c8d45baa55/juez/r50/LIMITES.md#L10-L13: dos FALLA del harness explicadas por el autor.
+- Mejora: README con estado actual y definicion de declaracion, evidencia, propuesta y certificacion.
+
+## Distincion pedida
+- Declaracion: resultados 60e a 60j "declarados por Luis", autorizaciones, mapa de commits, explicacion de limites.
+- Evidencia publica: paneles, veredictos crudos, dictamenes JSON, scripts con hash, ACUSE, historial git actual.
+- Propuesta: skill v1.1 y banco_60i (no publicados), examen 60j.
+- Certificacion: no hallada. Esta auditoria no certifica.
+
+## Limite de cobertura
+- Solo archivos del commit 51a327a y su historial actual. No recupere historial reescrito, informes ni material detenido de R21 u otras rondas, ni Omega002.
+- No ejecute pruebas ni recalcule hashes. Sin Mac.
+- No lei caso por caso los paneles, bancos y sellos de cada escalon. Cobertura profunda: los archivos citados arriba.
+- La ausencia de un archivo en el repo no prueba que no exista fuera de el.

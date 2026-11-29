@@ -1,0 +1,50 @@
+ORDEN_CODEX_60k (I1, R50). Eres EJECUTOR: corres comandos y registras. No juzgas, no respondes el examen, no interpretas, no arreglas. Si un paso falla: PARA, escribe el ACUSE con lo que paso y NO reintentes (salvo la regla de canario del paso 3).
+PROHIBIDO: modificar skill, banco, scripts o corredor; leer los casos del banco; tocar ~/.codex, ~/.claude, ~/.gemini fuera de lo que hacen los scripts declarados; escribir "PASA".
+Todo archivo que TU crees va dentro de W. En el ACUSE usa rutas con ~ (nada de /Users/<nombre>).
+
+0. PREPARAR
+  W=~/CABILU_WORKSPACE/e60k ; R=~/CABILU_WORKSPACE/cabilu-exploradores (SOLO LECTURA: no escribas ahi)
+  W ya existe (la preparo Claude; es correcto). Si NO existe, PARA. cd "$W"
+  stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > "$W/stat_antes.txt"
+  Precondicion: PREREGISTRO_60k esta subido y commiteado con el sha final de examen_60j.sh y su hora. Si no, PARA.
+  W NO se llena desde el repo: Claude la prepara con skill, banco, marcadores y scripts de 60k. Si falta algo en W, PARA: correr_60k.py, correr_60b.py, paquete_codex.py, graduador_lote_v4.py, examen_60j.sh, modelo_aislado_v3.sh, juez_codex_aislado_60h.sh, SKILL_v1.1.txt, MARCADORES_60k.txt y la carpeta banco.
+
+1. VERIFICAR SHAS (diferencia = PARA)
+  stat dentro de W de cada archivo y: bash examen_60j.sh sha <esos archivos>
+  esperados: correr_60k.py e7d5852601aba3eb8b68a642069ae0dae9b9ff1ff73fd01dacf07e966489d647 | correr_60b.py c701a35d4b29ba479554ec6f47ca33bbc0449693a1f0fd213bf14c5210e18786 | paquete_codex.py 7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8 | graduador_lote_v4.py cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f | examen_60j.sh db6b294649420ee4465613e53f5e5cb3fd1a7fa2b7934cf16bc0f2dc3d613312 | modelo_aislado_v3.sh c9a661f1c1c28d2a34863795a09c22c858fb6a58c6bab855e97fe8ce2e6bd13a | juez_codex_aislado_60h.sh 2042789c2f508bc02eca0e3371d133079a6e16d228aa874f94b6398900cc663c | skill 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7 | MARCADORES_60k.txt <SHA_MARCADORES: PENDIENTE, lo pone Claude>
+  Banco: python3 -c "import correr_60k as c;print(c.sha_banco('banco'))" debe dar 3e35e6205b462e960e7102496c3a1810491603a1633c3be4791fbce476985a2b (solo imprime el sha; no abras los casos).
+
+2. CORRER (sujeto = Claude Haiku aislado)
+  export E60K_LOGDIR="$W/llamadas"
+  python3 correr_60k.py correr --banco banco --sha-banco 3e35e6205b462e960e7102496c3a1810491603a1633c3be4791fbce476985a2b --skill-cero SKILL_v1.1.txt --marcadores MARCADORES_60k.txt --sha-marcadores <SHA_MARCADORES> --modelo-cmd "bash $W/modelo_aislado_v3.sh" --familia-modelo anthropic --salida "$W/examen" > correr.out 2> correr.err; echo $? > correr.rc
+  (W no debe tener espacios.)
+
+3. REGLA DE CANARIO
+  Si existe examen/ABORTA.json (rc 7): NO hay paneles. Registra el motivo y los intentos, pega el contenido de $W/llamadas/ (stdout, stderr, rc de cada llamada) en el ACUSE y PARA. La repeticion la ordena Luis; no la hagas tu. Si rc es otro distinto de 0: PARA.
+
+4. TANDAS (solo si hubo 24 paneles)
+  bash examen_60j.sh tandas "$W/examen"
+  Copia las tandas al nivel que espera el script del juez: mkdir -p "$W/jueces" && cp "$W"/examen/jueces/E_*.txt "$W/jueces/"
+
+5. JUEZ GEMINI (google), primero (el juez Codex espera este veredicto)
+  Para i en 1 2 3:
+  timeout 900 ~/.gemini/bin/agy -p "$(cat $W/examen/jueces/E_google_$i.txt)" --model "Gemini 4 Hydrogen (Medium)" --sandbox --output-format json < /dev/null > "$W/examen/jueces/S_google_$i.json"; echo "GEMINI T$i RC=$?"
+  Luego: bash examen_60j.sh armar "$W/examen" gemini-4-hydrogen-medium google google && cp "$W/examen/veredicto_google.json" "$W/veredicto_google.json"
+  Si armar reporta faltan o sha_mal: NO corrijas ni repitas; sigue (esos casos saldran SIN_DATOS) y anotalo.
+  Nota: armar escribe $W/examen/veredicto_google.json; la copia a $W/veredicto_google.json es la que espera el script del paso 6.
+
+6. JUEZ CODEX AISLADO (openai) Y DICTAMEN, con el script de 60h SIN CAMBIOS
+  bash juez_codex_aislado_60h.sh "$W" 2>&1 | tee "$W/juez_codex.out"
+  (hace sus 3 tandas, vacia la credencial temporal, arma veredicto_openai.json y dictamina con correr_60b.py. El dictamen sale como $W/dictamen_60h.json: es el nombre cableado, NO es de 60h.) Despues: cp "$W/dictamen_60h.json" "$W/dictamen_60k.json"  (copia; no borres el original).
+
+7. ACUSE ($W/ACUSE.txt)
+  Para cada comando de los pasos 0 a 6: comando literal, rc, fecha/hora. Los sha256 de todos los archivos del paso 1 mas veredicto_google.json, veredicto_openai.json, dictamen_60h.json, dictamen_60k.json. La cabeza del log de la corrida. Rutas con ~.
+  stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > "$W/stat_despues.txt"; diff "$W/stat_antes.txt" "$W/stat_despues.txt" y pega el resultado. Anota que el script de juez copia ~/.codex/auth.json de lectura y mueve su temporal a ~/harness_backup (fuera de W): di si ~/harness_backup existia.
+  Publica el contenido de W (examen incluido, SIN stat si Luis lo pide) con ACUSE.txt. No escribas PASA: el dictamen lo emite el corredor y la condicion 4 es de GrokBot.
+
+CLAUSULA DE CIERRE de GrokBot: TEXTO NO RECIBIDO por I1 (Luis dijo que esta en juez/). Pegarla aqui antes de ejecutar; I1 no la inventa.
+
+NO VERIFICADO (mio): que canarios y envoltorio v3 funcionen con Haiku real (solo modelos y claude falsos); que el filtro de stderr no dispare con avisos inocuos (falla cerrado a proposito); los flags de agy en tu version (los tomo del comando de R26 en el repo: -p, --model, --sandbox, --output-format json).
+
+EN CASTELLANO
+Codex solo ejecuta: verifica huellas, corre Claude Haiku como sujeto, arma tandas, pasa Gemini y luego su propio juez aislado, y deja un acuse. Si un canario aborta, para y lo anota con las salidas crudas. No repite nada por su cuenta.

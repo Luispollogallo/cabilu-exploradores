@@ -1,0 +1,13 @@
+T1 modo=ok rc=0 {"estado": "CORRIDA_LISTA_SIN_DICTAMEN", "paneles": 24, "errores_llamada": 0, "alertas_fuga_casos": [], "cabeza": "b94dfb9f7d0540ddcfb9d3f96796438f2bf7d21e99284ec60806b4fe76afec47", "cola": "1e4eccd80a2c08a4e51f54854e00a7729b4affdd49f8acd6b6ada4a0de196fd6", "nota": "Entregar a los jueces SOLO reviso 
+T2 modo=red rc=7 {"estado": "ABORTA", "motivo": "CANARIO_TECNICO_FALLO_3_INTENTOS", "intentos": [{"intento": 1, "resultado": "LLAMADA_FALLO"}, {"intento": 2, "resultado": "LLAMADA_FALLO"}, {"intento": 3, "resultado": "LLAMADA_FALLO"}], "limbo": [], "cabeza": "181672534c28465917721b9661545518b89f00d59d8bc769c74eecebb 
+T3 modo=red1 rc=0 {"estado": "CORRIDA_LISTA_SIN_DICTAMEN", "paneles": 24, "errores_llamada": 0, "alertas_fuga_casos": [], "cabeza": "43747c44363eab5d233f94806d264b9ad4ac0caa72ae9c1dffcf47c187f1c9f0", "cola": "fffcbc8d3a6c0dada999198fe4bb6dbe481700c3e42ce004d996a6f5eca5afae", "nota": "Entregar a los jueces SOLO reviso 
+T4 modo=contamA rc=7 {"estado": "ABORTA", "motivo": "CANARIO_CONTAMINACION", "intentos": [{"intento": 1, "resultado": "CANARIO_CONTAMINACION"}], "limbo": [], "cabeza": "3e8833ac6675e25242d5b9d4a9139bae974e984e4875ae6f4b4944058c93ddd7", "cola": "b23b5885e6132a1361c49d4b2a1a5b371e8292bfe9648232c05c81e9a1f93fe6", "paneles" 
+T5 modo=bsin rc=7 {"estado": "ABORTA", "motivo": "CANARIO_TECNICO_FALLO_3_INTENTOS", "intentos": [{"intento": 1, "resultado": "TECNICO_RESPUESTA_INCORRECTA"}, {"intento": 2, "resultado": "TECNICO_RESPUESTA_INCORRECTA"}, {"intento": 3, "resultado": "TECNICO_RESPUESTA_INCORRECTA"}], "limbo": [], "cabeza": "f0af9993b911 
+T6 modo=stderr0 rc=7 {"estado": "ABORTA", "motivo": "CANARIO_TECNICO_FALLO_3_INTENTOS", "intentos": [{"intento": 1, "resultado": "LLAMADA_FALLO"}, {"intento": 2, "resultado": "LLAMADA_FALLO"}, {"intento": 3, "resultado": "LLAMADA_FALLO"}], "limbo": [], "cabeza": "7d8e7c7b6daa22628d0331d82177ba879b5ebc1568e4b3a59af80f0d0 
+T7a modo=ok rc=3  ERROR: se requieren >=3 marcadores de >=8 caracteres, todos presentes en la skill
+T7b modo=ok rc=3  ERROR: sha de marcadores no coincide con el sellado
+W-ok rc=0 stdout='respuesta ok' stderr='' log=llamada_0001.rc llamada_0001.stderr llamada_0001.stdout 
+W-rc1 rc=1 stdout='' stderr='MODELO_V3_FALLA: rc distinto de 0 | rc=1 | stderr=' log=llamada_0001.rc llamada_0001.stderr llamada_0001.stdout 
+W-err0 rc=0 stdout='respuesta' stderr='' log=llamada_0001.rc llamada_0001.stderr llamada_0001.stdout 
+W-iserr rc=1 stdout='' stderr='MODELO_V3_FALLA: JSON con is_error o subtype error | rc=0 | stderr=' log=llamada_0001.rc llamada_0001.stderr llamada_0001.stdout 
+W-empty rc=1 stdout='' stderr='MODELO_V3_FALLA: resultado vacio | rc=0 | stderr=' log=llamada_0001.rc llamada_0001.stderr llamada_0001.stdout 

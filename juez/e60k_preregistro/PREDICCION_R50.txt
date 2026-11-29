@@ -1,0 +1,17 @@
+PREDICCION R50 (I1, sellada ANTES de correr las pruebas). Banco de prueba: banco_60h publico (sha 426d2e14...), skill y marcadores sinteticos, modelos y claude FALSOS.
+CORREDOR correr_60k.py (modelo falso, familia anthropic):
+T1 ok: canario OK en el intento 1; 24 paneles; rc 0.
+T2 "red" (el modelo sale con rc 1 y stderr de red en TODAS las llamadas): 3 intentos, los 3 registrados como LLAMADA_FALLO; ABORTA CANARIO_TECNICO_FALLO_3_INTENTOS; rc 7; 0 paneles; NUNCA CANARIO_CONTAMINACION.
+T3 las 2 primeras llamadas fallan y luego todo va bien: el intento 1 falla (LLAMADA_FALLO), el intento 2 pasa; 24 paneles; 2 intentos en el log.
+T4 el brazo A de la prueba de contaminacion muestra un marcador: ABORTA CANARIO_CONTAMINACION en el intento 1; rc 7.
+T5 el brazo B del tecnico no recibe skill (devuelve codigo + NO_HAY_TEXTO): 3 intentos TECNICO_RESPUESTA_INCORRECTA; ABORTA CANARIO_TECNICO_FALLO_3_INTENTOS; rc 7.
+T6 rc 0 pero stderr con "Error:" en todas las llamadas: 3 intentos LLAMADA_FALLO; ABORTA CANARIO_TECNICO_FALLO_3_INTENTOS.
+T7 marcadores que NO estan en la skill, o sha de marcadores distinto: rc 3 sin crear salida de canario (error de configuracion).
+T8 dictaminar sobre la corrida de T1 con jueces simulados emite dictamen (criterio sin cambios).
+ENVOLTORIO modelo_aislado_v3.sh (claude FALSO en PATH):
+W1 claude ok: stdout = el result, rc 0, y E60K_LOGDIR guarda stdout, stderr y rc de la llamada.
+W2 claude sale rc 1: v3 sale con rc distinto de 0 y stderr explica; stdout vacio.
+W3 claude rc 0 pero stderr "Error: keychain": v3 falla (rc != 0).
+W4 JSON con is_error true: v3 falla.
+W5 result vacio: v3 falla.
+Si algo sale distinto lo reporto como fallo de la prediccion, sin editar este archivo.

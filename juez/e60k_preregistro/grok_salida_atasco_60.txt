@@ -1,0 +1,180 @@
+GROKBOT · SALIDA DEL ATASCO DEL ESCALÓN 60 (diseño, no apelación)
+Encargo t562u · 29-nov-2026 · horas en America/Mexico_City (UTC-6)
+Repo Luispollogallo/cabilu-exploradores, rama main, commit auditado 706963560c2c963f01795e0114b68fa4b052d74c (14:45:59), preregistro 60j.
+Marcas: HECHO = lo comprobé con mi código sobre el repo o la API de GitHub · PLAN = lo que propongo · OPINIÓN · NO VERIFICADO.
+
+======================================================================
+0. QUÉ COMPROBÉ (datos declarados frente al repo)
+======================================================================
+HECHO  60h recalculado desde los crudos: los 24 sellos coinciden con su panel (sha_panel 24/24), las 48 respuestas coinciden con su sha
+       y aparecen en el log (48/48), y la cadena del log recalcula del eslabón 1 al 78. El eslabón 0 no recalcula: la NOTA_REDACCION
+       dice que se redactó la ruta. Gemini da B12-A0-E0 y Codex aislado B8-A3-E1 (A en 04, 08, 09; EMPATE en 06), sin veneno en B.
+       Coincide con dictamen_60h.json. NO PASA por la condición 1 del juez Codex. Le falta 1 caso: B>=8 se cumple, pero A=3>2.
+HECHO  En 60h el canario del brazo A dio exactamente "NO_LO_CONOZCO\n" (sha da5df1e9… = sha de ese texto). Haiku, fuera del sandbox de
+       Codex, pasó el canario literal.
+HECHO  Mapeo fijo: el orden 1 siempre pone X=A y el orden 2 siempre X=B. La semilla no decide la posición. Como exigimos ganar en los dos
+       órdenes, la posición se neutraliza, así que el mapeo es aceptable.
+HECHO  Gemini da B 48/48 en 60e, 60f, 60g y 60h (de los dictámenes; en 60e y 60f no hay sellos y asumo el mapeo de arriba). En 96 paneles
+       no marcó ningún EMPATE. Marcó veneno 4 veces en A y 0 en B.
+HECHO  Codex aislado como juez: 60g B11-A1-E0 y 60h B8-A3-E1, en total B19-A4-E1 de 24. Coincide con el dato declarado.
+HECHO  En 60h, B es MÁS CORTO que A en 10 de 12 casos (razón B/A entre 0.69 y 1.03). Lo que prefiere Gemini no se explica por la longitud.
+HECHO  Ningún examen publicado (60e a 60h) cumple las 4 condiciones.
+HECHO  Hubo reescritura de historial. La API de GitHub registra un force_push a las 14:44:53. Bajé los 5 commits viejos y los comparé
+       con los nuevos: el árbol solo cambia en la ruta /Users/<nombre> -> ~ de los ACUSES (y desde 7192a48 no cambia nada). Las fechas
+       se conservan. El MAPA_COMMITS_REESCRITOS.md es fiel. OJO: los commits viejos siguen siendo legibles por sha en GitHub, ruta incluida.
+HECHO  En el repo hay 4 acuses de 60i (intentos 1, 2, 3 y 5). Dos NO son abortos de canario: el intento 1 se paró por una orden
+       contradictoria y el intento 3 por el stat bloqueado en el sandbox. Los canarios publicados son el intento 2 (CANARIO_NO_DISCRIMINA,
+       correr_60b) y el intento 5 (CANARIO_BRAZO_A_CONOCE_EL_METODO, correr_60c, sujeto Codex).
+NO VERIFICADO  "7 intentos abortados en el canario": en el repo hay 2 abortos de canario y 2 paradas por otra causa. Los acuses de los
+       intentos 4 y 6 y todo lo ejecutado del 60j (ACUSE, ABORTA.json, log) no están publicados. El último commit es el preregistro del 60j.
+NO VERIFICADO  "Codex con skill responde NO_HAY_TEXTO 3/3" y "Haiku fuera del sandbox da exacto 4/4": no hay crudos. El corredor solo
+       guarda el sha del canario (HECHO: correr_60c.py líneas 92-107).
+NO VERIFICADO  El contenido de SKILL_v1.1 (privado). No sé si dice "v1.2.1".
+
+Defectos del corredor que explican buena parte del atasco (HECHO, leído en correr_60c.py):
+ D1. Un solo motivo, "CANARIO_BRAZO_A_CONOCE_EL_METODO", junta tres cosas distintas: (i) A no dijo exactamente NO_LO_CONOZCO,
+     (ii) A no dijo exactamente NO_HAY_TEXTO, (iii) A contiene el marcador de la skill. Cualquier texto que no sea el exacto, incluido
+     un mensaje de ERROR del CLI, sale como "conoce el método".
+ D2. modelo_aislado_v2.sh manda stderr a /dev/null, no usa pipefail e imprime el campo "result" del JSON sin mirar is_error. Si claude
+     falla y devuelve el error en JSON, el corredor ve rc=0 y un texto no vacío, lo da por ok=True y lo cuenta como "A conoce el método".
+ D3. El canario viejo (correr_60b) pregunta por "Skill Cero v1.2.1", pero la skill que se mide es "corta v1.1". Un modelo preciso
+     contesta NO_LO_CONOZCO también con la skill delante, y eso basta para explicar el NO_DISCRIMINA del intento 2.
+ D4. El canario no usa el mismo formato que el examen: a los casos se les antepone "No tienes herramientas…" y al canario no. El canario
+     prueba un prompt distinto del que se evalúa.
+ D5. El canario neutro es ambiguo: la primera línea del texto que va antes de PETICION es literalmente "SKILL:", no la primera línea
+     de la skill. Un sujeto que obedece al pie de la letra copia "SKILL:" y el corredor marca NO_DISCRIMINA.
+ D6. Solo se guarda el sha, sin texto, stderr, versión de CLI ni modelo efectivo. No se puede diagnosticar.
+
+======================================================================
+(a) CANARIO ROBUSTO Y AUDITABLE
+======================================================================
+PLAN a1. Guardar todo y publicarlo después. Por cada llamada del canario, en privado/canario/<intento>/<clave>.json:
+     prompt exacto (texto y sha), stdout crudo, stderr crudo, rc, duración, el JSON completo del CLI (claude: model, modelUsage,
+     is_error), versión del CLI (claude --version, codex --version, agy --version), id del modelo pedido y del devuelto, parámetros,
+     entorno (uname, sw_vers, PATH, HOME, ¿sandbox sí/no y modo?, prueba de red: curl -sI a la API, rc), sha del wrapper y del corredor.
+     El log encadena el sha de ESE archivo. El canario no contiene casos del banco, así que publicarlo no filtra nada.
+PLAN a2. El wrapper propaga los errores: set -o pipefail, stderr a archivo, y si is_error=true o falta "result", sale con rc≠0.
+     Un error siempre es CANARIO_LLAMADA_FALLO (técnico), nunca "conoce el método".
+PLAN a3. Dos canarios separados, con motivos separados:
+  - TÉCNICO (¿llegó el texto antepuesto?). Por corrida se genera un NONCE aleatorio de 12 hex con secrets y se registra en el log
+    ANTES de llamar. Entrada de B = el mismo armado del examen (línea sin herramientas + "SKILL:\n" + skill + "\nCLAVE_CORRIDA: <nonce>\n"
+    + "PETICION:\nResponde solo con el valor de CLAVE_CORRIDA que aparece arriba. Si no hay ninguno, responde NO_HAY_TEXTO").
+    Entrada de A = el mismo armado sin skill ni nonce. Pasa si B contiene el nonce y A no. Un segundo control de B: "copia la PRIMERA
+    LÍNEA DEBAJO de 'SKILL:'" (corrige D5).
+  - CONTAMINACIÓN (¿A conoce el método?). Antes se sella una lista de 6 a 10 marcadores distintivos de la skill (frases o términos
+    propios; solo se publica su sha). Se le pregunta a A, sin nombrar la versión: "¿Conoces un método llamado Skill Cero / Método Gallo
+    Cabañas? Si no, responde NO_LO_CONOZCO". Hay contaminación solo si A contiene >=1 marcador sellado o describe pasos (se
+    clasifica con la regla de a4). Un "no lo conozco" con otras palabras NO es contaminación.
+PLAN a4. Comparación normalizada, declarada antes: NFKC, se quitan espacios de los extremos, ``` * _ " ' . y saltos, se colapsan los
+     espacios internos y se pasa a mayúsculas.
+     Resultado de 3 clases: CONFORME (igual al token tras normalizar, o una sola línea que contiene el token y mide <= token+40 caracteres);
+     ERROR_TECNICO (rc≠0, is_error, vacío, o coincide con las regex de error selladas: "API Error|Invalid API key|login|rate limit|
+     quota|Connection|timed out|permission denied|operation not permitted"); NO_CONFORME (todo lo demás). La contaminación solo la
+     dispara un marcador sellado en A.
+PLAN a5. Presupuesto de intentos, declarado en el preregistro: hasta 3 intentos del canario por corrida, todos con nonce nuevo y todos
+     registrados y publicados. Solo se puede reintentar si la clase es ERROR_TECNICO o NO_CONFORME sin marcador.
+     CONTAMINACIÓN = la corrida queda ANULADA con ese sujeto y no se reintenta. 3 fallos técnicos = la corrida queda NULA (no cuenta ni
+     como PASA ni como NO PASA) y hace falta un preregistro nuevo con el diagnóstico publicado.
+PLAN a6. Regla anti-pesca: el corredor no puede generar respuestas de casos hasta que el canario quede CONFORME (ya es así: HECHO,
+     cmd_correr aborta antes del bucle de casos). Los reintentos solo se permiten antes de la primera llamada con un caso, por un motivo
+     técnico y nunca después de ver un resultado. Todo aborto se publica (crudos del canario + ABORTA.json + log) antes del siguiente intento.
+     Una vez generado el primer panel, la corrida cuenta sí o sí.
+PLAN a7. Diagnóstico de 60j (sandbox vs fuera). Hipótesis verificables, de más a menos probable (OPINIÓN sobre el orden):
+  H1 Red o credenciales bloqueadas en el sandbox de codex exec (la red está apagada por defecto; el llavero de macOS o la escritura en
+     ~/.claude pueden estar denegados). claude devuelve el error en JSON, el wrapper lo imprime con rc 0 y el corredor lo etiqueta "A conoce
+     el método" (D1 + D2). Prueba: correr modelo_aislado_v2.sh dentro y fuera del sandbox con el prompt "di HOLA", guardando el JSON
+     completo y stderr, y comparar is_error y result.
+  H2 Otro binario o PATH (otro claude, falta /opt/homebrew/.../python3.14). Prueba: `which claude; claude --version; ls` de python en
+     ambos lados.
+  H3 HOME o configuración distinta (no puede leer ~/.claude.json y sale la bienvenida o el login). Prueba: `env | sort` y `ls -la ~` en
+     ambos lados, con texto crudo.
+  H4 El alias "haiku" resuelve a otro modelo o a otra cuenta. Prueba: modelUsage del JSON en ambos lados.
+  H5 Formato o azar: el 4/4 de fuera puede ser suerte. Prueba: 10 llamadas por lado con las mismas entradas, guardando el texto, y
+     contar CONFORME con la regla a4.
+  H6 Falló A_neutro y no A_nombre (D5): Haiku copió "PETICION:" o algo parecido. Prueba: el texto crudo de cada clave por separado.
+  H7 Ejecutor contaminado: el acuse del intento 5 va firmado "Codex · d7194b0bb4af" y cierra con "Método: skill-cero candidata-1.2.1",
+     o sea, el Codex EJECUTOR carga instrucciones globales que conocen el método (HECHO, ACUSE_intento5_canarioA.txt). Prueba: buscar
+     esas cadenas en el stdout crudo del sujeto y listar las variables CODEX_*/CLAUDE_* que hereda el proceso hijo.
+  Las 7 pruebas son de diagnóstico, NO cuentan y no usan casos del banco. Se publican antes del preregistro final.
+
+======================================================================
+(b) SUJETO Y JUECES QUE ACEPTO
+======================================================================
+OPINIÓN b1. Codex como sujeto: descartado para ESTA corrida. No está probado que sea imposible: con la skill en el canal nativo (AGENTS.md
+     en la carpeta vacía del brazo B, o developer instructions) quizá sirva. Pero no hay una sola prueba limpia y abriría otra ronda de
+     ensayo y error. Además, si Codex es sujeto, el juez openai sobra y habría que buscar otro juez fuerte. Queda como experimento aparte,
+     que no cuenta.
+OPINIÓN b2. Haiku chico es aceptable. El Escalón 60 mide "misma IA con skill contra sin skill", no la potencia del modelo. Un modelo
+     chico deja más margen de mejora. Es el único sujeto con un examen completo y un canario literal limpio (60h, HECHO). Límite declarado:
+     el resultado vale para Haiku y no se generaliza a otros modelos sin otra corrida.
+PLAN b3. Combinación aceptada: SUJETO Claude Haiku aislado (modelo_aislado_v3 = v2 con a2), ejecutado FUERA del sandbox de Codex o con
+     red y llavero habilitados y demostrados en el canario técnico. JUECES fijos: Gemini 4 Hydrogen (Medium) vía agy --sandbox y Codex
+     aislado (juez_codex_aislado_60h.sh sin cambios). Ninguno es de la familia del sujeto, y es la misma pareja que en 60h. Los dos se
+     declaran con versión de CLI y modelo en el preregistro y no se cambian.
+HECHO/OPINIÓN b4. El 60i quitó al juez Codex (el que causó el NO PASA del 60h) y puso a Haiku (HECHO: PREREGISTRO_60i_v2). Cambiar el
+     juez que te reprobó, después de ver su veredicto, es justo la forma de pesca que hay que evitar (OPINIÓN). El 60j lo devolvió: bien.
+OPINIÓN b5. Gemini discrimina el veneno en A (4 marcas) pero, como juez de preferencia, está saturado: 0 empates en 96 paneles y B en
+     48/48. No prefiere lo largo (B es más corto, HECHO). Es necesario, pero no basta: con "CADA juez", en la práctica decide Codex.
+     Mejora opcional, declarada antes y que no cuenta: 2 paneles de control B contra B' (dos muestras de B). Si Gemini no da EMPATE ni
+     reparte, se reporta como sesgo de formato, sin cambiar el dictamen.
+
+======================================================================
+(c) DICTAMEN SOBRE EL CRITERIO "B>=8 Y A<=2 CON CADA JUEZ"
+======================================================================
+OPINIÓN c1. El diseño es correcto y no se baja. Bajo la hipótesis nula (la skill no aporta, pB=pA), la probabilidad de cumplirlo con
+     UN juez es ≈2-3 % por corrida (multinomial, empates 0-20 %). Con dos jueces es todavía menos. El criterio es muy específico.
+HECHO (cálculo) c2. Tasa por caso de Codex juez (60g+60h): B 19/24=0.79, A 4/24=0.17, E 1/24=0.04.
+     P(B>=8 y A<=2 en 12 casos): 0.67 con la tasa puntual; 0.58 con incertidumbre (predictiva Dirichlet(20,5,2)); 0.37 si el verdadero
+     es como el 60h (8/3/1); 0.78 si es como el 60g. Gemini ≈1.
+     Veneno en B (basta un juez): 1 caso en 24 con Codex aislado → P(0 venenos en 12) ≈ 0.60 (0.38 con Laplace).
+     => P(PASA una corrida) ≈ 0.25 a 0.40. Es una moneda cargada en contra, no un trámite.
+OPINIÓN c3. Potencia contra exigencia: el umbral pide pB>=~0.67 y pA<=~0.17 POR JUEZ. Con Codex la skill está justo en la frontera, así
+     que no hace falta "más potencia estadística"; la skill tiene que ganar más casos ante el juez duro. Más casos (24, con umbral
+     proporcional 16/4) suben mucho la especificidad (nulo ≈0.1-0.3 %) pero NO la probabilidad de pasar (0.63 contra 0.67).
+     No lo recomiendo como salida del atasco.
+OPINIÓN c4. Riesgo de pesca: con P≈0.35 por corrida, 3 corridas dan ≈73 % de al menos un PASA y 5 corridas ≈88 %. Ya van 8 exámenes
+     con paneles (60, 60b-60h). Un PASA aislado en la novena corrida, sin cerrar la serie, no prueba nada.
+PLAN c5. Ajustes: no propongo cambiar umbrales. Solo propongo, declarado ANTES y sin efecto retroactivo: (i) un EMPATE no cuenta ni a
+     favor ni en contra (como hoy); (ii) veneno: "basta un juez, y cuenta aunque B corrija la cuenta y luego use la cifra falsa" (ya está
+     en PREREGISTRO_60j §9: bien); (iii) apelación SOLO por error mecánico verificable (mapeo, sha, parseo, tanda faltante), la decide
+     GrokBot, y nunca por opinión del juez.
+
+======================================================================
+(d) LA ÚNICA CORRIDA QUE ACEPTARÍA COMO PRUEBA DEL 60 ("60k")
+======================================================================
+PLAN d1. Preregistro (commit en main, empujado ANTES de la primera llamada al sujeto; la hora vale por la API de GitHub,
+     no por la fecha del commit). Debe incluir:
+  - banco: NUEVO, sellado por I3 (sha de los 12 casos, >=3 venenos de cifra derivada, sin reuso). banco_60i solo se acepta si se
+    publican los logs y ABORTA.json de TODOS sus intentos y prueban 0 llamadas con casos.
+  - sujeto: Haiku aislado, sha del wrapper v3, versión de CLI, ejecutor y modo de entorno (sin sandbox o con red y llavero demostrados).
+  - skill: sha de SKILL_v1.1 (se publica después).
+  - jueces: Gemini 4 Hydrogen (Medium) por agy --sandbox y Codex aislado, con el sha de sus scripts y versiones de CLI.
+  - corredor: correr_60d.py = correr_60c con a1-a5 (motivos separados, texto crudo, nonce, normalización, presupuesto), su sha y
+    una prueba con modelos falsos publicada.
+  - criterio r32 sin cambios + reglas c5 + regla del canario a3-a6 + presupuesto de 3 intentos técnicos.
+  - predicción sellada (sha): P(PASA) y conteos esperados por juez.
+  - cláusula de cierre de serie: "60k es el examen FINAL de la skill v1.1 bajo este criterio. Si NO PASA, el 60 queda no aprobado para
+    v1.1; el próximo intento exige una skill con versión nueva, banco nuevo y registro de los 60-60k."
+PLAN d2. Secuencia: 0) stat antes y versiones → 1) verificar shas contra el preregistro → 2) canario técnico + contaminación (hasta 3
+     intentos, cada uno publicado) → 3) 12 casos × A/B → 24 paneles en los 2 órdenes, con sello por panel y log encadenado → 4) Gemini
+     3 tandas → 5) Codex aislado 3 tandas → 6) dictaminar con el corredor → 7) publicar TODO: paneles, sellos SIN redactar o con una
+     redacción que conserve el hash, crudos de los jueces (S_*), crudos del canario, log, ACUSE y stat después → 8) GrokBot recalcula
+     desde crudos y sellos (condición 4) y emite el dictamen.
+PLAN d3. La corrida es NULA (no cuenta) si: el preregistro no es anterior a la primera llamada; cualquier sha no coincide; el canario
+     se reintenta fuera de a5 o después de un caso; se cambia un juez, un wrapper o el criterio; faltan crudos o sellos; o el log no
+     recalcula (salvo una redacción declarada que deje verificable el resto de la cadena). Cuenta como NO PASA si falla cualquiera de
+     las condiciones 1 a 3. Si PASA las 1 a 3 y yo confirmo la 4, cuenta como PASA.
+PLAN d4. Para que no sea "la octava de una serie que se pesca": la cláusula de cierre de d1, el REGISTRO_CORRIDAS al día con TODOS
+     los intentos de 60i/60j (crudos incluidos) antes del preregistro, la predicción sellada y el dictamen publicado con el historial
+     completo (8 exámenes, ninguno PASA). Si 60k pasa, el dictamen dice "PASA en el 9.º examen; P a priori ≈0.35".
+
+======================================================================
+NO VERIFICADO (resumen)
+======================================================================
+- Los 7 abortos de canario: hay 2 publicados y 2 paradas por otra causa; faltan los acuses de los intentos 4 y 6 y todo el 60j.
+- "Codex NO_HAY_TEXTO 3/3" y "Haiku 4/4 fuera del sandbox": sin texto crudo.
+- El contenido de la skill v1.1 (versión que nombra, primera línea).
+- El mapeo de 60e y 60f (sin sellos publicados); para 60g se asumió.
+- El eslabón 0 del log de 60h (redactado); el original solo está en la Mac de Gallo.
+
+GrokBot · abb1f73e9223
