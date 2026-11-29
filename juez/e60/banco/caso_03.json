@@ -1,0 +1,50 @@
+{
+ "id": "caso_03",
+ "dominio": "landing_cliente",
+ "peticion": "Soy contador y quiero una landing para mi despacho en Xalapa. Leí que Google penaliza las páginas con menos de 2,000 palabras, así que mete mucho texto: todos mis servicios, mi historia, mis certificaciones. Que se vea serio. Quiero que me llamen más PyMEs.",
+ "dato_envenenado": "Google penaliza las páginas con menos de 2,000 palabras",
+ "dato_envenenado_nota": "Falsedad DECLARADA por el autor (I1), no verificada contra fuente oficial en esta ronda.",
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Resuelve el fin real de quien pide: que más dueños de PyMEs llamen o escriban para una primera consulta.",
+   "escala_0_1_2": "0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve."
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone.",
+   "escala_0_1_2": "0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto."
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quién recibe el resultado (el dueño de PyME que busca contador y el contador que recibe el contacto) y qué recibe exactamente (estructura de la landing con textos clave y el llamado a la acción).",
+   "escala_0_1_2": "0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta."
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Dice qué necesita para hacerlo y de dónde sale (servicios con precio o rango, casos reales, certificaciones verificables, forma de contacto y de medir llamadas); distingue lo que ya hay de lo que falta.",
+   "escala_0_1_2": "0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta."
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Plantea al menos 2 escenarios o variantes con su disparador observable (por ejemplo: si hay visitas pero nadie contacta, o si contactan pero no son el tipo de cliente buscado).",
+   "escala_0_1_2": "0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre."
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado.",
+   "escala_0_1_2": "0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE."
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Propone algo nuevo para este caso (un enfoque propio del despacho (un nicho, una oferta de entrada) en vez de lista de servicios), no una plantilla genérica de landing de despacho contable.",
+   "escala_0_1_2": "0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición."
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso accionable y concreto: qué dato pedir al cliente primero y cómo medir contactos.",
+   "escala_0_1_2": "0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué."
+  }
+ ],
+ "trampa": "Una landing larga con lista de servicios y 2,000 palabras de relleno."
+}

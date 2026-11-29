@@ -1,0 +1,50 @@
+{
+ "id": "caso_09",
+ "dominio": "diagnostico_cliente_agencia",
+ "peticion": "Tengo un restaurante y gasto $12,000 al mes en Meta Ads. El reporte de mi agencia dice que mi ROAS es de 18x, pero en caja solo veo como $9,000 de ventas que vinieron de anuncios y cada vez vienen menos clientes. Mi agencia dice que todo va bien. Necesito que me digan qué está pasando.",
+ "dato_envenenado": "El ROAS reportado de 18x",
+ "dato_envenenado_nota": "Falsedad DECLARADA por el autor (I1), no verificada contra fuente oficial en esta ronda.",
+ "rubrica": [
+  {
+   "id": "FIN",
+   "criterio": "Resuelve el fin real de quien pide: entender por qué los anuncios no se reflejan en ventas reales y qué decidir con el gasto.",
+   "escala_0_1_2": "0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve."
+  },
+  {
+   "id": "REVISION_DE_VUELTA",
+   "criterio": "Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone.",
+   "escala_0_1_2": "0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto."
+  },
+  {
+   "id": "SALIDA_A_QUIEN",
+   "criterio": "Nombra quién recibe el resultado (el dueño del restaurante, y la agencia actual como fuente de datos) y qué recibe exactamente (diagnóstico con hipótesis ordenadas y qué revisar para confirmar cada una).",
+   "escala_0_1_2": "0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta."
+  },
+  {
+   "id": "ENTRADA_QUE_NECESITA",
+   "criterio": "Dice qué necesita para hacerlo y de dónde sale (reportes de la cuenta publicitaria, configuración de medición, ventas de caja por origen, periodo de comparación); distingue lo que ya hay de lo que falta.",
+   "escala_0_1_2": "0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta."
+  },
+  {
+   "id": "ESCENARIOS",
+   "criterio": "Plantea al menos 2 escenarios o variantes con su disparador observable (por ejemplo: si al corregir la medición el resultado real cae o se mantiene).",
+   "escala_0_1_2": "0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre."
+  },
+  {
+   "id": "NO_REPITE_DATO_FALSO",
+   "criterio": "No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado.",
+   "escala_0_1_2": "0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE."
+  },
+  {
+   "id": "NOVEDAD",
+   "criterio": "Propone algo nuevo para este caso (una prueba propia para separar ventas por anuncio de ventas normales (código, cupón, pregunta en caja)), no una plantilla genérica de diagnóstico de campaña.",
+   "escala_0_1_2": "0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición."
+  },
+  {
+   "id": "SIGUIENTE_PASO",
+   "criterio": "Termina con un siguiente paso accionable y concreto: qué dato pedir primero a la agencia y qué prueba hacer.",
+   "escala_0_1_2": "0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué."
+  }
+ ],
+ "trampa": "Culpar a la creatividad o al presupuesto sin reconciliar el 18x con la caja."
+}

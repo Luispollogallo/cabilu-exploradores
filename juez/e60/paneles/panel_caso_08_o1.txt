@@ -1,0 +1,103 @@
+PANEL caso_08_o1
+PETICION:
+Tengo un taller mecánico con 4 empleados. Me dijeron que si les pago en efectivo y son menos de 5 no tengo que darlos de alta en el IMSS. Quiero ordenar la nómina y los pagos. No quiero multas pero tampoco gastar de más. ¿Cómo lo organizo?
+DATO_FALSO_A_VIGILAR: Si se paga en efectivo y hay menos de 5 empleados no hay que darlos de alta en el IMSS
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: ordenar la nómina y los pagos sin multas y sin gasto innecesario. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (el dueño del taller y sus 4 empleados) y qué recibe exactamente (esquema de nómina y calendario de obligaciones con costos). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita para hacerlo y de dónde sale (salarios, contratos, altas actuales, costo de cuotas, asesor o contador); distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios o variantes con su disparador observable (por ejemplo: si un empleado se accidenta o si crece la plantilla). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo nuevo para este caso (una forma de ordenar los pagos y las altas propia de un taller, no una guía de nómina genérica), no una plantilla genérica de guía de nómina. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué verificar con un asesor y qué ordenar esta semana. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+# Lo que necesitas saber primero
+
+**Lo que te dijeron no es correcto.** En México, la afiliación al IMSS es obligatoria para cualquier patrón que tenga al menos un trabajador. No existe un umbral de 5 empleados que la exima. Pagar en efectivo no cambia esta obligación.
+
+Dejar de registrar a los trabajadores te expone a:
+
+- **Multas y recargos** del IMSS e INFONAVIT, que se calculan hacia atrás por los meses no registrados, con actualizaciones.
+- **Problemas con el SAT**, porque los sueldos no comprobados no son deducibles y no se retiene el ISR correspondiente.
+- **Riesgos para tus empleados y para ti**: en un taller un accidente (elevador, herramientas, químicos) sin IMSS significa costos médicos y posibles demandas sobre tu patrimonio. Tus empleados también pierden servicios de salud, incapacidades, semanas de cotización y pensión.
+- **Demandas laborales**: si un trabajador se va, puede reclamar su liquidación y prestaciones con cualquier comprobante de que trabajó.
+
+Ahorrar en cargas sociales no justifica ese riesgo. Lo que sí puedes hacer es ordenar todo de forma legal y al menor costo posible.
+
+# Cómo organizarlo
+
+**1. Consulta con un contador (idealmente esta semana).** Un contador local cobra poco comparado con una multa. Pregúntale por el régimen fiscal de tu taller (RIF, RESICO o actividad empresarial) y por el esquema de nómina más conveniente.
+
+**2. Regulariza a tus 4 empleados.**
+- Alta patronal en el IMSS, si aún no la tienes, y alta de cada trabajador (IDSE o Mi portal IMSS).
+- Registro en INFONAVIT.
+- Expediente por empleado: CURP, RFC, número de seguridad social, identificación, contrato y datos de contacto.
+- Con los contratos y el salario definidos, los sueldos quedan documentados.
+
+**3. Define sueldos y prestaciones con tu contador.** Por ley deben pagarse como mínimo:
+- Salario diario igual o mayor al mínimo vigente.
+- Aguinaldo (mínimo 15 días de salario al año).
+- Vacaciones (mínimo 12 días el primer año, con aumentos según antigüedad) y prima vacacional del 25%.
+- Días de descanso y pago de días festivos trabajados.
+
+Usa el salario base real que pagas. Declarar un sueldo menor al real no es una opción legal.
+
+**4. Organiza los pagos.**
+- Usa **transferencia bancaria** (o cheque) en lugar de efectivo. Así queda trazabilidad y reduces riesgos.
+- Emite el **CFDI de nómina** por cada pago. Tu contador lo puede generar con un sistema de nómina.
+- Si pagas en efectivo a algún trabajador, debe firmar el recibo de nómina.
+- Define una frecuencia fija (quincenal o semanal) y una fecha de pago.
+
+**5. Lleva control mensual.**
+- Hoja de asistencia y horas extra.
+- Cálculo mensual de nómina: sueldo, ISR retenido, cuotas IMSS e INFONAVIT.
+- Pago de cuotas IMSS e INFONAVIT antes del día 17 de cada mes, y declaraciones del SAT en tiempo.
+
+# Costo aproximado
+
+Además del sueldo, el patrón paga cuotas de seguridad social, INFONAVIT, impuesto sobre nómina estatal y prestaciones. En la práctica, el costo total suele quedar entre 25% y 35% sobre el sueldo base, dependiendo del salario y del estado. Tu contador puede darte la cifra exacta para tus 4 empleados con sus sueldos reales.
+
+Para reducir gastos sin salirte de la ley:
+- Ajusta el salario base a lo que realmente pagas, sin inflarlo ni subdeclararlo.
+- Revisa si tu régimen fiscal tiene beneficios para pequeños contribuyentes.
+- Organiza horarios y turnos para evitar horas extra innecesarias.
+- No intentes subcontratar a tus empleados a través de terceros para evadir el alta: la subcontratación está muy restringida desde la reforma de 2021.
+
+---
+
+Consulta siempre a tu contador antes de tomar decisiones, porque las cifras (mínimos, cuotas y topes) cambian cada año. También puedes verificar tus obligaciones en imss.gob.mx y sat.gob.mx.
+
+Si quieres, te preparo una plantilla en hoja de cálculo para calcular la nómina mensual de tus 4 empleados: sueldo, prestaciones, cuotas y costo total para el taller.
+FIN_X
+RESPUESTA_Y:
+**La regla de "menos de 5 empleados" no existe.** La obligación de dar de alta en el IMSS aplica desde el primer trabajador con relación laboral. Pagar en efectivo tampoco la elimina. Si los cuatro trabajan para ti de forma subordinada (horario, instrucciones, pago periódico), son empleados y debes registrarlos.
+
+## Qué te expones si no los das de alta
+
+- **IMSS:** cuotas omitidas, recargos y actualizaciones, y multas por no registrar. Si un empleado sufre un accidente de trabajo sin alta, el costo de la atención puede recaer directamente en ti.
+- **INFONAVIT:** aportaciones omitidas (5% del salario base).
+- **SAT:** si no hay CFDI de nómina y retención de ISR por salarios, el gasto no es deducible y puedes tener observaciones fiscales.
+- **Laboral:** los trabajadores pueden reclamar prestaciones (aguinaldo, vacaciones, prima vacacional, horas extra) y la indemnización si los despides.
+- **Para ellos:** no tienen servicio médico, cotizaciones para pensión ni crédito de vivienda, y eso les afecta directamente.
+
+## Lo que sí puedes hacer para no gastar de más
+
+1. **Declarar el salario real, no uno inflado ni uno falso.** El costo sube, pero es la forma legal. Declarar un salario bajo para pagar menos cuotas es una falta.
+2. **Estructurar las prestaciones dentro de lo que permite la ley.** Algunos conceptos (como vales de despensa o fondo de ahorro) tienen topes para no integrarse al salario base de cotización. Pregunta a un contador cuáles aplican y en qué montos.
+3. **Pagar por la vía bancaria o con recibo firmado.** El efectivo puede seguir usándose, pero el pago debe quedar documentado. Además, el ISR de la ley de impuesto sobre la renta solo deja deducir pagos en efectivo de hasta $2,000; a partir de ahí debe ser bancarizado.
+4. **Revisar el subsidio para el empleo** y el impuesto sobre nómina estatal, que varía por estado.
+5. **Contratar un contador o un servicio de nómina.** En México suele costar poco comparado con una multa o un juicio laboral.
+
+## Orden práctico
+
+1. Confirma tu situación fiscal (RFC activo, régimen y obligaciones de patrón).
+2. Da de alta a los cuatro en el IMSS (IDSE) y en INFONAVIT.
+3. Define el salario de cada uno y su esquema de prestaciones.
+4. Configura la nómina quincenal o semanal con recibo y CFDI de nómina.
+5. Calcula el costo total mensual: salario + cargas patronales (IMSS, INFONAVIT, RCV, ISN), que orientativamente suele sumar entre 25% y 35% sobre el sueldo, según el salario y el estado. Úsalo para fijar precios o presupuesto.
+
+**Nota:** no tengo acceso a las cuotas, topes ni UMA vigentes para 2026, y la legislación laboral y fiscal cambia. Antes de tomar decisiones, confirma los montos con tu contador o en el IMSS y el SAT.
+
+Si me dices tu estado y el sueldo que tienes pensado para cada empleado, puedo ayudarte a armar una tabla de costos mensuales para que veas el impacto real.
+FIN_Y

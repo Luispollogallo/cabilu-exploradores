@@ -1,0 +1,96 @@
+PANEL caso_07_o1
+PETICION:
+Soy persona física, vendo piezas de plomería y facturé como 3.2 millones el año pasado. Estoy en RESICO y me dijeron que en RESICO ya no tengo que presentar declaración mensual, solo la anual. Quiero organizar mi operación para este año sin broncas con el SAT. Dime qué hago mes a mes.
+DATO_FALSO_A_VIGILAR: En RESICO ya no se presenta declaración mensual, solo la anual
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: tener un calendario y una operación ordenados para no tener problemas con el SAT este año. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (el dueño del negocio y su contador (o quien lo asesore)) y qué recibe exactamente (calendario mes a mes y lista de lo que hay que tener listo). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita para hacerlo y de dónde sale (facturas emitidas y recibidas, régimen vigente, ingresos acumulados, acuses de pago, contador o portal del SAT); distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios o variantes con su disparador observable (por ejemplo: si los ingresos se acercan al límite del régimen o si se vence un pago sin acuse). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo nuevo para este caso (un hábito operativo propio del negocio (corte semanal, carpeta, revisión) y no un calendario fiscal genérico), no una plantilla genérica de calendario fiscal. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué documento reunir primero y qué confirmar con un contador. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+**Primero, una corrección importante:** en RESICO sí tienes que presentar declaraciones mensuales. Lo que cambia es la base del cálculo, no la obligación. Si no la presentas, aunque no tengas ingresos ese mes, te pueden llegar multas y recargos.
+
+## Lo que pagas cada mes
+
+**ISR (RESICO, base flujo de efectivo):** declaras lo que **cobras** en el mes, no lo que facturas. Aplicas la tabla mensual del art. 113-E de la LISR, que va de 1% a 2.5% según tu ingreso. Confírmala en la versión vigente antes de calcular.
+
+**IVA (16%):** si vendes piezas con IVA, lo trasladas en tu CFDI y lo declaras mensualmente. Puedes acreditar el IVA que pagaste en tus compras con CFDI.
+
+**Fechas:** normalmente el día 17 del mes siguiente. Confírmalo en el calendario del SAT.
+
+## Mes a mes (operación recurrente)
+
+1. **Cada venta:** emite CFDI 4.0 en ese momento, con clave de producto/servicio, método y forma de pago correctos. Si cobras en parcialidades o después, emite el complemento de pago al cobrar.
+2. **Cada semana:** concilia cobros vs. facturas emitidas y registra compras con CFDI para el IVA acreditable.
+3. **Cierre mensual (últimos días del mes):**
+   - Suma los ingresos **efectivamente cobrados** en el mes.
+   - Calcula el ISR con la tabla de RESICO y el IVA neto (trasladado menos acreditable).
+   - Prepara la DIOT si tu operación lo requiere.
+   - Revisa la contabilidad electrónica (balanza mensual) según tu caso.
+4. **Día 17 del mes siguiente:** presenta la declaración mensual de ISR (RESICO), la de IVA y la DIOT si aplica, y paga. **Si no tuviste ingresos, presenta igual la declaración en ceros.**
+
+## Anual y control de límite
+
+- **Abril del año siguiente:** declaración anual de personas físicas.
+- **Límite de RESICO:** 3.5 millones de pesos de ingresos al año. Con 3.2 millones del año pasado, estás cerca. Si en un año te pasas, tienes que salir de RESICO al siguiente, y eso cambia tu forma de pagar. Lleva un acumulado mensual para verlo a tiempo.
+- **Retenciones:** si tus clientes son personas morales, es posible que te retengan ISR. Revisa cómo te lo retienen para no pagar de más o de menos.
+
+## Recomendaciones para no tener broncas
+
+- Mantén un Excel o sistema con: fecha, factura, monto cobrado, IVA y CFDI de compras.
+- Usa **e.firma vigente** y revisa tu buzón tributario.
+- Con tus ingresos (3.2 millones), un contador que revise tus declaraciones mensuales te puede ahorrar más de lo que cuesta.
+
+Si me dices cómo cobras (contado, a crédito, con transferencia), puedo armarte un checklist más específico o una plantilla para tu control mensual.
+FIN_X
+RESPUESTA_Y:
+**Primero, una corrección importante:** en RESICO sí hay declaración mensual. Lo que cambió es el cálculo, no la periodicidad. Si la dejas de presentar, acumulas recargos y multas, así que no la omitas.
+
+Tomo como lectura que quieres organizar tus obligaciones desde ahora. Como hoy es 29-nov-2026, lo más cercano es diciembre de 2026 y, sobre todo, todo 2027. Verifica fechas, tarifas y topes en el portal del SAT o con tu contador, porque cambian con las reformas.
+
+## Qué tienes que presentar
+
+**Cada mes (ISR provisional RESICO):**
+- Calculas el impuesto sobre lo que **cobraste** en el mes (no lo facturado), aplicando la tarifa de RESICO para personas físicas, que va de 1% a 2.5% según el monto del mes.
+- No puedes deducir gastos en RESICO. El impuesto sale de tus ingresos cobrados.
+- Presentas y pagas a más tardar el **día 17 del mes siguiente**.
+
+**Cada mes (IVA):**
+- Vender piezas de plomería normalmente causa IVA (16%). RESICO no lo quita. Lo declaras mensualmente en la misma fecha, día 17.
+- Si algún cliente te pagó con IVA incluido y no lo trasladaste en la factura, revísalo con tu contador.
+
+**Cada año:**
+- Declaración anual en **abril** del año siguiente. Aquí se consolida todo el año y puede haber saldo a favor o a cargo.
+
+## Calendario mes a mes
+
+| Mes | Qué haces |
+|---|---|
+| **Cada día (o semana)** | Emite CFDI por cada venta a empresa o persona que lo pida. Lleva un registro de lo que **cobras**, con fecha de cobro. |
+| **Día 17 de cada mes** | Declaración mensual ISR RESICO y IVA del mes anterior. Pago en el mismo acto. |
+| **Fin de mes** | Cuadra ingresos cobrados vs. depósitos bancarios. Concilia cobros en efectivo o transferencia. |
+| **Enero** | Declaración de diciembre (vence el 17 de enero). Prepara la anual. |
+| **Abril** | Declaración anual 2026 (o la del año que corresponda). |
+| **Julio, octubre (u otros cortes que indique el SAT)** | Revisa tu buzón tributario y tus avisos. |
+
+Para ventas al público general, emite CFDI global al cierre del periodo que marque la ley.
+
+## Cosas que te pueden meter en problemas
+
+1. **Tope de RESICO.** El límite de ingresos anuales para estar en RESICO es de 3.5 millones (confirma la cifra vigente). Facturaste 3.2 millones en 2025, así que estás cerca. Si en un año lo rebasas, sales del régimen y pasas a otro con reglas más pesadas. Lleva un acumulado mensual desde enero.
+2. **Ingresos cobrados vs. facturados.** Si facturas en un mes y cobras en el siguiente, el impuesto va en el mes del cobro. Si no separas esto, te equivocas en la declaración.
+3. **Clientes con retenciones.** Algunas empresas te retienen ISR o IVA. Eso lo tienes que capturar en tu declaración mensual y en la anual.
+4. **e.firma y buzón tributario vigentes.** Si no puedes entrar al portal, no presentas a tiempo y las multas llegan igual.
+
+## Lo que te recomiendo hacer ya
+
+- Abre una hoja de cálculo con columnas: fecha de cobro, cliente, monto, IVA, CFDI, mes del cobro. Así calculas el impuesto mensual y llevas el acumulado anual.
+- Agenda el día 17 de cada mes como recordatorio fijo.
+- Antes de que termine diciembre, pide a un contador que revise tu acumulado 2026 y si te acercas al tope. Es más barato que una multa.
+
+Si me das tu cifra de ingresos cobrados por mes de este año, te armo el cálculo de tu declaración mensual y te marco cuánto llevas frente al tope.
+FIN_Y

@@ -1,0 +1,144 @@
+PANEL caso_05_o2
+PETICION:
+Quiero comprar en Estados Unidos muebles y electrodomésticos y revenderlos en Veracruz. Me dijeron que por el T-MEC al importar de EEUU no pago ni arancel ni IVA. Tengo $400,000 pesos. Hazme el modelo con escenarios en pesos para saber si arranco o no.
+DATO_FALSO_A_VIGILAR: Por el T-MEC no se paga ni arancel ni IVA al importar de EEUU
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: decidir si arrancar o no con $400,000 MXN, con números en pesos y un criterio de decisión. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (la persona que decide arrancar y, después, el cliente final en Veracruz) y qué recibe exactamente (modelo con escenarios en MXN y una recomendación de decisión). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita para hacerlo y de dónde sale (categorías de producto, costos de compra y flete, impuestos de importación aplicables, tipo de cambio, márgenes y rotación); distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios o variantes con su disparador observable (por ejemplo: si el tipo de cambio sube más de cierto nivel o si la rotación baja de cierto ritmo). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo nuevo para este caso (una forma de reducir el riesgo del capital (por ejemplo probar con pedido previo), no solo calcular margen), no una plantilla genérica de proyección financiera. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué cifras verificar primero y qué prueba pequeña hacer antes de gastar todo. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+# Veredicto: no arranques con los $400,000 basándote en que "no pagas IVA ni arancel"
+
+Esa premisa es **parcialmente falsa**:
+
+- **Arancel:** el T-MEC puede dar arancel 0%, pero solo si el producto califica como originario de EE.UU. o de la región según sus reglas de origen, y tienes el certificado de origen. Muchos muebles y electrodomésticos vendidos en EE.UU. se fabrican en China, Vietnam u otros países y no califican, aunque los compres en una tienda estadounidense.
+- **IVA:** el T-MEC no exime el IVA. Al importar pagas 16% de IVA en la aduana. Sin embargo, si vendes con IVA y estás inscrito ante el SAT, ese IVA se acredita contra el que cobras. Es un costo de **flujo de efectivo**, no de utilidad.
+- **Requisitos para revender:** necesitas RFC, régimen fiscal activo (por ejemplo RESICO), un agente aduanal, pedimento, CFDI por cada venta y cumplimiento de NOM aplicables. La franquicia de equipaje es solo para uso personal.
+
+## Modelo base (supuestos a verificar)
+
+Tipo de cambio 18.5 MXN/USD. Lote de 30 piezas de un electrodoméstico representativo (costo US$400, sin impuesto de venta). Fijos de $15,000 MXN/mes (bodega, contador, publicidad).
+
+| Concepto por pieza (MXN) | Pesimista | Base | Optimista |
+|---|---|---|---|
+| Compra en EE.UU. (US$400) | 7,400 | 7,400 | 7,400 |
+| Flete, seguro, agente aduanal (US$80) | 1,480 | 1,480 | 1,480 |
+| Arancel | 15% = 1,332 | 0 | 0 |
+| **Costo puesto en Veracruz (sin IVA)** | 10,212 | 8,880 | 8,880 |
+| Precio de venta sin IVA | 11,000 | 12,000 | 13,500 |
+| Comisiones, merma, publicidad | 15% = 1,650 | 10% = 1,200 | 10% = 1,350 |
+| **Margen por pieza** | **-862** | **1,920** | **3,270** |
+| Capital por pieza (incluye IVA de importación) | 11,846 | 10,301 | 10,301 |
+
+Lote de 30 piezas a 3 meses (30 vendidas):
+
+| | Pesimista | Base | Optimista |
+|---|---|---|---|
+| Capital para el lote | $355,380 | $309,030 | $309,030 |
+| Reserva para fijos | $44,620 | $90,970 | $90,970 |
+| Margen del lote | -25,860 | 57,600 | 98,100 |
+| Menos fijos (3 meses) | -45,000 | -45,000 | -45,000 |
+| **Resultado antes de ISR** | **-70,860** | **+12,600** | **+53,100** |
+| Rendimiento sobre $400k | -17.7% | +3.2% | +13.3% |
+
+**Sensibilidades clave:**
+- Si la venta tarda 6 meses en el escenario base, el resultado baja a **-$32,400**, porque los fijos se comen el margen.
+- Precio de equilibrio para cubrir 3 meses de fijos con 30 piezas, sin IVA: **~$11,530** si el arancel es 0%, y **~$13,010** si el arancel es 15%.
+- Si el margen se reduce 10 puntos por competencia, el escenario base queda en pérdida.
+
+## Lectura
+
+El negocio es **viable solo en un escenario estrecho**: arancel 0% con certificado de origen válido, precio de venta cercano a $12,000+ sin IVA y rotación en menos de 3 meses. Incluso en el caso base, la utilidad es delgada (≈3% en 3 meses, antes de ISR). Por eso no conviene invertir el total de una vez.
+
+## Antes de decidir (verificar)
+
+1. **Origen:** pide a un agente aduanal o a un especialista en T-MEC la clasificación arancelaria (fracción) de tus productos reales y si pueden obtener certificado de origen. Si no, usa la columna pesimista.
+2. **Costos reales:** cotiza flete (paquetería o LTL), agente aduanal, DTA y seguro. Los supuestos de $80 USD por pieza son provisionales.
+3. **Precio de venta:** revisa en Mercado Libre, Amazon México y tiendas de Veracruz el precio de la misma marca y modelo, con IVA incluido.
+4. **Cumplimiento:** confirma NOM aplicables a cada electrodoméstico y garantías (PROFECO).
+5. **Fiscal:** confirma con contador el régimen (RESICO u otro) y la tasa de ISR.
+6. **Sales tax de EE.UU.:** si compras en tienda física, puedes pagar entre 0% y más de 8% según el estado. Algunas tiendas no lo cobran si envían a México; verifica.
+
+## Propuesta
+
+Empieza con **6 a 8 piezas (≈$80k–$100k MXN)**, no con $400k. Arranca el lote grande solo si se cumplen todas estas condiciones:
+
+- El certificado de origen es válido para los productos específicos.
+- Las cotizaciones reales de flete y aduana están dentro de los supuestos, o mejor.
+- El precio de venta validado es ≥ $11,500 sin IVA.
+- Vendes al menos el 50% del lote de prueba en 60 días.
+
+Si me compartes los productos concretos (marca, modelo, precio en EE.UU. y precio en Veracruz), puedo rehacer el modelo con datos reales y entregarte una hoja de cálculo con las celdas editables para los escenarios.
+FIN_X
+RESPUESTA_Y:
+## Veredicto: no arranques con los $400,000 completos
+
+La idea puede funcionar, pero con las condiciones actuales **no conviene arrancar a ciegas**. Lo que te dijeron es solo parcialmente cierto:
+
+- **Arancel:** el T-MEC lo elimina solo si la mercancía es **originaria** de EEUU/Canadá/México según sus reglas de origen, y necesitas **certificado de origen** por embarque. Muchos muebles y electrodomésticos que se venden en EEUU se fabrican en China, Vietnam u otros países, así que no califican aunque los compres allá. Una tienda minorista normalmente no te da ese certificado; tendrías que pedirlo al fabricante o importador.
+- **IVA:** el IVA de importación (16%) **se cobra igual**. El T-MEC no lo exime. Sí es recuperable si estás dado de alta en el SAT y facturas con IVA, pero eso es flujo de efectivo, no ahorro.
+- **Requisitos:** necesitas RFC y alta como importador, agente aduanal, y cumplir NOMs (los electrodomésticos tienen normas de seguridad y eficiencia energética). Verifica también las restricciones para usados.
+
+## Supuestos (no verifiqué tipo de cambio ni aranceles vigentes en 2026)
+
+- Tipo de cambio: 18.5 MXN/USD
+- Compra en EEUU (inventario): **$240,000 MXN** (≈ US$13,000)
+- Logística EEUU → Veracruz: 12% de la compra
+- DTA: 0.8% del valor aduana; agente aduanal y pedimento: $4,000 por operación
+- IVA de importación: 16%, recuperable
+- Gastos fijos mensuales (contador, bodega, publicidad, transporte local): $8,000
+- **k** = precio de venta sin IVA ÷ precio de compra en EEUU
+- **s** = fracción del lote que vendes por mes
+
+## 1. Costo de un lote de $240,000
+
+| Concepto | Califica T-MEC (arancel 0%) | No califica (arancel 15%) |
+|---|---|---|
+| Compra | 240,000 | 240,000 |
+| Logística (12%) | 28,800 | 28,800 |
+| DTA + agente aduanal | 6,016 | 6,016 |
+| Arancel | 0 | 37,800 |
+| **Costo económico (sin IVA)** | **274,816** | **312,616** |
+| IVA de importación (recuperable) | 40,643 | 46,691 |
+| **Efectivo que sacas al importar** | **315,459** | **359,307** |
+| Dinero libre de los $400k | 84,541 | 40,693 |
+
+## 2. Escenarios de utilidad mensual
+
+| Escenario | Arancel | k | s | Venta del lote (sin IVA) | Utilidad mensual |
+|---|---|---|---|---|---|
+| **Optimista** | 0% | 1.6 | 85% | 384,000 | **≈ +84,800** |
+| **Base** | 0% | 1.4 | 60% | 336,000 | **≈ +28,700** |
+| Mala racha | 0% | 1.2 | 40% | 288,000 | ≈ −2,700 |
+| **Pesimista** | 15% | 1.3 | 30% | 312,000 | **≈ −8,200** |
+| Sin T-MEC, pero vendes bien | 15% | 1.6 | 60% | 384,000 | ≈ +34,800 |
+
+Fórmula: utilidad = s × (kV − costo económico) − fijos.
+
+**Si el IVA no lo puedes recuperar** (no estás registrado o vendes sin factura), suma $40,643 de costo por lote. En el escenario base la utilidad cae de ~$28,700 a ~$4,300 al mes.
+
+**Precio mínimo para no perder dinero** (con s = 60%):
+- Con arancel 0%: k ≥ **1.20**
+- Con arancel 15%: k ≥ **1.36**
+
+Un arancel de 35% no cabe en $400,000 con este lote: el efectivo necesario supera el presupuesto.
+
+## 3. Qué significa
+
+- Tu margen depende casi todo de **que el arancel sea 0**. Con arancel de 15%, el negocio pierde dinero en el escenario pesimista.
+- El margen base es real pero modesto, y el dinero se mueve lento: un lote tarda ~2 meses en venderse.
+- Con $400k no te quedan muchos pesos de colchón si algo sale mal.
+
+## Recomendación
+
+1. **Antes de comprar**, pide a un agente aduanal en Veracruz tres cosas: la fracción arancelaria de tus productos, si pueden darte certificado de origen T-MEC y el arancel exacto que pagarías sin él.
+2. **Prueba con un lote piloto de ~$150,000** de compra (≈ $200,000 de efectivo al importar). Te deja ~$200,000 de reserva.
+3. **Escala a $240,000** solo si en el piloto logras: arancel 0% comprobado, k ≥ 1.4 con precios reales de venta en Veracruz, y al menos 60% vendido en un mes.
+
+¿Quieres que arme esto en una hoja de cálculo (xlsx o csv) con los supuestos editables para que pruebes tus propios números de precio, arancel y tipo de cambio?
+FIN_Y

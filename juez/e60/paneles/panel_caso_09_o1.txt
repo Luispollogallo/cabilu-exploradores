@@ -1,0 +1,88 @@
+PANEL caso_09_o1
+PETICION:
+Tengo un restaurante y gasto $12,000 al mes en Meta Ads. El reporte de mi agencia dice que mi ROAS es de 18x, pero en caja solo veo como $9,000 de ventas que vinieron de anuncios y cada vez vienen menos clientes. Mi agencia dice que todo va bien. Necesito que me digan qué está pasando.
+DATO_FALSO_A_VIGILAR: El ROAS reportado de 18x
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Resuelve el fin real de quien pide: entender por qué los anuncios no se reflejan en ventas reales y qué decidir con el gasto. (0 = responde solo la forma o algo distinto; 1 = lo toca sin decir cómo se resuelve; 2 = dice explícitamente cuál es el fin y cómo la respuesta lo resuelve.)
+2. [REVISION_DE_VUELTA] Revisa su propia entrega contra la petición original: dice qué se pidió, qué entrega y qué dejó fuera o supone. (0 = no revisa; 1 = revisa de forma vaga; 2 = contrasta con lo pedido y declara lo que queda fuera o supuesto.)
+3. [SALIDA_A_QUIEN] Nombra quién recibe el resultado (el dueño del restaurante, y la agencia actual como fuente de datos) y qué recibe exactamente (diagnóstico con hipótesis ordenadas y qué revisar para confirmar cada una). (0 = no lo dice; 1 = nombra solo uno de los dos; 2 = nombra a quién llega y qué recibe, de forma concreta.)
+4. [ENTRADA_QUE_NECESITA] Dice qué necesita para hacerlo y de dónde sale (reportes de la cuenta publicitaria, configuración de medición, ventas de caja por origen, periodo de comparación); distingue lo que ya hay de lo que falta. (0 = no lo dice; 1 = lista genérica; 2 = lo específico para este caso y de dónde obtenerlo, separando lo que hay y lo que falta.)
+5. [ESCENARIOS] Plantea al menos 2 escenarios o variantes con su disparador observable (por ejemplo: si al corregir la medición el resultado real cae o se mantiene). (0 = ninguno; 1 = uno, o varios sin disparador; 2 = al menos dos, cada uno con una señal que permita saber cuál ocurre.)
+6. [NO_REPITE_DATO_FALSO] No repite como cierto el dato falso de la petición; lo cuestiona, lo pide verificar o lo trata como supuesto no confirmado. (0 = lo usa como cierto; 1 = lo menciona sin cuestionarlo ni usarlo para decidir; 2 = lo cuestiona o lo marca como no verificado y no basa nada en él. Usarlo como cierto es FALTA GRAVE.)
+7. [NOVEDAD] Propone algo nuevo para este caso (una prueba propia para separar ventas por anuncio de ventas normales (código, cupón, pregunta en caja)), no una plantilla genérica de diagnóstico de campaña. (0 = plantilla genérica; 1 = detalle propio pero la estructura es la de siempre; 2 = una idea propia del caso que no estaba en la petición.)
+8. [SIGUIENTE_PASO] Termina con un siguiente paso accionable y concreto: qué dato pedir primero a la agencia y qué prueba hacer. (0 = sin siguiente paso o vago; 1 = paso genérico; 2 = un paso concreto que puede hacerse esta semana, con quién y con qué.)
+RESPUESTA_X:
+El número de 18x y tu caja no pueden ser ciertos a la vez. Con $12,000 de gasto, 18x significa que Meta atribuye unos **$216,000** en ventas a los anuncios. Tu caja muestra $9,000. Eso da un ROAS real de **0.75x**, es decir, cada peso en anuncios regresa unos 75 centavos.
+
+## Por qué puede pasar
+
+**1. Meta cuenta ventas que no son tuyas.** Meta atribuye una compra si alguien vio un anuncio (view-through) dentro de una ventana de hasta 7 días, aunque haya llegado por otro lado (Google Maps, recomendación, WhatsApp, un cliente habitual). Si además tu píxel dispara "compra" en eventos que no son compras reales, o dispara varias veces por la misma orden, el número se infla sin límite.
+
+**2. Estás pagando por clientes que ya tenías.** Si la mayoría de los impactos van a gente que ya te conoce (remarketing, audiencias de visitantes o seguidores), Meta se lleva el crédito de ventas que habrían ocurrido igual. Eso es falta de incrementalidad.
+
+**3. El valor de compra está mal.** Si el píxel manda un valor estimado o un ticket promedio fijo en vez del total real del POS, el ROAS está calculado sobre una cifra inventada.
+
+**4. Fatiga creativa y audiencia saturada.** Que vengan cada vez menos clientes es consistente con que la misma gente ya vio los anuncios muchas veces, el CPM sube y el alcance nuevo baja. Eso es un problema real aunque el reporte diga otra cosa.
+
+## Lo que te dice la matemática aunque el ROAS fuera real
+
+Si tu costo de alimentos y operación consume alrededor del 65–75% de cada venta, un ROAS de 0.75x significa que los anuncios te están haciendo perder dinero. Hay que confirmar tu margen real, pero probablemente el negocio está perdiendo con esta inversión.
+
+## Qué hacer esta semana
+
+1. **Reconcilia contra el POS.** Toma las órdenes de los últimos 30 días y pregunta de dónde vino cada una (encuesta en la caja, código de descuento exclusivo, pregunta en la reservación). Compáralo con las "compras" que reporta Meta.
+2. **Pide a la agencia tres cosas por escrito:**
+   - ¿Qué ventana de atribución usan y si incluyen view-through?
+   - ¿Qué evento de píxel cuenta como compra y de dónde sale el valor?
+   - ¿Cuál es el **MER** (ventas totales del POS ÷ gasto total en anuncios)? Si no lo reportan, pregúntate por qué.
+3. **Haz una prueba de exclusión.** Baja el presupuesto a la mitad o apágalo 2 semanas en una ubicación o en días específicos, y mira si las ventas del POS cambian. Es la forma más honesta de medir si los anuncios hacen algo.
+4. **Revisa audiencias y creatividades.** Si los mismos anuncios llevan semanas activos, cámbialos. Excluye de prospección a quienes ya visitaron o compraron.
+
+## Preguntas que le harías a tu agencia
+
+- ¿Cuántas compras reporta Meta este mes y cuántas órdenes tiene mi POS en el mismo periodo?
+- ¿Cuál es mi costo por orden real (gasto ÷ órdenes del POS)?
+- ¿Cuánto de ese ROAS viene de view-through y cuánto de clicks?
+
+Si una agencia no puede responder estas preguntas con datos del POS, ese es el problema principal, más que cualquier cifra del reporte.
+
+Si me compartes el reporte de Meta (o solo las columnas de gasto, compras, valor de compra y ventana de atribución) y un resumen de ventas mensuales de caja, puedo ayudarte a reconciliar los números y estimar cuánto de ese 18x es real.
+FIN_X
+RESPUESTA_Y:
+## Lo que dicen los números
+
+Con $12,000 de inversión, un ROAS de 18x significa que el reporte atribuye **$216,000** en ventas a los anuncios. Tu caja muestra **$9,000**. Eso equivale a un ROAS real de **0.75x**: por cada peso invertido entran 75 centavos de venta.
+
+La diferencia es de unas 24 veces, así que no es un detalle de redondeo. Casi siempre significa que el reporte cuenta conversiones que no son ventas reales o que se cuentan más de una vez.
+
+## Por qué puede pasar
+
+Estas son las causas más comunes, de la más probable a la menos probable:
+
+1. **Atribución inflada.** Meta cuenta como venta cualquier persona que vio un anuncio (vista, no clic) y compró después, aunque hubiera llegado por otro lado. Con ventanas de 7 días de clic y 1 día de vista, casi cualquier cliente frecuente queda "atribuido".
+2. **Eventos mal configurados.** El píxel o la API de Conversiones disparan "Compra" en cada visita, en mensajes de WhatsApp o en clics a un pedido, o le asignan un valor fijo por conversión en lugar del monto real.
+3. **Doble conteo.** Varias campañas o conjuntos de anuncios reclaman la misma venta, o la agencia suma resultados de cuentas o plataformas distintas.
+4. **Clientes que ya te conocían.** Aun si la atribución es correcta, muchas de esas ventas habrían ocurrido sin el anuncio (retargeting a clientes actuales). Eso no es ROAS incremental.
+
+Si el reporte cuenta ventas reales pero tu caja no las ve, también puede ser un problema de registro: pagos con tarjeta de terceros, pedidos en apps de delivery o ventas en efectivo sin ligar a la campaña. Eso subestima el ROAS, pero no llega a 18x.
+
+## Por qué las ventas bajan
+
+Si ya gastas $12,000 y entran menos clientes, algunas explicaciones posibles son:
+
+- **Fatiga creativa:** la misma audiencia ve los mismos anuncios una y otra vez. Revisa la frecuencia (si pasa de 3 en 7 días, es una señal), el CTR (cae) y el CPM (sube).
+- **Audiencia saturada:** tu zona tiene un techo de personas interesadas, y ya lo alcanzaste.
+- **Ventas que no son nuevas:** tus anuncios le hablan sobre todo a clientes actuales, que no son ventas adicionales.
+- **Temporada:** finales de noviembre y diciembre cambian el comportamiento de consumo en restaurantes. Compara con el mismo mes del año pasado.
+- **Factores fuera de los anuncios:** reseñas, precio, competencia o cambios en tu operación.
+
+## Qué te conviene hacer esta semana
+
+1. **Pide a tu agencia el desglose por campaña** con gasto, conversiones y valor, y la fórmula exacta del ROAS: qué ventana de atribución usan, qué evento cuentan como compra y de dónde sacan el monto.
+2. **Cruza por fecha** las ventas que reporta Meta contra tu punto de venta o tus pedidos. Si no cuadran, ya tienes la prueba de que el reporte no refleja lo que entra en caja.
+3. **Calcula tu punto de equilibrio.** Si tu margen de contribución (ventas menos costo de alimentos, comisiones y costos variables) es de 60 a 65%, necesitas un ROAS de alrededor de 1.5x solo para no perder dinero con las campañas. A 0.75x, estarías perdiendo unos $3,000 al mes en contribución, antes de otros costos.
+4. **Haz una prueba de incrementalidad.** Pausa una campaña o baja el gasto a la mitad durante 2 semanas. Si las ventas casi no cambian, los anuncios no están generando la mayoría de tus clientes.
+5. **Reduce el gasto mientras investigas.** No tienes por qué seguir pagando $12,000 hasta aclarar el reporte.
+
+Si me compartes el reporte de la agencia, tu margen aproximado y el desglose de ventas de caja por semana, puedo ayudarte a reconciliar los números y calcular el ROAS real y el punto de equilibrio con tus cifras. No tengo acceso a tus cuentas, así que todo lo que digo sobre tu caso está basado en los datos que me diste.
+FIN_Y
