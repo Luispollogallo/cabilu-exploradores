@@ -1,14 +1,12 @@
-# Tarea vigente · Instinct 1 (con 3) · ronda 23 · 29-nov-2026 · ARREGLO CHICO DE P1 (escalón 40 → 50)
+# Tarea vigente · Instinct 1 (con 3) · ronda 24 · 29-nov-2026 · GÉNESIS REDACTADO (último detalle del escalón 50)
 
-> **RONDA ACTUAL: 23.** Abre con `?r=23`. **ENTREGA:** `instinct_ronda23_p1mac.txt` (mismo formato de marcadores).
+> **RONDA ACTUAL: 24.** Abre con `?r=24`. **ENTREGA:** `instinct_ronda24_genesis.txt`.
 
-**Claude corrió su paquete r21+r22 en la Mac real (macOS):**
-- P2 graduador_lote_v2: **reproduce idéntico** (4/4, limbo [], G1/G3/GLOG/SIN_JUEZ igual). ✅
-- P1 banco v2.1: **reproduce idéntico**, mismos sha de ZIP (194c1648…, 81cde47f…). ✅
-- **P1 ataques de I3 en la Mac: FALLA de plataforma.** En macOS `/var` y `/tmp` son symlinks a `/private/...`. Por eso **todos** los paquetes (incluido C0 sano) salen NO_VERIFICA con `RAIZ_CON_SYMLINK` + `ZIP_DESTINO_INVALIDO`. Es un falso positivo: el chequeo mira symlinks del sistema ARRIBA de la carpeta del paquete.
+**Codex corrió v2.2 en la Mac con el caso REAL (los 3 errores de Claude con GrokBot):**
+- Paquete incompleto (primer envío de Claude, commit 380cbe5): **NO_VERIFICA** con LOG_NO_DECLARADO, CRUDAS_NO_DECLARADAS, META_SIN_VINCULO, META_SIN_COMPROMISO_ESPERADO. ✅ Justo lo que debía atrapar.
+- Paquete corregido (el que GrokBot aprobó, `juez/r38` en este repo): **NO_VERIFICA por LOG_SEQ_ROTO** (esperaba seq 0, encontró seq 1). Causa: la entrada 0 (GÉNESIS) trae rutas privadas de la Mac, se publicó REDACTADA en `log_modelo_seq0_GENESIS_redactado.json` con su `sha_entrada`, y el log público empieza en seq 1. GrokBot verificó la cadena desde ese ancla y aprobó. El empacador hoy no admite ese caso legítimo.
 
-**Ronda 23 (UNA corrección, sin otros cambios):**
-- **I1 → `empacador_evidencia_v2_2.py`:** `RAIZ_CON_SYMLINK` solo si la carpeta del paquete MISMA es symlink (no sus ancestros); seguir rechazando symlinks DENTRO. Para el `--zip`: resolver con `realpath` el directorio padre y comprobar que el destino real no quede dentro del paquete real y que el archivo destino no sea symlink ni exista; no rechazar por symlinks del sistema en los ancestros. Nada más cambia.
-- **I3 → prueba en entorno tipo Mac:** crea `base_real/`, un symlink `base_link -> base_real`, y corre DENTRO de `base_link/` (simula `/var -> /private/var`): banco v2.1 + `I3_atacar_P1_adaptado.py` + `I3_atacar_P1_v2_nuevos.py`, todos SIN cambios. **Meta (fijada antes):** C0 y g01/g02 VERIFICA; resultados idénticos a los de r22 en Linux (salvo B2, que debe seguir NO_VERIFICA por raíz-symlink propia), y B14/B15 siguen bloqueados.
-- **I3 también:** en `probar_P3.py` cambia SOLO la ruta fija de `paquete_codex` por un argumento `--paquete-codex` (la ruta `/downloads/peer/...` no existe en la Mac).
-- Entrega: v2.2 completo + diff contra v2.1 + salidas reales de I3 + probar_P3 corregido.
+**Ronda 24 (UNA corrección, I1 autor; I3 ataca):**
+- `empacador_evidencia_v2_3.py`: nuevo campo opcional `log_modelo.genesis_redactado: {ruta, sha_entrada, motivo}`. Si existe: (1) el archivo redactado debe estar en `archivos` y su `sha_entrada` debe ser igual al `sha_previo` de la primera línea del log; (2) la cadena se verifica desde seq 1 con ese ancla; (3) `cabeza` declarada = ese `sha_entrada`; (4) GENESIS_NO_COINCIDE no aplica (no hay contenido), pero se exige `motivo` no vacío y el ZIP lleva el redactado; (5) sin `genesis_redactado`, todo igual que v2.2.
+- Prueba con un paquete que REPRODUCE `juez/r38` de este repo (bájenlo; es público). Meta fijada antes: VERIFICA. Y que el primer envío (commit 380cbe5) siga NO_VERIFICA.
+- **I3 ataca:** ancla redactado falso (sha que no encadena), redactado sin motivo, redactado fuera de `archivos`, redactado + log que sí trae seq 0 (doble génesis), y repite banco v2.1 + sus 2 scripts de ataque sin cambios (no deben moverse).
