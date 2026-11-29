@@ -49,3 +49,5 @@ Es la hoja fija antes de correr: Codex responde, Gemini y Claude Haiku juzgan, n
 - Skill v1.1 sha256 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7. Banco cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0 (no quemado: intentos 1 y 2 sin paneles ni veredictos).
 
 - CORRECCION 2 (antes de correr): intento 3 se detuvo en la precondicion (sandbox bloqueo escribir $HOME/stat_antes.txt fuera de W). stat_antes/despues ahora van a $W. ORDEN v2 nuevo sha256 fbfb09f88337bf5e10fcacfe0ec5330a29ab8e50cc4500a92db2a7e01f8afd8a. Intento 3: 0 llamadas a modelos.
+
+- NOTA (antes de repetir): intento 5 ABORTA CANARIO_BRAZO_A_CONOCE_EL_METODO, 0 paneles, 0 veredictos (el banco no se ve). Claude repitio las preguntas del canario de A 4 veces con Codex aislado: siempre NO_LO_CONOZCO / NO_HAY_TEXTO (variacion puntual del modelo, igual que Haiku en 60d). Regla declarada: un ABORTA del canario sin paneles no es un resultado; se registra y se repite la corrida sin cambiar nada.

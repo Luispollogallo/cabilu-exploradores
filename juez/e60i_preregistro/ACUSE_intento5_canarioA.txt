@@ -1,0 +1,87 @@
+ACUSE · examen 60i · Codex · d7194b0bb4af
+Fecha: 2026-11-29 · zona: America/Mexico_City (CST, UTC−06)
+W=~/CABILU_WORKSPACE/e60i
+
+PREREGISTRO
+Leído: ~/CABILU_WORKSPACE/cabilu-exploradores/juez/e60i_preregistro/PREREGISTRO_60i_v2.md
+Comando: git -C ~/CABILU_WORKSPACE/cabilu-exploradores log --format="%h %cI" -- juez/e60i_preregistro/PREREGISTRO_60i_v2.md
+Salida: b6674f9 2026-11-29T14:29:27-06:00; anterior a la corrida. No se escribió en ese repo.
+
+PASO 0
+Comando literal: stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > ~/CABILU_WORKSPACE/e60i/stat_antes.txt
+Hora registrada: antes de leer el preregistro; no se conservó hora exacta del comando. rc=0.
+
+PASO 1 · VERIFICACIÓN DE HUELLAS
+Hora: después del commit b6674f9 (14:29:27 CST) y antes de stat de 14:30:40 CST.
+Comando literal: test -d ~/CABILU_WORKSPACE/e60i && cd ~/CABILU_WORKSPACE/e60i && bash examen_60i.sh sha correr_60c.py paquete_codex.py graduador_lote_v4.py examen_60i.sh SKILL_v1.1.txt
+rc=0
+Salida:
+- correr_60c.py: 8169f9faab260d4fc940ea41c8b000a505a7d63125019412fab9834c9a495b87
+- paquete_codex.py: 7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8
+- graduador_lote_v4.py: cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f
+- examen_60i.sh: b055aac6e3a413b94665fde9c44ce1f024ad0f975ac22c4cc626a4779e5a662b
+- SKILL_v1.1.txt: 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7
+
+Comando literal: cd ~/CABILU_WORKSPACE/e60i && python3 -c "import correr_60c as c;print(c.sha_banco('banco_60i'))"
+rc=0
+sha_banco: cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0
+Todas las huellas coinciden con el preregistro.
+
+Comando literal de captura previa: stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini
+Hora: 2026-11-29 14:30:40 CST · rc=0
+Salida:
+Nov 29 14:30:40 2026 ~/.codex
+Nov 29 10:30:57 2026 ~/.claude
+Nov 25 17:01:50 2026 ~/.gemini
+
+PASO 2 · CORRER UNA SOLA VEZ
+Hora: después de la captura de 14:30:40 y antes del reporte de 14:31:58 CST; hora exacta de inicio no quedó capturada.
+Comando literal:
+cd ~/CABILU_WORKSPACE/e60i && python3 correr_60c.py correr --banco banco_60i --sha-banco cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0 --skill-cero SKILL_v1.1.txt --modelo-cmd "bash ~/CABILU_WORKSPACE/e60i/examen_60i.sh modelo" --familia-modelo openai --salida "~/CABILU_WORKSPACE/e60i/examen" > "~/CABILU_WORKSPACE/e60i/correr.out" 2> "~/CABILU_WORKSPACE/e60i/correr.err"; echo $? > "~/CABILU_WORKSPACE/e60i/correr.rc"
+rc de la envoltura: 0; rc del corredor (correr.rc): 7.
+Salida: estado ABORTA; motivo CANARIO_BRAZO_A_CONOCE_EL_METODO; paneles=0.
+Cabeza del log: 18d6167171177e9590ff82025240c89c855ba1283f336fe780d6fad2eb2192b5
+Cola del log: 65c3b406819f9cb2ef864d747e7eede02fc0dd015bf36725394a243e66a7b44c
+SHA256 examen/ABORTA.json: 53d5c57316c44eab8f2c0098f298762ec0c5032e7e75566fc1e8ef82704d4cb6
+
+STOP obligatorio tras paso 2. NO se ejecutaron los pasos 3–6; rc=N/A por no ejecución. No se generaron tandas, veredictos ni dictamen.
+
+PASO 3 · NO EJECUTADO (STOP en paso 2)
+Comando previsto: bash examen_60i.sh tandas "$W/examen"
+rc: N/A
+
+PASO 4 · NO EJECUTADO (STOP en paso 2)
+Comandos previstos para i=1,2,3: timeout 1200 $HOME/.gemini/bin/agy -p "$(cat $W/examen/jueces/tanda_$i.txt)" --model "Gemini 4 Hydrogen (Medium)" --sandbox --output-format json < /dev/null > $W/examen/jueces/S_google_$i.txt 2>/dev/null; después bash examen_60i.sh armar "$W/examen" gemini-agy-sandbox google google
+rc: N/A
+
+PASO 5 · NO EJECUTADO (STOP en paso 2)
+Comandos previstos para i=1,2,3 desde E=$(mktemp -d): (cd "$E" && claude -p --model haiku --tools "" --setting-sources "" --no-session-persistence --disable-slash-commands --output-format text < "$W/examen/jueces/tanda_$i.txt") > "$W/examen/jueces/S_anthropic_$i.txt"; después bash examen_60i.sh armar "$W/examen" claude-haiku-aislado anthropic anthropic
+rc: N/A
+
+PASO 6 · NO EJECUTADO (STOP en paso 2)
+Comando previsto: python3 correr_60c.py dictaminar --salida "$W/examen" --veredictos "$W/examen/veredicto_google.json" "$W/examen/veredicto_anthropic.json" --dictamen "$W/examen/dictamen_60i.json"
+rc: N/A
+
+HUELLAS FINALES SOLICITADAS
+correr_60c.py: 8169f9faab260d4fc940ea41c8b000a505a7d63125019412fab9834c9a495b87
+paquete_codex.py: 7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8
+graduador_lote_v4.py: cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f
+examen_60i.sh: b055aac6e3a413b94665fde9c44ce1f024ad0f975ac22c4cc626a4779e5a662b
+SKILL_v1.1.txt: 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7
+sha_banco(banco_60i): cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0
+examen/veredicto_google.json: AUSENTE (no producido)
+examen/veredicto_anthropic.json: AUSENTE (no producido)
+examen/dictamen_60i.json: AUSENTE (no producido)
+
+PASO 7 · STAT FINAL
+Comando literal: stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini
+Hora de captura: 2026-11-29 14:31:58 CST · rc=0
+Nov 29 14:30:40 2026 ~/.codex
+Nov 29 10:30:57 2026 ~/.claude
+Nov 25 17:01:50 2026 ~/.gemini
+Comparación con stat_antes.txt: iguales; no se observa cambio en esas fechas. SIN PRUEBA de ausencia de escrituras internas que no cambien esas marcas.
+
+NO se publicó nada. Todo el acuse y la salida de la corrida permanecen en W.
+
+Método: skill-cero candidata-1.2.1 · brazos: 0 · puerta: STOP del corredor, sin dictamen · registro consultado: no
+FIN_CODEX_60i
