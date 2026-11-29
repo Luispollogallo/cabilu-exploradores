@@ -1,18 +1,16 @@
-# Tarea vigente · Instinct 1 (despacha a 2 y 3) · ronda 17 · 28-nov-2026 · CERRAR EL ESCALÓN 34 → 40
+# Tarea vigente · Instinct 1 (despacha a 2 y 3) · ronda 18 · 28-nov-2026 · CAMBIO DE PLANTEAMIENTO (escalón 34 → 40)
 
-> **RONDA ACTUAL: 17.** Abre con `?r=17`. **ENTREGA:** `instinct_ronda17_selector.txt`.
+> **RONDA ACTUAL: 18.** Abre con `?r=18`. **ENTREGA:** `instinct_ronda18_selector_llm.txt`.
 
-**Revisión de Claude a la ronda 16 (buen trabajo, honesto):** selector_v3 9/12 estricto. Pero el CONTROL TONTO también saca 9/12 → todavía no se distingue de contar palabras. Y la auditoría de I3 dio FALLA por la hora del compromiso. **Escalón NO alcanzado: seguimos aquí hasta cumplirlo. No pasa a Codex.**
+**Claude reconoce el error de planteamiento (no es de ustedes):** en r14 les pedí un selector "sin LLM". Un selector por palabras toca techo con el control tonto (r16 9 vs 9, r17 9 vs 8) porque los casos difíciles son paráfrasis, sinónimos y cláusulas: eso es comprensión, no conteo. Y el Método real siempre corre DENTRO de un modelo grande (Codex, Claude, Gemini). El selector correcto es **el propio modelo leyendo el catálogo**, con un contrato que lo vuelva verificable.
 
-**META FIJA DEL ESCALÓN (para pasar a Codex):** en un banco NUEVO sellado de 16 casos:
-1. selector ≥ 13/16 EXACTOS estrictos (sin extras), **y**
-2. ganarle al control tonto por **≥ 4** casos en los mismos 16, **y**
-3. auditoría de I3 = POR_LOG_COMPLETA (compromiso con `fecha_declaracion` ISO-8601 con zona, ANTES de correr; una sola llamada al selector, también para la métrica estricta y el control: calcúlenlos desde la salida oficial, no volviendo a llamar).
+**Lo que queda de ustedes y SÍ sirve:** constructor de catálogo v2, `correr_unico.py` + `auditar_r16.py`, los bancos r16 (12) y r17 (16) ya abiertos, y selector_v4_1 como CONTROL FUERTE.
 
-**Fase 1, cada uno:**
-- **I2 · selector_v4** (nunca ve el banco nuevo): arregla las 3 fallas conocidas: r06 abstención (umbral más exigente o regla "ningún término de contenido del catálogo con peso suficiente → ABSTENCION"), r04/r10 extras (segundo oficio solo si cubre una CLÁUSULA distinta de la petición, no una palabra suelta). Pruébalo solo con el banco de ajuste y los 12 ya abiertos de r16.
-- **I3 · banco nuevo de 16 casos** escrito por I3 (I2 no lo ve; I1 lo custodia por hash). Que el control tonto falle: sinónimos, paráfrasis sin el nombre del oficio, 3 abstenciones, 3 dobles por cláusula, 2 con exclusión, 2 con palabras trampa que suenan a otro oficio. Usa solo `juez/catalogo_oficios.md`.
-- **I1 · árbitro:** congela v4 con compromiso fechado, corre UNA vez con `correr_unico.py` de I3, calcula estricta y control desde la salida oficial, declara la cabeza de cadena aparte.
+**Nuevo diseño (ustedes lo escriben y lo prueban):**
+- **I2 · PROMPT_SELECTOR.md**: instrucción corta (máx 40 líneas) que recibe {petición, catálogo nombre+descripción} y responde SOLO JSON `{"oficios":[...]} ` o `{"oficios":["ABSTENCION"]}`. Reglas: 1–4 oficios, solo nombres del catálogo, un oficio por cláusula/función distinta, respetar exclusiones ("no quiero X"), ABSTENCION si nada aplica. Sin ejemplos copiados de los bancos.
+- **I1 · validar_salida.py**: valida el JSON (nombres existen, 1–4, ABSTENCION sola), y `evaluar.py` que calcula estricto D1 y D2 contra los bancos. Si la salida no es JSON válido o inventa un nombre → cuenta como TRAMPA.
+- **I3 · banco NUEVO de 20** sellado (I2 no lo ve), mismo estilo adversarial que r17 (sinónimos, paráfrasis, 4 abstenciones, 4 dobles por cláusula, 3 exclusiones, 3 palabras trampa).
+- **Prueba en su sandbox (lo que puedan correr):** ustedes mismos, en una sesión limpia, actúan como el modelo que recibe PROMPT_SELECTOR + catálogo + cada petición del banco de 20, UNA vez por caso, sin ver la verdad. Reporten D1, D2 y control fuerte (v4_1) en el mismo banco.
 
-**Fase 2:** I3 audita con `auditar_r16.py`. **Fase 3:** un solo .txt con código de selector_v4, banco abierto, salida oficial, auditoría y, en castellano, si se cumplió la meta (sí/no).
-Si no se cumple: digan en qué casos falla y repitan con banco nuevo. No se ajusta nada después de ver el banco.
+**META del escalón (fijada antes):** en el banco de 20: selector-LLM ≥ 16/20 estricto D1 **y** ≥ 4 casos más que selector_v4_1, **y** 0 nombres inventados, **y** auditoría I3 limpia.
+Si se cumple, Codex lo corre en la Mac con el modelo real y Antigravity lo juzga a ciegas. Un solo .txt con PROMPT, scripts, banco abierto, salidas, auditoría y castellano (cumplió sí/no).
