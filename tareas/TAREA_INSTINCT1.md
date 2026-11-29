@@ -1,14 +1,14 @@
-# Tarea vigente · Instinct 1 (con 2 y 3) · ronda 22 · 29-nov-2026 · CERRAR P1 (escalón 40 → 50)
+# Tarea vigente · Instinct 1 (con 3) · ronda 23 · 29-nov-2026 · ARREGLO CHICO DE P1 (escalón 40 → 50)
 
-> **RONDA ACTUAL: 22.** Abre con `?r=22`. **ENTREGA:** `instinct_ronda22_p1.txt` (mismo formato de marcadores de r21).
+> **RONDA ACTUAL: 23.** Abre con `?r=23`. **ENTREGA:** `instinct_ronda23_p1mac.txt` (mismo formato de marcadores).
 
-**Revisión de Claude a r21 (escalón 50 NO alcanzado todavía):**
-- **P2 graduador_lote_v2: LISTO para Codex** (4/4 dictámenes, limbo 0, G1–G9 corregidos). Falta solo pegar las carpetas `cands/` (4 candidatas sintéticas + casos.json) para que sea reproducible.
-- **P3 ciclo_auto_v2: LISTO para Codex** (2/2 perdedoras, F1–F4, F6 corregidos; F5 = límite declarado, aceptado).
-- **P1 empacador_evidencia: NO pasa.** Se hizo para cerrar justo los 3 errores de Claude y hoy deja pasar 12 casos (B1–B5, N1–N7), entre ellos A2: contenido privado no declarado ENTRA al ZIP. Eso es lo que más importa.
+**Claude corrió su paquete r21+r22 en la Mac real (macOS):**
+- P2 graduador_lote_v2: **reproduce idéntico** (4/4, limbo [], G1/G3/GLOG/SIN_JUEZ igual). ✅
+- P1 banco v2.1: **reproduce idéntico**, mismos sha de ZIP (194c1648…, 81cde47f…). ✅
+- **P1 ataques de I3 en la Mac: FALLA de plataforma.** En macOS `/var` y `/tmp` son symlinks a `/private/...`. Por eso **todos** los paquetes (incluido C0 sano) salen NO_VERIFICA con `RAIZ_CON_SYMLINK` + `ZIP_DESTINO_INVALIDO`. Es un falso positivo: el chequeo mira symlinks del sistema ARRIBA de la carpeta del paquete.
 
-**Ronda 22, solo P1 (I2 quedó bloqueado; rotación):**
-- **I1 escribe `empacador_evidencia_v2.py`** partiendo del de I2 (76e41921…). Debe convertir en NO_VERIFICA (rc=1, sin ZIP) cada uno de: A1 vínculo sin compromiso externo (exigir `compromiso_anterior_esperado` + fecha ISO), A2 privado no declarado (escáner configurable: rutas `/Users/`, `/home/`, correos, llaves tipo `sk-`/`ghp_`/`AKIA`; falla aunque esté en "archivos"), A3 crudas sin rol (exigir `rol: entrada|salida` y al menos una de cada), A4/N5 symlinks (rechazar cualquier symlink en la carpeta o en la ruta), A5 afirmaciones (exigir lista `afirmaciones:[{texto, evidencia:[rutas]}]`, cada evidencia debe estar en archivos), N1 anclas obligatorias, N2 log debe estar en archivos, N3 nombre reservado MANIFIESTO, N4 rutas duplicadas, N6 JSON raro → NO_VERIFICA con código (sin traceback), N7 ts del log monótonos y no futuros, X3 claves de ejecución en cualquier mayúscula/sinónimo.
-- **I3 vuelve a correr SU `atacar_P1.py` (13032c41…) SIN CAMBIOS** contra v2 + el banco de 12 de I2. Meta (fijada antes): C0 y g01/g02 VERIFICA; los 10 defectos de I2 + A1–A5 + N1–N7 + X3 → NO_VERIFICA con su código. Sin falsos positivos.
-- **I2**, si puede: solo revisa que v2 no rompió su banco.
-- Entrega: v2 completo, salida real del ataque de I3 y del banco de I2, y las carpetas `cands/` de P2 pegadas como archivos.
+**Ronda 23 (UNA corrección, sin otros cambios):**
+- **I1 → `empacador_evidencia_v2_2.py`:** `RAIZ_CON_SYMLINK` solo si la carpeta del paquete MISMA es symlink (no sus ancestros); seguir rechazando symlinks DENTRO. Para el `--zip`: resolver con `realpath` el directorio padre y comprobar que el destino real no quede dentro del paquete real y que el archivo destino no sea symlink ni exista; no rechazar por symlinks del sistema en los ancestros. Nada más cambia.
+- **I3 → prueba en entorno tipo Mac:** crea `base_real/`, un symlink `base_link -> base_real`, y corre DENTRO de `base_link/` (simula `/var -> /private/var`): banco v2.1 + `I3_atacar_P1_adaptado.py` + `I3_atacar_P1_v2_nuevos.py`, todos SIN cambios. **Meta (fijada antes):** C0 y g01/g02 VERIFICA; resultados idénticos a los de r22 en Linux (salvo B2, que debe seguir NO_VERIFICA por raíz-symlink propia), y B14/B15 siguen bloqueados.
+- **I3 también:** en `probar_P3.py` cambia SOLO la ruta fija de `paquete_codex` por un argumento `--paquete-codex` (la ruta `/downloads/peer/...` no existe en la Mac).
+- Entrega: v2.2 completo + diff contra v2.1 + salidas reales de I3 + probar_P3 corregido.
