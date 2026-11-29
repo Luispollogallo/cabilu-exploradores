@@ -3,7 +3,7 @@ PROHIBIDO: tocar ~/.codex, ~/.claude, ~/.gemini (solo se LEE el auth de ~/.codex
 
 0. PRECONDICIONES (si falta una, PARA)
 - Existe en el repo PREREGISTRO_60i con sha del banco y sha de examen_60i.sh LLENOS y subido ANTES de ahora.
-- Carpeta de trabajo: W=$HOME/CABILU_WORKSPACE/e60i (nueva, ya preparada por Claude con los archivos de entrada: correr_60b.py, paquete_codex.py, graduador_lote_v4.py, examen_60i.sh, SKILL_v1.1.txt, banco_60i/; NO la crees de nuevo: si NO existe, PARA). Si existe, PARA.
+- Carpeta de trabajo: W=$HOME/CABILU_WORKSPACE/e60i (nueva, ya preparada por Claude con los archivos de entrada: correr_60b.py, paquete_codex.py, graduador_lote_v4.py, examen_60i.sh, SKILL_v1.1.txt, banco_60i/; NO la crees de nuevo: si NO existe, PARA).
 
 1. VERIFICAR SHAS (comparar con el PREREGISTRO_60i subido; cualquier diferencia = PARA)
   cd "$W"

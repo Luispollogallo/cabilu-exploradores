@@ -1,0 +1,14 @@
+ACUSE — ORDEN_CODEX_60i (I1, R47)
+Fecha/hora: 2026-11-29 (hora exacta de ejecución del comando no disponible en el registro de esta sesión).
+
+Resultado: DETENIDO antes del paso 1.
+
+La orden declara al inicio que W=~/CABILU_WORKSPACE/e60i ya existe y trae las entradas. El paso 1, en cambio, dice literalmente: «Carpeta de trabajo: W=... (nueva, ya preparada ...; NO la crees de nuevo: si NO existe, PARA). Si existe, PARA». El directorio existe (coincide con el cwd proporcionado para esta sesión), así que se cumplió la condición literal de parar.
+
+Por ese freno no se ejecutaron los pasos 1–6: no se verificaron hashes ni preregistro; no se calcularon sha del banco; no se corrió examen_60i.sh ni el sujeto Codex; no se generaron tandas, no se invocaron Gemini o Claude, ni se dictaminó. No se leyeron casos del banco. No se publicó nada.
+
+Comandos de los pasos 1–6: no ejecutados; rc: N/A por detención previa. Hashes requeridos de scripts, skill, banco y veredictos/dictamen: no calculados. Cabeza del log: no hay log porque no se inició corrida.
+
+No se ejecutó la inspección final `ls -la --time=ctime ~/.codex ~/.claude ~/.gemini`; por lo tanto no afirmo resultado sobre cambios en esas carpetas.
+
+Para continuar hace falta que la instrucción corrija la condición contradictoria de existencia de W. No se interpretó ni se modificó ninguna entrada del examen.

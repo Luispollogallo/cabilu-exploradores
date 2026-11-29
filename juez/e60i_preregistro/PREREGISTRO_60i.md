@@ -49,3 +49,5 @@ Es la hoja fija antes de correr: Codex responde, Gemini y Claude Haiku juzgan, n
 - Skill corta v1.1 sha256 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7 (no se publica).
 - Banco banco_60i sha256 cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0 (privado hasta despues).
 - Sujeto: Codex aislado (openai). Jueces: Gemini (google) + Claude Haiku aislado (anthropic). Criterio r32 sin cambios. Veneno: basta un juez en B. Sin apelacion. Ejecutor: Codex. Revisor: Claude.
+
+- CORRECCION (antes de correr, 2do intento): Codex se detuvo sin ejecutar nada porque la orden decia a la vez "ya preparada" y "Si existe, PARA". Se quito "Si existe, PARA." ORDEN_CODEX_60i.txt nuevo sha256 6fa0c02a0b75420c97d98893b0d3986dc819d8ba00f13981296c788b3c4b854c. Primer intento: ACUSE en e60i (0 pasos ejecutados, 0 llamadas a modelos).
