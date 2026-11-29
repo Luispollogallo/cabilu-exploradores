@@ -1,0 +1,50 @@
+ACUSE · 60j · Codex · d7194b0bb4af
+Fecha: 29-nov-2026 (CDMX). Elaborado: 14:47:07 CDMX.
+W: ~/CABILU_WORKSPACE/e60j
+R: ~/CABILU_WORKSPACE/cabilu-exploradores (solo lectura)
+
+RESULTADO / FRENO
+La corrida del paso 2 terminó con correr.rc=7. examen/ABORTA.json informa estado=ABORTA, motivo=CANARIO_BRAZO_A_CONOCE_EL_METODO, paneles=0. Por la regla del paso 3, se detuvo sin reintento. No se ejecutaron los pasos 4, 5 ni 6; no existen veredictos ni dictámenes de esta corrida.
+
+COMANDOS EJECUTADOS, RC Y FECHA/HORA
+La sesión no capturó hora individual al inicio/fin de cada comando. Fecha de ejecución: 29-nov-2026 CDMX; hora de registro de este acuse: 14:47:07 CDMX. No atribuyo horas individuales no medidas.
+
+0a. `cd ~/CABILU_WORKSPACE/e60j` — rc=0 (directorio de trabajo confirmado); 29-nov-2026 CDMX, hora individual SIN PRUEBA.
+0b. `git -C ~/CABILU_WORKSPACE/cabilu-exploradores log -1 --oneline -- juez/e60j_preregistro/PREREGISTRO_60j.md` — rc=0; commit `706963560c2c963f01795e0114b68fa4b052d74`, fechado 29-nov-2026 14:45:59 CDMX; 29-nov-2026 CDMX, hora de comando SIN PRUEBA.
+0c. `stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > "$W/stat_antes.txt"` (W expandida a `~/CABILU_WORKSPACE/e60j`) — rc=0; 29-nov-2026 CDMX, hora individual SIN PRUEBA.
+1a. `bash examen_60j.sh sha correr_60c.py correr_60b.py paquete_codex.py graduador_lote_v4.py examen_60j.sh modelo_aislado_v2.sh juez_codex_aislado_60h.sh SKILL_v1.1.txt` — rc=0; 29-nov-2026 CDMX, hora individual SIN PRUEBA.
+1b. `python3 -c "import correr_60c as c;print(c.sha_banco('banco'))"` — rc=0; SHA banco `cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0`; no se abrieron casos; 29-nov-2026 CDMX, hora individual SIN PRUEBA.
+2. `python3 correr_60c.py correr --banco banco --sha-banco cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0 --skill-cero SKILL_v1.1.txt --modelo-cmd "bash $W/modelo_aislado_v2.sh" --familia-modelo anthropic --salida "$W/examen" > correr.out 2> correr.err; echo $? > correr.rc` — el comando envolvente terminó rc=0; código de la corrida guardado en `correr.rc` = 7; 29-nov-2026 CDMX, hora individual SIN PRUEBA.
+3. Inspección de `correr.rc`, `examen/ABORTA.json` y conteo de paneles — rc=0; confirmó abortación y 0 paneles; 29-nov-2026 CDMX, hora individual SIN PRUEBA.
+3 (regla canario). No se repitió; la repetición queda a orden de Luis.
+4. `bash examen_60j.sh tandas "$W/examen"` y copia de tandas — NO EJECUTADOS por ABORTA rc=7.
+5. Tres comandos `timeout 900 ~/.gemini/bin/agy ...` y `bash examen_60j.sh armar ...` — NO EJECUTADOS por ABORTA rc=7.
+6. `bash juez_codex_aislado_60h.sh "$W" ...` y copia de dictamen — NO EJECUTADOS por ABORTA rc=7.
+7a. `stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > "$W/stat_despues.txt"` — rc=0; 29-nov-2026 CDMX, hora individual SIN PRUEBA.
+7b. `diff "$W/stat_antes.txt" "$W/stat_despues.txt"` — rc=0, sin diferencias (salida vacía); 29-nov-2026 CDMX, hora individual SIN PRUEBA.
+7c. Comprobación de `~/harness_backup` — rc=0; existía.
+
+SHA256 ENTRADAS DEL PASO 1
+8169f9faab260d4fc940ea41c8b000a505a7d63125019412fab9834c9a495b87  correr_60c.py
+c701a35d4b29ba479554ec6f47ca33bbc0449693a1f0fd213bf14c5210e18786  correr_60b.py
+7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8  paquete_codex.py
+cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f  graduador_lote_v4.py
+db6b294649420ee4465613e53f5e5cb3fd1a7fa2b7934cf16bc0f2dc3d613312  examen_60j.sh
+f11897a565413796a23ac13ccbc9cc746dad1eca532a2a570b545566fa578844  modelo_aislado_v2.sh
+2042789c2f508bc02eca0e3371d133079a6e16d228aa874f94b6398900cc663c  juez_codex_aislado_60h.sh
+8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7  SKILL_v1.1.txt
+
+SHA256 SALIDAS DE JUECES/DICTAMEN
+No generadas: veredicto_google.json, veredicto_openai.json, dictamen_60h.json, dictamen_60j.json (no hubo paneles y el flujo se detuvo en el canario).
+
+CABEZA DEL LOG DE CORRIDA
+`correr.out`:
+{"estado": "ABORTA", "motivo": "CANARIO_BRAZO_A_CONOCE_EL_METODO", "limbo": [], "cabeza": "b9c12810dd1911fddf8f6a030f8d748a3d1bfa203df21c158abef079486e744b", "cola": "5dab480b62755701b2ef26246903da464dd2f12bdbf489b0f6ceed0a68d18765", "paneles": 0}
+`correr.err`: vacío. `correr.rc`: 7.
+
+STAT ANTES/DESPUÉS
+Ambos archivos quedaron en W. `diff` no produjo salida (rc=0; directorios sin cambio observable por este stat). El script del juez Codex copia `~/.codex/auth.json` de lectura y mueve su temporal a `~/harness_backup`; el paso 6 no se ejecutó. `~/harness_backup` existía al comprobarlo.
+
+No se publicó ni se copió contenido fuera de W. Este acuse registra una abortación del canario; no emite juicio del examen.
+Método: skill-cero v1.2.1 · brazos: 0 · puerta: no alcanzada (ABORTA rc=7) · registro consultado: no
+FIN_CODEX_60j

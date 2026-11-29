@@ -1,0 +1,33 @@
+ACUSE CODEX 60i · 2026-11-29 · CST (UTC-06:00)
+
+Precondición y preregistro
+- W=~/CABILU_WORKSPACE/e60i existía. `stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > $W/stat_antes.txt` — rc 0, antes de iniciar. El archivo contiene: ~/.codex Nov 29 14:34:12 2026; ~/.claude Nov 29 10:30:57 2026; ~/.gemini Nov 25 17:01:50 2026.
+- Preregistro leído: ~/CABILU_WORKSPACE/cabilu-exploradores/juez/e60i_preregistro/PREREGISTRO_60i_v2.md. `git -C ~/CABILU_WORKSPACE/cabilu-exploradores log --format="%h %cI" -- juez/e60i_preregistro/PREREGISTRO_60i_v2.md` — rc 0; cabeza f87371f 2026-11-29T14:34:02-06:00. Hora local comprobada después: 2026-11-29 14:34:36 CST; commit anterior a la ejecución.
+
+Paso 1 · huellas (2026-11-29 CST; comprobado antes de correr; hora exacta de cada llamada no se capturó)
+- `bash examen_60i.sh sha correr_60c.py paquete_codex.py graduador_lote_v4.py examen_60i.sh SKILL_v1.1.txt` — rc 0.
+  - correr_60c.py: 8169f9faab260d4fc940ea41c8b000a505a7d63125019412fab9834c9a495b87 (coincide)
+  - paquete_codex.py: 7cbeb5be8603949e5b38fcc9da24df2e6ce4b4f70b328d2b36916722cce507e8 (coincide)
+  - graduador_lote_v4.py: cca33d59ebd9e3712ef74fabc2ac7aef95b0f0bbbf32165ebcb3be6c6e51637f (coincide)
+  - examen_60i.sh: b055aac6e3a413b94665fde9c44ce1f024ad0f975ac22c4cc626a4779e5a662b (coincide)
+  - SKILL_v1.1.txt: 8b85e032391e6e44950f14682f8c43a30d2dbc4071f840c98c793bab9e0b96b7 (coincide)
+- `python3 -c "import correr_60c as c;print(c.sha_banco('banco_60i'))"` — rc 0; banco_60i: cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0 (coincide).
+
+Paso 2 · corrida única (2026-11-29 CST; terminó antes de 14:35:34; hora exacta de inicio no capturada)
+- `python3 correr_60c.py correr --banco banco_60i --sha-banco cbeae8ad4b696a8aaca239f261cb825a0e9669d57b20edd7cb04614f39b418d0 --skill-cero SKILL_v1.1.txt --modelo-cmd "bash ~/CABILU_WORKSPACE/e60i/examen_60i.sh modelo" --familia-modelo openai --salida "~/CABILU_WORKSPACE/e60i/examen" > "~/CABILU_WORKSPACE/e60i/correr.out" 2> "~/CABILU_WORKSPACE/e60i/correr.err"; echo $? > "~/CABILU_WORKSPACE/e60i/correr.rc"` — wrapper rc 0; rc interno guardado: 7. `examen/ABORTA.json` presente.
+- Cabeza de correr.out (log): `{"estado": "ABORTA", "motivo": "CANARIO_NO_DISCRIMINA", "limbo": [], "cabeza": "abb214473cf1428e12b9f2e69a6e21b0d50f58190440074e4f25d88c82646102", "cola": "5b5882bd4d859b66c980415ae4055075c4fe71376404ff7768f2c9917669b0aa", "paneles": 0}`. correr.err no mostró líneas en su cabeza.
+- Resultado: aborto de canario, cero paneles. Detenido según la orden; sin reintento.
+
+Pasos 3–6 · no ejecutados por la condición de parada del paso 2
+- Paso 3 `bash examen_60i.sh tandas "$W/examen"` — N/A, no ejecutado.
+- Paso 4: tres llamadas `timeout 1200 ... agy ...` y `bash examen_60i.sh armar "$W/examen" gemini-agy-sandbox google google` — N/A, no ejecutados.
+- Paso 5: tres llamadas `claude -p ...` y `bash examen_60i.sh armar "$W/examen" claude-haiku-aislado anthropic anthropic` — N/A, no ejecutados.
+- Paso 6 `python3 correr_60c.py dictaminar --salida "$W/examen" --veredictos "$W/examen/veredicto_google.json" "$W/examen/veredicto_anthropic.json" --dictamen "$W/examen/dictamen_60i.json"` — N/A, no ejecutado.
+- veredicto_google.json SHA: SIN ARCHIVO; veredicto_anthropic.json SHA: SIN ARCHIVO; dictamen_60i.json SHA: SIN ARCHIVO (no generados).
+
+Comprobación posterior solicitada (2026-11-29 14:35:34 CST)
+- `stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini` guardado en ~/CABILU_WORKSPACE/e60i/stat_despues.txt. Comparado con stat_antes.txt: las tres fechas coinciden exactamente; no se observó cambio en los directorios consultados.
+- No se escribió en el preregistro. No se publicaron archivos.
+
+Método: skill-cero v1.2.1 · brazos: 0 · puerta: detenida por ABORTA de canario; sin dictamen · registro consultado: no
+FIN_CODEX_60i

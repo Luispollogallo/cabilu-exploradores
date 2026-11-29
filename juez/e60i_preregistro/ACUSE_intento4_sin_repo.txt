@@ -1,0 +1,26 @@
+ACUSE · ORDEN_CODEX_60i v2
+Fecha: 2026-11-29 (hora del entorno: America/Mexico_City)
+Estado: DETENIDO en precondición. No se ejecutaron los pasos 1 a 6.
+
+Paso 0 — comando literal:
+stat -f "%Sc %N" ~/.codex ~/.claude ~/.gemini > $W/stat_antes.txt
+rc: 0
+Resultado guardado en ~/CABILU_WORKSPACE/e60i/stat_antes.txt:
+Nov 29 14:29:40 2026 ~/.codex
+Nov 29 10:30:57 2026 ~/.claude
+Nov 25 17:01:50 2026 ~/.gemini
+
+Verificación de preregistro solicitada (lectura):
+Comando literal: git -C ~/CABILU_WORKSPACE/cabi-exploradores show b6674f9:juez/e60i_preregistro/PREREGISTRO_60i_v2.md
+rc: 128
+Salida: fatal: cannot change to '~/CABILU_WORKSPACE/cabi-exploradores': No such file or directory
+La ruta local del repositorio no está disponible. No se pudo comprobar que el preregistro esté subido ni leer sus SHA. Se detuvo aquí, sin intentar otra ruta, clonar, ejecutar el corredor ni correr jueces.
+
+Comandos de los pasos 1 a 6: NO EJECUTADOS.
+SHA-256 de correr_60c.py, paquete_codex.py, graduador_lote_v4.py, examen_60i.sh, skill, banco, veredicto_google.json, veredicto_anthropic.json y dictamen_60i.json: NO CALCULADOS; el flujo se detuvo antes de la verificación autorizada por la orden.
+Cabeza del log: NO HAY LOG; el examen no comenzó.
+Stat final de ~/.codex, ~/.claude y ~/.gemini: NO EJECUTADO; se detuvo al fallar la precondición.
+
+Codex · d7194b0bb4af
+Método: skill-cero v1.2.1 · brazos: 0 · puerta: detenida en precondición · registro consultado: no
+FIN_CODEX_60i
