@@ -1,0 +1,34 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -192,12 +192,10 @@
+     salida = os.path.abspath(a.salida)
+     if os.path.lexists(salida) and (os.path.islink(salida) or os.listdir(salida)):
+         print("ERROR: --salida debe no existir o estar vacia", file=sys.stderr); return 3
+-    os.makedirs(salida + "/privado", exist_ok=True)
+-    os.makedirs(salida + "/revisor", exist_ok=True)
+-    
++    _AQUI = os.path.dirname(os.path.abspath(__file__))  # R54-H7: entradas relativas al script, no al cwd
+     # 1. 12 peticiones AA (sujeto sin skill responde 2 veces -> 12 pares A vs A' en 2 órdenes = 24 paneles)
+     p_aa = []
+-    with open("calibracion/peticiones_AA.jsonl", encoding="utf-8") as f:
++    with open(os.path.join(_AQUI, "calibracion", "peticiones_AA.jsonl"), encoding="utf-8") as f:
+         for line in f:
+             line = line.strip()
+             if line: p_aa.append(json.loads(line))
+@@ -206,13 +204,15 @@
+         
+     # 2. 20 pares sintéticos (en 2 órdenes = 40 paneles)
+     p_sint = []
+-    with open("calibracion/pares_sint.jsonl", encoding="utf-8") as f:
++    with open(os.path.join(_AQUI, "calibracion", "pares_sint.jsonl"), encoding="utf-8") as f:
+         for line in f:
+             line = line.strip()
+             if line: p_sint.append(json.loads(line))
+     if len(p_sint) != 20:
+         print("ERROR: calibracion/pares_sint.jsonl requiere exactamente 20 pares", file=sys.stderr); return 3
+ 
++    os.makedirs(salida + "/privado", exist_ok=True)  # R54-H8: la salida se crea DESPUES de leer y validar las entradas; un fallo no deja carpeta a medias
++    os.makedirs(salida + "/revisor", exist_ok=True)
+     plantilla = {}
+     
+     # Generar respuestas del sujeto para AA

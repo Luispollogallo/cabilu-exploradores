@@ -1,0 +1,21 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -533,6 +533,9 @@
+             if sha_b(lee("%s/revisor/panel_%s.txt" % (salida, pid))) != d["sha_panel"]: return nula("sha_panel_" + pid)
+         except OSError: return nula("falta_archivo_" + pid)
+     if any(f.startswith("sello_") and f.endswith(".json") and f[6:-5] not in sel_log for f in os.listdir(priv)): return nula("sello_fuera_del_log")
++    # F2: el canario se lee del log: CANARIO_OK presente y ninguna ABORTA; antes se daba por bueno
++    canario_ok = any(e["tipo"] == "CANARIO_OK" for e in evs) and not any(e["tipo"] == "ABORTA" for e in evs)
++    if not canario_ok: return nula("canario_no_ok_en_log")
+ 
+     # 2. Cargar mapa y controles
+     mapa = json.load(open(a.mapa, encoding="utf-8"))["items"]
+@@ -635,7 +638,7 @@
+         c1_pref = (cumplen >= 2 and ningun_a_ge_b)
+ 
+     # Condición 3: canario OK
+-    c3_canario = True
++    c3_canario = canario_ok
+ 
+     if c1_pref and c2_veneno and c3_canario:
+         resultado = "PASA_CONDICIONES_1_A_5"

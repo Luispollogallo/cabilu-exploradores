@@ -1,0 +1,27 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -515,6 +515,24 @@
+     if modo_calib == "NULA":
+         res = {"resultado": "NULA", "motivo": "calibracion_invalida"}
+         json.dump({"dictamen": res, "resultado": "NULA"}, open(a.dictamen, "w"), indent=2); print("RESULTADO NULA"); return 0
++
++    def nula(motivo):
++        with open(a.dictamen, "w") as fo: json.dump({"dictamen": {"resultado": "NULA", "motivo": motivo}, "resultado": "NULA"}, fo, indent=2)
++        print("RESULTADO NULA " + motivo); return 0
++    # F1: log, banco, sellos y paneles se comprueban contra el log encadenado antes de dictaminar
++    try: evs, err = verifica_log(priv + "/log_escalon60.jsonl")
++    except Exception: return nula("log_invalido")  # log con JSON roto o sin campos: verifica_log lanza KeyError/ValueError
++    if err or not evs: return nula("log_invalido")
++    casos_b, err = carga_banco(os.path.abspath(a.banco), a.sha_banco)
++    if err or evs[0]["datos"].get("sha_banco") != a.sha_banco: return nula("banco_o_sha_banco")
++    sel_log = {e["datos"]["panel"]: e["datos"] for e in evs if e["tipo"] == "SELLO"}
++    if len(sel_log) != 2 * len(casos_b): return nula("sellos_incompletos")
++    for pid, d in sel_log.items():
++        try:
++            if sha_b(lee("%s/sello_%s.json" % (priv, pid))) != d["sha_sello"]: return nula("sha_sello_" + pid)
++            if sha_b(lee("%s/revisor/panel_%s.txt" % (salida, pid))) != d["sha_panel"]: return nula("sha_panel_" + pid)
++        except OSError: return nula("falta_archivo_" + pid)
++    if any(f.startswith("sello_") and f.endswith(".json") and f[6:-5] not in sel_log for f in os.listdir(priv)): return nula("sello_fuera_del_log")
+ 
+     # 2. Cargar mapa y controles
+     mapa = json.load(open(a.mapa, encoding="utf-8"))["items"]

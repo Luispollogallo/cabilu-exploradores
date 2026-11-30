@@ -1,0 +1,2 @@
+semilla_paneles = 385953953233895268
+semilla_ciego = 902637849799839129

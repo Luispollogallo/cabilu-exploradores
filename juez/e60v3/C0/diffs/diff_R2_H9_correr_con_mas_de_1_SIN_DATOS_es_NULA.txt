@@ -1,0 +1,15 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -488,9 +488,10 @@
+     open("%s/revisor/INSTRUCCIONES_JUEZ.txt" % salida, "w", encoding="utf-8").write(instr)
+     open("%s/revisor/PLANTILLA_VEREDICTOS.json" % salida, "w", encoding="utf-8").write(json.dumps({"juez": "", "familia": "", "paneles": plantilla}, indent=1) + "\n")
+     cola = log.cola(); log.cerrar()
+-    res = {"estado": "CORRIDA_LISTA_SIN_DICTAMEN", "paneles": len(plantilla), "errores_llamada": errores, "casos_sin_datos": sin_datos_casos, "alertas_fuga_casos": sorted(fugas), "cabeza": log.cabeza, "cola": cola}
++    _nula = len(sin_datos_casos) > 1  # R54-H9: coherente con F7: mas de 1 caso SIN_DATOS = NULA
++    res = {"estado": ("NULA_mas_de_1_caso_SIN_DATOS" if _nula else "CORRIDA_LISTA_SIN_DICTAMEN"), "paneles": len(plantilla), "errores_llamada": errores, "casos_sin_datos": sin_datos_casos, "alertas_fuga_casos": sorted(fugas), "cabeza": log.cabeza, "cola": cola}
+     print(json.dumps(res, ensure_ascii=False))
+-    return 0
++    return 6 if _nula else 0
+ 
+ # ----------------- SUBCOMANDO: extraer -----------------
+ def cmd_extraer(a):

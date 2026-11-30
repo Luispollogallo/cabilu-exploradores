@@ -1,0 +1,5 @@
+PREDICCION_R54 (I1). ESCRITA TARDE: el codigo y las pruebas de este build ya se habian ejecutado 2 veces (37 PASS/4 FALLA y 41 PASS/0 FALLA) ANTES de escribirla. No es una prediccion ciega; es un registro honesto de lo que espero para las pruebas que SI quedan por ver (ataques de I2).
+1. I2 encontrara al menos 1 hallazgo nuevo (extractor, portabilidad o prompt/codigo). Confianza 80%.
+2. Habra al menos 1 hallazgo de portabilidad macOS/Python 3.14 que yo no pude probar (solo probe Python 3.10.12). Confianza 50%.
+3. El extractor tendra falsos negativos por parafrasis y numeros en palabras (limite declarado). Confianza 95%.
+Sellada con este texto; no se edita despues.

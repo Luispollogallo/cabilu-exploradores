@@ -1,0 +1,20 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -562,7 +562,7 @@
+         for line in f:
+             line = line.strip()
+             if line: controles.append(json.loads(line))
+-    if len(controles) != 15:
++    if len(controles) != 15 or len({_c.get("id_control") for _c in controles}) != 15:  # R54-R4-5: 15 id_control distintos
+         print("ERROR: --controles requiere exactamente 15 controles sellados", file=sys.stderr); return 3
+ 
+     for ctrl in controles:
+@@ -681,7 +681,7 @@
+             obtenido = str(etiquetas.get(n_str, "")).strip().upper()
+             if obtenido == esperado:
+                 aciertos_ctrl += 1
+-    if total_ctrl != 15 or aciertos_ctrl < 14:
++    if total_ctrl != 15 or len({_m.get("id_control") for _m in mapa.values() if _m.get("tipo") == "CONTROL"}) != 15 or aciertos_ctrl < 14:
+         res = {"resultado": "NULA", "motivo": "controles_grokbot_menor_a_14_de_15", "aciertos": aciertos_ctrl, "total": total_ctrl}
+         json.dump({"dictamen": res, "resultado": "NULA"}, open(a.dictamen, "w"), indent=2); print("RESULTADO NULA"); return 0
+ 

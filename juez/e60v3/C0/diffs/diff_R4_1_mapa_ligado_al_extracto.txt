@@ -1,0 +1,24 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -601,7 +601,9 @@
+     with open(priv + "/mapa_oraciones.json", "w", encoding="utf-8") as f:
+         json.dump({"items": mapa}, f, indent=2, ensure_ascii=False)
+ 
+-    print(json.dumps({"estado": "EXTRACTO_LISTO", "items": len(items), "controles": len(controles), "semilla": semilla}))
++    # R54-R4-1: el extracto queda ligado a la corrida: hashes del mapa y de las oraciones ciegas junto con la cola del log
++    open(priv + "/extracto_sellos.json", "w", encoding="utf-8").write(json.dumps({"sha_mapa": sha_b(open(priv + "/mapa_oraciones.json", "rb").read()), "sha_oraciones_ciegas": sha_b(open(s + "/oraciones_ciegas.jsonl", "rb").read())}, sort_keys=True) + "\n")
++    print(json.dumps({"estado": "EXTRACTO_LISTO", "items": len(items), "controles": len(controles), "semilla": semilla, "sha_mapa": sha_b(open(priv + "/mapa_oraciones.json", "rb").read())}))
+     return 0
+ 
+ # ----------------- SUBCOMANDO: dictaminar -----------------
+@@ -642,6 +644,10 @@
+     canario_ok = any(e["tipo"] == "CANARIO_OK" for e in evs) and not any(e["tipo"] == "ABORTA" for e in evs)
+     if not canario_ok: return nula("canario_no_ok_en_log")
+ 
++    # R54-R4-1: el --mapa debe ser byte a byte el que extraer sello; si no, NULA
++    try: _ex = json.load(open(priv + "/extracto_sellos.json", encoding="utf-8"))
++    except (OSError, ValueError): return nula("extracto_sin_sellos")
++    if sha_b(open(a.mapa, "rb").read()) != _ex.get("sha_mapa"): return nula("mapa_no_coincide_con_el_extracto")
+     # 2. Cargar mapa y controles
+     mapa = json.load(open(a.mapa, encoding="utf-8"))["items"]
+     controles_clave = json.load(open(a.controles_clave, encoding="utf-8"))

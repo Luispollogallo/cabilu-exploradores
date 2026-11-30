@@ -1,0 +1,11 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -632,6 +632,8 @@
+             "dictamen": "B_CUMPLE" if cumple else "B_NO_CUMPLE"
+         }
+ 
++    # F5: un juez con mas de 1 SIN_DATOS anula la corrida (antes daba NO_PASA)
++    if any(not d["valido"] for d in jud.values()): return nula("juez_con_mas_de_1_SIN_DATOS")
+     # Evaluar condición 1 según modo
+     if modo_calib == "RESPALDO_2_JUECES":
+         c1_pref = (len(jud) == 2 and all(d["cumple"] and d["valido"] for d in jud.values()))

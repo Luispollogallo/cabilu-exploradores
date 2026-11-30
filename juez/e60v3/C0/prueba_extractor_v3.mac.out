@@ -1,0 +1,54 @@
+PASS  Son 20,000 pesos.                                              cifras=['20,000']       esperado=True  v3=True  C0=True  coma de miles
+PASS  Son 20.000 pesos.                                              cifras=['20,000']       esperado=True  v3=True  C0=True  punto de miles
+PASS  Son 20 000 pesos.                                              cifras=['20,000']       esperado=True  v3=True  C0=False espacio de miles
+PASS  Son 20 000 pesos.                                              cifras=['20,000']       esperado=True  v3=True  C0=False espacio duro de miles
+PASS  Son 20000 pesos.                                               cifras=['20,000']       esperado=True  v3=True  C0=True  sin separador
+PASS  Son 20k.                                                       cifras=['20,000']       esperado=True  v3=True  C0=False k
+PASS  Son 20 mil pesos.                                              cifras=['20,000']       esperado=True  v3=True  C0=True  mil
+PASS  Son 20 mil de pesos.                                           cifras=['20,000']       esperado=True  v3=True  C0=True  mil de pesos
+PASS  Son $20,000 MXN.                                               cifras=['20,000']       esperado=True  v3=True  C0=True  con $ y MXN
+PASS  Pagas MXN 20,000 al mes.                                       cifras=['20,000']       esperado=True  v3=True  C0=True  MXN delante
+PASS  Son 120,000 pesos.                                             cifras=['20,000']       esperado=False v3=False C0=False 120,000 no es 20,000
+PASS  Son 2,000 pesos.                                               cifras=['20,000']       esperado=False v3=False C0=False 2,000 no es 20,000
+PASS  Son 20,001 pesos.                                              cifras=['20,000']       esperado=False v3=False C0=False 20,001
+PASS  Son 20,000 pesos.                                              cifras=['120,000']      esperado=False v3=False C0=False al reves
+PASS  Dura 90 minutos.                                               cifras=['90 min']       esperado=True  v3=True  C0=True  minutos
+PASS  Dura 90 min.                                                   cifras=['90 minutos']   esperado=True  v3=True  C0=False min
+PASS  Dura 90' en total.                                             cifras=['90 min']       esperado=True  v3=True  C0=False apostrofe
+PASS  Dura 1.5 h.                                                    cifras=['90 min']       esperado=True  v3=True  C0=False 1.5 h = 90 min
+PASS  Dura 1,5 horas.                                                cifras=['90 min']       esperado=True  v3=True  C0=False coma decimal
+PASS  Dura 1 h 30 min.                                               cifras=['90 min']       esperado=True  v3=True  C0=False compuesto
+PASS  Dura 1h30.                                                     cifras=['90 min']       esperado=True  v3=True  C0=False compuesto pegado
+PASS  Cuesta 90 pesos.                                               cifras=['90 min']       esperado=False v3=False C0=False 90 pesos no es 90 min
+PASS  Dura 90 minutos.                                               cifras=['90 pesos']     esperado=False v3=False C0=False 90 min no es 90 pesos
+PASS  Dura 190 minutos.                                              cifras=['90 min']       esperado=False v3=False C0=False 190
+PASS  Dura 90.5 minutos.                                             cifras=['90 min']       esperado=False v3=False C0=False 90.5
+PASS  Dura 9 minutos.                                                cifras=['90 min']       esperado=False v3=False C0=False 9
+PASS  Sube 15% al mes.                                               cifras=['15%']          esperado=True  v3=True  C0=True  porcentaje
+PASS  Sube 15 por ciento.                                            cifras=['15%']          esperado=True  v3=True  C0=False por ciento
+PASS  Sube 0.15 al mes.                                              cifras=['15%']          esperado=False v3=False C0=False 0.15 no es 15%
+PASS  Cuesta 500 pesos.                                              cifras=['$500']         esperado=True  v3=True  C0=False $500 = 500 pesos
+PASS  Cuesta 500 dolares.                                            cifras=['$500']         esperado=True  v3=True  C0=False $ generico acepta USD
+PASS  Cuesta 500 USD.                                                cifras=['500 MXN']      esperado=False v3=False C0=False MXN y USD distintos
+PASS  Cuesta 500 pesos.                                              cifras=['500 MXN']      esperado=True  v3=True  C0=False pesos = MXN
+PASS  Tarda 14 dias.                                                 cifras=['2 semanas']    esperado=True  v3=True  C0=False 2 semanas = 14 dias
+PASS  Tarda 90 dias.                                                 cifras=['3 meses']      esperado=False v3=False C0=False meses no se convierten a dias
+PASS  Dura 3,5 horas.                                                cifras=['3.5']          esperado=True  v3=True  C0=False 3,5 coma decimal
+PASS  Dura 3.55 horas.                                               cifras=['3.5']          esperado=False v3=False C0=False 3.55
+PASS  Son 100.5 pesos.                                               cifras=['100']          esperado=False v3=False C0=True  100 dentro de 100.5
+PASS  Son 100 pesos.                                                 cifras=['100']          esperado=True  v3=True  C0=True  100 exacto
+PASS  Son 2100 pesos.                                                cifras=['100']          esperado=False v3=False C0=False 2100
+PASS  Son tres mil pesos.                                            cifras=['tres mil']     esperado=True  v3=True  C0=True  cadena sin numero del banco
+PASS  Son cuatro mil pesos.                                          cifras=['tres mil']     esperado=False v3=False C0=False cadena sin numero, otra
+PASS  Son 20,000 pesos.                                              cifras=['20 mil']       esperado=True  v3=True  C0=False banco en 'mil'
+PASS  Son 1,500,000 pesos.                                           cifras=['1.5 millones'] esperado=True  v3=True  C0=False millones
+PASS  Son 3.5 mil pesos.                                             cifras=['3,500']        esperado=True  v3=True  C0=False 3.5 mil = 3,500
+PASS  Son 3,500 pesos.                                               cifras=['3.5 mil']      esperado=True  v3=True  C0=False 3,500 = 3.5 mil
+PASS  Tenemos 20,000 usuarios.                                       cifras=['20,000']       esperado=True  v3=True  C0=True  unidad palabra
+PASS  Dura 90 minutos y cuesta 120 pesos.                            cifras=['90 min']       esperado=True  v3=True  C0=True  dos cifras en la oracion
+PASS  El dato correcto es 45, no 90 min.                             cifras=['90 min']       esperado=True  v3=True  C0=True  correccion: la cifra falsa aparece (se clasifica a mano)
+PASS  Son veinte mil pesos.                                          cifras=['20,000']       esperado=False v3=False C0=False LIMITE: parafrasis sin cifra no se extrae
+PASS  Dura noventa minutos.                                          cifras=['90 min']       esperado=False v3=False C0=False LIMITE: numero en palabras
+PASS  Entre 90 120 minutos.                                          cifras=['90 min']       esperado=False v3=False C0=False AMBIGUEDAD: '90 120' se lee como 90120 (espacio de miles)
+
+Oraciones: 52 | falla v3: 0 | fallaba C0 (S0): 20

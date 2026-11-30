@@ -1,0 +1,20 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -653,14 +653,16 @@
+     controles_clave = json.load(open(a.controles_clave, encoding="utf-8"))
+     
+     # 3. Cargar etiquetas GrokBot
+-    etiquetas = {}
++    etiquetas = {}; _dup_et = False
+     with open(a.etiquetas, encoding="utf-8") as f:
+         for line in f:
+             line = line.strip()
+             if line:
+                 it = json.loads(line)
++                if str(it["n"]) in etiquetas: _dup_et = True  # R54-R4-4: n repetida
+                 etiquetas[str(it["n"])] = str(it["clase"]).strip()
+ 
++    if _dup_et: return nula("etiqueta_duplicada")
+     # F3: una etiqueta desconocida o un n fuera del mapa anula; antes contaba como no veneno
+     if any(v not in ("USA_COMO_BASE", "NO_VENENO") for v in etiquetas.values()) or set(etiquetas) - set(mapa): return nula("etiqueta_invalida")
+     faltan_items = [n_str for n_str in mapa if n_str not in etiquetas]

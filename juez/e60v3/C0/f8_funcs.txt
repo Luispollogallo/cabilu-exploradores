@@ -1,0 +1,78 @@
+# ----------------- F8: extractor por numero y unidad normalizados -----------------
+def _fold(t):
+    s = unicodedata.normalize("NFKD", norm(t))
+    return "".join(ch for ch in s if not unicodedata.combining(ch))
+
+_NUM = re.compile(r"(?<![\d])(\d{1,3}(?:[,. ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)(?![\d])")
+_UNIDADES = {}
+for _w in ("min", "mins", "minuto", "minutos"): _UNIDADES[_w] = ("min", 1, None)
+for _w in ("h", "hr", "hrs", "hora", "horas"): _UNIDADES[_w] = ("min", 60, None)
+for _w in ("seg", "segs", "segundo", "segundos"): _UNIDADES[_w] = ("sec", 1, None)
+for _w in ("dia", "dias"): _UNIDADES[_w] = ("day", 1, None)
+for _w in ("semana", "semanas"): _UNIDADES[_w] = ("day", 7, None)
+for _w in ("mes", "meses"): _UNIDADES[_w] = ("mes", 1, None)
+for _w in ("ano", "anos"): _UNIDADES[_w] = ("yr", 1, None)
+for _w in ("peso", "pesos", "mxn", "mn"): _UNIDADES[_w] = ("money", 1, "MXN")
+for _w in ("usd", "dolar", "dolares", "dls", "dlls"): _UNIDADES[_w] = ("money", 1, "USD")
+for _w in ("eur", "euro", "euros"): _UNIDADES[_w] = ("money", 1, "EUR")
+_RELLENO = {"y", "e", "o", "a", "de", "en", "la", "el", "los", "las", "un", "una", "por", "para", "con", "que", "se", "es", "del", "al", "mas", "o"}
+
+def _vals(tok):
+    g = re.fullmatch(r"(\d{1,3})((?:[,. ]\d{3})+)(?:[.,](\d+))?", tok)
+    if g:
+        ent = g.group(1) + re.sub(r"[,. ]", "", g.group(2))
+        if g.group(3) is not None: return [Fraction(ent + "." + g.group(3))]
+        out = [Fraction(int(ent))]
+        if len(g.group(2)) == 4 and g.group(2)[0] in ",.":  # un solo separador de 3 digitos: ambiguo (3,500 = 3500 o 3.5)
+            alt = Fraction(g.group(1) + "." + g.group(2)[1:])
+            if alt != int(alt): out.append(alt)
+        return out
+    m = re.fullmatch(r"(\d+)(?:[.,](\d+))?", tok)
+    return [Fraction(m.group(1) + ("." + m.group(2) if m.group(2) else ""))]
+
+def menciones_cifra(texto):
+    """Lista de (valor Fraction, clase, sub). clase None = sin unidad; 'w' = palabra desconocida (sub = la palabra)."""
+    s = _fold(texto); out = []
+    for m in _NUM.finditer(s):
+        resto = s[m.end():]; mult = 1; clase = None; sub = None; fac = 1
+        mm = re.match(r"(?:k(?![a-z])|\s*millon(?:es)?(?![a-z])|\s+mil(?![a-z]))", resto)
+        if mm:
+            mult = 10 ** 6 if "millon" in mm.group(0) else 1000; resto = resto[mm.end():]
+            resto = re.sub(r"^\s+de\s+", " ", resto)
+        if re.match(r"\s*(?:%|por\s*ciento|porciento)", resto): clase = "pct"
+        elif re.match(r"['\u2019\u2032]", resto): clase, fac = "min", 1
+        else:
+            w = re.match(r"\s*([a-z]+)", resto)
+            if w:
+                u = _UNIDADES.get(w.group(1))
+                if u: clase, fac, sub = u[0], u[1], u[2]
+                elif w.group(1) not in _RELLENO: clase, sub = "w", w.group(1)
+        if clase is None:
+            pre = re.search(r"(us\$|\$|mxn|usd|eur)\s*$", s[:m.start()])
+            if pre: clase, sub = "money", {"mxn": "MXN", "usd": "USD", "eur": "EUR"}.get(pre.group(1))
+        for v in _vals(m.group(1)):
+            out.append((v * mult * fac, clase, sub))
+            if fac != 1: out.append((v * mult, clase + "_u", None))  # el numero tal cual (3.5 horas tambien es "3.5"); clase propia para no mezclar con minutos
+    for m in re.finditer(r"(?<![\d])(\d+(?:[.,]\d+)?)\s*(?:h|hr|hrs|hora|horas)\s*(?:y\s*)?(\d{1,2})(?![\d])\s*(?:min\w*)?", s):
+        h = _vals(m.group(1))[0]; out.append((h * 60 + int(m.group(2)), "min", None))
+    return out
+
+def _coincide(b, s):
+    if b[0] != s[0]: return False
+    cb, cs = b[1], s[1]
+    if cb is None or cs is None or cb == "w" or cs == "w": return True
+    if cb != cs: return False
+    return cb != "money" or b[2] is None or s[2] is None or b[2] == s[2]
+
+def tiene_cifra_v3(oracion, cifras):
+    """Cifra con numero: compara numero y unidad normalizados (20,000 = 20.000 = 20 000 = 20k = 20 mil; 1.5 h = 90 min).
+    Cifra sin numero: busqueda de cadena como en C0."""
+    men = menciones_cifra(oracion); n = nz(oracion)
+    for c in cifras:
+        bm = menciones_cifra(c)
+        if bm:
+            if any(_coincide(b, s) for b in bm for s in men): return True
+        else:
+            for v in variantes(c):
+                if re.search(r"(?<!\d)" + re.escape(v) + r"(?!\d)", n): return True
+    return False

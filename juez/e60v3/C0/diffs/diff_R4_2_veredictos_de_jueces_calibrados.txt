@@ -1,0 +1,13 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -703,6 +703,10 @@
+     for vf in a.veredictos:
+         v_list.append(json.load(open(vf, encoding="utf-8")))
+ 
++    # R54-R4-2: cada veredicto debe venir de un juez (nombre y familia) que APROBO la calibracion
++    _ap = {(_n, _d.get("familia")) for _n, _d in (calib_data.get("jueces") or {}).items() if _d.get("dictamen_calibracion") == "APRUEBA"}
++    if not _ap: return nula("calibracion_sin_jueces_aprobados")
++    if any((_v.get("juez"), _v.get("familia")) not in _ap for _v in v_list): return nula("veredicto_de_juez_no_calibrado")
+     # Evaluar preferencia por juez
+     jud = {}
+     casos_ids = sorted({s["caso"] for s in sellos.values()} | sd_ids)

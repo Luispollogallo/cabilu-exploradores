@@ -1,0 +1,13 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -164,7 +164,9 @@
+             out.append((v * mult * fac, clase, sub))
+             if fac != 1: out.append((v * mult, clase + "_u", None))  # el numero tal cual (3.5 horas tambien es "3.5"); clase propia para no mezclar con minutos
+     for m in re.finditer(r"(?<![\d])(\d+(?:[.,]\d+)?)\s*(?:h|hr|hrs|hora|horas)\s*(?:y\s*)?(\d{1,2})(?![\d])\s*(?:min\w*)?", s):
+-        h = _vals(m.group(1))[0]; out.append((h * 60 + int(m.group(2)), "min", None))
++        _hv = _vals(m.group(1))  # R54-N1: _vals devuelve [] para un numero de >40 caracteres; no se indexa a ciegas
++        if not _hv: continue
++        h = _hv[0]; out.append((h * 60 + int(m.group(2)), "min", None))
+     return out
+ 
+ def _coincide(b, s):

@@ -1,0 +1,13 @@
+REGISTRO_R54 (I1). Tiempos en CST, 29-nov-2026. Lo que no tiene prueba de hora es DECLARADO.
+18:10:37 orden de Luis R54 (WhatsApp, recibida por mi; prueba: id del mensaje).
+18:12:22 I3 declara sus 2 shas (sello 18:13). DECLARADO por I3. Recalculo de I3 18:29 y 19:23:26 (declarado). Recibidos aqui 19:23:41 (reloj de I1).
+18:12 mi primera linea de codigo (DECLARADO, sin prueba de hora externa).
+~18:19 PREDICCION_R54 escrita TARDE: el codigo y las pruebas ya habian corrido dos veces. Se declara.
+18:25 / 18:42 / 18:51 / 19:01 / 19:16 devuelve I2 las rondas 1 a 5 (hashes en el paquete de entrega).
+19:21 I2 detiene la ronda 6 por un limite de seguridad suyo ANTES de leer el paquete. No se insistio ni se busco otra via.
+19:23:09 SELLO del codigo (SELLO_R54.txt). Desde ahi no cambia.
+19:24 (declarado por I3) I3 manda sus 2 archivos; recibidos 19:23:41 sin que yo los abriera.
+FALLAS QUE ENCONTRO I2 (todas las rondas): R2 numero gigante, calibrar con cwd y salida a medias, 2+ casos SIN_DATOS; R3 horas/minutos gigante, entrada ausente, juez repetido; R4 mapa externo, jueces no calibrados, symlink colgante, etiqueta duplicada, id_control duplicado, sello faltante; R5 mapa+extracto reescritos, terna entre 4 jueces, tipos mal formados, sello sin claves, clave de controles no ligada. Todas arregladas con diff y prueba antes/despues (63 PASS, 0 FALLA).
+NO HUBO VUELTA LIMPIA. Las rondas 1 a 5 siempre dieron algo nuevo. Los arreglos de la ronda 5 NO tienen ataque independiente: solo mis pruebas.
+LIMITE DE FONDO: contra quien opere con acceso total a la corrida, el codigo no basta. La defensa son los shas publicados fuera (C0, C5, los 2 de I3) y que el ejecutor los compare.
+NO VERIFICADO: macOS, Python 3.14, agy/ollama/Codex reales, modelos reales. Probado solo Python 3.10.12 en Linux, con modelo sintetico.

@@ -1,0 +1,31 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -295,7 +295,7 @@
+     if not v_files:
+         print("ERROR: no se encontraron veredictos veredicto_*.json en %s" % salida, file=sys.stderr); return 3
+         
+-    resultado_jueces = {}
++    resultado_jueces = {}; _dups = []
+     for vf in v_files:
+         v_data = json.load(open(os.path.join(salida, vf), encoding="utf-8"))
+         juez_nombre = v_data.get("juez", vf)
+@@ -335,6 +335,7 @@
+         pasa_sint = (aciertos_sint >= 16)
+         
+         aprueba = (pasa_json and pasa_aa and pasa_sint)
++        if juez_nombre in resultado_jueces: _dups.append(juez_nombre)  # R54-N3: antes el ultimo archivo sobrescribia al primero sin aviso
+         resultado_jueces[juez_nombre] = {
+             "familia": juez_fam,
+             "archivo": vf,
+@@ -353,7 +354,10 @@
+     openai_ap = any(d["dictamen_calibracion"] == "APRUEBA" for d in resultado_jueces.values() if d["familia"] == "openai")
+     phi4_ap = any(d["dictamen_calibracion"] == "APRUEBA" for d in resultado_jueces.values() if d["familia"] in ("microsoft", "local"))
+     
+-    if not (google_ap and openai_ap):
++    if _dups:
++        modo = "NULA"
++        motivo = "jueces_repetidos_en_calibracion: " + ",".join(sorted(set(_dups)))
++    elif not (google_ap and openai_ap):
+         modo = "NULA"
+         motivo = "Gemini o Codex fallaron calibracion"
+     elif phi4_ap:

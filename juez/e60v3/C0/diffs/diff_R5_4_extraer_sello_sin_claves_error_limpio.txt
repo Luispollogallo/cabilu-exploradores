@@ -1,0 +1,12 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -524,6 +524,9 @@
+         try: sd = json.loads(lee("%s/sello_%s_o1.json" % (priv, c["id"])).decode())
+         except (OSError, ValueError):  # R54-R4-6
+             print("ERROR: falta o es invalido el sello de " + c["id"], file=sys.stderr); return 3
++        try: [sd["respuestas"][_a]["ok"] and sd["respuestas"][_a]["b64"] for _a in ("A", "B")]
++        except (KeyError, TypeError):  # R54-R5-4
++            print("ERROR: sello sin estructura de respuestas en " + c["id"], file=sys.stderr); return 3
+         for arm in ("A", "B"):
+             if not sd["respuestas"][arm]["ok"]: continue
+             txt = base64.b64decode(sd["respuestas"][arm]["b64"]).decode("utf-8", "replace")

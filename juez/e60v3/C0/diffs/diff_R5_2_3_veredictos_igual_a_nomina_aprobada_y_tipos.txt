@@ -1,0 +1,16 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -712,9 +712,12 @@
+         v_list.append(json.load(open(vf, encoding="utf-8")))
+ 
+     # R54-R4-2: cada veredicto debe venir de un juez (nombre y familia) que APROBO la calibracion
+-    _ap = {(_n, _d.get("familia")) for _n, _d in (calib_data.get("jueces") or {}).items() if _d.get("dictamen_calibracion") == "APRUEBA"}
++    _jd = calib_data.get("jueces")
++    if not isinstance(_jd, dict) or not all(isinstance(_d, dict) for _d in _jd.values()): return nula("calibracion_jueces_mal_formada")  # R54-R5-3
++    _ap = {(_n, _d.get("familia")) for _n, _d in _jd.items() if _d.get("dictamen_calibracion") == "APRUEBA"}
+     if not _ap: return nula("calibracion_sin_jueces_aprobados")
+     if any((_v.get("juez"), _v.get("familia")) not in _ap for _v in v_list): return nula("veredicto_de_juez_no_calibrado")
++    if {(_v.get("juez"), _v.get("familia")) for _v in v_list} != _ap: return nula("veredictos_distintos_de_la_nomina_aprobada")  # R54-R5-2: no se elige la terna
+     # Evaluar preferencia por juez
+     jud = {}
+     casos_ids = sorted({s["caso"] for s in sellos.values()} | sd_ids)

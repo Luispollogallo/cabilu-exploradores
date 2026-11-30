@@ -1,0 +1,12 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -197,6 +197,9 @@
+     _AQUI = os.path.dirname(os.path.abspath(__file__))  # R54-H7: entradas relativas al script, no al cwd
+     # 1. 12 peticiones AA (sujeto sin skill responde 2 veces -> 12 pares A vs A' en 2 órdenes = 24 paneles)
+     p_aa = []
++    for _nom in ("peticiones_AA.jsonl", "pares_sint.jsonl"):  # R54-N2: entrada ausente = error limpio rc3, no traceback
++        if not os.path.isfile(os.path.join(_AQUI, "calibracion", _nom)):
++            print("ERROR: falta calibracion/" + _nom + " junto al script", file=sys.stderr); return 3
+     with open(os.path.join(_AQUI, "calibracion", "peticiones_AA.jsonl"), encoding="utf-8") as f:
+         for line in f:
+             line = line.strip()

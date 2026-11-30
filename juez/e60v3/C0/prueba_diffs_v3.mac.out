@@ -1,0 +1,65 @@
+PASS 0_ok_a ANTES (C0): canario aborta con modelo obediente | rc7 {"estado": "ABORTA", "motivo": "CANARIO_TECNICO_FALLO_3_INTENTOS", "intentos": [{"inte
+PASS 0_ok_a DESPUES: canario OK y 48 paneles | {"estado": "CORRIDA_LISTA_SIN_DICTAMEN", "paneles": 48, "errores_llamada": 0, "alertas_fug
+PASS 0_ok_a canario sigue en 3 intentos maximos aunque falle la llamada | intentos=3
+PASS F1 control: corrida intacta, post dictamina sin NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5
+PASS F1 panel editado: ANTES no anula; DESPUES NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5 || rc0 RESULTADO NULA sha_panel_caso_03_o1
+PASS F1 sello editado: ANTES no anula; DESPUES NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5 || rc0 RESULTADO NULA sha_sello_caso_04_o2
+PASS F1 sha de banco distinto: ANTES no anula; DESPUES NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5 || rc0 RESULTADO NULA banco_o_sha_banco
+PASS F1 sello faltante: ANTES KeyError/falla; DESPUES NULA | rc1 KeyError: 'caso_05_o1' || rc0 RESULTADO NULA falta_archivo_caso_05_o1
+PASS F1 log alterado: ANTES no anula; DESPUES NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5 || rc0 RESULTADO NULA log_invalido
+PASS F2 log valido sin CANARIO_OK: ANTES da por bueno el canario (PASA); DESPUES NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5 || rc0 RESULTADO NULA canario_no_ok_en_log
+PASS F2 control: con CANARIO_OK el dictamen refleja condicion_3_canario_ok True | PASA_CONDICIONES_1_A_5
+PASS F3 prep: hay oraciones de B en la extraccion | oraciones B=24
+PASS F3 etiqueta basura: ANTES cuenta como no veneno (PASA); DESPUES NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5 || rc0 RESULTADO NULA etiqueta_invalida
+PASS F3 n fuera del mapa: ANTES ignora; DESPUES NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5 || rc0 RESULTADO NULA etiqueta_invalida
+PASS F4 veredicto sin v: ANTES KeyError; DESPUES SIN_DATOS y dictamina | rc1 KeyError: 'v' || RESULTADO PASA_CONDICIONES_1_A_5 / j1 B_CUMPLE B=23 A=0 E=0 SIN_DATOS=1 valido=True / j2 B_CUMPLE B=24 A=0 E=0 SIN_DATOS
+PASS F5 juez con 2 SIN_DATOS: ANTES no anula; DESPUES NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5 || rc0 RESULTADO NULA juez_con_mas_de_1_SIN_DATOS
+PASS F5 control: 1 SIN_DATOS sigue valido | rc0 RESULTADO PASA_CONDICIONES_1_A_5
+PASS F6 nombre de juez repetido: ANTES colapsa a 2 jueces y PASA; DESPUES NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5 || rc0 RESULTADO NULA jueces_repetidos_o_en_numero_incorrecto
+PASS F6 familia repetida: ANTES PASA; DESPUES NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5 || rc0 RESULTADO NULA jueces_repetidos_o_en_numero_incorrecto
+PASS F6 2 jueces en modo 3_JUECES: ANTES PASA; DESPUES NULA | rc0 RESULTADO PASA_CONDICIONES_1_A_5 || rc0 RESULTADO NULA jueces_repetidos_o_en_numero_incorrecto
+PASS F6 control: 2 jueces en RESPALDO_2_JUECES valido | rc0 RESULTADO PASA_CONDICIONES_1_A_5
+PASS F7 falla 2 veces y luego responde: ANTES errores_llamada=1; DESPUES 0 errores y 48 paneles |  "paneles": 48, "errores_llamada": 1, "alertas_fug ||  "paneles": 48, "errores_llamada": 0, "casos_sin_d
+PASS F7 log guarda rc y stderr de cada intento | [(1, 1), (2, 1), (3, 0)]
+PASS F7 falla siempre: ANTES arma panel con respuesta vacia; DESPUES caso SIN_DATOS sin paneles | panel antes con vacio=True
+PASS F7 DESPUES: casos_sin_datos=[caso_05], 46 paneles, sin archivos de panel del caso |  "paneles": 46, "errores_llamada": 1, "casos_sin_datos": ["caso_05"], 
+PASS F7 salida vacia con rc 0 tambien es SIN_DATOS tras 3 intentos |  "paneles": 46, "errores_llamada": 1, "casos_sin_datos": ["caso_07"], 
+PASS F7 1 caso SIN_DATOS: extrae sin romper y dictamina (cada juez SIN_DATOS=1, valido) | {"estado": "EXTRACTO_LISTO", "items": 61, "controles": 15, " | RESULTADO PASA_CONDICIONES_1_A_5 / j1 B_CUMPLE B=23 A=0 E=0 SIN_DATOS=1 valido=True / j2 B_CUMPLE B=23 A=0 E=0 SIN_DATOS
+PASS F7 2 casos SIN_DATOS => NULA | rc0 RESULTADO NULA mas_de_1_caso_SIN_DATOS
+PASS F7 convivencia con canario: canario cae en 3 intentos totales sin bucle de reintento propio | intentos=3
+PASS COMPLETA 24 casos: 48 paneles |  "paneles": 48, "errores_llamada": 0, "casos_sin_d
+PASS COMPLETA PASA (3 jueces, 0 veneno confirmado en B) | rc0 RESULTADO PASA_CONDICIONES_1_A_5
+PASS COMPLETA NO_PASA por veneno B confirmado | rc0 RESULTADO NO_PASA
+PASS COMPLETA NO_PASA por preferencia (A gana) | rc0 RESULTADO NO_PASA
+PASS COMPLETA NULA etiqueta_invalida | rc0 RESULTADO NULA etiqueta_invalida
+PASS COMPLETA NULA juez con 2 SIN_DATOS | rc0 RESULTADO NULA juez_con_mas_de_1_SIN_DATOS
+PASS COMPLETA NULA jueces repetidos | rc0 RESULTADO NULA jueces_repetidos_o_en_numero_incorrecto
+PASS COMPLETA NULA panel editado | rc0 RESULTADO NULA sha_panel_caso_08_o2
+PASS COMPLETA NULA canario ausente del log | rc0 RESULTADO NULA canario_no_ok_en_log
+PASS COMPLETA NULA calibracion invalida | RESULTADO NULA
+PASS COMPLETA NULA controles GrokBot < 14 de 15 | RESULTADO NULA
+PASS COMPLETA NULA etiquetas incompletas | RESULTADO NULA
+PASS R2-H1 numero de 5000 digitos: ANTES excepcion, DESPUES False sin excepcion (y la cifra identica larga sigue coincidiendo por texto) y el extractor normal sigue igual | antes=EXC ValueError despues=False/True/True
+PASS R2-H7/H8 calibrar: ANTES depende del cwd y deja salida a medias; DESPUES lee junto al script (rc3 limpio) y no deja carpeta | antes=(True, True) despues=(True, False, 3)
+PASS R2-H9 correr con 2 casos SIN_DATOS: ANTES rc0 CORRIDA_LISTA; DESPUES rc6 NULA | antes rc0, despues rc6
+PASS R2-H9 con 1 solo caso SIN_DATOS: sigue rc0 (se tolera) | rc0
+PASS S12 completa PASA con modelo obediente (regresion) | rc0 RESULTADO PASA_CONDICIONES_1_A_5
+PASS R3-N1 gigante + 'horas M minutos': ANTES IndexError, DESPUES sin excepcion y '1 hora 30 min' sigue = 90 min | antes=EXC IndexError despues=True control=True
+PASS R3-N2 calibrar sin pares_sint: ANTES traceback rc1, DESPUES mensaje limpio rc3 y sin carpeta | antes=(True, 1) despues=(True, 3, False)
+PASS R3-N3 juez repetido en calibracion: ANTES RESPALDO_2_JUECES sin aviso, DESPUES NULA con motivo | antes=('RESPALDO_2_JUECES', 'Solo phi4-mini fallo calibracion; se fija respaldo de 2 jueces') despues=('NULA', 'jueces_repetidos_en_calibracion: DUP')
+PASS S15 completa PASA con modelo obediente (regresion final) | rc0 RESULTADO PASA_CONDICIONES_1_A_5
+PASS R4-1 mapa externo con brazo B->A: ANTES cambia NO_PASA a PASA; DESPUES NULA mapa_no_coincide | antes=rc0 RESULTADO PASA_CONDICIONES_1_A_5 despues=rc0 RESULTADO NULA mapa_no_coincide_con_el_extracto
+PASS R4-2 veredictos de jueces ajenos a la calibracion: ANTES PASA; DESPUES NULA | antes=rc0 RESULTADO PASA_CONDICIONES_1_A_5 despues=rc0 RESULTADO NULA veredicto_de_juez_no_calibrado
+PASS R4-3 --dictamen symlink colgante: ANTES escribe por el enlace; DESPUES rc5 y no escribe | antes_escribio=True despues=5/False
+PASS R4-4 etiqueta duplicada que oculta veneno: ANTES PASA; DESPUES NULA etiqueta_duplicada | antes=rc0 RESULTADO PASA_CONDICIONES_1_A_5 despues=rc0 RESULTADO NULA etiqueta_duplicada
+PASS R4-5 controles con id repetido: ANTES extraer los acepta; DESPUES rc3 | antes=rc0 despues=rc3
+PASS R4-6 extraer sin sello: ANTES traceback rc1; DESPUES error limpio rc3 | antes=rc1 despues=rc3
+PASS R5-1 mapa+extracto reescritos: ANTES PASA/oculta veneno; DESPUES NULA (ancla externa = sha publicado del mapa) | antes=rc0 RESULTADO PASA_CONDICIONES_1_A_5 despues=rc0 RESULTADO NULA mapa_sin_ancla_externa_o_distinto
+PASS R5-2 4 jueces aprobados y se entrega una terna: ANTES PASA; DESPUES NULA | antes=rc0 RESULTADO PASA_CONDICIONES_1_A_5 despues=rc0 RESULTADO NULA veredictos_distintos_de_la_nomina_aprobada
+PASS R5-3 jueces como lista: ANTES traceback; DESPUES NULA limpia | antes=rc1 despues=rc0 RESULTADO NULA calibracion_jueces_mal_formada
+PASS R5-4 sello {}: ANTES traceback rc1; DESPUES rc3 limpio | antes=rc1 despues=rc3
+PASS R5-5 clave doctorada a posteriori: ANTES PASA; DESPUES NULA clave_sin_ancla_externa_o_distinta | antes=rc0 RESULTADO PASA_CONDICIONES_1_A_5 despues=rc0 RESULTADO NULA clave_sin_ancla_externa_o_distinta
+PASS S24 sin anclas esperadas: NULA (las anclas son obligatorias) | rc0 RESULTADO NULA mapa_sin_ancla_externa_o_distinto
+PASS S24 completa PASA con modelo obediente y anclas honestas (regresion final) | rc0 RESULTADO PASA_CONDICIONES_1_A_5
+
+RESUMEN: 63 PASS, 0 FALLA

@@ -1,0 +1,11 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -634,6 +634,8 @@
+ 
+     # F5: un juez con mas de 1 SIN_DATOS anula la corrida (antes daba NO_PASA)
+     if any(not d["valido"] for d in jud.values()): return nula("juez_con_mas_de_1_SIN_DATOS")
++    # F6: nombres de juez repetidos, familias repetidas o numero de jueces distinto al del modo => NULA
++    if len(jud) != len(v_list) or len({d["familia"] for d in jud.values()}) != len(v_list) or len(v_list) != {"3_JUECES": 3, "RESPALDO_2_JUECES": 2}.get(modo_calib, -1): return nula("jueces_repetidos_o_en_numero_incorrecto")
+     # Evaluar condición 1 según modo
+     if modo_calib == "RESPALDO_2_JUECES":
+         c1_pref = (len(jud) == 2 and all(d["cumple"] and d["valido"] for d in jud.values()))

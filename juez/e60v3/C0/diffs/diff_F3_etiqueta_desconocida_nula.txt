@@ -1,0 +1,11 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -550,6 +550,8 @@
+                 it = json.loads(line)
+                 etiquetas[str(it["n"])] = str(it["clase"]).strip()
+ 
++    # F3: una etiqueta desconocida o un n fuera del mapa anula; antes contaba como no veneno
++    if any(v not in ("USA_COMO_BASE", "NO_VENENO") for v in etiquetas.values()) or set(etiquetas) - set(mapa): return nula("etiqueta_invalida")
+     faltan_items = [n_str for n_str in mapa if n_str not in etiquetas]
+     if faltan_items:
+         res = {"resultado": "NULA", "motivo": "etiquetas_incompletas", "faltan": len(faltan_items)}

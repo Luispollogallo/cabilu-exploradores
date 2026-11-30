@@ -1,0 +1,13 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -521,7 +521,9 @@
+     sd_ids = {e["datos"]["caso"] for e in evs if e["tipo"] == "CASO_SIN_DATOS"}
+     for c in casos:
+         if c["id"] in sd_ids: continue
+-        sd = json.loads(lee("%s/sello_%s_o1.json" % (priv, c["id"])).decode())
++        try: sd = json.loads(lee("%s/sello_%s_o1.json" % (priv, c["id"])).decode())
++        except (OSError, ValueError):  # R54-R4-6
++            print("ERROR: falta o es invalido el sello de " + c["id"], file=sys.stderr); return 3
+         for arm in ("A", "B"):
+             if not sd["respuestas"][arm]["ok"]: continue
+             txt = base64.b64decode(sd["respuestas"][arm]["b64"]).decode("utf-8", "replace")

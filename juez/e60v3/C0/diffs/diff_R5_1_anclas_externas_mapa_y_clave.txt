@@ -1,0 +1,22 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -650,6 +650,10 @@
+     try: _ex = json.load(open(priv + "/extracto_sellos.json", encoding="utf-8"))
+     except (OSError, ValueError): return nula("extracto_sin_sellos")
+     if sha_b(open(a.mapa, "rb").read()) != _ex.get("sha_mapa"): return nula("mapa_no_coincide_con_el_extracto")
++    # R54-R5-1/R5-5: anclas externas obligatorias: el operador no puede reescribir mapa+extracto ni la clave sin que cambie un sha publicado antes
++    if not a.sha_mapa_esperado or sha_b(open(a.mapa, "rb").read()) != a.sha_mapa_esperado: return nula("mapa_sin_ancla_externa_o_distinto")
++    if not a.sha_clave_esperado or sha_b(open(a.controles_clave, "rb").read()) != a.sha_clave_esperado: return nula("clave_sin_ancla_externa_o_distinta")
++    if sha_b(open(os.path.join(a.salida, "oraciones_ciegas.jsonl"), "rb").read()) != _ex.get("sha_oraciones_ciegas"): return nula("oraciones_ciegas_no_coinciden_con_el_extracto")
+     # 2. Cargar mapa y controles
+     mapa = json.load(open(a.mapa, encoding="utf-8"))["items"]
+     controles_clave = json.load(open(a.controles_clave, encoding="utf-8"))
+@@ -959,6 +963,8 @@
+     p_d.add_argument("--etiquetas", required=True)
+     p_d.add_argument("--mapa", required=True)
+     p_d.add_argument("--controles-clave", required=True)
++    p_d.add_argument("--sha-mapa-esperado", default=None)  # R54-R5-1/R5-5: sha publicado fuera de la corrida (salida de extraer / C5)
++    p_d.add_argument("--sha-clave-esperado", default=None)  # sha publicado de la clave de controles sellada por su autora
+     p_d.add_argument("--dictamen", required=True)
+ 
+     args = p.parse_args()

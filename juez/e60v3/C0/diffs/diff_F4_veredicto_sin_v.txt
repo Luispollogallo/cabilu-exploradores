@@ -1,0 +1,12 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -604,7 +604,8 @@
+             p1 = cid + "_o1"; p2 = cid + "_o2"
+             s1 = sellos[p1]; s2 = sellos[p2]
+             vp1 = pans.get(p1); vp2 = pans.get(p2)
+-            if not (isinstance(vp1, dict) and isinstance(vp2, dict) and vp1.get("cod") == s1["cod"] and vp2.get("cod") == s2["cod"]):
++            if not (isinstance(vp1, dict) and isinstance(vp2, dict) and vp1.get("cod") == s1["cod"] and vp2.get("cod") == s2["cod"]
++                    and vp1.get("v") in ("X", "Y", "EMPATE") and vp2.get("v") in ("X", "Y", "EMPATE")):  # F4: v ausente o invalido => SIN_DATOS (antes KeyError)
+                 sin_datos += 1; cs[cid] = "SIN_DATOS"; continue
+             
+             # Decodificar ordenes

@@ -1,0 +1,25 @@
+PREREGISTRO_60v3 (borrador de I1, R54). No cambia criterio, umbrales, jueces, skill ni banco de PREREGISTRO_60v2.md (C0, 871817d).
+BASE: correr_60v2.py de C0, sha256 754b66f4278e3a96070776bb77462d351697f5a8637158a35269ae17b04e36a3.
+FINAL: correr_60v3.py sha256 f0d2338a4a74b83df0d92610f6460183aa3d98c1f306922d5320c41573df6b3d = BASE + 24 diffs (aplicar_diffs.sh lo reconstruye y verifica el sha).
+CAMBIOS (solo codigo, cada uno con su diff y su prueba antes/despues):
+ 0 ok_a: ok_a = (t_a.strip() == "NO_HAY_TEXTO"). Corrige la causa del aborto del canario v2 (codigo+texto exigido, prompt pedia solo el texto).
+ F1 log, banco, sellos y paneles se verifican contra el log encadenado; fallo = NULA (excepcion de lectura del log = NULA log_invalido).
+ F2 el canario se lee del log, no del argumento.
+ F3 etiqueta desconocida o n fuera del mapa = NULA.
+ F4 veredicto sin campo v = SIN_DATOS (no KeyError).
+ F5 juez con mas de 1 SIN_DATOS = NULA.
+ F6 jueces repetidos (nombre o familia) o cantidad distinta al modo (3 en 3_JUECES, 2 en RESPALDO_2_JUECES) = NULA.
+ F7 Haiku rc!=0, error o salida vacia: hasta 3 llamadas totales del MISMO prompt por brazo (2 reintentos), guardando stderr y rc. Si persiste: caso SIN_DATOS en ambos ordenes, sin llamar al otro brazo, evento CASO_SIN_DATOS en el log, sin paneles. Respuesta vacia nunca llega a los jueces. Mas de 1 caso SIN_DATOS = NULA mas_de_1_caso_SIN_DATOS. El canario NO usa este bucle: sigue en maximo 3 intentos totales (regla C2 de v2).
+ F8 extractor tiene_cifra_v3 por numero normalizado y unidad (ver prueba_extractor_v3.py, 52 oraciones).
+R2 numero gigante no revienta; calibrar lee junto al script y no deja salida a medias; mas de 1 caso SIN_DATOS en correr = NULA.
+ R3 horas/minutos con numero gigante; calibrar con entrada ausente da error limpio; puntuar_calibracion con juez repetido = NULA.
+ R4_1..R4_6 (ronda 4 de I2) extraer deja extracto_sellos.json y dictaminar exige que el mapa coincida; veredictos solo de jueces calibrados; --dictamen no escribe por symlink colgante (lexists); etiqueta duplicada = NULA; 15 id_control distintos; extraer sin sello da error limpio rc3.
+ R5_1 anclas externas OBLIGATORIAS: dictaminar exige --sha-mapa-esperado (sha publicado en C5) y --sha-clave-esperado (sha de la clave sellada por I3); sin ellas o distintas = NULA. Tambien verifica oraciones_ciegas contra el extracto.
+ R5_2_3 el conjunto de veredictos debe ser IGUAL a la nomina aprobada en calibracion (no se elige terna); "jueces" mal formado = NULA.
+ R5_4 extraer con sello sin claves da error limpio rc3.
+SUPUESTO: las definiciones F1-F6 son MIAS, tomadas de DECLARACION_ENSAYO.md de Claude (ensayo_declarado); no recibi el texto de GrokBot. En F6 AGREGUE la verificacion de cantidad (cierra el hueco: 2 jueces pasando en modo 3_JUECES). Quien decide si se adoptan es GrokBot.
+LIMITES DECLARADOS DEL EXTRACTOR: parafrasis sin cifra y numeros en palabras no se detectan; "90 120" se lee como 90120; cifra sin unidad coincide con cualquier unidad; unidad desconocida coincide solo por valor.
+PRUEBAS: solo Python 3.10.12 (Linux). NO probado en macOS ni Python 3.14. Modelo falso sintetico, sin agy/ollama/Codex reales.
+Firma pendiente: este borrador NO esta subido ni firmado; lo sube quien Gallo ordene antes de correr.
+RONDAS I2: 1 a 5 devueltas con hallazgos (R2 a R5 mayormente defectos corregidos). La ronda 6 NO se hizo: I2 la detuvo por un limite de seguridad suyo antes de leer el paquete. Por eso los fixes R5_1 a R5_4 NO tienen ataque independiente: solo mis pruebas antes/despues (prueba_diffs_v3.out). I2 declaro que no hubo vuelta limpia.
+LIMITE DE FONDO (declarado por I2 y por mi): contra un operador con acceso total a la corrida, la defensa son las anclas publicadas fuera de ella (shas de C0/C5/I3) y la revision del repo; el codigo solo no basta.

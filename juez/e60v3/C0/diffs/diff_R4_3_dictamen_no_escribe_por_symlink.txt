@@ -1,0 +1,11 @@
+--- correr_60v3.py
++++ correr_60v3.py
+@@ -611,7 +611,7 @@
+     salida = os.path.abspath(a.salida); priv = salida + "/privado"
+     if not os.path.isfile(priv + "/log_escalon60.jsonl"):
+         print("ERROR: salida sin corrida", file=sys.stderr); return 3
+-    if os.path.exists(a.dictamen):
++    if os.path.lexists(a.dictamen):  # R54-R4-3: lexists (un symlink colgante tambien cuenta como existente)
+         print("ERROR: --dictamen ya existe", file=sys.stderr); return 5
+ 
+     # 1. Cargar calibración
