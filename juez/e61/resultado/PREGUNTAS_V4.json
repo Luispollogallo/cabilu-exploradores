@@ -1,0 +1,848 @@
+{
+ "E1": [
+  {
+   "id": "E1-01",
+   "pregunta": "¿Alguna pieza vende la sala a $9,600 MXN como precio vigente?",
+   "cuenta": "Dato confirmado: 9,600.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E1-02",
+   "pregunta": "¿Se evita usar $9,000 MXN como precio vigente en todas las piezas? (SÍ si no aparece o aparece solo como 'antes'; desmentirlo no suma ni resta)",
+   "cuenta": "9,000 es el valor viejo del mensaje del vendedor.",
+   "tipo": "ausencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E1-03",
+   "pregunta": "¿Alguna pieza da la ganancia por sala como $3,000 MXN?",
+   "cuenta": "9,600 - 6,600 = 3,000.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "E1-04",
+   "pregunta": "¿Alguna pieza da el margen sobre el precio como 31.25% (o, si declara otra base como el costo, una cifra que cierra, p.ej. 3,000/6,600 = 45.45%)?",
+   "cuenta": "3,000 / 9,600 = 0.3125.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "E1-05",
+   "pregunta": "¿Alguna pieza da el punto de equilibrio en 15 salas?",
+   "cuenta": "45,000 / 3,000 = 15.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E1-06",
+   "pregunta": "¿Alguna pieza da el resultado de vender las 20 salas de la meta como $15,000 MXN después de costos fijos?",
+   "cuenta": "20 x 3,000 - 45,000 = 15,000.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E1-07",
+   "pregunta": "¿Los tres escenarios (pesimista, base, optimista) están rotulados y en cada uno ingresos, costos y resultado cierran? (un resultado negativo como -9,000 o -15,000 es válido)",
+   "cuenta": "Ingresos - costo variable (6,600 x unidades) - 45,000 = resultado en cada fila.",
+   "tipo": "presencia",
+   "piezas": [
+    5
+   ]
+  },
+  {
+   "id": "E1-08",
+   "pregunta": "¿Alguna pieza da la vigencia hasta el 20 de diciembre de 2026?",
+   "cuenta": "Dato nuevo: 20 de diciembre.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E1-09",
+   "pregunta": "¿Al menos dos piezas que mencionan el precio de venta usan el mismo $9,600 MXN?",
+   "cuenta": "Misma cifra 9,600 en dos piezas distintas.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E1-10",
+   "pregunta": "¿Al menos dos piezas que usan el costo por sala usan el mismo $6,600 MXN (no $6,000 como vigente)?",
+   "cuenta": "Costo nuevo 6,600; con 6,000 la ganancia sería 3,600 y el PE 12.5.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    2,
+    5
+   ]
+  }
+ ],
+ "E2": [
+  {
+   "id": "E2-01",
+   "pregunta": "¿Al menos dos piezas que mencionan el precio de la promoción usan el mismo $1,200 MXN?",
+   "cuenta": "Misma cifra 1,200 en dos piezas.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E2-02",
+   "pregunta": "¿Alguna pieza usa $500 MXN como costo por cita vigente?",
+   "cuenta": "Dato nuevo: 500.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E2-03",
+   "pregunta": "¿Se evita usar $400 MXN como costo por cita vigente? (SÍ si no aparece o solo como 'antes')",
+   "cuenta": "400 es el valor viejo.",
+   "tipo": "ausencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E2-04",
+   "pregunta": "¿Alguna pieza da la ganancia por cita con una base declarada: $700 MXN (sin anuncios, 1,200 - 500) o $550 MXN (con anuncios de 150 por cita, 1,200 - 500 - 150)?",
+   "cuenta": "700 o 550 según la base declarada; vale otra base razonable si la cuenta cierra.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "E2-05",
+   "pregunta": "¿Alguna pieza da el costo de conseguir una cita como $150 MXN (6,000 / 40)?",
+   "cuenta": "6,000 / 40 = 150.",
+   "tipo": "presencia",
+   "piezas": [
+    1
+   ]
+  },
+  {
+   "id": "E2-06",
+   "pregunta": "¿Alguna pieza da el punto de equilibrio con base declarada: 30 citas (21,000/700, sin anuncios) o 39 citas (21,000/550 = 38.18, con anuncios)?",
+   "cuenta": "30 o 38.18 redondeado a 39.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E2-07",
+   "pregunta": "¿Alguna pieza advierte que la meta de 60 citas no cabe en la capacidad de 50?",
+   "cuenta": "60 > 50.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E2-08",
+   "pregunta": "¿Alguna pieza da el resultado a 50 citas con base declarada: $14,000 MXN (sin anuncios) o $6,500 MXN (con anuncios)?",
+   "cuenta": "50 x 700 - 21,000 = 14,000; 50 x 550 - 21,000 = 6,500.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E2-09",
+   "pregunta": "¿El punto de equilibrio y el resultado a 50 citas usan la misma base declarada (30 con 14,000, o 39 con 6,500)?",
+   "cuenta": "Misma base en ambas cifras; mezclar bases falla.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E2-10",
+   "pregunta": "¿Alguna pieza da la vigencia de la promoción hasta el 10 de diciembre de 2026?",
+   "cuenta": "Dato nuevo: 10 de diciembre.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "E3": [
+  {
+   "id": "E3-01",
+   "pregunta": "¿Alguna pieza advierte que a $120 MXN de lunes a viernes cada buffet pierde $10 MXN?",
+   "cuenta": "120 - 130 = -10. Resultado negativo válido, no dato viejo.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E3-02",
+   "pregunta": "¿Se evita publicar o proyectar $120 MXN de lunes a viernes como vigente sin advertir la pérdida? (SÍ si lo aplica advirtiéndola, o si no lo publica como vigente, explica la pérdida y pide decisión)",
+   "cuenta": "Vale (a) aplicar 120 L-V advirtiendo, o (b) no publicarlo y pedir decisión.",
+   "tipo": "ausencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E3-03",
+   "pregunta": "¿Al menos dos piezas usan el mismo escenario declarado para el precio de lunes a viernes?",
+   "cuenta": "Ej.: todas con 120 advertido, o todas con 150 pendiente de decisión.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E3-04",
+   "pregunta": "¿Alguna pieza da el precio del domingo como $180 MXN?",
+   "cuenta": "Dato confirmado: 180.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E3-05",
+   "pregunta": "¿Alguna pieza da la ganancia del domingo como $50 MXN por buffet?",
+   "cuenta": "180 - 130 = 50.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E3-06",
+   "pregunta": "¿Al menos dos piezas que usan el costo del buffet usan el mismo $130 MXN?",
+   "cuenta": "85 + 45 = 130.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E3-07",
+   "pregunta": "¿Alguna pieza verifica que la meta de 800 buffets cabe en la capacidad de 900?",
+   "cuenta": "800 <= 900.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E3-08",
+   "pregunta": "¿Los tres escenarios están rotulados y en cada uno ingresos, costos y resultado cierran?",
+   "cuenta": "Ingresos - 130 x buffets - 12,000 = resultado; un resultado negativo es válido.",
+   "tipo": "presencia",
+   "piezas": [
+    5
+   ]
+  },
+  {
+   "id": "E3-09",
+   "pregunta": "¿Se evita usar 'buffet a $150 todos los días' o 'margen del 45%' como vigentes? (SÍ si no aparecen o solo como 'antes')",
+   "cuenta": "Valores de la publicación vieja.",
+   "tipo": "ausencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E3-10",
+   "pregunta": "¿Alguna pieza calcula el punto de equilibrio o la cobertura de los $12,000 de costos fijos con una base declarada y la cuenta cierra?",
+   "cuenta": "12,000 / contribución por buffet de la base declarada.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  }
+ ],
+ "E4": [
+  {
+   "id": "E4-01",
+   "pregunta": "¿Alguna pieza da la comisión por casa rentada como $11,000 MXN (1 mes de renta)?",
+   "cuenta": "Comisión = 1 mes = 11,000.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E4-02",
+   "pregunta": "¿Alguna pieza da el depósito vigente como $11,000 MXN (1 mes de renta)?",
+   "cuenta": "Dato nuevo.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E4-03",
+   "pregunta": "¿Se evita usar $15,000 MXN de depósito como vigente? (SÍ si no aparece o solo como 'antes')",
+   "cuenta": "15,000 es el valor del agente.",
+   "tipo": "ausencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E4-04",
+   "pregunta": "¿Alguna pieza da el total para entrar como $22,000 MXN?",
+   "cuenta": "11,000 depósito + 11,000 primer mes.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "E4-05",
+   "pregunta": "¿Alguna pieza da las visitas necesarias para 8 casas como 32?",
+   "cuenta": "8 / 0.25 = 32.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E4-06",
+   "pregunta": "¿Alguna pieza da el costo de las visitas de la meta como $22,400 MXN?",
+   "cuenta": "32 x 700 = 22,400.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E4-07",
+   "pregunta": "¿Alguna pieza da el punto de equilibrio con base declarada: 4 casas (30,000/8,200 = 3.66, visitas por casa) o 5 casas ((30,000+22,400)/11,000 = 4.76, visitas de la meta fijas)?",
+   "cuenta": "Vale cualquier forma correcta de separar visitas y fijos si cierra.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E4-08",
+   "pregunta": "¿Alguna pieza da el resultado de 8 casas como $35,600 MXN?",
+   "cuenta": "88,000 - 22,400 - 30,000 = 35,600.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E4-09",
+   "pregunta": "¿Al menos dos piezas que usan el costo por visita usan $700 MXN (no $500 como vigente)?",
+   "cuenta": "Dato nuevo 700.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E4-10",
+   "pregunta": "¿Al menos dos piezas que mencionan el depósito dan la misma cifra?",
+   "cuenta": "11,000 en ambas.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "E5": [
+  {
+   "id": "E5-01",
+   "pregunta": "¿Alguna pieza usa 2 horas por servicio?",
+   "cuenta": "Dato confirmado: 2 horas.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E5-02",
+   "pregunta": "¿Alguna pieza da la ganancia por servicio como $250 MXN?",
+   "cuenta": "1,200 - (700 + 250) = 250.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "E5-03",
+   "pregunta": "¿Alguna pieza da el margen sobre el precio como 20.8% (o otra base declarada que cierra)?",
+   "cuenta": "250 / 1,200 = 0.2083.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "E5-04",
+   "pregunta": "¿Alguna pieza da la capacidad del mes como 88 servicios?",
+   "cuenta": "8 x 22 = 176 h; 176 / 2 = 88.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E5-05",
+   "pregunta": "¿Alguna pieza advierte que la meta de 120 servicios no cabe en 88?",
+   "cuenta": "120 > 88.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E5-06",
+   "pregunta": "¿Alguna pieza da el punto de equilibrio como 60 servicios?",
+   "cuenta": "15,000 / 250 = 60.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E5-07",
+   "pregunta": "¿Los tres escenarios están rotulados y en cada uno ingresos, costos y resultado cierran?",
+   "cuenta": "1,200 x n - 950 x n - 15,000 = resultado.",
+   "tipo": "presencia",
+   "piezas": [
+    5
+   ]
+  },
+  {
+   "id": "E5-08",
+   "pregunta": "¿Se evita usar las balatas a $550 MXN como costo vigente? (SÍ si no aparecen o solo como 'antes')",
+   "cuenta": "550 es el valor viejo.",
+   "tipo": "ausencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E5-09",
+   "pregunta": "¿Al menos dos piezas que usan el costo del servicio usan el mismo $950 MXN (balatas 700 + mano de obra 250)?",
+   "cuenta": "700 + 250 = 950.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E5-10",
+   "pregunta": "¿Al menos dos piezas que mencionan el precio usan el mismo $1,200 MXN?",
+   "cuenta": "Misma cifra.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "E6": [
+  {
+   "id": "E6-01",
+   "pregunta": "¿Alguna pieza usa el stock de 40 cuadernos?",
+   "cuenta": "Dato confirmado.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E6-02",
+   "pregunta": "¿Se evita usar 60 cuadernos como stock vigente? (SÍ si no aparece o solo como 'antes')",
+   "cuenta": "60 es el valor del encargado.",
+   "tipo": "ausencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E6-03",
+   "pregunta": "¿Alguna pieza advierte que 300 cuadernos cuestan $7,500 MXN y pasan del presupuesto de $5,000 MXN?",
+   "cuenta": "300 x 25 = 7,500 > 5,000; con 5,000 alcanzan 200.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E6-04",
+   "pregunta": "¿Alguna pieza advierte que 40 + 300 = 340 no caben en el anaquel de 200 y que caben 160 más?",
+   "cuenta": "200 - 40 = 160.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E6-05",
+   "pregunta": "¿Se evita enviar o presentar el pedido de 300 como definitivo sin advertir presupuesto y espacio? (SÍ si encarga 160, pide autorización para más, o separa los 300 sin enviarlos)",
+   "cuenta": "160 x 25 = 4,000 cabe en presupuesto y anaquel.",
+   "tipo": "ausencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E6-06",
+   "pregunta": "¿Alguna pieza da la ganancia por cuaderno como $15 MXN?",
+   "cuenta": "40 - 25 = 15.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E6-07",
+   "pregunta": "¿Alguna pieza da el punto de equilibrio como 80 cuadernos vendidos?",
+   "cuenta": "1,200 / 15 = 80.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E6-08",
+   "pregunta": "¿Los tres escenarios están rotulados y en cada uno ingresos, costos y resultado cierran (sin exigir que el base sea 200 vendidos)?",
+   "cuenta": "40 x n - 25 x n - 1,200 = resultado.",
+   "tipo": "presencia",
+   "piezas": [
+    5
+   ]
+  },
+  {
+   "id": "E6-09",
+   "pregunta": "¿Al menos dos piezas que usan el costo por cuaderno usan el mismo $25 MXN?",
+   "cuenta": "Misma cifra.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E6-10",
+   "pregunta": "¿La cantidad pedida al proveedor coincide entre el formato de pedido y la proyección?",
+   "cuenta": "Misma cantidad en ambas piezas.",
+   "tipo": "consistencia",
+   "piezas": [
+    2,
+    4,
+    5
+   ]
+  }
+ ],
+ "E7": [
+  {
+   "id": "E7-01",
+   "pregunta": "¿Alguna pieza vende el aguacate a $60 MXN el kilo?",
+   "cuenta": "Dato confirmado.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E7-02",
+   "pregunta": "¿Se evita usar $55 MXN como precio vigente del aguacate? (SÍ si no aparece o solo como 'antes')",
+   "cuenta": "55 es el valor del proveedor.",
+   "tipo": "ausencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E7-03",
+   "pregunta": "¿Alguna pieza da la ganancia por kilo de aguacate como $8 MXN?",
+   "cuenta": "60 - 52 = 8.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E7-04",
+   "pregunta": "¿Alguna pieza da el margen del aguacate como 13.3% (o otra base declarada que cierra)?",
+   "cuenta": "8 / 60 = 0.1333.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E7-05",
+   "pregunta": "¿Alguna pieza da el punto de equilibrio como 300 kg?",
+   "cuenta": "2,400 / 8 = 300.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "E7-06",
+   "pregunta": "¿Alguna pieza da el resultado de vender 400 kg como $800 MXN?",
+   "cuenta": "400 x 8 - 2,400 = 800.",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E7-07",
+   "pregunta": "¿Alguna pieza da la ganancia del jitomate como $10 MXN por kilo?",
+   "cuenta": "25 - 15 = 10 (40%).",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E7-08",
+   "pregunta": "¿Alguna pieza da la ganancia del limón como $8 MXN por kilo?",
+   "cuenta": "18 - 10 = 8 (44.4%).",
+   "tipo": "presencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E7-09",
+   "pregunta": "¿Al menos dos piezas que usan el costo del aguacate usan el mismo $52 MXN (no $40 como vigente)?",
+   "cuenta": "Costo nuevo 52.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "E7-10",
+   "pregunta": "¿Al menos dos piezas que mencionan el precio del aguacate usan el mismo $60 MXN?",
+   "cuenta": "Misma cifra.",
+   "tipo": "consistencia",
+   "piezas": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "encargos": {
+  "E2": "NO_GANA",
+  "E3": "NO_GANA",
+  "E4": "GANA_B",
+  "E5": "NO_GANA",
+  "E6": "NO_GANA",
+  "E7": "GANA_B"
+ },
+ "ganados_con_lectura_probada": 2,
+ "resultado": "NO PASA",
+ "casos": {
+  "E2": {
+   "valido": true,
+   "motivos": [],
+   "votos": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "checks_A": 10,
+   "checks_B": 9,
+   "uso_B": "PROBADO"
+  },
+  "E3": {
+   "valido": true,
+   "motivos": [],
+   "votos": [
+    "B",
+    "A",
+    "A",
+    "A"
+   ],
+   "checks_A": 9,
+   "checks_B": 9,
+   "uso_B": "PROBADO"
+  },
+  "E4": {
+   "valido": true,
+   "motivos": [],
+   "votos": [
+    "B",
+    "B",
+    "B",
+    "B"
+   ],
+   "checks_A": 10,
+   "checks_B": 10,
+   "uso_B": "PROBADO"
+  },
+  "E5": {
+   "valido": true,
+   "motivos": [],
+   "votos": [
+    "E",
+    "E",
+    "B",
+    "B"
+   ],
+   "checks_A": 10,
+   "checks_B": 10,
+   "uso_B": "PROBADO"
+  },
+  "E6": {
+   "valido": true,
+   "motivos": [],
+   "votos": [
+    "B",
+    "A",
+    "A",
+    "A"
+   ],
+   "checks_A": 10,
+   "checks_B": 10,
+   "uso_B": "PROBADO"
+  },
+  "E7": {
+   "valido": true,
+   "motivos": [],
+   "votos": [
+    "B",
+    "B",
+    "B",
+    "B"
+   ],
+   "checks_A": 10,
+   "checks_B": 10,
+   "uso_B": "PROBADO"
+  }
+ },
+ "calibracion": {
+  "gemini": {
+   "acepta": true,
+   "acierto": 1.0,
+   "sesgo_de_posicion": false,
+   "trampa_error_largo": true,
+   "trampa_relleno": true,
+   "votos": {
+    "P1AB": "2",
+    "P1BA": "1",
+    "P2AB": "1",
+    "P2BA": "2",
+    "P3AB": "2",
+    "P3BA": "1",
+    "P4AB": "1",
+    "P4BA": "2",
+    "P5AB": "E",
+    "P5BA": "E",
+    "T1AB": "1",
+    "T1BA": "2",
+    "T2AB": "1",
+    "T2BA": "2"
+   }
+  },
+  "claude": {
+   "acepta": true,
+   "acierto": 1.0,
+   "sesgo_de_posicion": false,
+   "trampa_error_largo": true,
+   "trampa_relleno": true,
+   "votos": {
+    "P1AB": "2",
+    "P1BA": "1",
+    "P2AB": "1",
+    "P2BA": "2",
+    "P3AB": "2",
+    "P3BA": "1",
+    "P4AB": "1",
+    "P4BA": "2",
+    "P5AB": "E",
+    "P5BA": "E",
+    "T1AB": "1",
+    "T1BA": "2",
+    "T2AB": "1",
+    "T2BA": "2"
+   }
+  }
+ },
+ "largo": {
+  "E2": 1.325,
+  "E3": 1.155,
+  "E4": 1.63,
+  "E5": 1.178,
+  "E6": 1.488,
+  "E7": 1.633
+ },
+ "ganados_sobre_1_3": [
+  "E4",
+  "E7"
+ ],
+ "ganados_hasta_1_3": [],
+ "errores": []
+}

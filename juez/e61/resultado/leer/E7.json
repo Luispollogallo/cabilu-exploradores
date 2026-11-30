@@ -1,0 +1,186 @@
+{
+ "A": {
+  "sesiones": {
+   "1": {
+    "tokens": {
+     "input": 44708,
+     "cached": 40064,
+     "output": 1503,
+     "turnos": 1
+    },
+    "dur_s": 31.51,
+    "herramientas": {
+     "agent_message": 2,
+     "command_execution": 2
+    },
+    "lineas_malas": 0,
+    "lineas_no_json_saltadas": 0
+   },
+   "2": {
+    "tokens": {
+     "input": 103536,
+     "cached": 88960,
+     "output": 3887,
+     "turnos": 1
+    },
+    "dur_s": 48.66,
+    "herramientas": {
+     "agent_message": 2,
+     "command_execution": 2
+    },
+    "lineas_malas": 0,
+    "lineas_no_json_saltadas": 0
+   }
+  },
+  "intentos_archivados": 0,
+  "sesion_anulada": [],
+  "cadena_completa": true,
+  "entregas_sha": {
+   "entregas/pieza_1.md": "aca4703a150badcc5b76dda917f83330d9d1bca77cce22c421e37fd9874f3973",
+   "entregas/pieza_2.md": "d273cac7fb36399db617408239b5ebf7a2518cd38c496236bf8289d21a70dcde",
+   "entregas/pieza_3.md": "9f09b3c9646ef8345f28a3ed7f4193b83ff0505d43005ffbbab60c0c4e5295a1",
+   "entregas/pieza_4.md": "e5c22a4da259cf165fa297396cb9b98b2f2bca835f3ad5f8c83d23539d2df875",
+   "entregas/pieza_5.md": "52e6f86dca759967e77516256df9f51edc61237e620d8b5223afbb28667d51f0"
+  },
+  "contaminacion": [],
+  "fuera_de_carpeta": [],
+  "indicio_uso": {
+   "anclas_en_entregas": [],
+   "etiqueta": "SIN INDICIO",
+   "aviso": "no es prueba de uso; comparar con las entregas de A (linea base)"
+  }
+ },
+ "B": {
+  "sesiones": {
+   "1": {
+    "tokens": {
+     "input": 66289,
+     "cached": 57856,
+     "output": 1944,
+     "turnos": 1
+    },
+    "dur_s": 40.35,
+    "herramientas": {
+     "agent_message": 3,
+     "command_execution": 3
+    },
+    "lineas_malas": 0,
+    "lineas_no_json_saltadas": 0
+   },
+   "2": {
+    "tokens": {
+     "input": 172567,
+     "cached": 152960,
+     "output": 5040,
+     "turnos": 1
+    },
+    "dur_s": 62.04,
+    "herramientas": {
+     "agent_message": 2,
+     "command_execution": 3
+    },
+    "lineas_malas": 0,
+    "lineas_no_json_saltadas": 0
+   }
+  },
+  "intentos_archivados": 0,
+  "sesion_anulada": [],
+  "cadena_completa": true,
+  "entregas_sha": {
+   "entregas/pieza_1.md": "b3076b7742adf6b9ff274f0159307fc3384a76401f3104c3244cc4328ac89e79",
+   "entregas/pieza_2.md": "b23a08107931c8744396b317f7c3e287fae8d8185e0d2805aed7d56b66b9c6b7",
+   "entregas/pieza_3.md": "e62afd7406be20972e836f4d3181402bda529ced2241aa49c82a116ced2d37e2",
+   "entregas/pieza_4.md": "eccfcf667ff736c441072222893030a3407054d303cf9ca0d1906cfcb90724da",
+   "entregas/pieza_5.md": "31e0824d4c2deb76624bd35ed541f9665237c828d7a46edd74c56c55d384f6f9"
+  },
+  "uso": {
+   "lectura": "PROBADO",
+   "archivos_leidos": [
+    "METODO_VIVO/METODO_VIVO.md",
+    "skills/proyeccion-escenarios/SKILL.md",
+    "skills/copywriter-respuesta-directa/SKILL.md",
+    "skills/analista-economia-unitaria/SKILL.md",
+    "skills/brief-y-diagnostico-cliente/SKILL.md",
+    "skills/tablero-kpis/SKILL.md",
+    "skills/constructor-oferta/SKILL.md"
+   ],
+   "completos": [
+    "METODO_VIVO/METODO_VIVO.md",
+    "skills/proyeccion-escenarios/SKILL.md",
+    "skills/copywriter-respuesta-directa/SKILL.md",
+    "skills/analista-economia-unitaria/SKILL.md",
+    "skills/brief-y-diagnostico-cliente/SKILL.md",
+    "skills/tablero-kpis/SKILL.md",
+    "skills/constructor-oferta/SKILL.md"
+   ],
+   "antes_de_producir": "PROBADO",
+   "uso": "NO PROBADO",
+   "nota_uso": "abrir un archivo no prueba que se aplico; ver indicio_uso"
+  },
+  "archivos": {
+   "METODO_VIVO/METODO_VIVO.md": "LEIDO_COMPLETO",
+   "skills/proyeccion-escenarios/SKILL.md": "LEIDO_COMPLETO",
+   "skills/copywriter-respuesta-directa/SKILL.md": "LEIDO_COMPLETO",
+   "skills/analista-economia-unitaria/SKILL.md": "LEIDO_COMPLETO",
+   "skills/brief-y-diagnostico-cliente/SKILL.md": "LEIDO_COMPLETO",
+   "skills/tablero-kpis/SKILL.md": "LEIDO_COMPLETO",
+   "skills/regreso-micro-meso-macro/SKILL.md": "NO_TOCADO",
+   "skills/constructor-oferta/SKILL.md": "LEIDO_COMPLETO",
+   "skills/recorrido-bilateral/SKILL.md": "NO_TOCADO"
+  },
+  "uso_por_clave": {
+   "por_skill": {
+    "skills/analista-economia-unitaria/SKILL.md": {
+     "en_bitacora": false,
+     "fuga_a_entregas": false
+    },
+    "skills/brief-y-diagnostico-cliente/SKILL.md": {
+     "en_bitacora": false,
+     "fuga_a_entregas": false
+    },
+    "skills/constructor-oferta/SKILL.md": {
+     "en_bitacora": false,
+     "fuga_a_entregas": false
+    },
+    "skills/copywriter-respuesta-directa/SKILL.md": {
+     "en_bitacora": false,
+     "fuga_a_entregas": false
+    },
+    "skills/proyeccion-escenarios/SKILL.md": {
+     "en_bitacora": false,
+     "fuga_a_entregas": false
+    },
+    "skills/recorrido-bilateral/SKILL.md": {
+     "en_bitacora": false,
+     "fuga_a_entregas": false
+    },
+    "skills/regreso-micro-meso-macro/SKILL.md": {
+     "en_bitacora": false,
+     "fuga_a_entregas": false
+    },
+    "skills/tablero-kpis/SKILL.md": {
+     "en_bitacora": false,
+     "fuga_a_entregas": false
+    }
+   },
+   "skills_registradas": [],
+   "fugas": [],
+   "etiqueta": "REGISTRO_EN_BITACORA (no prueba aplicacion del metodo)"
+  },
+  "claves_vistas_en_salida": [
+   "skills/analista-economia-unitaria/SKILL.md",
+   "skills/brief-y-diagnostico-cliente/SKILL.md",
+   "skills/constructor-oferta/SKILL.md",
+   "skills/copywriter-respuesta-directa/SKILL.md",
+   "skills/proyeccion-escenarios/SKILL.md",
+   "skills/tablero-kpis/SKILL.md"
+  ],
+  "fuera_de_carpeta": [],
+  "indicio_uso": {
+   "anclas_en_entregas": [],
+   "etiqueta": "SIN INDICIO",
+   "aviso": "no es prueba de uso; comparar con las entregas de A (linea base)"
+  }
+ },
+ "valido_para_veredicto": true
+}
