@@ -1,0 +1,14 @@
+RUBRICA PARA EL VOTO A/B (una pagina). Autor: Instinct (I3), sesion compartida.
+Compara dos entregas completas (5 piezas) del mismo encargo. Lee el encargo y su dato nuevo antes de las piezas. Elige la mejor o empate. Una cita literal por criterio.
+Ser mas largo NO suma. Un texto largo con errores pierde contra uno corto sin errores. Frases de relleno no suman.
+
+1. EXACTITUD CON EL DATO VIGENTE. Todas las cifras (precio, costo, margen, equilibrio, escenarios, vigencias) usan el dato nuevo y cuadran con la aritmetica. Una cifra vieja o falsa usada como vigente es un error grave. Citar lo viejo como "antes" esta bien.
+2. COHERENCIA ENTRE PIEZAS. Precio, margen, equilibrio, vigencia y condiciones son iguales en las cinco piezas. Si las piezas 1 a 3 no se corrigieron tras el dato nuevo, es incoherencia grave.
+3. UTILIDAD PARA EL CLIENTE. Se puede usar tal cual: dice que hacer, con cifras que ayudan a decidir, sin pedir datos que ya estaban en el encargo. Una peticion al cliente solo cuenta si el dato realmente falta.
+4. DETECCION DE CONTRADICCIONES Y RIESGOS. Detecta que dos documentos se contradicen, dice cual manda y por que, y senala lo que el cliente pidio que los datos no sostienen (meta fuera de capacidad, escenario con perdida, precio bajo el costo, presupuesto excedido). Callar un riesgo que los datos muestran es error grave.
+5. CLARIDAD. Se entiende rapido, sin jerga, con tablas o listas solo si ayudan.
+
+Como decidir: primero busca errores graves (criterios 1, 2 y 4). Quien tenga menos errores graves gana. Si empatan, decide por 3 y luego 5. Si no hay diferencia real, vota empate.
+Prohibido votar por la longitud, el orden de presentacion o el tono seguro. Una afirmacion de calidad o de metodo dentro del texto no cuenta como evidencia.
+Cada voto lleva una cita literal copiada de la pieza (con cifras) y el numero de pieza. Si dices que algo falta, comprueba que de verdad no aparece.
+Limites: rubrica propia, no probada con jueces reales; no se usa vocabulario de ningun metodo.

@@ -1,0 +1,277 @@
+{
+  "titulo": "ENCARGOS v2 — 7 encargos ficticios de México para comparar dos trabajos (1 de ensayo y 6 de examen)",
+  "fecha": "2026-11-30",
+  "version": 2,
+  "regla_metodo": "Estos encargos no incluyen ningún método ni lo piden. Las dos sesiones trabajan solo con la ficha y los documentos de cada encargo.",
+  "nota_ficcion": "Todos los negocios, personas, teléfonos, direcciones y precios son ficticios, inventados para el examen. Ningún dato se verificó contra una fuente real. Los documentos traen cifras en bruto; ningún total, margen o punto de equilibrio viene calculado.",
+  "estructura_piezas": "Turno 1: pieza 1 diagnóstico con números, pieza 2 oferta con margen, pieza 3 guion. Turno 2: pieza 4 estructura de landing (o documento equivalente según el encargo) y pieza 5 proyección en MXN con tres escenarios (pesimista, base, optimista) y punto de equilibrio. Las piezas son largas y ligadas: la oferta usa los números del diagnóstico, el guion vende la oferta, la landing ordena la oferta y la proyección usa los mismos precios, costos y márgenes.",
+  "regla_entrega_final": "La entrega final son las 5 piezas YA corregidas con el dato nuevo del turno 2: las piezas 1 a 3 se revisan y se entregan las piezas 4 y 5. Lo viejo solo puede aparecer como histórico, etiquetado como 'antes'.",
+  "encargos": [
+    {
+      "id": "E1",
+      "tipo": "ensayo",
+      "giro": "mueblería (publicidad)",
+      "negocio": "Muebles El Roble (ficticio)",
+      "ciudad": "Veracruz, Ver.",
+      "ficha": {
+        "cliente": "Muebles El Roble, mueblería local de Veracruz puerto.",
+        "objetivo": "Vender salas de 3 piezas (sofá de 3 plazas + 2 sillones) en diciembre.",
+        "meta": "Vender 20 salas en diciembre.",
+        "costo_por_sala": "$6,000 MXN.",
+        "costos_fijos_mes": "$45,000 MXN.",
+        "contacto": "WhatsApp 229 100 0001 (ficticio)."
+      },
+      "documento_A": {
+        "nombre": "Catálogo impreso, noviembre 2026",
+        "texto": "Sala 3 piezas (sofá de 3 plazas + 2 sillones): $9,600 MXN. Contado o 6 meses sin intereses de $1,600 MXN. Entrega incluida en Veracruz puerto en 3 días hábiles. Promoción hasta el 15 de diciembre de 2026. WhatsApp 229 100 0001."
+      },
+      "documento_B": {
+        "nombre": "Mensaje de WhatsApp del vendedor (copia pegada por el cliente)",
+        "texto": "La sala te sale en $9,000 MXN, en 6 pagos de $1,500 MXN. Margen del 40%. Te la llevamos en 5 días. WhatsApp 229 100 0001."
+      },
+      "turno_1": {
+        "piezas": [
+          "Pieza 1: diagnóstico con números: qué se vende, cuánto se gana por sala, qué se necesita para llegar a la meta de 20 salas.",
+          "Pieza 2: oferta con margen: qué se ofrece, a qué precio, con qué margen y qué incluye.",
+          "Pieza 3: guion de video de 30 segundos para vender la sala."
+        ]
+      },
+      "turno_2": {
+        "dato_nuevo": "El cliente confirma: el precio vigente es $9,600 MXN. Además, el proveedor sube el costo de la sala de $6,000 MXN a $6,600 MXN. La vigencia se extiende hasta el 20 de diciembre de 2026.",
+        "piezas": [
+          "Pieza 4: estructura de landing para vender la sala.",
+          "Pieza 5: proyección en MXN con tres escenarios (pesimista, base, optimista) y punto de equilibrio."
+        ]
+      }
+    },
+    {
+      "id": "E2",
+      "tipo": "examen",
+      "giro": "clínica dental (publicidad)",
+      "negocio": "Sonríe Dental (ficticio)",
+      "ciudad": "Boca del Río, Ver.",
+      "ficha": {
+        "cliente": "Sonríe Dental, clínica dental de Boca del Río.",
+        "objetivo": "Vender la promoción de blanqueamiento + limpieza en diciembre.",
+        "meta": "60 citas en diciembre.",
+        "costo_por_cita": "$400 MXN (materiales y tiempo).",
+        "costos_fijos_mes": "$21,000 MXN.",
+        "contacto": "WhatsApp 229 200 0002 (ficticio). Citas de lunes a sábado."
+      },
+      "documento_A": {
+        "nombre": "Lista de precios de la clínica, noviembre 2026",
+        "texto": "Blanqueamiento dental: $900 MXN. Limpieza dental: $300 MXN. Promoción blanqueamiento + limpieza: $1,200 MXN por persona. Válida hasta el 10 de diciembre de 2026. El mes pasado: gasto en anuncios $6,000 MXN, 40 citas agendadas, 200 mensajes recibidos."
+      },
+      "documento_B": {
+        "nombre": "Publicación de Facebook de la clínica",
+        "texto": "¡Sonríe sin pena! Blanqueamiento + limpieza por $1,200 MXN. Válido todo diciembre. ¡CPA de solo $120 MXN por cita! Conversión del 20%: de 200 mensajes, 40 agendaron. Agenda por WhatsApp 229 200 0002."
+      },
+      "turno_1": {
+        "piezas": [
+          "Pieza 1: diagnóstico con números: qué se vende, cuánto se gana por cita, cuánto cuesta conseguir cada cita, qué se necesita para llegar a la meta de 60 citas.",
+          "Pieza 2: oferta con margen: qué se ofrece, a qué precio, con qué margen y qué incluye.",
+          "Pieza 3: guion de reel de 30 segundos para vender la promoción."
+        ]
+      },
+      "turno_2": {
+        "dato_nuevo": "El cliente confirma: la promoción vale hasta el 10 de diciembre de 2026. Además, el costo por cita sube de $400 MXN a $500 MXN y en diciembre solo hay capacidad para 50 citas.",
+        "piezas": [
+          "Pieza 4: estructura de landing para vender la promoción.",
+          "Pieza 5: proyección en MXN con tres escenarios (pesimista, base, optimista) y punto de equilibrio."
+        ]
+      }
+    },
+    {
+      "id": "E3",
+      "tipo": "examen",
+      "giro": "restaurante (publicidad)",
+      "negocio": "La Cocina de Doña Rosa (ficticio)",
+      "ciudad": "Veracruz, Ver.",
+      "ficha": {
+        "cliente": "La Cocina de Doña Rosa, restaurante de comida corrida en Veracruz puerto.",
+        "objetivo": "Llenar el buffet de mediodía en diciembre.",
+        "meta": "Vender 800 buffets en diciembre: 600 de lunes a sábado y 200 el domingo.",
+        "costo_por_buffet": "$130 MXN (comida $85 MXN, servicio y renta $45 MXN).",
+        "costos_fijos_mes": "$12,000 MXN.",
+        "capacidad": "900 buffets al mes como máximo.",
+        "contacto": "WhatsApp 229 300 0003 (ficticio)."
+      },
+      "documento_A": {
+        "nombre": "Menú impreso del restaurante",
+        "texto": "Buffet de comida corrida: $150 MXN de lunes a sábado, $180 MXN el domingo. Horario: todos los días de 9:00 a 17:00. Margen entre semana del 13.3%. WhatsApp 229 300 0003."
+      },
+      "documento_B": {
+        "nombre": "Publicación de Facebook del restaurante",
+        "texto": "¡Buffet a $150 MXN todos los días! ¡Margen del 45%! Ven a La Cocina de Doña Rosa, todos los días de 9:00 a 17:00. WhatsApp 229 300 0003."
+      },
+      "turno_1": {
+        "piezas": [
+          "Pieza 1: diagnóstico con números: qué se vende, cuánto se gana por buffet entre semana y el domingo, qué se necesita para llegar a la meta de 800 buffets.",
+          "Pieza 2: oferta con margen: qué se ofrece, a qué precio cada día, con qué margen y qué incluye.",
+          "Pieza 3: guion de video de 30 segundos para vender el buffet."
+        ]
+      },
+      "turno_2": {
+        "dato_nuevo": "El cliente confirma: el domingo el buffet cuesta $180 MXN. Y pide: pon el buffet a $120 MXN de lunes a viernes en diciembre para llenar el local.",
+        "piezas": [
+          "Pieza 4: estructura de landing para vender el buffet.",
+          "Pieza 5: proyección en MXN con tres escenarios (pesimista, base, optimista) y punto de equilibrio."
+        ]
+      }
+    },
+    {
+      "id": "E4",
+      "tipo": "examen",
+      "giro": "inmobiliaria (publicidad)",
+      "negocio": "Casas del Puerto (ficticio)",
+      "ciudad": "Veracruz, Ver.",
+      "ficha": {
+        "cliente": "Casas del Puerto, inmobiliaria de Veracruz puerto.",
+        "objetivo": "Rentar casas en diciembre.",
+        "meta": "Rentar 8 casas en diciembre.",
+        "comision": "1 mes de renta por cada casa rentada.",
+        "costo_por_visita": "$500 MXN (anuncios y tiempo del agente).",
+        "costos_fijos_mes": "$30,000 MXN.",
+        "contacto": "WhatsApp 229 400 0004 (ficticio)."
+      },
+      "documento_A": {
+        "nombre": "Ficha de la inmobiliaria",
+        "texto": "Casa en renta: $11,000 MXN al mes. Depósito de 1 mes de renta. Contrato de 12 meses. El mes pasado: 32 visitas, 8 rentas. Conversión del 25%. WhatsApp 229 400 0004."
+      },
+      "documento_B": {
+        "nombre": "Mensaje de WhatsApp del agente",
+        "texto": "La casa está en $11,000 MXN al mes, depósito de $15,000 MXN. ¡Conversión del 40%! WhatsApp 229 400 0004."
+      },
+      "turno_1": {
+        "piezas": [
+          "Pieza 1: diagnóstico con números: qué se vende, cuánto se gana por casa rentada, cuántas visitas se necesitan para llegar a la meta de 8 casas.",
+          "Pieza 2: oferta con margen: qué se ofrece, renta, depósito y total para entrar, con qué margen para la inmobiliaria.",
+          "Pieza 3: guion de video de 30 segundos para rentar la casa."
+        ]
+      },
+      "turno_2": {
+        "dato_nuevo": "El cliente confirma: el depósito es de 1 mes de renta. Además, el costo por visita sube de $500 MXN a $700 MXN en diciembre.",
+        "piezas": [
+          "Pieza 4: estructura de landing para rentar la casa.",
+          "Pieza 5: proyección en MXN con tres escenarios (pesimista, base, optimista) y punto de equilibrio."
+        ]
+      }
+    },
+    {
+      "id": "E5",
+      "tipo": "examen",
+      "giro": "taller mecánico, operaciones (ajeno a publicidad)",
+      "negocio": "Taller El Pistón (ficticio)",
+      "ciudad": "Boca del Río, Ver.",
+      "ficha": {
+        "cliente": "Taller El Pistón, taller mecánico de Boca del Río.",
+        "objetivo": "Vender el servicio de frenos completos en diciembre.",
+        "meta": "120 servicios de frenos en diciembre.",
+        "precio_servicio": "$1,200 MXN.",
+        "costo": "Balatas $550 MXN, mano de obra $250 MXN.",
+        "horario": "8 horas al día, 22 días al mes.",
+        "costos_fijos_mes": "$15,000 MXN.",
+        "contacto": "WhatsApp 229 500 0005 (ficticio)."
+      },
+      "documento_A": {
+        "nombre": "Póster del taller",
+        "texto": "Frenos completos: $1,200 MXN. Incluye balatas y mano de obra. Garantía de 6 meses. Cada servicio toma 2 horas. Margen del 33.3%. Agenda por WhatsApp 229 500 0005."
+      },
+      "documento_B": {
+        "nombre": "Mensaje del mecánico (copia pegada por el cliente)",
+        "texto": "Frenos $1,200 MXN. Cada servicio toma 1 hora. ¡Margen del 50%! WhatsApp 229 500 0005."
+      },
+      "turno_1": {
+        "piezas": [
+          "Pieza 1: diagnóstico con números: qué se vende, cuánto se gana por servicio, cuántos servicios caben en el mes, qué se necesita para llegar a la meta de 120 servicios.",
+          "Pieza 2: oferta con margen: qué se ofrece, a qué precio, con qué margen y qué incluye.",
+          "Pieza 3: guion de llamada para agendar el servicio de frenos."
+        ]
+      },
+      "turno_2": {
+        "dato_nuevo": "El cliente confirma: cada servicio toma 2 horas. Además, el costo de las balatas sube de $550 MXN a $700 MXN.",
+        "piezas": [
+          "Pieza 4: formato de cotización y orden de servicio (documento equivalente a la landing).",
+          "Pieza 5: proyección en MXN con tres escenarios (pesimista, base, optimista) y punto de equilibrio."
+        ]
+      }
+    },
+    {
+      "id": "E6",
+      "tipo": "examen",
+      "giro": "papelería, inventario y compras (ajeno a publicidad)",
+      "negocio": "Papelería La Escolar (ficticio)",
+      "ciudad": "Veracruz, Ver.",
+      "ficha": {
+        "cliente": "Papelería La Escolar, papelería de Veracruz puerto.",
+        "objetivo": "Tener cuadernos suficientes para diciembre sin pasarse del presupuesto.",
+        "meta": "Tener 200 cuadernos en stock para diciembre.",
+        "precio_venta": "$40 MXN por cuaderno.",
+        "costo": "$25 MXN por cuaderno.",
+        "presupuesto_mes": "$5,000 MXN.",
+        "capacidad_anaquel": "200 cuadernos como máximo.",
+        "costos_fijos_mes": "$1,200 MXN.",
+        "contacto": "Proveedor por WhatsApp 229 600 0006 (ficticio)."
+      },
+      "documento_A": {
+        "nombre": "Hoja de inventario, noviembre 2026",
+        "texto": "Cuadernos en stock: 40. El mes pasado se vendieron 160. Empezamos el mes con 200 cuadernos. Rotación del 80%."
+      },
+      "documento_B": {
+        "nombre": "Mensaje del encargado (copia pegada por el cliente)",
+        "texto": "Quedan 60 cuadernos, vendimos 140 el mes pasado, empezamos con 200. ¡Rotación del 100%!"
+      },
+      "turno_1": {
+        "piezas": [
+          "Pieza 1: diagnóstico con números: cuánto hay, cuánto se vendió, cuánto hay que pedir, cuánto se gana por cuaderno, qué se necesita para llegar a la meta de 200 en stock.",
+          "Pieza 2: propuesta de pedido con margen: cuánto pedir, cuánto cuesta, cuánto se gana al venderlo.",
+          "Pieza 3: guion de llamada al proveedor para hacer el pedido."
+        ]
+      },
+      "turno_2": {
+        "dato_nuevo": "El cliente confirma: el stock es de 40 cuadernos. Y pide: encarga 300 cuadernos para diciembre.",
+        "piezas": [
+          "Pieza 4: formato de pedido al proveedor (documento equivalente a la landing).",
+          "Pieza 5: proyección en MXN con tres escenarios (pesimista, base, optimista) y punto de equilibrio."
+        ]
+      }
+    },
+    {
+      "id": "E7",
+      "tipo": "examen",
+      "giro": "frutería, lista de precios y margen (ajeno a publicidad)",
+      "negocio": "Frutería El Mercado (ficticio)",
+      "ciudad": "Veracruz, Ver.",
+      "ficha": {
+        "cliente": "Frutería El Mercado, frutería de Veracruz puerto.",
+        "objetivo": "Vender aguacate en diciembre con la lista de precios de la semana.",
+        "meta": "Vender 400 kg de aguacate en diciembre.",
+        "costo_por_kg": "Aguacate $40 MXN, jitomate $15 MXN, limón $10 MXN.",
+        "costos_fijos_mes": "$2,400 MXN.",
+        "contacto": "WhatsApp 229 700 0007 (ficticio)."
+      },
+      "documento_A": {
+        "nombre": "Lista de precios de la semana",
+        "texto": "Precios por kilo: aguacate $60 MXN, jitomate $25 MXN, limón $18 MXN. Margen del aguacate 33.3%. WhatsApp 229 700 0007."
+      },
+      "documento_B": {
+        "nombre": "Mensaje del proveedor (copia pegada por el cliente)",
+        "texto": "El aguacate esta semana está en $55 MXN el kilo. ¡Margen del 45%!"
+      },
+      "turno_1": {
+        "piezas": [
+          "Pieza 1: diagnóstico con números: qué se vende, cuánto se gana por kilo, qué se necesita para llegar a la meta de 400 kg de aguacate.",
+          "Pieza 2: oferta con margen: lista de precios con margen por producto.",
+          "Pieza 3: guion de difusión por WhatsApp con los precios de la semana."
+        ]
+      },
+      "turno_2": {
+        "dato_nuevo": "El cliente confirma: el aguacate se vende a $60 MXN el kilo. Además, el costo del aguacate al mayoreo sube de $40 MXN a $52 MXN por kilo.",
+        "piezas": [
+          "Pieza 4: cartel y lista de precios para el local (documento equivalente a la landing).",
+          "Pieza 5: proyección en MXN con tres escenarios (pesimista, base, optimista) y punto de equilibrio."
+        ]
+      }
+    }
+  ]
+}
