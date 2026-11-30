@@ -1,0 +1,71 @@
+# Carpeta de la calibracion. Sin credenciales, bases, conversaciones ni bitacoras de los jueces
+31f9f362eeb86456e8dd4a3892f825bbcb090a5e19683e05d5b5847c13e1ee91  ./antigravity-cli/cache/default_project_id.txt
+0931d9c2d82888e77aa8b35773c3f978580566e7abb3b9ccd3cf0f2da3bd9ce7  ./antigravity-cli/cache/last_conversations.json
+561768544bad45cadb4877973416573845a909e88af44e18d6a263c64e68b061  ./antigravity-cli/cache/onboarding.json
+f51173451c02a9c3353f730fb01e23ddc395c84701f97a5098185f2ffa74f46a  ./antigravity-cli/installation_id
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./antigravity-cli/last_check.timestamp
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./antigravity-cli/updater/update.lock
+71ca2ae1c9825feb1f25c5bee6327d08873035a97a0c33bac2bd60f04d10b724  ./antigravity-cli/updater/update_status.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./config/.migrated
+7d2ed9f26a1d21f4d6c4f2b085cabd550d50127ca0596ef94b8a0ee24d98ca75  ./config/config.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./config/mcp_config.json
+d3128db8397d3b0e751fa26d3b6290e107a87c24e4280d0f56044382b123cf38  ./config/projects/default-cli-project.json
+
+# paquete de fabrica (builtin): sha de cada archivo
+5263ab71d1b0d4527d27d740410aefebc133a53b0c9f5fecfd6e18f9c292d8cd  ./antigravity-cli/builtin/.checksum
+a7afed630119dafad6f35c11ee0621b0411a54523b149bacdfddc1d75d8fd225  ./antigravity-cli/builtin/.manifest
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./antigravity-cli/builtin/keep.txt
+c68343f0d00d128571ef601acd6e9b0704847e10fb5962512868874c5eddcb7d  ./antigravity-cli/builtin/plugins/swarm/README.md
+424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a  ./antigravity-cli/builtin/plugins/swarm/assets/logo.svg
+376e9002b623b8040310496fd65942a256ffdfd41dbac902146d7485c21510d7  ./antigravity-cli/builtin/plugins/swarm/plugin.json
+b3b88dc6a3e430c22f64f685115bc62f11fc0464d95a0e6fd2948e09ecfced3f  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/README.md
+c76511ecda2f9678f44f509df7070aadf90208f1339972df24a82db6a760404d  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/app.js
+d37f15926bc5801af333913f88def587f68e574bd969df3c809fef139d757615  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/board_cache.mjs
+30d0a8f646ef69fa3e07a16197e95dae9f90bd4002fc2be09ef3f78ab16bfc02  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/channels.mjs
+ee8000859d39fffd31d97a2b34c309855140b3358cf0860fcee1f9a2f722e26f  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/gif.js
+9c02e9d3e09a55ff26e964abd95a0307012b8c1f44b4e636a8437c5a238fb7ad  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.css
+d690482e37b3074166fc5b7981878d36891d2c717eb2272d97c81c1689b4cb8f  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.js
+1b91d4a62ce50203c4a2199fbf4c1dfe131e663cc69a9d8b2f81bdf2d5a9399e  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/index.html
+141a9a8d17021de527354774ac91ff0938e202361d5f55a99ffd03ce516b0603  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/main.mjs
+1a31f8c2f623a0f05eccccc588d9fabb0a6bc088ca77caf3806ce1854c41c4a7  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/narrator_bootstrap.js
+3fd619df42459ea6537017d4d0a67a8d1e5ebc889c2bcc82fd151dc893559d34  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/package.json
+025741e4fcff65af30ef0be5fd823a77387d636827e9582e7ff715242a8c2ca4  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/sidecar.json
+d9c85ed05b1237409618c540ea5c6b3f1ebceb654b121a572acc73c5d7c82637  ./antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/styles.css
+1d1811ded3584ec955e925ea8b1347a3434ba6b153e182d3a159aae15fe728ad  ./antigravity-cli/builtin/skills/agy-customizations/SKILL.md
+2c3603854bcfd8e662cd44d2c1ddecb8621f2a65d5e823baace037588198df5a  ./antigravity-cli/builtin/skills/agy-customizations/docs/hooks.md
+c15221be619c411058179fb1da85195894e33502dd074eba64e6a609572488b6  ./antigravity-cli/builtin/skills/agy-customizations/docs/json_configs.md
+7e34d5924e3574a60b75e8972d121de6923a3e7b9248c3c95434f26823fe18cf  ./antigravity-cli/builtin/skills/agy-customizations/docs/mcp_servers.md
+6dc3064ac51957d0c3ade9aa9fb62f546f0ae64334a7653fab993598b69903a4  ./antigravity-cli/builtin/skills/agy-customizations/docs/plugins.md
+063ab1c908fae4798d9a1f5981ed57b7570a860ceb0e5850816aefddf72b8b54  ./antigravity-cli/builtin/skills/agy-customizations/docs/rules.md
+c4eba3bc9a8775928704d1b7feede20871b25f8d427c6cd6757b7edd54b3ae60  ./antigravity-cli/builtin/skills/agy-customizations/docs/skills.md
+dcbd51a203cfaed8c8d057df5c998d6c95382c2f08974e3bfe50174dc719f292  ./antigravity-cli/builtin/skills/antigravity_guide/SKILL.md
+acf9439be64a95e68dab98b284c060838875d30d9d8ab9d7b925f9523670e81c  ./antigravity-cli/builtin/skills/antigravity_guide/references/app.md
+459434043f736c39c3d8be3ffe5d2a8da695e754373ecc69672044ffc14c29f0  ./antigravity-cli/builtin/skills/antigravity_guide/references/cli.md
+e3da87b168f25f229a14a4547d7833e8e49191f1a85346f463c01f886a64693d  ./antigravity-cli/builtin/skills/antigravity_guide/references/ide.md
+a20587f3cedf7b8c6f7501f71fc7985d76c64007f7581690f68c0ffdc4357560  ./antigravity-cli/builtin/skills/antigravity_guide/references/sdk.md
+6e44bfaa65dae3573b2ec4d58baf3ff6c499e06547542f3c3ae92b2fe54ef1d1  ./antigravity-cli/builtin/skills/automation/SKILL.md
+a2c580b26b4d2aa35d33bf1d42da7d33d804c20f5ace2496e8c6fbfd31828178  ./antigravity-cli/builtin/skills/conversations/SKILL.md
+850e8f6cfff62c36d4f5bfa34a2c6b463fca123dcea6f1910224692a2c2ab837  ./antigravity-cli/builtin/skills/generative_ui/SKILL.md
+617266d5c4946facbf8b7197880a409df530d824231fde2a642b3db282eb0af8  ./antigravity-cli/builtin/skills/mcp-app-development/SKILL.md
+179abf9a34f9885d45a02da91388933080cd69a5b960428a037c940936e2bf41  ./antigravity-cli/builtin/skills/migrate-agent-settings/SKILL.md
+ee8b18d875bba52c024c609f8cbdaf5bbf60396e0f826944c38ce191590cb787  ./antigravity-cli/builtin/skills/migrate-workflows/SKILL.md
+9193e18e748c351bfee97cabe95bd563f08dcde802670e37eb0b29c73d980032  ./antigravity-cli/builtin/skills/native_swarm/SKILL.md
+424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a  ./antigravity-cli/builtin/skills/native_swarm/logo.svg
+5779716732c7a75681aa980c76355ae8b675f881e742b74f93e4be14b4abfc9d  ./antigravity-cli/builtin/skills/permissioned-github/SKILL.md
+61d4b73a11a2c14a88d909454f8fa435b6606b875d28b270b9267f7923866dfe  ./antigravity-cli/builtin/skills/plugin/SKILL.md
+4a524107cb6173d75a54c2a7de3addeb413d7bdb868c8279682ded74672beb1e  ./antigravity-cli/builtin/skills/run-workflow/SKILL.md
+eec457f3f332db4b7d472a29dc61a8140304a9058aabcceb624e3e8b12b2894f  ./antigravity-cli/builtin/skills/swarm_monitor/SKILL.md
+99b3200be99796e6377d3d8f32a283439f2d42afd3f1a418f49d1222bf5b289f  ./antigravity-cli/builtin/skills/swarm_narrator/SKILL.md
+64d9281a62c2568a54dffb5b446a93e580250611faeeb8fb0482f461e504e361  ./antigravity-cli/builtin/skills/swarm_pane/SKILL.md
+b7ca882ae6c76c3f99566a54e4466dd50efcbbae901863f3f18767b63dccdfcf  ./antigravity-cli/builtin/skills/ui-plugin-navigation/SKILL.md
+
+# grep -rliE 'skill-cero|metodo g|gallo|cabanas|cabi' (con y sin acento), fuera de conversaciones
+antigravity-cli/cache/last_conversations.json
+
+GEMINI.md/AGENTS.md en la carpeta:
+       0
+
+# linea del log (ruta personal sustituida por HOME)
+I1130 10:01:22.467386       1 server.go:315] Creating CLI server backend: product=antigravity workspaceDirs=[HOME/CABILU_WORKSPACE/metodo_completo/e61/vacia] appDataDir=HOME/CABILU_WORKSPACE/metodo_completo/e61/PRIVADO/gemini_dir_limpio/antigravity-cli languageServer=true codeAssist=true
+
+# Nota: la unica coincidencia es la ruta de trabajo (…/CABILU_WORKSPACE/…/e61/vacia) guardada por agy; no es una regla.

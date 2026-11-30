@@ -1,0 +1,9 @@
+OK todo bien COMPLETO 24
+OK equidad_ok escrito
+OK agotada sigue y corre otro brazo
+OK caso incompleto
+OK una anulada repite
+OK STOP una vez, a la segunda cerrada
+OK proceso muerto una vez se repite
+OK muerto dos veces cerrada
+FALLAS 0

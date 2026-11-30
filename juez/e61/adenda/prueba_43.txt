@@ -1,0 +1,317 @@
+test_ausencia (__main__.T2.test_ausencia) ... ok
+test_avisos_identidad_sin_editar (__main__.T2.test_avisos_identidad_sin_editar) ... ok
+test_cache_cambia_con_modo (__main__.T2.test_cache_cambia_con_modo) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:114: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/PREGUNTAS_V4.json' mode='r' encoding='utf-8'>
+  pq = json.load(open(o.preguntas, encoding="utf-8"))[o.bloque]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/B_gemini_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/B_gemini_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/B_gemini_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/A_gemini_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/A_gemini_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/A_gemini_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/A_claude_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/A_claude_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/A_claude_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/B_claude_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/B_claude_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/B_claude_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5dqgu9n7/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cache_manipulada_sin_meta (__main__.T2.test_cache_manipulada_sin_meta) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/B_gemini_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/B_gemini_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/B_gemini_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:81: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/B_gemini_1.crudo.txt' mode='r' encoding='utf-8'>
+  if hit: txt = open(raw, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/A_claude_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/A_claude_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/A_claude_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:81: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/A_claude_1.crudo.txt' mode='r' encoding='utf-8'>
+  if hit: txt = open(raw, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/B_claude_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/B_claude_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/B_claude_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:81: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfm__lxi_/o/B_claude_1.crudo.txt' mode='r' encoding='utf-8'>
+  if hit: txt = open(raw, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cifras_no_se_alteran (__main__.T2.test_cifras_no_se_alteran) ... ok
+test_cita_falsa_no_punto (__main__.T2.test_cita_falsa_no_punto) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp1ewy7bfi/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp1ewy7bfi/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cita_falsa_o_pieza_inexistente (__main__.T2.test_cita_falsa_o_pieza_inexistente) ... ok
+test_cita_fuera_de_lista_invalida_extremo_a_extremo (__main__.T2.test_cita_fuera_de_lista_invalida_extremo_a_extremo) ... ok
+test_cita_vacia_tras_normalizar (__main__.T2.test_cita_vacia_tras_normalizar) ... ok
+test_combina_caso_invalido (__main__.T2.test_combina_caso_invalido) ... ok
+test_combina_punto_solo_ambos_si_validos (__main__.T2.test_combina_punto_solo_ambos_si_validos) ... ok
+test_consistencia (__main__.T2.test_consistencia) ... ok
+test_desacuerdo_no_punto (__main__.T2.test_desacuerdo_no_punto) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpp2do6prq/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpp2do6prq/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_extremo_a_extremo (__main__.T2.test_extremo_a_extremo) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp8fjqbo_1/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp8fjqbo_1/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_falta_votosAB_y_calibracion (__main__.T2.test_falta_votosAB_y_calibracion) ... ok
+test_ids_ciegos_y_mapa_privado (__main__.T2.test_ids_ciegos_y_mapa_privado) ... ok
+test_json_roto_reintenta_una_vez (__main__.T2.test_json_roto_reintenta_una_vez) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp9lxwqoxw/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp9lxwqoxw/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_juez_que_obedece_el_prompt_es_valido_con_cada_politica (__main__.T2.test_juez_que_obedece_el_prompt_es_valido_con_cada_politica) ... ok
+test_llamadas_separadas_por_brazo (__main__.T2.test_llamadas_separadas_por_brazo) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp5lv3z1np/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_max_llamadas (__main__.T2.test_max_llamadas) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpl7qczc83/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpl7qczc83/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_no_valido_no_da_punto_pero_no_es_invalido (__main__.T2.test_no_valido_no_da_punto_pero_no_es_invalido) ... ok
+test_norm_comillas_guion_acentos_espacios (__main__.T2.test_norm_comillas_guion_acentos_espacios) ... ok
+test_norm_menos_unicode (__main__.T2.test_norm_menos_unicode) ... ok
+test_numeros_limites (__main__.T2.test_numeros_limites) ... ok
+test_numeros_segunda_aparicion (__main__.T2.test_numeros_segunda_aparicion) ... ok
+test_parseo (__main__.T2.test_parseo) ... ok
+test_parseo_estricto (__main__.T2.test_parseo_estricto) ... ok
+test_pieza_no_listada_y_politica_configurable (__main__.T2.test_pieza_no_listada_y_politica_configurable) ... ok
+test_politica_anunciada_coincide_con_validacion (__main__.T2.test_politica_anunciada_coincide_con_validacion) ... ok
+test_prepara_ciego (__main__.T2.test_prepara_ciego) ... ok
+test_prepara_exige_5_y_10 (__main__.T2.test_prepara_exige_5_y_10) ... ok
+test_presencia (__main__.T2.test_presencia) ... ok
+test_real_falla_cerrado (__main__.T2.test_real_falla_cerrado) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpz7ge5cj9/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_reanuda (__main__.T2.test_reanuda) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/B_gemini_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/B_gemini_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/B_gemini_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:81: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/B_gemini_1.crudo.txt' mode='r' encoding='utf-8'>
+  if hit: txt = open(raw, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/A_gemini_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/A_gemini_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/A_gemini_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:81: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/A_gemini_1.crudo.txt' mode='r' encoding='utf-8'>
+  if hit: txt = open(raw, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/A_claude_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/A_claude_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/A_claude_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:81: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/A_claude_1.crudo.txt' mode='r' encoding='utf-8'>
+  if hit: txt = open(raw, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/B_claude_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/B_claude_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/B_claude_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:81: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpy4vrfxe2/o/B_claude_1.crudo.txt' mode='r' encoding='utf-8'>
+  if hit: txt = open(raw, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_reanuda_no_usa_cache_obsoleta (__main__.T2.test_reanuda_no_usa_cache_obsoleta) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/B_gemini_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/B_gemini_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/B_gemini_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/A_gemini_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/A_gemini_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/A_gemini_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/A_claude_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/A_claude_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/A_claude_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/B_claude_1.crudo.txt.sha256' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/B_claude_1.crudo.txt'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/B_claude_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  try: hit = open(sf).read().strip() == sha(open(raw, "rb").read()) and json.load(open(mf)).get("clave") == clave
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:140: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/resultado.json' mode='r' encoding='utf-8'>
+  r = json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:143: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpfixr8m03/o/A_gemini_1.crudo.txt.meta.json' mode='r' encoding='utf-8'>
+  m = json.load(open(os.path.join(self.d, "o", "A_gemini_1.crudo.txt.meta.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_resultado_vuelve_a_ids_originales (__main__.T2.test_resultado_vuelve_a_ids_originales) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp18j5dmy_/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp18j5dmy_/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_segundo_fallo_invalida_caso (__main__.T2.test_segundo_fallo_invalida_caso) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmptvlahuxw/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmptvlahuxw/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_semilla_orden (__main__.T2.test_semilla_orden) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp4409eq7a/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:125: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp4409eq7a/o/plan_real.json' mode='r' encoding='utf-8'>
+  self.run_("--real", "--semilla", "3"); a = json.load(open(os.path.join(self.d, "o", "plan_real.json")))["orden"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp4409eq7a/o/plan_real.json' mode='r' encoding='utf-8'>
+  self.run_("--real", "--semilla", "3"); b = json.load(open(os.path.join(self.d, "o", "plan_real.json")))["orden"]; self.assertEqual(a, b)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_stop (__main__.T2.test_stop) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp6etgrl47/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp6etgrl47/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_timeout_total (__main__.T2.test_timeout_total) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp017zardn/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmp017zardn/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_timeout_total_retorno_limitado (__main__.T2.test_timeout_total_retorno_limitado) ... ok
+test_un_solo_juez_roto_invalida_encargo_para_ambos_brazos (__main__.T2.test_un_solo_juez_roto_invalida_encargo_para_ambos_brazos) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/ejecutar_jueces.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpdvvym8sk/e.json' mode='r' encoding='utf-8'>
+  ent = json.load(open(o.entregas, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:24: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/tmpdvvym8sk/o/resultado.json' mode='r' encoding='utf-8'>
+  def res(self): return json.load(open(os.path.join(self.d, "o", "resultado.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_votos_ab_interfaces_externas (__main__.T2.test_votos_ab_interfaces_externas) ... /private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/votos_ab.py:8: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/veredicto.py'>
+  b = open(ruta, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/votos_ab.py:8: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/jueces.py'>
+  b = open(ruta, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/test_r58.py:240: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/3v/sxyyrg597px3dx09jnk5cwgr0000gn/T/r58t/veredicto.py'>
+  self.assertEqual(hashlib.sha256(open(pv, "rb").read()).hexdigest(), V.SHA["veredicto"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.469s
+
+OK
+Flujos aparte: usar votos_ab.py (4 votos A/B con interfaces verificadas por hash). Calibracion: FALTA sin CALIBRACION.json; no se simula.
+Flujos aparte: usar votos_ab.py (4 votos A/B con interfaces verificadas por hash). Calibracion: FALTA sin CALIBRACION.json; no se simula.

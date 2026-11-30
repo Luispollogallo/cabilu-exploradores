@@ -1,0 +1,44 @@
+{
+ "raiz": "HOME/CABILU_WORKSPACE/metodo_completo/ensayo/raiz3",
+ "codex_bin": "codex",
+ "modelo": "gpt-6-luna",
+ "esfuerzo": "medium",
+ "auth_origen": "HOME/.codex/auth.json",
+ "material_b_dir": "HOME/CABILU_WORKSPACE/metodo_completo/ensayo/B",
+ "id_ensayo": "E1",
+ "ids": [
+  "E2",
+  "E3",
+  "E4",
+  "E5",
+  "E6",
+  "E7"
+ ],
+ "semilla": 55,
+ "timeout_sesion_s": 900,
+ "max_sesiones_total": 60,
+ "max_tiempo_total_s": 43200,
+ "max_reintentos": 1,
+ "mem_min_pct": 20,
+ "puntero_b": true,
+ "anclas": [
+  "inbound",
+  "outbound"
+ ],
+ "encargos": {
+  "E1": "HOME/CABILU_WORKSPACE/metodo_completo/ensayo/enc/E1.json",
+  "E2": "HOME/CABILU_WORKSPACE/metodo_completo/ensayo/enc/E2.json",
+  "E3": "HOME/CABILU_WORKSPACE/metodo_completo/ensayo/enc/E3.json",
+  "E4": "HOME/CABILU_WORKSPACE/metodo_completo/ensayo/enc/E4.json",
+  "E5": "HOME/CABILU_WORKSPACE/metodo_completo/ensayo/enc/E5.json",
+  "E6": "HOME/CABILU_WORKSPACE/metodo_completo/ensayo/enc/E6.json",
+  "E7": "HOME/CABILU_WORKSPACE/metodo_completo/ensayo/enc/E7.json"
+ },
+ "codex_home_origen": "HOME/.codex",
+ "ensayo_primary_max": 50,
+ "ensayo_secondary_max": 60,
+ "proyeccion_max": 85,
+ "pausa_primary": 80,
+ "margen_proyeccion": 1.25,
+ "claves_privado": "/RUTA/CLAVES_PRIVADO.json (solo la lee checks.py, nunca el corredor ni los brazos)"
+}

@@ -36,3 +36,30 @@ Crudos de jueces con sha, eventos y entregas con sha, semilla y preguntas se pub
 
 ## No demostraría
 Calidad general, valor con clientes, aplicación del Método, otros modelos, qué parte aporta, efecto del contenido contra tener más instrucciones (no hay placebo), ni nada sobre v1.2 o el 60 v3.
+
+---
+# ADENDA previa a E2 (cierra C1 a C4). Nada de E2..E7 ha corrido.
+
+## C1 · Sesión anulada e interrupciones
+- Detección mecánica: `lector_eventos.fuera_de_carpeta` sobre los comandos y file_change de los eventos. Ocurre al terminar la sesión y antes de que nadie lea las entregas.
+- Se repite la cadena completa (sesiones 1 y 2) del brazo que falló, una sola vez, igual en A y B. El intento queda archivado en `intentos/N/`. Se publican sha y motivo de cada sesión anulada.
+- Si la repetición también falla (AGOTADA): el caso es INVÁLIDO, se corre el otro brazo, se conserva lo producido y se sigue con el siguiente caso. Lo hace `adenda/correr61.py`, que envuelve el corredor sellado sin modificarlo.
+- STOP, memoria, cuota o proceso muerto a media sesión: se admite una interrupción por cadena; a la segunda, la cadena se cierra y el caso es INVÁLIDO. `correr61.py` lo cuenta desde la bitácora. Cada interrupción se publica. PAUSA_CUOTA entre sesiones no interrumpe ninguna y se reanuda.
+- Si se alcanza un tope global del corredor, los casos sin completar son INVÁLIDOS y no se relanzan.
+- Tope de sesiones: 60 en lugar de 28. Las 4 de E1 cuentan y 24 + 4 = 28 dejaba cero repeticiones. Es el único cambio de configuración (`adenda/config61_sin_rutas.json`).
+
+## C2 · Orden de ejecución
+Corredor único: `r56/correr_metodo.py` sha 98fde77ead9909ee... ; `correr61.py` lo comprueba y se niega a correr con otro. El `corredor/correr_metodo.py` (9194b101...) es viejo y no se usa.
+1. `shasum -a 256 -c SUMAS.txt` (salida previa: `adenda/shasum_c.txt`; se repite y publica al arrancar).
+2. `correr61.py correr --config config61.json` — escribe `equidad_ok.json` antes de E2; si no es ok, no corre.
+3. `correr61.py leer --config config61.json` — escribe `leer/E2.json` ... `leer/E7.json`.
+4. `juzgar61.py juzgar 500` (reanudable) 5. `juzgar61.py veredicto`.
+Pruebas sin modelos de correr61: `adenda/prueba_correr61.txt` (8 OK, 0 fallas).
+
+## C3 · Gemini
+`adenda/gemini_carpeta.txt`: listado y sha sin credenciales, grep de términos y línea del log. Las conversaciones de los jueces no se listan. La carpeta de la calibración se apartó; el examen empieza con la misma ruta vacía para que no vea textos anteriores. Dentro del examen, las llamadas comparten esa carpeta.
+
+## C4 · Prueba omitida
+`adenda/prueba_43.txt`: 43 de 43 en una copia donde sólo cambió la constante del sha de `jueces.py` en `votos_ab.py` (no usado).
+
+Sha de la adenda: `adenda/SHA256SUMS.txt`.
