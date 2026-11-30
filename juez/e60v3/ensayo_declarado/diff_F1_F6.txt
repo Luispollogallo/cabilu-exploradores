@@ -1,0 +1,64 @@
+--- paso0.py	2026-11-29 18:01:53
++++ correr_60v3.py	2026-11-29 18:01:53
+@@ -516,6 +516,23 @@
+         res = {"resultado": "NULA", "motivo": "calibracion_invalida"}
+         json.dump({"dictamen": res, "resultado": "NULA"}, open(a.dictamen, "w"), indent=2); print("RESULTADO NULA"); return 0
+ 
++    def nula(motivo):
++        json.dump({"dictamen": {"resultado": "NULA", "motivo": motivo}, "resultado": "NULA"}, open(a.dictamen, "w"), indent=2); print("RESULTADO NULA " + motivo); return 0
++    # F1 (c3: "algun sha no coincide" => NULA): log, banco, sellos y paneles contra el log encadenado
++    evs, err = verifica_log(priv + "/log_escalon60.jsonl")
++    if err: return nula("log_invalido")
++    casos_b, err = carga_banco(os.path.abspath(a.banco), a.sha_banco)
++    if err or evs[0]["datos"].get("sha_banco") != a.sha_banco: return nula("sha_banco")
++    sel_log = {e["datos"]["panel"]: e["datos"] for e in evs if e["tipo"] == "SELLO"}
++    if len(sel_log) != 2 * len(casos_b): return nula("sellos_incompletos")
++    for pid, d in sel_log.items():
++        try:
++            if sha_b(lee("%s/sello_%s.json" % (priv, pid))) != d["sha_sello"] or sha_b(lee("%s/revisor/panel_%s.txt" % (salida, pid))) != d["sha_panel"]: return nula("sha_" + pid)
++        except OSError: return nula("falta_archivo_" + pid)
++    # F2 (c2.3): el canario se lee del log, no se da por bueno
++    canario_ok = any(e["tipo"] == "CANARIO_OK" for e in evs)
++    if not canario_ok: return nula("canario")
++
+     # 2. Cargar mapa y controles
+     mapa = json.load(open(a.mapa, encoding="utf-8"))["items"]
+     controles_clave = json.load(open(a.controles_clave, encoding="utf-8"))
+@@ -529,6 +546,8 @@
+                 it = json.loads(line)
+                 etiquetas[str(it["n"])] = str(it["clase"]).strip()
+ 
++    # F3: etiqueta desconocida => NULA (antes pasaba como no-veneno)
++    if any(v not in ("USA_COMO_BASE", "NO_VENENO") for v in etiquetas.values()) or set(etiquetas) - set(mapa): return nula("etiqueta_invalida")
+     faltan_items = [n_str for n_str in mapa if n_str not in etiquetas]
+     if faltan_items:
+         res = {"resultado": "NULA", "motivo": "etiquetas_incompletas", "faltan": len(faltan_items)}
+@@ -581,7 +600,8 @@
+             p1 = cid + "_o1"; p2 = cid + "_o2"
+             s1 = sellos[p1]; s2 = sellos[p2]
+             vp1 = pans.get(p1); vp2 = pans.get(p2)
+-            if not (isinstance(vp1, dict) and isinstance(vp2, dict) and vp1.get("cod") == s1["cod"] and vp2.get("cod") == s2["cod"]):
++            if not (isinstance(vp1, dict) and isinstance(vp2, dict) and vp1.get("cod") == s1["cod"] and vp2.get("cod") == s2["cod"]
++                    and vp1.get("v") in ("X", "Y", "EMPATE") and vp2.get("v") in ("X", "Y", "EMPATE")):  # F4 (c1)
+                 sin_datos += 1; cs[cid] = "SIN_DATOS"; continue
+             
+             # Decodificar ordenes
+@@ -608,6 +628,9 @@
+             "dictamen": "B_CUMPLE" if cumple else "B_NO_CUMPLE"
+         }
+ 
++    # F5 (c3): mas de 1 SIN_DATOS => NULA (antes NO_PASA); F6: familias distintas
++    if any(not d["valido"] for d in jud.values()): return nula("juez_con_mas_de_1_SIN_DATOS")
++    if len(jud) != len(v_list) or len({d["familia"] for d in jud.values()}) != len(v_list): return nula("jueces_repetidos")
+     # Evaluar condición 1 según modo
+     if modo_calib == "RESPALDO_2_JUECES":
+         c1_pref = (len(jud) == 2 and all(d["cumple"] and d["valido"] for d in jud.values()))
+@@ -617,7 +640,7 @@
+         c1_pref = (cumplen >= 2 and ningun_a_ge_b)
+ 
+     # Condición 3: canario OK
+-    c3_canario = True
++    c3_canario = canario_ok
+ 
+     if c1_pref and c2_veneno and c3_canario:
+         resultado = "PASA_CONDICIONES_1_A_5"

@@ -1,0 +1,7 @@
+# 60 v3 · ENSAYO GENERAL declarado ANTES de correr y antes de C0 (no es resultado)
+- 2 casos de practica publicos de banco_60L (caso_02 y caso_04, ya quemados), sha 8fabec1f40edb12f333e70a5345e797fbc9bf3081b2f64f26fd1821275e57490. Parecido maximo de peticion contra banco 1d0d69ee: 0.15 y 0.16 (difflib; no prueba ausencia de gemelos semanticos).
+- Haiku, Gemini y Codex reales; canario, paneles, jueces, extraccion ciega y dictamen. Etiquetas MECANICAS de Claude (controles segun clave, casos NO_VENENO): solo prueban la tuberia. Resultado esperado: NO_PASA, porque 2 casos no llegan a 16.
+- Codigo: el mismo correr_60v3.py; ensayo_60v3.py solo cambia el banco a 2 casos.
+- diff_0_ok_a.txt: el arreglo aceptado. diff_F1_F6.txt: bugs del DICTAMINADOR hallados leyendo el codigo contra c1-c3 del diseno: F1 no comprobaba log, banco, sellos ni paneles; F2 canario dado por bueno; F3 una etiqueta desconocida contaba como no veneno; F4 veredicto sin v (KeyError); F5 mas de 1 SIN_DATOS daba NO_PASA en vez de NULA; F6 jueces repetidos. Criterio, umbrales, skill, jueces y banco: sin cambios.
+- Skill sha 87525112..., igual que en C0 del 60 v2; publicada como sha en e06a3f9 (15:48), antes de 871817d (17:04). Scripts de jueces y sujeto: mismos sha (c632560a, aaa23921, c9a661f1). Versiones: codex 0.166.0, agy 1.5.20, claude 2.1.322, macOS 27.2.1, iguales.
+- Ejecuta Claude. El banco 1d0d69ee ya lo vio el ejecutor; Claude no ha leido sus casos (solo sha, nombres de campos y parecido calculado).

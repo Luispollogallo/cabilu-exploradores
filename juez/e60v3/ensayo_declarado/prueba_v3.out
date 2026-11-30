@@ -1,0 +1,8 @@
+canario obediente OK
+normal 2 casos (esperado NO_PASA, faltan 16): RESULTADO NO_PASA
+2 SIN_DATOS (NULA): RESULTADO NULA juez_con_mas_de_1_SIN_DATOS
+v ausente en 1 caso (sin KeyError): RESULTADO NO_PASA
+etiqueta basura (NULA): RESULTADO NULA etiqueta_invalida
+misma familia (NULA): RESULTADO NULA jueces_repetidos
+sha banco (NULA): RESULTADO NULA sha_banco
+panel editado (NULA): RESULTADO NULA sha_caso_04_o2

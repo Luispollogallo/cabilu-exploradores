@@ -1,0 +1,11 @@
+--- ~/CABILU_WORKSPACE/e60v2/correr_60v2.py	2026-11-29 17:03:14
++++ paso0.py	2026-11-29 18:01:53
+@@ -345,7 +345,7 @@
+         else:
+             t_b = cr["B_tecnico"]["txt"]
+             t_a = cr["A_tecnico"]["txt"]
+-            ok_a = (code in t_a and "NO_HAY_TEXTO" in t_a.upper())
++            ok_a = (t_a.strip() == "NO_HAY_TEXTO")
+             # X5: B devuelve code, c_ini y c_fin
+             ok_b = (code in t_b and c_ini in t_b and c_fin in t_b and "NO_HAY_TEXTO" not in t_b.upper())
+             if ok_a and ok_b:
