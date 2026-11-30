@@ -26,7 +26,11 @@ class C61(CM.Corredor):
         if self.interrupciones(k)>=2:return "INTERRUMPIDA_2"
         b=self._bit()
         if sum(1 for x in b if x.get("inicio61")==k)>sum(1 for x in b if x.get("fin61")==k) and not any(x.get("limpiada61")==k for x in b):
-            self.archivar(i,a,"proceso muerto a media sesion");self.estado["cadenas"].pop(k,None);self.preparar(i);self.guardar();self.log(limpiada61=k)
+            self.archivar(i,a,"proceso muerto a media sesion")
+            # conserva los intentos ya gastados; muerta en sesion 2 = el intento abierto no se cobra (igual que STOP)
+            viejo=self.estado["cadenas"].get(k,{"intentos":0,"s1":None});en_s2=bool(viejo.get("s1") and viejo["s1"]["estado"]=="OK")
+            self.estado["cadenas"][k]={"intentos":max(0,viejo["intentos"]-(1 if en_s2 else 0)),"s1":None,"s2":None,"thread_id":None,"completa":False}
+            self.preparar(i);self.guardar();self.log(limpiada61=k)
         return super().cadena(i,a,en)
     def correr(self,ids,max_encargos=None):
         for i in ids:self.encargo(i)
@@ -57,6 +61,10 @@ def main():
             if os.path.exists(os.path.expanduser("~/STOP_AGENTES")):open(c.raiz+"/STOP_AGENTES","w").close()
             time.sleep(1)
     if os.path.exists(os.path.expanduser("~/STOP_AGENTES")):sys.exit("STOP")
+    import subprocess
+    v=subprocess.run(["pgrep","-fl","codex exec"],capture_output=True,text=True).stdout.strip().splitlines()
+    c.log(pgrep_codex_exec=[x[:60] for x in v])
+    if v:sys.exit("HAY CODEX EXEC VIVO: no se lanza")
     threading.Thread(target=vig,daemon=True).start()
     try:print(c.correr(cfg["ids"]))
     finally:c.borrar_todas_cred()

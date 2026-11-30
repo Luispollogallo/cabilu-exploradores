@@ -28,3 +28,5 @@ ensayo/B/skills/constructor-oferta/SKILL.md: OK
 ensayo/B/skills/recorrido-bilateral/SKILL.md: OK
 ensayo/B/METODO_VIVO/METODO_VIVO.md: OK
 r58/PREGUNTAS_V4.json: OK
+e61/correr61.py: OK
+ensayo/config61.json: OK

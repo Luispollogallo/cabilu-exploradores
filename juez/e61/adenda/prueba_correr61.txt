@@ -6,4 +6,11 @@ OK una anulada repite
 OK STOP una vez, a la segunda cerrada
 OK proceso muerto una vez se repite
 OK muerto dos veces cerrada
+OK ANULADA,muerto,ANULADA = AGOTADA, sin tercera anulada
+OK ANULADA,muerto,ANULADA,OK = AGOTADA
+OK ANULADA,muerto,OK = valida con 2 intentos
+OK muerta en sesion 2 se repite completa una vez
+OK ANULADA,OK,muerto s2,ANULADA = AGOTADA
+OK muerto s2 y luego s1 = cerrada
+OK STOP y muerto = cerrada
 FALLAS 0

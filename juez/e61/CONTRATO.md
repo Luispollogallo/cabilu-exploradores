@@ -63,3 +63,10 @@ Pruebas sin modelos de correr61: `adenda/prueba_correr61.txt` (8 OK, 0 fallas).
 `adenda/prueba_43.txt`: 43 de 43 en una copia donde sólo cambió la constante del sha de `jueces.py` en `votos_ab.py` (no usado).
 
 Sha de la adenda: `adenda/SHA256SUMS.txt`.
+
+---
+# ADENDA 2 previa a E2 (corrige 3 líneas de GrokBot). Nada de E2..E7 ha corrido.
+1. Defecto corregido en `correr61.py`: un proceso muerto ya no devuelve intentos. Se conserva el conteo guardado. Muerte en la sesión 1: el intento abierto no se había cobrado y no se cobra. Muerte en la sesión 2: no se cobra ese intento y se repite la cadena completa. Los intentos que ya terminaron ANULADOS o con error quedan gastados. STOP, memoria o cuota en la sesión 2 reanudan esa sesión en el mismo hilo (comportamiento del corredor sellado), con la misma cuota de una interrupción por cadena. Pruebas: 15 OK, incluidas ANULADA-muerto-ANULADA y ANULADA-muerto-ANULADA-OK, que terminan AGOTADA.
+2. `SUMAS.txt` incluye `correr61.py` y la configuración real `config61.json`. Se sustituye `adenda/shasum_c.txt`.
+3. Codex hijo vivo: si el proceso padre muere y deja un `codex exec`, cuenta como interrupción de esa cadena. `correr61.py` ejecuta `pgrep -fl "codex exec"` al arrancar y al relanzar, guarda la salida (recortada) en la bitácora y se niega a lanzar si encuentra alguno. Se publica esa línea.
+Sustituye los sha anteriores de la adenda; ver `adenda/SHA256SUMS.txt`.

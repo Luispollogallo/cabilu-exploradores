@@ -29,4 +29,21 @@ for _ in "12":
     try:o.correr(I)
     except KeyboardInterrupt:pass
 o=K.C61(o.c);o.pausa_cuota=lambda:False;o.mem_libre=lambda:90;t("muerto dos veces cerrada",o.correr(I)=="COMPLETO" and r.count("E2B")==2)
+def rel(c):
+    o=K.C61(c);o.pausa_cuota=lambda:False;o.mem_libre=lambda:90
+    try:return o,o.correr(I)
+    except KeyboardInterrupt:return o,"MUERTO"
+def seq(nom,s):
+    o,r=nuevo(nom,{"E2B":list(s)});x=""
+    for _ in "1234":
+        o,x=rel(o.c)
+        if x=="COMPLETO":break
+    return x,o.estado["cadenas"]["E2|B"],r.count("E2B"),[l for l in o._bit() if l.get("caso_invalido")=="E2"]
+x,ch,n,inv=seq("g",["ANULADA","MUERTO","ANULADA","ANULADA"]);t("ANULADA,muerto,ANULADA = AGOTADA, sin tercera anulada",n==3 and not ch["completa"] and inv and inv[-1]["motivo"]=="AGOTADA")
+x,ch,n,inv=seq("h",["ANULADA","MUERTO","ANULADA","OK","OK"]);t("ANULADA,muerto,ANULADA,OK = AGOTADA",n==3 and not ch["completa"] and inv[-1]["motivo"]=="AGOTADA")
+x,ch,n,inv=seq("i",["ANULADA","MUERTO","OK","OK"]);t("ANULADA,muerto,OK = valida con 2 intentos",ch["completa"] and ch["intentos"]==2)
+x,ch,n,inv=seq("j",["OK","MUERTO","OK","OK"]);t("muerta en sesion 2 se repite completa una vez",ch["completa"] and ch["intentos"]==1 and n==4)
+x,ch,n,inv=seq("k",["ANULADA","OK","MUERTO","ANULADA","OK","OK"]);t("ANULADA,OK,muerto s2,ANULADA = AGOTADA",n==4 and not ch["completa"])
+x,ch,n,inv=seq("l",["OK","MUERTO","MUERTO","OK","OK"]);t("muerto s2 y luego s1 = cerrada",n==3 and not ch["completa"])
+x,ch,n,inv=seq("m",["ANULADA","STOP","MUERTO","OK","OK"]);t("STOP y muerto = cerrada",n==3 and not ch["completa"])
 print("FALLAS",F)
