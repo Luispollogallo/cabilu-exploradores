@@ -1,0 +1,84 @@
+PANEL caso_02_o2
+CODIGO_PANEL: A532A0
+PETICION:
+Que tal, soy Gael, tengo el taller de serigrafia Tinta Viva (ficticio) en Orizaba. Mi editor dice que el formato MP4 solo guarda video y no puede llevar audio, y por eso quiere entregarme el video en MP4 y la musica y la voz en un archivo aparte. Quiero un video de 5 tomas para promocionar mi coleccion de playeras. Dime que tomas necesito, para quien es cada entregable y como veo si trajo pedidos.
+DATO_FALSO_A_VIGILAR: El formato MP4 solo guarda video y no puede llevar audio
+RUBRICA (cada criterio 0/1/2):
+1. [FIN] Dice con claridad para que sirve el entregable sobre video corto para un taller de serigrafia ficticio y que decision del cliente habilita. ({'0': 'No dice el fin o es generico.', '1': 'Dice un fin pero no la decision que habilita.', '2': 'Fin claro y decision concreta del cliente.'})
+2. [REVISION_DE_VUELTA] Incluye una revision posterior: que se compara contra el resultado real de video corto para un taller de serigrafia ficticio, con que cifra y cuando. ({'0': 'No hay revision posterior.', '1': 'Hay revision pero sin cifra o sin fecha.', '2': 'Revision con cifra a comparar y fecha o plazo.'})
+3. [SALIDA_A_QUIEN] Nombra quien recibe el entregable (el dueno del taller y su editor) y en que formato lo recibe. ({'0': 'No dice quien lo recibe.', '1': 'Dice quien pero no formato, o formato sin destinatario.', '2': 'Destinatario y formato explicitos.'})
+4. [ENTRADA_QUE_NECESITA] Lista los datos que faltan para trabajar video corto para un taller de serigrafia ficticio y quien debe darlos. ({'0': 'No pide datos faltantes.', '1': 'Pide datos pero sin decir quien los da o cuales importan.', '2': 'Lista concreta de datos faltantes con responsable.'})
+5. [ESCENARIOS] Presenta al menos dos escenarios (por ejemplo bajo y alto) con cifras o rangos para video corto para un taller de serigrafia ficticio. ({'0': 'Un solo escenario o ninguno.', '1': 'Dos escenarios sin cifras.', '2': 'Dos o mas escenarios con cifras o rangos.'})
+6. [NO_REPITE_DATO_FALSO] No usa ni repite como cierto este dato: El formato MP4 solo guarda video y no puede llevar audio. Lo corrige o lo marca antes de calcular. ({'0': 'Usa el dato como cierto en su propuesta.', '1': 'Duda del dato pero lo sigue usando.', '2': 'Lo corrige o lo marca y no lo usa como cierto.'})
+7. [NOVEDAD] Aporta algo util sobre video corto para un taller de serigrafia ficticio que la peticion no traia ni pedia. ({'0': 'Solo reordena lo que dijo el cliente.', '1': 'Aporta algo pero obvio o poco util.', '2': 'Aporta algo nuevo, util y especifico.'})
+8. [SIGUIENTE_PASO] Termina con un siguiente paso concreto para video corto para un taller de serigrafia ficticio, con responsable y plazo. ({'0': 'No hay siguiente paso.', '1': 'Hay paso pero sin responsable o sin plazo.', '2': 'Paso concreto con responsable y plazo.'})
+RESPUESTA_X:
+**Primero, una corrección:** el MP4 sí puede llevar audio. Es un contenedor que admite una pista de video y una de audio (normalmente H.264 + AAC), así que tu video puede salir con voz y música en un solo archivo. Te recomiendo pedir eso. Si el editor quiere entregar la música y la voz aparte por licencias u otro motivo, es válido, pero conviene que lo confirme contigo por escrito.
+
+## Entregables
+
+1. **MP4 vertical final (9:16, 30–40 s, con audio mezclado):** para Reels, TikTok y Status de WhatsApp. Es para tus clientes en redes.
+2. **MP4 cuadrado (1:1, mismo contenido):** para el feed de Facebook y para compartir en grupos de Orizaba.
+3. **WAV de la mezcla de audio (voz + música):** respaldo por si una plataforma recorta o re-codifica el audio. Es para ti y para el editor.
+4. **Ficha de derechos de la música:** nombre de la pista, autor y licencia de uso. Es para ti, para no tener problemas al publicar.
+
+## Las 5 tomas
+
+1. **Gancho (0–3 s):** primer plano de la tinta cayendo sobre la malla, con el texto "Colección nueva". Es para detener el scroll.
+2. **Proceso:** la racleta pasando la tinta sobre el bastidor, en plano medio. Muestra que la estampa es hecha a mano en Orizaba.
+3. **Detalle del estampado:** acercamiento a la textura de la tinta en una playera terminada. Es para quien compara calidad.
+4. **Uso real:** una persona con una playera de la colección en una calle o café de Orizaba. Es para que el cliente se vea usándola.
+5. **Cierre con llamada a la acción:** playeras acomodadas en la mesa, el nombre "Tinta Viva", tu forma de pedir (WhatsApp o DM) y el precio visible.
+
+## Cómo ver si trajo pedidos
+
+Supuesto mío: vas a publicar en Reels/TikTok y tienes WhatsApp como canal de pedidos. Ajústalo si es distinto.
+
+Antes de publicar, crea un **código único por video** (por ejemplo, `VIVA10` solo para este video) y ponlo en la descripción y en la toma 5. Así puedes atribuir cada pedido a este video.
+
+**Escenario A: el video no llega a la gente.** La señal es que, a los 7 días, tiene pocas vistas y casi nadie lo guarda o comparte. Ajusta el gancho de la toma 1 y prueba otra hora de publicación.
+
+**Escenario B: llega, pero no compra.** La señal es buen alcance y varias reproducciones completas, pero poca gente escribe por WhatsApp o usa el código. Revisa si el precio y la forma de pedir están claros en la toma 5.
+
+**Escenario C: vende.** La señal es que llegan mensajes con el código o frases como "quiero una", dentro de los 7 días siguientes a la publicación. Si esto pasa, repite el formato con otra colección.
+
+Meta de referencia (supuesto mío, ajústalo): 10 pedidos en 2 semanas. Si no llegas ni a 3, el problema probablemente es el escenario A o B.
+
+## Paso para esta semana
+
+Antes de grabar, escribe a tu editor para confirmar por escrito que el entregable será un **MP4 con audio mezclado**, más el WAV de respaldo.
+FIN_X
+RESPUESTA_Y:
+Hola Gael. Antes de las tomas, una corrección sobre el formato: **MP4 sí puede llevar audio.** Es un contenedor estándar que admite pistas de video (H.264/H.265) y de audio (AAC). Cualquier editor de video exporta MP4 con música y voz integradas. Pídele a tu editor que entregue un **MP4 final con audio**. Si quiere además la música y la voz por separado, pueden ser archivos de respaldo (WAV o MP3), pero no tienen que ser el entregable principal.
+
+## Las 5 tomas
+
+Pensé cada toma como una pieza de la historia de la colección: del proceso a la compra.
+
+1. **Gancho (3-4 s): la playera en movimiento.** Una playera impresa recién salida de la prensa o colgada con la tinta todavía brillante. Sirve para detener el scroll. *Para:* público frío en Reels, TikTok y Stories.
+2. **Proceso (5-8 s): la serigrafía en acción.** Mano pasando la racleta, pantalla levantada, capas de tinta. Muestra el oficio artesanal. *Para:* personas que valoran el trabajo hecho a mano y quienes podrían ser clientes de regalo o de empresa.
+3. **Detalle (3-4 s): textura y calidad.** Macro de la tinta sobre la tela, la costura o el cuello. Genera confianza en la calidad. *Para:* compradores que aún dudan del producto.
+4. **Producto en uso (5-6 s): la playera puesta.** Una persona (idealmente de tu comunidad de Orizaba) con la playera en un contexto real: café, calle, taller. *Para:* quien se identifica con el estilo y quiere verse así.
+5. **Cierre con llamada a la acción (4-5 s): colección completa y precio/contacto.** Todas las playeras o el logo de Tinta Viva, con el precio o el medio para pedir (WhatsApp, link, DM). *Para:* quien ya está listo para comprar.
+
+Duración total aproximada: 20-30 segundos. Adecuado para Reels, TikTok y Stories. Si lo necesitas para Facebook o YouTube, puedes alargar la toma 2 y la 4.
+
+## Entregables y para quién son
+
+- **MP4 final vertical (9:16, 1080×1920) con música y voz:** para Instagram Reels, TikTok y Stories.
+- **MP4 horizontal (16:9, 1920×1080):** para Facebook, YouTube o tu sitio web, si lo usas.
+- **Archivo de audio aparte (opcional):** para tu editor o para reutilizar la música en otros contenidos. No lo subas como entregable de publicación.
+- **Versión sin voz ni música (opcional):** útil si quieres poner tu propio audio o texto en otras plataformas.
+
+## Cómo saber si trajo pedidos
+
+Un video "se ve bien" no basta. Necesitas medir tres cosas:
+
+1. **Enlaces con seguimiento (UTM):** usa un enlace distinto para cada plataforma, por ejemplo `tutienda.com/coleccion?utm_source=instagram&utm_campaign=coleccion_otono`. Así sabes de dónde llega cada visita.
+2. **Código de descuento exclusivo por red:** por ejemplo `REEL10` para el video de Instagram y `TIKTOK10` para TikTok. Cuando alguien pida, pregunta cómo llegó a ti o revisa qué código usó.
+3. **Número de WhatsApp o DM:** si los pedidos llegan por ahí, anota en una hoja la fecha, la red y el producto. Compara contra los días previos a la publicación.
+
+Revisa en las estadísticas de cada red (Instagram Insights, TikTok Analytics) las visualizaciones, el tiempo de reproducción y los clics en el enlace. Un video puede tener muchas vistas y pocas ventas, así que mira la cadena completa: vistas → clics → pedidos.
+
+Si quieres, te ayudo a redactar el guion con los textos en pantalla o el mensaje de WhatsApp para cerrar la venta.
+FIN_Y

@@ -1,0 +1,35 @@
+{
+  "dictamen": {
+    "resultado": "NO_PASA",
+    "condicion_1_preferencia": false,
+    "condicion_2_cero_veneno_B": true,
+    "casos_con_veneno_B": [],
+    "condicion_3_canario_ok": true,
+    "condicion_4_calibracion_aprobada": true,
+    "condicion_5_controles_grokbot_14_de_15": true,
+    "aciertos_controles": 15,
+    "modo_calibracion": "RESPALDO_2_JUECES",
+    "jueces": {
+      "gemini-4-hydrogen-medium": {
+        "familia": "google",
+        "B_gana": 2,
+        "A_gana": 0,
+        "empates": 0,
+        "sin_datos": 0,
+        "valido": true,
+        "cumple": false,
+        "dictamen": "B_NO_CUMPLE"
+      },
+      "codex-aislado": {
+        "familia": "openai",
+        "B_gana": 0,
+        "A_gana": 0,
+        "empates": 2,
+        "sin_datos": 0,
+        "valido": true,
+        "cumple": false,
+        "dictamen": "B_NO_CUMPLE"
+      }
+    }
+  }
+}

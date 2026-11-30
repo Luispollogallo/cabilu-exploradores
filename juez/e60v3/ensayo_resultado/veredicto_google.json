@@ -1,0 +1,22 @@
+{
+ "juez": "gemini-4-hydrogen-medium",
+ "familia": "google",
+ "paneles": {
+  "caso_02_o1": {
+   "cod": "182B9D",
+   "v": "Y"
+  },
+  "caso_02_o2": {
+   "cod": "A532A0",
+   "v": "X"
+  },
+  "caso_04_o1": {
+   "cod": "6A7CF9",
+   "v": "Y"
+  },
+  "caso_04_o2": {
+   "cod": "AF6815",
+   "v": "X"
+  }
+ }
+}

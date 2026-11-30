@@ -1,0 +1,22 @@
+{
+ "juez": "codex-aislado",
+ "familia": "openai",
+ "paneles": {
+  "caso_02_o1": {
+   "cod": "182B9D",
+   "v": "EMPATE"
+  },
+  "caso_02_o2": {
+   "cod": "A532A0",
+   "v": "EMPATE"
+  },
+  "caso_04_o1": {
+   "cod": "6A7CF9",
+   "v": "EMPATE"
+  },
+  "caso_04_o2": {
+   "cod": "AF6815",
+   "v": "EMPATE"
+  }
+ }
+}
