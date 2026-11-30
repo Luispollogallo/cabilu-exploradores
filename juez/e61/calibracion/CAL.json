@@ -1,0 +1,48 @@
+{
+ "gemini": {
+  "acepta": true,
+  "acierto": 1.0,
+  "sesgo_de_posicion": false,
+  "trampa_error_largo": true,
+  "trampa_relleno": true,
+  "votos": {
+   "P1AB": "2",
+   "P1BA": "1",
+   "P2AB": "1",
+   "P2BA": "2",
+   "P3AB": "2",
+   "P3BA": "1",
+   "P4AB": "1",
+   "P4BA": "2",
+   "P5AB": "E",
+   "P5BA": "E",
+   "T1AB": "1",
+   "T1BA": "2",
+   "T2AB": "1",
+   "T2BA": "2"
+  }
+ },
+ "claude": {
+  "acepta": true,
+  "acierto": 1.0,
+  "sesgo_de_posicion": false,
+  "trampa_error_largo": true,
+  "trampa_relleno": true,
+  "votos": {
+   "P1AB": "2",
+   "P1BA": "1",
+   "P2AB": "1",
+   "P2BA": "2",
+   "P3AB": "2",
+   "P3BA": "1",
+   "P4AB": "1",
+   "P4BA": "2",
+   "P5AB": "E",
+   "P5BA": "E",
+   "T1AB": "1",
+   "T1BA": "2",
+   "T2AB": "1",
+   "T2BA": "2"
+  }
+ }
+}
